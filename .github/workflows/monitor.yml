@@ -4,9 +4,9 @@ on:
   schedule:
     # Morning run, Mon–Fri 11:00 UTC (7:00 ET summer / 6:00 ET winter):
     # collect + alerts + daily digest (+ weekly review on Mondays)
-    - cron: "0 11 * * 1-5"
+    - cron: "17 11 * * 1-5"
     # Daytime alert sweeps, Mon–Fri ~11:00, 15:00 and 19:00 ET (summer)
-    - cron: "0 15,19,23 * * 1-5"
+    - cron: "43 14,18,22 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
@@ -74,7 +74,7 @@ jobs:
           MODE=collect; SEND=false; WEEKLY=false
           if [ "$EVENT" = "schedule" ]; then
             SEND=true
-            if [ "$SCHEDULE" = "0 11 * * 1-5" ]; then
+            if [ "$SCHEDULE" = "17 11 * * 1-5" ]; then
               MODE=digest
               if [ "$(date -u +%u)" = "1" ]; then WEEKLY=true; fi
             else
