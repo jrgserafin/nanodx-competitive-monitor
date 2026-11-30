@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-11-27T23:14:45+00:00",
+ "checked": "2026-11-30T17:37:43+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -313,6 +313,32 @@
   }
  ],
  "news": [
+  {
+   "id": "310ab32f6997dfea",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Roche Receives FDA Emergency Use Authorization for Four-Pathogen Lesion Test Including Syphilis",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMW0zM21MbndxanhBT1QxdER1TzlYeHZUN2J0X0IxTXl4VlFsVHhmOTU5TDlhR3FmZndSVGFqUFBPWEhaTjN2QWR2TjJqdTVkZ09aWnBaNzlkM1ViVHFHN1ZXa0doSXVfZnRfTGJZbVhwSEl3dXRQR2x5eldCdWEtT0RqX0ZuNDdwQ1JyNmF0cHgwNlkwcjR2TTNDRVhyeERwNXpVZ0ZR?oc=5",
+   "date": "2026-11-30",
+   "snippet": "",
+   "publisher": "Yahoo Finance",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-11-30T17:37:43+00:00"
+  },
+  {
+   "id": "08a0d981b922df70",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Roche receives FDA Emergency Use Authorization for novel four-pathogen lesion panel, including the first molecular test to support the diagnosis of syphilis",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOGN1WnJMbmVqbFZybUFfOGdJSjM5TVg3RVZ0OHdxYktOR0pOd2N6bDJ0czFYMVdOT1g0WFQ1TW90VTRVUWEyNHNucFZDZ2xfQm5SR28tX1pNbWlRRG9uWGNiNUNyaWxrbFQ0QmxkdWZfVFVoemt3Q0RLbHcxMGxxVkQtQjRvM3h4QkFhbTRITWxqRzhKdFp2M2g1QUt6aEZBbDFPRnpn?oc=5",
+   "date": "2026-11-30",
+   "snippet": "",
+   "publisher": "Yahoo Finance",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-11-30T17:37:43+00:00"
+  },
   {
    "id": "764484072e192e5f",
    "competitor": "Emerging (POC)",
@@ -2885,19 +2911,6 @@
    "publisher": "Voice of Healthcare",
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "f420c7d09709b414",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Rapid genetic test could transform brain cancer diagnosis, NHS says",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcmpSRkp5TkEyUGxTRlpGZENsR2xPb0wtMEtVWExfcHVQV2N0ZXZ6WnlaMENDVmNTanF5aEFkR0otYnEwX1ZLdUZwUlpyNmlXNVltbmptNGo0dHBaNUJKS2k3ZjY0Si1kSU1UejRtVU1VdlZhN2pPWnk3MHQ3Q1h2WWdkd29NajRoUW1WOG5DbWowZVhKUjNJeXVMQ2o?oc=5",
-   "date": "2026-09-25",
-   "snippet": "",
-   "publisher": "NR Times",
-   "query": "\"rapid test\" \"brain injury\"",
-   "tbi": true,
    "first_seen": "2026-10-08T19:57:39+00:00"
   }
  ],
