@@ -42,13 +42,19 @@ settings:
   # false = AI briefs and battlecard strategy (threat level, strengths, weaknesses,
   # talk track) are emailed only and never written to this public repo/site.
   publish_strategy: false
-  ai_model: claude-sonnet-4-5   # any current Claude model id
+  ai_model: claude-sonnet-5-5   # any current Claude model id
   # Items mentioning these trigger an instant alert email (FDA decisions and
   # material SEC 8-Ks always alert).
   alert_keywords: [FDA clearance, FDA cleared, clears, 510(k), De Novo, PMA, approval, approved, Breakthrough Device, CE mark, CLIA waiver, waived, acquisition, acquire, acquires, merger, recall, launch, launches, reimbursement, CPT code]
   lookback_days: 14          # ignore items published longer ago than this
   send_when_empty: true      # still email a short "no new activity" note
   max_items_per_source: 15
+  # Extra headline filters (regex, case-insensitive) on top of the built-in market-report/spam filters.
+  exclude_title_patterns:
+    - '\b(live score|final score|box score|play-by-play|game recap|scores? & predictions)\b'
+    - "\\bmen'?s basketball\\b"
+    - '^account details requested$'
+    - 'tietoja pyydet'
   # Words that mark an item as "high signal" (case-insensitive)
   signal_keywords:
     - FDA
@@ -453,7 +459,7 @@ competitors:
   category: Indirect · POC immunoassay
   news_queries:
   - '"AeHealth"'
-  - '"Lamuno"'
+  - '"Lamuno" (TBI OR concussion OR "brain injury" OR AeHealth)'
   profile:
     hq: Manchester / London, UK
     founded: '2015'

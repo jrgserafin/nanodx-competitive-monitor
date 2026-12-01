@@ -1310,6 +1310,25 @@ th{letter-spacing:.14em}
 .hero{min-height:min(82vh,820px)}
 .hero h1{max-width:18ch}
 .hero + .grid,.hero ~ .grid.mt:first-of-type{margin-top:28px}
+
+/* polish (Dec 1): page headers, drawer, light-mode cards */
+.vhead{position:relative;padding:clamp(40px,6vw,72px) 0 26px;margin-bottom:26px}
+.vhead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+.vhead::before{content:"";position:absolute;left:0;bottom:0;width:120px;height:2px;background:var(--nx-grad);z-index:1;transform-origin:left;animation:vgrow 1s var(--nx-ease) .15s both}
+@keyframes vgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vhead .vk{font:600 12px var(--font);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
+.vhead h2{margin:12px 0 0;font:500 clamp(36px,4.6vw,64px)/1.02 var(--font);letter-spacing:-.02em;color:var(--ink)}
+.vhead p{margin:14px 0 0;max-width:68ch;font-size:17px;color:var(--ink2)}
+section.view > .vhead + *{margin-top:0}
+aside.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255,.12)}
+:root[data-theme="light"] aside.drawer{background:#fff!important;border-left-color:rgba(7,14,33,.14)}
+.dh{background:rgba(5,7,12,.96)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:20px 24px}
+:root[data-theme="light"] .dh{background:rgba(255,255,255,.97)!important}
+#dTitle{font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-.01em}
+.tl li::before{border-color:var(--nx-teal)!important}
+:root[data-theme="light"] .card,:root[data-theme="light"] .co-card,:root[data-theme="light"] .kpi{background:#fff;box-shadow:none!important;border-color:rgba(7,14,33,.14)}
+:root[data-theme="light"] .co-card:hover,:root[data-theme="light"] .kpi:hover{border-color:rgba(11,95,87,.5)}
+@media (prefers-reduced-motion: reduce){.vhead::before{animation:none}}
 /* ---------- motion ---------- */
 .reveal{animation-duration:.8s;animation-timing-function:var(--nx-ease)}
 @media (max-width:900px){
@@ -1487,6 +1506,7 @@ th{letter-spacing:.14em}
 
   <!-- ================= COMPANIES ================= -->
   <section class="view" id="v-companies" hidden>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched.</p></header>
     <div class="toolbar">
       <div class="seg" id="tierSeg" role="group" aria-label="Filter by type">
         <button type="button" data-tier="all" aria-pressed="true">All</button>
@@ -1546,6 +1566,7 @@ th{letter-spacing:.14em}
 
   <!-- ================= ACTIVITY ================= -->
   <section class="view" id="v-activity" hidden>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Activity</h2><p>Every signal from every source, newest first. Search, filter and export.</p></header>
     <div class="toolbar">
       <label class="search"><span class="sr">Search</span>
         <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
@@ -1564,6 +1585,7 @@ th{letter-spacing:.14em}
 
   <!-- ================= REPORTS ================= -->
   <section class="view" id="v-reports" hidden>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Reports</h2><p>Weekly reviews, daily digests and the health of every source.</p></header>
     <div class="grid g2">
       <div class="card pad"><h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span>Weekly review</span><span class="note" id="wkMeta"></span></h2><div id="weekly"></div></div>
       <div class="card pad"><h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></span>Daily digests</span></h2><div class="tw"><table><thead><tr><th>Date</th><th>New items</th><th></th></tr></thead><tbody id="digests"></tbody></table></div></div>
@@ -1572,6 +1594,7 @@ th{letter-spacing:.14em}
 
   <!-- ================= HELP ================= -->
   <section class="view" id="v-help" hidden>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>How it works</h2><p>What the monitor watches, how often it runs and how to read each page.</p></header>
     <div class="steps">
       <div class="card pad step reveal" style="--i:0"><div class="n">1</div><b>Scan the Overview</b><p>The landscape map shows who is most active; “Needs attention” lists FDA decisions, launches, deals and reimbursement news.</p></div>
       <div class="card pad step reveal" style="--i:1"><div class="n">2</div><b>Open a company</b><p>Click any company (or bubble) for its profile: key facts, milestones, FDA record, recent moves, trials, publications and filings. Print it or export it as CSV.</p></div>
