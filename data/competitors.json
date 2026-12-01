@@ -587,7 +587,7 @@
   "watch_pages": null,
   "news_queries": [
    "\"AeHealth\"",
-   "\"Lamuno\""
+   "\"Lamuno\" (TBI OR concussion OR \"brain injury\" OR AeHealth)"
   ],
   "fda_applicant": null,
   "trials_sponsor": null,

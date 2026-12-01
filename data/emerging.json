@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-01T08:46:10+00:00",
+ "checked": "2026-12-01T14:15:09+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -321,6 +321,45 @@
  ],
  "news": [
   {
+   "id": "e58c027b4278df0c",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Femtech deals roundup: Major investments and acquisitions reshape women’s health market",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVjJ4aklMZ0h2SjFIZHRRb1B3bmhXbGFnU2NraUlndzczalU1Y2MzekQ3cC1sc1NZR180VFoxbVlQT1UzLW03WkdCSjROUktjWTY2ZW9nTkpPRnNac3JyMXFKdkEwX0hkZlU1RGdFNFBQYTdqbllhZnpfTU5zYzFjRDZtVTEtaHBRc3NGUmdlamMzQVJyMjQwYkhJQWtSU083eWFIMXdjQ0lzTW44SHZPVm1YTGhKLTZLVE8zVHlrT3ZuOE5UdFk5RDRn?oc=5",
+   "date": "2026-12-01",
+   "snippet": "",
+   "publisher": "FemTech World",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-01T14:15:09+00:00"
+  },
+  {
+   "id": "38f1ccb4b65550d8",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Point of Care Testing Market Size, Forecasts Report 2026-2035",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5QSGJZSGYzdVI5M0dZbDJDdWNjaXFRRE5aZmNZRFVic2ZWbmo4Y0VIYTBjUG1nNEZ2ekZlSm1oVzd4amotaWtCcTA4OGxTZzJ3X0d4cnA1ZjE1a28tM1ZBSUNkZEMzd29zZE92dXhFbDhnbHRMVjFMWmpkOE0zQQ?oc=5",
+   "date": "2026-12-01",
+   "snippet": "",
+   "publisher": "Global Market Insights Inc.",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-01T14:15:09+00:00"
+  },
+  {
+   "id": "20b51c4bd217e404",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Point-of-Care Testing Devices Market (2033): FDA-Cleared",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc2VnSFU4S3g1aU45Zk15b0l2Mm5ib1l4U2pwcnV2cVJrYVN5S1c3OG55ZTNxdTg4dzAwYVUwYjltOW9XdVJNRm5KeUFYWUROTnAzYUJwellZQ0k5QVRvUF96cjA2dTRtazlweHNkb0FuUUZncVhQdDZHbkJWV0U5TDNmT0xBeTZVR3Y3LVVEQ2kzeWs?oc=5",
+   "date": "2026-12-01",
+   "snippet": "",
+   "publisher": "openPR.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-01T14:15:09+00:00"
+  },
+  {
    "id": "310ab32f6997dfea",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -345,6 +384,32 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-11-30T17:37:43+00:00"
+  },
+  {
+   "id": "4e733a40e59feaa5",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "World AIDS Day: EU-funded projects enhancing prevention, early detection and care for HIV",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQM1VGM2pmLUlmczFWeXlCRUxWY3pwNEUtZXI5VU9IUGxkcnZ1RjZNeVM0aENzYXBSTE9MdVQzVzNxQXFrVjI0LWFsSVlta0NQcC1Nck5zczlEcmhMNWpmYy00U2ZuVlNkRFZXV3kta1ZTVDVuZWxYN1B5Tm1NYkMxRXlXd3B0LWd1QUh3VjV2NnJuanI0OEdQV2xnTkhWMllxc0dTYzFWMjVaZXlyYVhtVzZR?oc=5",
+   "date": "2026-11-30",
+   "snippet": "",
+   "publisher": "eunewsletter.eu",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-01T14:15:09+00:00"
+  },
+  {
+   "id": "64257a5fa8be2a86",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "List of 69 Native AI in Healthcare Startups in Australia & Market Trends (Nov 2026)",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRjA2TEh5RW9nZXZwRjN0UVVscHRsdzgxVWN0UTFVMzctMEpLeHpHZlIzRV82ZWY0TGZIT1RzbkZ0cU41OERmR3dwR3g1ZTRGZS1pMnludDlSS1VOYl84c2xZclhWQ3V5OVNpMkVtTHphbzRTQ3F6YTdfbGhrZWRGMGRhaHlnOEFjTHR6aDQxNnpPUFdqUElIakhZZFdKY3lLM2JfckJSd0w4MHNLUXc2Mmx5eGVsZzBJVVg3OA?oc=5",
+   "date": "2026-11-29",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"traumatic brain injury\" diagnostic startup",
+   "tbi": false,
+   "first_seen": "2026-12-01T14:15:09+00:00"
   },
   {
    "id": "764484072e192e5f",
@@ -2852,71 +2917,6 @@
    "snippet": "",
    "publisher": "Medical Device Network",
    "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "0136fe7ae2f8b596",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Can autonomous phlebotomy transform blood collection?",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMW0wVkJMNkQ4Skhfb0FIakkwZE8wSThKYnB0R19RSEdOMUp2TFlJeVQ5TXhkTDlUYlZuSU1MdWRhMUVvRXJIVU92QUtHTHBCanp0Y0xvRXdtOW5iMHJxMnNnSDBvNVZ2Q1V6dkRteUFFelFjdGEtZ1VQQ3lMM21UZ210bzBoUUkyWUYtU0g5Z0JXMGtl?oc=5",
-   "date": "2026-09-30",
-   "snippet": "",
-   "publisher": "Select Science",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "c04b0412756f1e21",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Ceribell Receives FDA 510(k) Clearance for Quantitative EEG Trending and Amplitude-Integrated EEG Analysis",
-   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNNVNxdkNCMnZoZGs0TUZkSkRQTXBfZ0RwazVoY0FlUkFpOW95ZDRfRlVPZUszbW1yV3ZzVTJWMGk1VXVWUS1VR3VaNVhiNXFrUUpKR2twSVNvQV9xckRtY2J0MTVRTnItVTBWNWEyNDFNdzZxUmxYR3V0Z3VKWENWT29qTklDSmhtNi1HR1RKV1c0R29POEN5YlhILWxrb3NZaFRTc3dwVjFQUGZEZVlnN2VLZ3dtUkhJemRZR3d6SnNib19FcGNTb0dCMTk4MjJ3ZE85N2lSOXpXLWdmOXBfOFdRSDNnLWVZVTRIcHJidEJVLV9EWXlUZFpHS00xYzVDbV9aR1VMUWE?oc=5",
-   "date": "2026-09-30",
-   "snippet": "",
-   "publisher": "GlobeNewswire",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-12T11:12:10+00:00"
-  },
-  {
-   "id": "20a5b1b6e0cd7c6e",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "VertigoDx Secures FDA 510(k) Clearance for SmartVertigo® Point-of-Care Vestibular Diagnostic System",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPck13YllrSHAxTEEzVU9PMGF6SkpiaW04R0RGTDFHZ1h1c2JNSTBJOXhPYWVxRFBGRU15Z182RDZuOEsxeE5BSGJsWkJHdDBqOTZKalo3TTVnMEJldWtlcWFmdXh1QzVvbGd5aGFPR0UwYVJWX2V4ckZReGlod1BSWlV4X1F1SFpSZjh3aVNqaFBiUQ?oc=5",
-   "date": "2026-09-29",
-   "snippet": "",
-   "publisher": "Yahoo Finance",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "cb023f3e038f1c3b",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "HEARTio: Interview With Co-Founder And CEO Utkars Jain About AI-Powered Cardiac Diagnostics",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9OLW1xNDVtUVRoajNpWG8xc3Z5emtVSXdmRHpyRWdiUVgxR2RsYUVEdTE1c0d2M2QzaWdQSXY1eEQycjNvb01CSVlxaWpYeElZOE45cy1yWkM1NGkySGNoamh6TUFyRFBa0gFuQVVfeXFMTWJKZTJjbXdwalllS3k4Q2N3MDlrWEs1bnA5OUd4OUhXcWpfQklSODhyZ1BwX3c0VGxVMmkwQzNlVFZBS2pFQWVZMUNkZ2Z3VHR3Vl85SVpxWVVJR1Q3VGZBdVVwa0RFdWRhY083TXc?oc=5",
-   "date": "2026-09-28",
-   "snippet": "",
-   "publisher": "Pulse 2.0",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "38610ae52c2ed9c7",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Medoc Health Reaches ₹22 Crore Valuation",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUEpGS2hpNjJ2U1h5YUNFcUpfN1VyQkdSS2N1dzNJVTBLRG1FWmN6Uk1WeHpKNUUwZlNBWE5MdmhaSENiVmtJNUJvSWlDUjVsRGNSZWtaam9UMm56VzN6eF9IUUY1LTVvTl9xMkkzUUFuc0pqYWd4MS11Q1JsY2ROV2NXeVdWUWNtVVh3VjVZc2hEdHN0U0k3LWdxay1wYzc3Vmw4VTR2OTl2N0Q3ZzhxTndDcjRobHQyNW5IQUkzTmVwZkF0Tzl0S0tIT3c4eXc5VUhtMUhB?oc=5",
-   "date": "2026-09-25",
-   "snippet": "",
-   "publisher": "Voice of Healthcare",
-   "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-10-08T19:57:39+00:00"
   }

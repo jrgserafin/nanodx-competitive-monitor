@@ -1,5 +1,29 @@
 [
  {
+  "id": "d6601b1653b7e6bc",
+  "competitor": "BrainBox Solutions",
+  "source": "News",
+  "title": "Young Contact Sport Athletes Lag in 'Brain Gain'",
+  "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaEJNMVpkdWxmOTdieExETlpGcFRCeWU3eFpTeVA2aFVZNWM5TDlFUXVSajk1MzVFaHZvMTJ5OVNwVmt2TEJELWpZX3laa2JfZmdqRzVIdFpmVno3UXFfME9uODg5RlYwZnRxS0pfZGQ1MXg0QnB0MnFuemV6THdMSXhsMWl5eEN4WjNfbld3STcxRjVFZFBuNA?oc=5",
+  "date": "2026-12-01",
+  "snippet": "",
+  "publisher": "Yahoo Finance",
+  "query": "\"BrainBox Solutions\"",
+  "first_seen": "2026-12-01T14:12:42+00:00",
+  "signal": []
+ },
+ {
+  "id": "b1b205b7d2307820",
+  "competitor": "TBI diagnostics market",
+  "source": "Publication",
+  "title": "Physician Adoption of a Rapid Plasma-Based Biomarker Test for Mild Traumatic Brain Injury in a Level I Trauma Center.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43114768/",
+  "date": "2026-12-01",
+  "snippet": "Academic emergency medicine : official journal of the Society for Academic Emergency Medicine. Chen Y, Pandey S, Yue JK et al.",
+  "first_seen": "2026-12-01T14:12:42+00:00",
+  "signal": []
+ },
+ {
   "id": "19212242fa904846",
   "competitor": "TBI epidemiology & ED burden",
   "source": "Publication",
