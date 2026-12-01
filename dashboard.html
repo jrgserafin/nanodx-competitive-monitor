@@ -1329,6 +1329,49 @@ aside.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255
 :root[data-theme="light"] .card,:root[data-theme="light"] .co-card,:root[data-theme="light"] .kpi{background:#fff;box-shadow:none!important;border-color:rgba(7,14,33,.14)}
 :root[data-theme="light"] .co-card:hover,:root[data-theme="light"] .kpi:hover{border-color:rgba(11,95,87,.5)}
 @media (prefers-reduced-motion: reduce){.vhead::before{animation:none}}
+
+/* readability (Dec 1): larger text, sentence case, less chrome */
+.nw{white-space:nowrap}
+.hero .chips{display:none!important}
+.card[hidden]{display:none!important}
+@media (max-width:600px){nav.tabs .tl{display:none}header .status #statusTxt{display:none}header .status{padding:10px!important}}
+body{font-size:16px}
+/* header: no page counter; calmer status; readable tabs */
+.pc{display:none!important}
+.brand .bsub{font-size:12px;letter-spacing:.08em}
+header .status{font-size:13.5px!important;letter-spacing:0!important;text-transform:none!important;font-weight:500!important}
+nav.tabs button{font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;padding-top:14px!important;padding-bottom:14px!important}
+nav.tabs button[aria-selected="true"]{font-weight:600!important}
+nav.tabs .new{font-size:12px!important;letter-spacing:0!important}
+/* ticker: Overview only, larger, pauses under the pointer */
+body:not([data-view="overview"]) .ticker{display:none!important}
+.ticker .tkr a,.ticker .tkr{font-size:14px!important}
+.ticker .tkr b{font-size:12.5px!important;letter-spacing:.06em!important}
+.ticker:hover .tkr{animation-play-state:paused!important}
+/* hero: shorter, so the numbers are visible without scrolling */
+.hero{min-height:0!important;padding-top:clamp(48px,7vw,88px)!important;padding-bottom:clamp(36px,5vw,56px)!important}
+.hero h1{font-size:clamp(40px,5.2vw,72px)!important;line-height:1.04!important;max-width:20ch!important}
+.hero p{font-size:clamp(17px,1.5vw,20px)!important;max-width:60ch}
+.hero .eyebrow{font-size:14px!important;letter-spacing:.04em!important;text-transform:none!important}
+.chip{font-size:14px!important;letter-spacing:0!important;text-transform:none!important}
+/* card titles and labels: sentence case, readable size */
+h2.h .ttl{font-size:18px!important;font-weight:600!important;letter-spacing:-.005em!important;text-transform:none!important;color:var(--ink)!important}
+h2.h .note,.note{font-size:14px!important;letter-spacing:0!important;text-transform:none!important}
+.lnk{font-size:14px!important;letter-spacing:0!important;text-transform:none!important}
+.kpi .l{font-size:14px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink2)!important}
+.kpi .s{font-size:14px!important}
+.tag,.sig,.also{font-size:13px!important}
+.list .meta,.item .meta{font-size:14px}
+.md{font-size:16px;line-height:1.6}
+/* page headers: drop the repeated kicker, tighter top */
+.vhead .vk{display:none}
+.vhead{padding-top:clamp(28px,4vw,48px)!important}
+.vhead h2{margin-top:0!important}
+/* toolbars and buttons */
+.seg button,.btn,select,.search input,.tog{font-size:14.5px!important;letter-spacing:0!important;text-transform:none!important}
+table th{font-size:13px!important;letter-spacing:.02em!important;text-transform:none!important}
+table td{font-size:15px}
+footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!important}
 /* ---------- motion ---------- */
 .reveal{animation-duration:.8s;animation-timing-function:var(--nx-ease)}
 @media (max-width:900px){
@@ -1427,7 +1470,7 @@ aside.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255
     <div class="wrapper">
       <button role="tab" data-tab="overview" aria-selected="true"><svg class="i tab-i" aria-hidden="true"><use href="#i-grid"/></svg>Overview</button>
       <button role="tab" data-tab="companies" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-building"/></svg>Companies</button>
-      <button role="tab" data-tab="emerging" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-radar"/></svg>Emerging competitors <span class="new" id="emBadge" hidden>0</span></button>
+      <button role="tab" data-tab="emerging" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-radar"/></svg>Emerging<span class="tl"> competitors</span> <span class="new" id="emBadge" hidden>0</span></button>
       <button role="tab" data-tab="activity" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-pulse"/></svg>Activity</button>
       <button role="tab" data-tab="reports" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-inbox"/></svg>Reports</button>
       <button role="tab" data-tab="help" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-help"/></svg>Help</button>
@@ -1448,7 +1491,7 @@ aside.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255
       <div class="in">
         <div>
           <div class="eyebrow"><span data-decode>Live competitive landscape</span><span class="live-b">LIVE</span></div>
-          <h1>Every move in <em>TBI &amp; point-of-care diagnostics</em>, in one place.</h1>
+          <h1>Every move in <em>TBI &amp; <span class="nw">point-of-care</span> diagnostics</em>, in one place.</h1>
           <p id="heroSub">News, FDA decisions, clinical trials, publications, filings and website updates for every competitor, refreshed automatically each weekday.</p>
         </div>
         <div class="chips">
@@ -1828,22 +1871,7 @@ var NxWave = (function(){
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
   function show(name, push){
     if (VIEWS.indexOf(name) < 0) name = "overview";
-    var xf = $("xfer");
-    if (push === false || name === curView || RM || document.hidden || !xf.animate || !$("loader").classList.contains("done")) return swapView(name, push);
-    if (xbusy) return; xbusy = true;
-    var H = innerHeight, ease = "cubic-bezier(.76,0,.24,1)";
-    $("xn").textContent = pad2(VIEWS.indexOf(name) + 1) + " / " + pad2(VIEWS.length); $("xt").textContent = VNAME[name] || name; xf.hidden = false; decodeText(lastText($("xt")));
-    /* GPU-only wipe: the panel slides while its contents counter-slide, so the edge sweeps like a scan while the label stays put */
-    var inner = [xf.querySelector(".g"), xf.querySelector(".lb")];
-    function pass(from, to, d){ var o = {duration:d, easing:ease, fill:"forwards"};
-      $("xl").animate([{transform:"translateY(0)"},{transform:"translateY(" + H + "px)"}], o);
-      inner.forEach(function(el){ if (el) el.animate([{transform:"translateY(" + (-from) + "%)"},{transform:"translateY(" + (-to) + "%)"}], o); });
-      return xf.animate([{transform:"translateY(" + from + "%)"},{transform:"translateY(" + to + "%)"}], o).finished; }
-    pass(-100, 0, 210)
-      .then(function(){ swapView(name, push); return new Promise(function(r){ setTimeout(r, 40); }); })
-      .then(function(){ return pass(0, 100, 220); })
-      .then(function(){ xf.hidden = true; xbusy = false; })
-      .catch(function(){ xf.hidden = true; xbusy = false; if (curView !== name) swapView(name, push); });
+    swapView(name, push);
   }
   /* views other than the one on screen are built the first time they are opened */
   var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }]};
@@ -1857,7 +1885,8 @@ var NxWave = (function(){
     moveInk();
     if (name === "emerging") animateScores();
     if ($("loader").classList.contains("done")) decodeView(name);
-    if (push !== false) { try { history.replaceState(null, "", "#" + name); } catch(e){} }
+    document.body.setAttribute("data-view", name);
+    if (push !== false && location.hash !== "#" + name) { try { history.pushState(null, "", "#" + name); } catch(e){} }
   }
   document.querySelector("nav.tabs").addEventListener("click", function(e){ var b = e.target.closest("button[data-tab]"); if (b) show(b.dataset.tab); });
   document.querySelector("nav.tabs").addEventListener("keydown", function(e){
@@ -2091,7 +2120,7 @@ var NxWave = (function(){
   function lastText(el){ for (var n = el.lastChild; n; n = n.previousSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return n; return null; }
   function decodeView(name){
     var v = $("v-" + name); if (!v) return;
-    v.querySelectorAll("[data-decode], h2.h .ttl, .em-hero .eyebrow").forEach(function(el, i){ if (i < 14) setTimeout(function(){ decodeText(lastText(el)); }, i * 40); });
+    v.querySelectorAll("[data-decode]").forEach(function(el, i){ if (i < 14) setTimeout(function(){ decodeText(lastText(el)); }, i * 40); });
   }
   var revReady = false, revIO = ("IntersectionObserver" in window) && !RM ? new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.remove("wait"); e.target.classList.add("inview"); revIO.unobserve(e.target); } });
@@ -2192,8 +2221,8 @@ var NxWave = (function(){
     requestAnimationFrame(moveInk);
     addEventListener("hashchange", function(){
       var h = location.hash.slice(1);
-      if (h.indexOf("c=") === 0) { show("companies"); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 900); }
-      else { closeCompany(); show(h || "overview"); }
+      if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 300); }
+      else { closeCompany(); show(h || "overview", false); }
     });
   }
 
@@ -2229,13 +2258,13 @@ var NxWave = (function(){
     return out.join("");
   }
   function renderBrief(latest){
-    var none = '<p style="margin:0 0 6px">The AI analyst writes a short brief on each digest: what changed and why it matters for NanoDx.</p><p class="note" style="margin:0">Switch it on with the ANTHROPIC_API_KEY secret. Briefs are emailed to the team and kept off this public page.</p>';
-    if (!latest) { $("brief").innerHTML = none; return; }
+    var card = $("brief").closest(".card"); function hideBrief(){ if (card) card.hidden = true; }
+    if (!latest) { hideBrief(); return; }
     fetch("data/digests/" + latest.date + ".json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(d){
       $("briefMeta").textContent = new Date(latest.date + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"});
       if (d && d.brief) $("brief").innerHTML = mdToHtml(d.brief, d.items);
       else if (d && d.brief_emailed) $("brief").innerHTML = '<p style="margin:0 0 6px">Today’s brief was <b>emailed to the team</b>.</p><p class="note" style="margin:0">It is kept off this public page so competitors can’t read NanoDx’s analysis.</p>';
-      else $("brief").innerHTML = none;
+      else hideBrief();
     });
   }
   function renderChart(){
@@ -2475,7 +2504,7 @@ var NxWave = (function(){
     if (!$("drawer").classList.contains("on")) return;
     $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); document.body.style.overflow = ""; document.body.classList.remove("drawer-open");
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({preventScroll:true}); } catch(e){} }
-    try { history.replaceState(null, "", "#companies"); } catch(e){}
+    if (location.hash.indexOf("#c=") === 0) { try { history.replaceState(null, "", "#companies"); } catch(e){} }
   }
 
   /* ---------- emerging ---------- */
