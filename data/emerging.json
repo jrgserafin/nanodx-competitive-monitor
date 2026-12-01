@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-11-30T17:37:43+00:00",
+ "checked": "2026-12-01T08:46:10+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -172,6 +172,31 @@
    "latest": "2023-04-04"
   },
   {
+   "key": "hangzhou alltest biotech",
+   "name": "Hangzhou AllTest Biotech",
+   "first_seen": "2026-10-08",
+   "signals": [
+    {
+     "type": "FDA clearance",
+     "title": "K262942: AllTest RSV Rapid Test",
+     "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262942",
+     "date": "2026-11-20",
+     "detail": "Substantially Equivalent · product code GQG"
+    },
+    {
+     "type": "FDA clearance",
+     "title": "K260342: AllTest Strep A Rapid Test",
+     "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260342",
+     "date": "2026-04-30",
+     "detail": "Substantially Equivalent · product code GTY"
+    }
+   ],
+   "last_seen": "2026-12-01",
+   "tbi": false,
+   "score": 6,
+   "latest": "2026-11-20"
+  },
+  {
    "key": "cordx",
    "name": "CorDx",
    "first_seen": "2026-10-08",
@@ -220,24 +245,6 @@
    "tbi": false,
    "score": 5,
    "latest": "2025-12-12"
-  },
-  {
-   "key": "hangzhou alltest biotech",
-   "name": "Hangzhou AllTest Biotech",
-   "first_seen": "2026-10-08",
-   "signals": [
-    {
-     "type": "FDA clearance",
-     "title": "K260342: AllTest Strep A Rapid Test",
-     "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260342",
-     "date": "2026-04-30",
-     "detail": "Substantially Equivalent · product code GTY"
-    }
-   ],
-   "last_seen": "2026-10-08",
-   "tbi": false,
-   "score": 4,
-   "latest": "2026-04-30"
   },
   {
    "key": "healgen scientific",
