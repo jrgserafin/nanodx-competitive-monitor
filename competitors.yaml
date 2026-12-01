@@ -52,7 +52,7 @@ settings:
   # Extra headline filters (regex, case-insensitive) on top of the built-in market-report/spam filters.
   exclude_title_patterns:
     - '\b(live score|final score|box score|play-by-play|game recap|scores? & predictions)\b'
-    - "\\bmen'?s basketball\\b"
+    - 'bmen.?s basketballb'
     - '^account details requested$'
     - 'tietoja pyydet'
   # Words that mark an item as "high signal" (case-insensitive)
