@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-02T09:00:42+00:00",
+ "checked": "2026-12-02T12:42:26+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -320,6 +320,19 @@
   }
  ],
  "news": [
+  {
+   "id": "20e2c137f31128cf",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "What Does Roche Holding (SWX:ROP) FDA Lesion Panel Authorization Mean?",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQURUMFNyM21Mb0tyN1Z5czFRODZiemRtSHdqRzJhWWxlQ3NwRXFSRWlUVllHWVVZS0dtWTBEUGFsbDNWLWtySmJYMzVidjZiNnVKY0lNTTVISXVWWHRadU5sS2tVMkRleW1yOUx1b3dCQU5QUWZDODRSb0JGWFhxRFBiaEozT1hsdWZKTG1HY1E?oc=5",
+   "date": "2026-12-02",
+   "snippet": "",
+   "publisher": "Yahoo Finance",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-02T12:42:26+00:00"
+  },
   {
    "id": "e58c027b4278df0c",
    "competitor": "Emerging (POC)",
@@ -2903,19 +2916,6 @@
    "date": "2026-10-01",
    "snippet": "",
    "publisher": "Medical Buyer",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "91bc44e369fda093",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Molbio Diagnostics Share Price Target Rs 1,600: Stock Jumps 5% as HDFC Mutual Fund Buys 1.99% in Bulk Deal",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9KQ0R0R2ozVk1sS3NYdjR4ZGJmTmdhZk0tcXJmR3NVeF9lSVBVSm4yeFdhWDY1ZGU1c2w0eVk1M2dUS3pPUTV0LUp1UW1ERzJDN1FkMVRqMHk3djJjQ3dCbWNMa0xWVmFTaFpkQTNlNHc?oc=5",
-   "date": "2026-10-01",
-   "snippet": "",
-   "publisher": "Univest",
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-10-08T19:57:39+00:00"
