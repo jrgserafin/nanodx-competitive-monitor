@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-01T14:21:53+00:00",
+ "checked": "2026-12-02T09:00:42+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -360,6 +360,32 @@
    "first_seen": "2026-12-01T14:15:09+00:00"
   },
   {
+   "id": "17757b82c7a87288",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Northwestern Team Develops Rapid Tongue Swab TB Test on Nuclein Point-of-Care Platform",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOYk9haEgyRFNaTFdqSm00NVNqMkx4UDlEcWJQUk5uSmpnWnpoblpNX1E0Vk5oZFdiSjgteVhQTWJhZzlWVGNHWlpwUjUzdndLYUtRSkJYN0VfN2p6d1ZQcWxRaXlzeXJqSDJldTB1U3hNb2RCWnhlRFVkTmpJYjJPNGxsNGx1NW9kSmVsQ3dvTERQQUdhNVN2TzZIX3lsN0VQb0l0UFRINXNPN1o1SjVOeHVBSS1QLU1aWFJZTlhFSG9DY2s?oc=5",
+   "date": "2026-12-01",
+   "snippet": "",
+   "publisher": "GenomeWeb",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-02T09:00:42+00:00"
+  },
+  {
+   "id": "eeec0413ce6b0f9b",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "J&J Wins FDA Approval For Varipulse Pro In Increasingly Crowded US PFA Market",
+   "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPcFkwUTZfM2JmOHhWMTNBd0RaQUU4WXNXYktmbGtodlFUamRQc2tWb2dTOXQ0OVFYa0prUzhXOU5TY3JGR3lyVlFXRS1RWEZiZ3lkeHZLTHJ6aHBVU255NkpoS3c5bEcyMUhWNTk3cmZaTktieHZHNDdydHNRSW9VX0VpQWRlRi0xbU9Hd3MySDVZanE3NlFDeWJOM2c3ZjVyaUxRVkZYODZUcFk2ZnRDcWlaYnN5T3JDWjctS21VV01tRm9EbkVhV1NlVnhlR0l0cWthVDYwZHVMcVotZktIS3g0YnFDRjF5WVMwTm95ZkxJOGtOaWdoTlRpbDNHcUxtR2RfVG1kVTBoQVhIQWNF?oc=5",
+   "date": "2026-12-01",
+   "snippet": "",
+   "publisher": "Medtech Insight",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-02T09:00:42+00:00"
+  },
+  {
    "id": "310ab32f6997dfea",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -397,6 +423,32 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-01T14:15:09+00:00"
+  },
+  {
+   "id": "132c40b8e3a86fe6",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Roche wins FDA EUA for first point-of-care test for syphilis",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOV0xSNmd2RUZNazNSMXd4LURCV1ktN09Xcm82d2xzdEtndS00M19PUkhwOVB0dld1NlV4ZGxTc0lJRGJ0RV9NSWRMdG04bEZYeW40ZGhKRXh4T2JaaVptVUJsaHJ5Q1VLQ0FWTnJtNlQzWjBxNmZHVHJVMG1MMGZpUkhrNl9qRi1NM1hBenhwSXlYbFFsWTUtNmsyaFZiejE4NHU4?oc=5",
+   "date": "2026-11-30",
+   "snippet": "",
+   "publisher": "BioWorld News",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-02T09:00:42+00:00"
+  },
+  {
+   "id": "fee2dbcaedffe30d",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "FDA authorizes Roche test to identify syphilis, herpes and mpox from one swab in about 15 minutes.",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQjlkMVFtS0pxMTlaamVmalU0NjF1QWkxSFpTRDljY2NzMWx5eE1MbjJqa1BkSjFrc25NX2ItYlVLdXNuMjYtamJlaHVmamI0dWdRNWNkcDdyTlg1OVoyd1Y1QVJNVDhMSmVDOVdlSzhQLVpxT0hMaUtTOGNiRnB0VFNjcEhfUElhU0diN2hJMVc4Y19wbEdTVWJKUlZhRXRoM0Y2OUFZN051VjRHZEFQc0kzb3NRTVBT?oc=5",
+   "date": "2026-11-30",
+   "snippet": "",
+   "publisher": "Stock Titan",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-02T09:00:42+00:00"
   },
   {
    "id": "64257a5fa8be2a86",
@@ -2865,58 +2917,6 @@
    "snippet": "",
    "publisher": "Univest",
    "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "afbfd47912417e72",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Tempus AI (NasdaqGS:TEM) Stock Forecast & Analyst Predictions",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcDNHblVNWGV2N2dZYVdCNndYS001QVh4emRGRFNQeml6X3NoN3d0cEVWZkZMUXNSMlFnUnBfTlhjVlpoU0t4aEROT1Nackk2aGZ4UlJUM2YtcGZuak9TbUxSbThUMEFLYkhhQjNLY3dWeGdLZHE2OXkzUXhBRkRVLTRKZ2RVWUo5cEpB?oc=5",
-   "date": "2026-10-01",
-   "snippet": "",
-   "publisher": "Simply Wall Street",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "2d8d6402234661f2",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "DexCom (NasdaqGS:DXCM) Stock Forecast & Analyst Predictions",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4tRTdjbUVyUjZwZDZwOHZ4U0M3WERyQzUxX2k3cld4c3V4LXpFMWc4MTZ4emtkWW1oUGoxQV9vS1RCdFBvU2piY1BQT2s5d0JDOFg4TlhNbV96cDZ6YlhPa3BONDJCVWxlTmdfT1QtQ284S01xNG5J?oc=5",
-   "date": "2026-10-01",
-   "snippet": "",
-   "publisher": "Simply Wall Street",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "e016b7a32c73cc61",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "List of 419 Genomics Startups in India & Market Trends (Sep 2026)",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSnFLanlwaDJlRkpkQjRYRzgyYjczQV92ckxUMlRHV0J1TUR5LVJ2cHVhM2o2d3VJVjczWFA4ZkNaNXVYSFRrNjEzX0tlY0dRVkgta3JDay0zX1BtU1owXzZ1ZE42Zm9JMF9Va1ZQREY5Sm9peVBGWHI3R2ROdGRXb0lQOXZoVTAzYzVUaHJZNzZ5UUJIT09OTlpRcVRHajNzZUdn?oc=5",
-   "date": "2026-09-30",
-   "snippet": "",
-   "publisher": "Tracxn",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "58daaa9e980cdd20",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Hyperfine’s Swoop Portable MRI System, US",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZG5lOHFvMVdPN2tGUzFBODN2bUpwQTh3YkE0ZkN3VWNMRTI4bGNxelpjdy1YS2N1VWxQSVRmcWdCdGFqcEJUbG00M0ZqWTRKWmk4bFZqZDAyRWIyb0JrdHdlNFJQQ2Q0SkozN3ZORldTdGNZdk1xcmI5Mk5xbHF5SEh1QQ?oc=5",
-   "date": "2026-09-30",
-   "snippet": "",
-   "publisher": "Medical Device Network",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-08T19:57:39+00:00"
   }

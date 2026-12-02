@@ -1,5 +1,95 @@
 [
  {
+  "id": "bb0e69423837e6ca",
+  "competitor": "BrainScope",
+  "source": "Website",
+  "title": "BrainScope CEO Matt Adams Joins Chay Carter on The Open Loop Podcast",
+  "url": "https://www.brainscope.com/all-news/brainscope-ceo-matt-adams-joins-chay-carter-on-the-open-loop-podcast",
+  "date": "2026-12-02",
+  "snippet": "New on https://www.brainscope.com",
+  "page": "https://www.brainscope.com",
+  "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
+  "id": "0f9900be985d5e1e",
+  "competitor": "Getein Biotech",
+  "source": "News",
+  "title": "Saliva assay tracks biphasic cardiac troponin-I shifts in male marathon runners",
+  "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNLUJNOHZHR1djVE9kTGh1MDNwLVVYdkxWQTFJUlA0TE5CdDNPcTNSVmFFS0VnNGx5N0F6QVJEdC15UXdVRkZ5bzk4SGxZS3FzQVpJeUVLTVBFM3dMdHRjTWNwWHdWVFQ5aFNmQkhNdlV1eklwQm0waUtSY0Mzc0EzYWRwWE9Pbk12WWNsTHNWUURBbEZnUk5jSUxpbmtNa1dWNUhIcmdyaw?oc=5",
+  "date": "2026-12-02",
+  "snippet": "",
+  "publisher": "Bioengineer.org",
+  "query": "\"Getein\" (FDA OR \"point-of-care\" OR TBI OR acquisition OR launch)",
+  "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
+  "id": "b70b38b7619491d9",
+  "competitor": "TBI diagnostics market",
+  "source": "News",
+  "title": "Severe Traumatic Brain Injury Linked to Microglial Shifts and HTRA1 Upregulation",
+  "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdUwxMlBzdXRGa3QtOUM3NGRYb0lIT1FxRXJVbGlVaFdtdXFhNEdra091MEpaeEl1V1JQdXdjTHdkYWdLSTh4bDMzZE0wTURnRmFqTHl6aThrY2VpZjJIN1RLR09TQTJXR3U4blRhc1BsYUtQZVd6MWc1dkJmVGVZOHpvUkpWc0p4SFE0Vm9rZndyQmY0Mmt6dTUzWjZpVVJNY28wWG5wM1k?oc=5",
+  "date": "2026-12-02",
+  "snippet": "",
+  "publisher": "Bioengineer.org",
+  "query": "\"traumatic brain injury\" blood test",
+  "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
+  "id": "36ff9f91d83ff71b",
+  "competitor": "TBI biomarker evidence",
+  "source": "News",
+  "title": "Plasma Biomarker Panels Distinguish Dementia and Psychiatric Disorders in Older Chinese Cohort",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdjV5c2todlNKTy1sUnBmeGZ0RHVHb0NFTl9peTFXMHlLSy1XUlRaMzc1Sy1PZGZNd05IMEY2NXljdzJBZjV0dHYtZS1yV3A0UzlmbDM5REJzQ3NSYzFUN1JJRTZfVkMtS3I1MkJNVjAyX1A1S1VLd3BpblJVclRORms5d0ZTRjJsUklzRmZ5QkZCQWViWWtJa3l1d3dYZG02WkpEc1VmZDdsX203RjdmX2JfQXhRYjMwRUVv?oc=5",
+  "date": "2026-12-02",
+  "snippet": "",
+  "publisher": "Bioengineer.org",
+  "query": "(GFAP OR S100B OR \"UCH-L1\") \"brain injury\" blood test",
+  "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
+  "id": "b7589ecf2ba6d968",
+  "competitor": "BrainBox Solutions",
+  "source": "News",
+  "title": "Prolight reports positive operating profit – collaboration with BRAINBox shows the way",
+  "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUFhSZkUzVU5aNmlsWGZSbjJQX3RxR1JpWkd1TXQzMzdEQzFoQmJDejZuR290ckwxbVRiQVVfV29zLVZHRkhtNW04V001TGpwbXZyMmg2QUt5eXFkMkdGWXNhVWRDWTRiZkpyLVZCdWV3aWhLeHo0YVZpYm5GRE1oRjZIdDQ0Snc1U0NRMVV0UkdwWk9RNzByM0psa1JUWmhnN3AtbHNrNDlaVUJ5Y0RSYQ?oc=5",
+  "date": "2026-12-01",
+  "snippet": "",
+  "publisher": "Biostock",
+  "query": "\"BrainBox Solutions\"",
+  "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
+  "id": "569429471f34cba1",
+  "competitor": "Lab reimbursement (CMS)",
+  "source": "News",
+  "title": "LOR Diagnostics Hires Farragut Partners on Medicare Dispute",
+  "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0xd3ZHeEVjXzU0RkVnMzBtZmRfb0hNOUo4cjFOUEd3ZWt4VVBqNGJIZzlLWjcxUG5sUDVxZUFzT1NTTzRiWW5vM013SUM0TUloLUR5WTNpRHQtV2gxWXNpTDdEaDVyZkNwTWF5RURoVXdMQ01O?oc=5",
+  "date": "2026-12-01",
+  "snippet": "",
+  "publisher": "Legis1",
+  "query": "CMS \"clinical laboratory fee schedule\"",
+  "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
+  "id": "3404d78c4c2393b2",
+  "competitor": "Military TBI screening",
+  "source": "News",
+  "title": "U.S., French Army Surgeons General Set Priorities for Allied Medical Cooperation",
+  "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPR2VUZExrQWR2b2gxdjBNekJxSk9VX2ZtZUFzd1AxSGxSQ2dKVkozdjNWVm1FVEZ6a2ZRWm9jcDVQWTdPc1RyLUVHeUEwN050SThMQjdZQ1J2cUdDS1h6QlhmeXJhd2NlbjEwUDNRRkF4RnpCd0I3R1FzdlJUeldQY1haNXU3NXNadS0tcGRCVWhTNFNWdzFRNjNYTGlweDRKYmxmWWtxOW9sUzY3MFZCTEd0YXRCalFKd3fSAboBQVVfeXFMT0dlVGRMa0Fkdm9oMXYwTXpCcUpPVV9mbWVBc3dQMUhsUkNnSlZKM3YzVlZtRVRGemtmUVpvY3A1UFk3T3NUci1FR3lBMDdOdEk4TEI3WUNSdnFHQ0tYekJYZnlyYXdjZW4xMFAzUUZBeEZ6QndCN0dRc3ZSVHpXUGNYWjV1NzVzWnUtLXBkQlVoUzRTVncxUTYzWExpcHg0SmJsZllrcTlvbFM2NzBWQkxHdGF0QmpRSnd3?oc=5",
+  "date": "2026-12-01",
+  "snippet": "",
+  "publisher": "Army.mil",
+  "query": "military \"traumatic brain injury\" blood test OR screening OR biomarker",
+  "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
   "id": "d6601b1653b7e6bc",
   "competitor": "BrainBox Solutions",
   "source": "News",
@@ -86,7 +176,8 @@
   "first_seen": "2026-12-01T14:19:11+00:00",
   "signal": [
    "acquire"
-  ]
+  ],
+  "alert": true
  },
  {
   "id": "1d423baf845d41f1",
@@ -112,6 +203,19 @@
   "publisher": "Moomoo",
   "query": "\"Quanterix\"",
   "first_seen": "2026-11-30T17:35:08+00:00",
+  "signal": []
+ },
+ {
+  "id": "177d715b5c3df4e4",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix Director Purchased Shares Worth Over $542K",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNFZFUEcyQ19VWkJjbm42R0xYNUJZQjFVNVNHc1dzSGxKLVdoejZVd0JnaXE2SXhBVEF5cDZtNWtSbzB5Q2tpZlVhYVFlcGtkVjI4SFltZ2hWX2JCVkpkMFdKbXYzRkJuencta0QtX19HLW15eTYtSkotbTFjSzlINkxGVkMyTFZFXzdRQWZheGIzSThaOUZGdXBaZDJHWE13SG5URTZwa1Z0MzF6dXlZV3Q4Zw?oc=5",
+  "date": "2026-11-27",
+  "snippet": "",
+  "publisher": "TradingView",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-02T08:58:16+00:00",
   "signal": []
  },
  {
@@ -308,6 +412,19 @@
   ]
  },
  {
+  "id": "433a313b5b46b150",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "A one-for-one conversion gave Quanterix (QTRX) director Alan Bruce Sachs 15,576 common shares.",
+  "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdXV3NjRWdFRkWFdQSVprbnVZTk1EMzZvMkU2RGNjT1RFeXR6WE9CNkFvamEtWWtkVmdkZkszSDViWTR6aEVJMFdHUzFzM2NtbFNQcUxBcDdDMnRKRzA3T1FRZUt0RzRqd1RpcmVUWktiLTA5MjFFRFZPSlZQVVVXWXNSVGV3eDk0WUlDRjNTTTkzTEp4Yng4MmRxblNWMUJWXzZhN0RyY2xDcDlC?oc=5",
+  "date": "2026-11-23",
+  "snippet": "",
+  "publisher": "Stock Titan",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
   "id": "09ebb0acbf2aa0fd",
   "competitor": "Quanterix",
   "source": "News",
@@ -491,6 +608,32 @@
   "signal": []
  },
  {
+  "id": "4ba9fcdb190c28fd",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "GeneDx appoints Everett Cunningham as CEO",
+  "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQajdsM3lNRzRyS1JJN09yY3RVQ0NkQ284UjBVSUlkV01Wd3BCXzFEaUVUY3NOVlFLbTYwU2FJWFFiT3VZdkc2cGhRWHVvSlAwdXRHMWFFdWcxdE05YmdOSllmSjZJeDhURWt2N216Y2pYOGpyYkZPc1g0ejFEZzVOamFZRWY5MEtRVnc?oc=5",
+  "date": "2026-11-19",
+  "snippet": "",
+  "publisher": "MedTech Dive",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
+  "id": "264f9162beaec9ab",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Why Are Quanterix (NASDAQ:QTRX), Upland Software and Skillsoft Losing 20% to 29% This Session?",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSTZRSjlPS3JSZlRIMFAyMDZTQ1B0Rm5vWXdjejk0d0RlaVREN2xZdXBRZlkzR2dUM29sTi1ZejRabTl5Q2JDUlhSYXZSMkFQWVlxYUZLRDZSemdEZHZiMUs2dGJTUDVRZnA5a1JoSFVhTExfQjU2RXVKbGcySjBvR0RvYmh6ZVpXdElFQWE2NV95TnpKZkJaVkVWUC15T1FQNFgtbnMxUG1YNzRUNDJ6ZTgyYXdMcTJUeURLTENnZw?oc=5",
+  "date": "2026-11-19",
+  "snippet": "",
+  "publisher": "kalkine.ca",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
   "id": "8d3fbbca12611a10",
   "competitor": "TBI diagnostics market",
   "source": "News",
@@ -578,6 +721,19 @@
   "date": "2026-11-19",
   "snippet": "Critical care medicine. Giglio A, Reccius A, Ferre A et al.",
   "first_seen": "2026-11-19T19:16:45+00:00",
+  "signal": []
+ },
+ {
+  "id": "33be7179810009b5",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Form 8K Quanterix Corp For: 18 November By Investing.com",
+  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUHhWeGFqVTAtUGNaTVQ4ZC1UM0FLTmVKazZjZW1RT1RRbndmY2VyYWUtcTBGRUpydEVlMjUwa0kzd0hObk9UWEJ3dG55bGVTODR3OC04NUJWM3ZqUzlFeDhxY1ZKN19oZXlCdGREaFFEbzVidEYxekpuWFJtSkt6X0VsOWNSSlF5STBpZ1FLWnBBOFM3MUVtcllyNFpWd3hP?oc=5",
+  "date": "2026-11-18",
+  "snippet": "",
+  "publisher": "Investing.com UK",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-02T08:58:16+00:00",
   "signal": []
  },
  {
