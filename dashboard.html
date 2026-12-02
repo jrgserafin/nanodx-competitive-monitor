@@ -10,7 +10,7 @@
 <meta name="description" content="NanoDx competitive intelligence: TBI and point-of-care diagnostics competitors, emerging companies, FDA, trials and news.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   color-scheme: dark;
@@ -1334,7 +1334,7 @@ aside.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255
 .nw{white-space:nowrap}
 .hero .chips{display:none!important}
 .card[hidden]{display:none!important}
-@media (max-width:600px){nav.tabs .tl{display:none}header .status #statusTxt{display:none}header .status{padding:10px!important}}
+@media (max-width:600px){nav.tabs .tabx{display:none}header .status #statusTxt{display:none}header .status{padding:10px!important}}
 body{font-size:16px}
 /* header: no page counter; calmer status; readable tabs */
 .pc{display:none!important}
@@ -1372,6 +1372,42 @@ h2.h .note,.note{font-size:14px!important;letter-spacing:0!important;text-transf
 table th{font-size:13px!important;letter-spacing:.02em!important;text-transform:none!important}
 table td{font-size:15px}
 footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!important}
+
+/* features (Dec 2): last-visit banner, quick search, feed day headers */
+.since{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 0;padding:14px 18px;border:1px solid rgba(165,242,204,.35);border-radius:var(--radius);background:linear-gradient(90deg,rgba(108,136,223,.14),rgba(142,242,187,.10));font-size:16px;color:var(--ink)}
+.since[hidden]{display:none}
+.since .dot{width:9px;height:9px;border-radius:50%;background:#8ef2bb;box-shadow:0 0 0 4px rgba(142,242,187,.18);flex:none}
+.since > span:nth-child(2){flex:1;min-width:200px}
+.since .btn{margin:0}
+:root[data-theme="light"] .since{border-color:rgba(11,95,87,.35);background:linear-gradient(90deg,rgba(22,79,158,.07),rgba(11,95,87,.07))}
+:root[data-theme="light"] .since .dot{background:#16845c}
+.newtag{font-size:12px!important;letter-spacing:.02em!important;text-transform:none!important}
+.dayh{padding:14px 6px 4px;font-size:15px;font-weight:600;color:var(--ink2)}
+.qs-btn{gap:8px;color:var(--ink2)!important;min-width:0}
+.qs-btn kbd,.qs kbd{font:600 11.5px var(--font);border:1px solid var(--line2,rgba(255,255,255,.2));border-radius:6px;padding:2px 6px;color:var(--ink3);background:transparent}
+.qs{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px}
+.qs[hidden]{display:none}
+.qs-box{width:min(640px,100%);max-height:72vh;display:flex;flex-direction:column;background:#05070c;border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;transform:translateY(-8px);opacity:0;transition:transform .18s var(--nx-ease,ease),opacity .18s}
+.qs.on .qs-box{transform:none;opacity:1}
+.qs-in{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.qs-in .i{width:20px;height:20px;color:var(--ink3);flex:none}
+.qs-in input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:400 18px var(--font)}
+.qs-res{overflow:auto;padding:6px 8px 10px}
+.qs-g{padding:12px 10px 6px;font-size:13px;font-weight:600;color:var(--ink3)}
+.qs-r{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;color:var(--ink);cursor:pointer;font:inherit}
+.qs-r[aria-selected="true"]{background:rgba(142,242,187,.1);box-shadow:inset 3px 0 0 #8ef2bb}
+.qs-t{font-size:16px;font-weight:500;line-height:1.35}
+.qs-s{font-size:13.5px;color:var(--ink3)}
+.qs-empty{padding:28px 14px;color:var(--ink3);font-size:15px}
+.qs-foot{display:flex;gap:18px;padding:10px 18px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:var(--ink3)}
+.qs-foot kbd{margin-right:4px}
+:root[data-theme="light"] .qs{background:rgba(7,14,33,.35)}
+:root[data-theme="light"] .qs-box{background:#fff;border-color:rgba(7,14,33,.14);box-shadow:0 30px 80px rgba(7,14,33,.25)}
+:root[data-theme="light"] .qs-in,:root[data-theme="light"] .qs-foot{border-color:rgba(7,14,33,.1)}
+:root[data-theme="light"] .qs-r[aria-selected="true"]{background:rgba(11,95,87,.08);box-shadow:inset 3px 0 0 #0b5f57}
+:root[data-theme="light"] .qs-btn kbd,:root[data-theme="light"] .qs kbd{border-color:rgba(7,14,33,.2)}
+@media (max-width:760px){.qs-btn kbd,.qs-btn .qs-lbl{display:none}.qs-foot{display:none}.qs{padding-top:8vh}}
+@media (prefers-reduced-motion: reduce){.qs-box{transition:none}}
 /* ---------- motion ---------- */
 .reveal{animation-duration:.8s;animation-timing-function:var(--nx-ease)}
 @media (max-width:900px){
@@ -1401,7 +1437,7 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
   <symbol id="i-search" viewBox="0 0 24 24"><circle pathLength="1" cx="10.5" cy="10.5" r="6.5"/><path pathLength="1" d="m15.5 15.5 5 5"/></symbol>
   <symbol id="i-broadcast" viewBox="0 0 24 24"><path pathLength="1" d="M4.5 9.5a10.5 10.5 0 0 1 15 0M7.6 12.6a6 6 0 0 1 8.8 0M12 17.5v4"/><circle fill="currentColor" stroke="none" cx="12" cy="16" r="1.8"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path pathLength="1" d="M4 12h15M14 6.5l5.5 5.5-5.5 5.5"/></symbol>
-  <symbol id="i-ext" viewBox="0 0 24 24"><path pathLength="1" d="M7 17 17 7M9.5 7H17v7.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path pathLength="1" d="M7 17 17 7M9.5 7H17v7.5"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path pathLength="1" d="M12 3.5v11M7 10l5 5 5-5M4 19.5h16"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path pathLength="1" d="M12 20V5M6 10.5l6-6 6 6"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path pathLength="1" d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -1460,6 +1496,7 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
     <div class="pc" id="pc"><b>01</b> / 06</div>
     <span class="status" title="Source status"><span class="dot" id="dot"></span><span id="statusTxt">Loading…</span></span>
     <a class="btn primary" id="runLink" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Run a lookup</a>
+    <button class="btn qs-btn" id="qsBtn" type="button" aria-label="Search everything (Ctrl+K)" title="Search everything · Ctrl+K"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="qs-lbl">Search</span><kbd>Ctrl K</kbd></button>
     <button class="btn icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Intro music" title="Intro music on / off"><svg class="i s-on" aria-hidden="true"><use href="#i-sound"/></svg><svg class="i s-off" aria-hidden="true"><use href="#i-mute"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <audio id="intro" src="assets/intro.mp3" preload="none"></audio>
     <button class="btn icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Light / dark">
@@ -1470,7 +1507,7 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
     <div class="wrapper">
       <button role="tab" data-tab="overview" aria-selected="true"><svg class="i tab-i" aria-hidden="true"><use href="#i-grid"/></svg>Overview</button>
       <button role="tab" data-tab="companies" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-building"/></svg>Companies</button>
-      <button role="tab" data-tab="emerging" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-radar"/></svg>Emerging<span class="tl"> competitors</span> <span class="new" id="emBadge" hidden>0</span></button>
+      <button role="tab" data-tab="emerging" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-radar"/></svg><span>Emerging<span class="tabx"> competitors</span></span> <span class="new" id="emBadge" hidden>0</span></button>
       <button role="tab" data-tab="activity" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-pulse"/></svg>Activity</button>
       <button role="tab" data-tab="reports" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-inbox"/></svg>Reports</button>
       <button role="tab" data-tab="help" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-help"/></svg>Help</button>
@@ -1502,6 +1539,7 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
       </div>
     </div>
 
+    <div class="since" id="since" hidden></div>
     <div class="grid g4 mt">
       <div class="card kpi reveal" style="--i:1"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-digest"/></svg></div><div><div class="l">New in latest digest</div><div class="v" id="kNew">0</div><div class="s" id="kNewS">&nbsp;</div></div></div>
       <div class="card kpi hot reveal" style="--i:2"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></div><div><div class="l">Key moves · 30 days</div><div class="v" id="kSig">0</div><div class="s">FDA decisions, launches, deals</div></div></div>
@@ -1672,6 +1710,11 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="dTitle"></aside>
 <div class="toast" id="toast" role="status"></div>
+<div class="qs" id="qs" hidden><div class="qs-box" role="dialog" aria-modal="true" aria-label="Search everything">
+  <label class="qs-in"><span class="sr">Search</span><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="qsIn" type="text" placeholder="Search companies, emerging companies, headlines or pages…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="qsRes"><kbd>Esc</kbd></label>
+  <div class="qs-res" id="qsRes" role="listbox"></div>
+  <div class="qs-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</div></div>
 <div class="updbeam" id="updBeam" aria-hidden="true"></div>
 <div class="upd" id="upd" role="status" aria-live="polite" hidden>
   <div class="upd-hd">
@@ -1844,7 +1887,7 @@ var NxWave = (function(){
   function skipBoot(){ if (booting && !bootDone) skipReq = true; }
   $("ldSkip").onclick = skipBoot;
   document.addEventListener("keydown", function(e){ if (!bootDone && booting && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) { e.preventDefault(); skipBoot(); } });
-  if (seen || RM) { BOOT_MS = RM ? 300 : 1400; LD.classList.add("quick"); boot(false); }
+  if (seen || RM) { BOOT_MS = RM ? 300 : 900; LD.classList.add("quick"); boot(false); }
   setTimeout(function(){ try { $("ldGo").focus({preventScroll:true}); } catch(e){} }, 1200);
 
   /* ---------- theme / links ---------- */
@@ -1910,6 +1953,13 @@ var NxWave = (function(){
   window.addEventListener("resize", function(){ moveInk(); });
 
   /* ---------- data ---------- */
+  /* "new since your last visit": the baseline is fixed for the whole browser session */
+  var VISIT = (function(){ var b = "";
+    try { b = sessionStorage.getItem("ndx-base");
+      if (b === null) { b = localStorage.getItem("ndx-last-visit") || ""; sessionStorage.setItem("ndx-base", b); }
+      localStorage.setItem("ndx-last-visit", new Date().toISOString().slice(0, 19) + "+00:00"); } catch(e){ b = ""; }
+    return b; })();
+  function isFresh(i){ return !!VISIT && (i.first_seen || "") > VISIT; }
   var LNAME = {"data/items.json":"Signal feed synced","data/competitors.json":"Watchlist loaded","data/digests/index.json":"Digest archive indexed","data/health.json":"Source health verified",
     "data/battlecards.json":"Battlecards compiled","data/regulatory.json":"FDA regulatory record linked","data/jobs.json":"Hiring signals parsed","data/alerts.json":"Alert channel armed",
     "data/weekly/index.json":"Weekly reviews indexed","data/emerging.json":"Point-of-care radar scanned"};
@@ -2185,13 +2235,24 @@ var NxWave = (function(){
     S.comps.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).forEach(function(c){ var o = document.createElement("option"); o.value = c.name; o.textContent = c.name; $("fCo").appendChild(o); });
     ["fSrc","fCo"].forEach(function(id){ var sel = $(id); if (sel._keep) sel.value = sel._keep; });
     renderAttention(); renderBrief(latest); renderChart(); renderRank(last30); renderDonut(last30); renderLandscape(d30);
-    renderEmMini(); emCounts(); renderTicker();
+    renderEmMini(); emCounts(); renderTicker(); renderSince();
     if (!first) {   /* refresh the sections that were already built */
       if (LAZY.companies === null) renderCompanies();
       if (LAZY.emerging === null) { renderEmerging(); animateScores(); }
       if (LAZY.activity === null) renderFeed();
       if (LAZY.reports === null) { renderReports(); renderHealth(); }
     }
+  }
+  function renderSince(){
+    var n = S.items.filter(isFresh).length, el = $("since"), off = false;
+    try { off = sessionStorage.getItem("ndx-since-off") === "1"; } catch(e){}
+    if (!n || off) { el.hidden = true; return; }
+    var when = new Date(VISIT).toLocaleDateString([], {weekday:"short", month:"short", day:"numeric"});
+    el.innerHTML = '<span class="dot"></span><span><b>' + n + " new item" + (n > 1 ? "s" : "") + "</b> since your last visit on " + esc(when) + '</span>'
+      + '<button type="button" class="btn primary" id="sinceGo">Show them</button><button type="button" class="btn icon-btn" id="sinceX" aria-label="Dismiss">' + ic("close") + "</button>";
+    el.hidden = false;
+    $("sinceGo").onclick = function(){ S.fresh = true; S.day = null; $("fRange").value = "0"; S.limit = 40; show("activity"); ensureView("activity"); renderFeed(); };
+    $("sinceX").onclick = function(){ el.hidden = true; try { sessionStorage.setItem("ndx-since-off", "1"); } catch(e){} };
   }
   function init(){
     renderData(true);
@@ -2209,9 +2270,10 @@ var NxWave = (function(){
     $("emGrid").addEventListener("click", function(e){ var b = e.target.closest("[data-add]"); if (b) copyWatch(b.dataset.add); });
     document.addEventListener("keydown", function(e){
       if (e.key === "Escape") closeCompany();
-      if (e.key === "/" && !/input|select|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); show("activity"); setTimeout(function(){ $("q").focus(); }, RM || curView === "activity" ? 0 : 760); }
+      if (((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !/input|select|textarea/i.test(document.activeElement.tagName))) { e.preventDefault(); openQS(); }
     });
     $("scrim").onclick = closeCompany;
+    initQS();
 
     watchUI();
 
@@ -2226,6 +2288,56 @@ var NxWave = (function(){
     });
   }
 
+  /* ---------- quick search ---------- */
+  var qsSel = 0, qsRows = [], qsLast = null;
+  function openQS(){ if (!$("qs").hidden) return; qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; renderQS(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }
+  function closeQS(){ $("qs").classList.remove("on"); $("qs").hidden = true; if (qsLast && qsLast.focus) { try { qsLast.focus({preventScroll:true}); } catch(e){} } }
+  function hit(hay, words){ hay = hay.toLowerCase(); return words.every(function(w){ return hay.indexOf(w) >= 0; }); }
+  function renderQS(){
+    var q = $("qsIn").value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), rows = [];
+    var pages = VIEWS.map(function(v){ return {kind:"page", val:v, t:VNAME[v] || v, s:"Go to page"}; });
+    if (!words.length) {
+      rows = pages.concat(S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return {kind:"co", val:c.name, t:c.name, s:(c.category || "").replace(/\s*·\s*/g, " · "), n:S.items.filter(function(i){ return i.competitor === c.name; }).length}; })
+        .sort(function(a,b){ return b.n - a.n; }).slice(0, 5));
+    } else {
+      rows = pages.filter(function(r){ return hit(r.t, words); })
+        .concat(S.comps.filter(function(c){ return hit(c.name + " " + (c.category || ""), words); }).slice(0, 6).map(function(c){ return {kind:"co", val:c.name, t:c.name, s:c.category || ""}; }))
+        .concat((S.em.companies || []).filter(function(c){ return hit(c.name + " " + ((c.latest && c.latest.title) || ""), words); }).slice(0, 4).map(function(c){ return {kind:"em", val:c.name, t:c.name, s:"Emerging competitor" + (c.tbi ? " · TBI-relevant" : "")}; }))
+        .concat(S.items.filter(function(i){ return hit(i.title + " " + i.competitor, words); }).slice(0, 6).map(function(i){ return {kind:"item", val:i.url, t:i.title, s:i.competitor + " · " + i.source + " · " + ago(itemDate(i))}; }));
+    }
+    qsRows = rows; qsSel = 0;
+    var GL = {page:"Pages", co:"Companies", em:"Emerging competitors", item:"Headlines"}, last = "", html = "";
+    rows.forEach(function(r, n){
+      var g = (!words.length && r.kind === "co") ? "Most active companies" : GL[r.kind];
+      if (g !== last) { html += '<div class="qs-g">' + esc(g) + '</div>'; last = g; }
+      html += '<button type="button" class="qs-r" role="option" id="qsr' + n + '" data-n="' + n + '"><span class="qs-t">' + esc(r.t) + '</span><span class="qs-s">' + esc(r.s) + '</span></button>';
+    });
+    $("qsRes").innerHTML = html || '<div class="qs-empty">No matches. Try a company, product or keyword such as GFAP or 510(k).</div>';
+    markQS();
+  }
+  function markQS(){ document.querySelectorAll("#qsRes .qs-r").forEach(function(b){ var on = +b.dataset.n === qsSel; b.setAttribute("aria-selected", on); if (on) b.scrollIntoView({block:"nearest"}); });
+    $("qsIn").setAttribute("aria-activedescendant", qsRows.length ? "qsr" + qsSel : ""); }
+  function pickQS(n){
+    var r = qsRows[n]; if (!r) return; closeQS();
+    if (r.kind === "page") show(r.val);
+    else if (r.kind === "co") { if (curView !== "companies" && curView !== "overview") show("companies"); openCompany(r.val); }
+    else if (r.kind === "em") { show("emerging"); $("emQ").value = r.val; S.emLimit = 24; renderEmerging(); animateScores(); }
+    else if (r.kind === "item") { var u = safeUrl(r.val); if (u && u !== "#") window.open(u, "_blank", "noopener"); }
+  }
+  function initQS(){
+    $("qsBtn").onclick = openQS;
+    $("qsIn").addEventListener("input", renderQS);
+    $("qsIn").addEventListener("keydown", function(e){
+      if (e.key === "ArrowDown") { e.preventDefault(); qsSel = Math.min(qsRows.length - 1, qsSel + 1); markQS(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); qsSel = Math.max(0, qsSel - 1); markQS(); }
+      else if (e.key === "Enter") { e.preventDefault(); pickQS(qsSel); }
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeQS(); }
+    });
+    $("qsRes").addEventListener("click", function(e){ var b = e.target.closest(".qs-r"); if (b) pickQS(+b.dataset.n); });
+    $("qsRes").addEventListener("mousemove", function(e){ var b = e.target.closest(".qs-r"); if (b && +b.dataset.n !== qsSel) { qsSel = +b.dataset.n; markQS(); } });
+    $("qs").addEventListener("mousedown", function(e){ if (e.target === $("qs")) closeQS(); });
+  }
+
   /* ---------- overview widgets ---------- */
   function itemHTML(i, n){
     return '<div class="item reveal" style="--i:' + (n || 0) + ';--c:' + colorOf(i.source) + '"><span class="edge"></span><div>'
@@ -2233,7 +2345,7 @@ var NxWave = (function(){
       + (i.publisher ? '<span>' + esc(i.publisher) + '</span>' : '') + '<span>' + esc(ago(itemDate(i))) + '</span>'
       + (isSig(i) ? '<span class="sig">' + ic("bolt") + esc(i.signal.slice(0,2).join(" · ")) + '</span>' : '')
       + (i.also && i.also.length ? '<span class="also" title="Also reported by: ' + esc(i.also.map(function(a){ return a.publisher || "another outlet"; }).join(", ")) + '">+' + i.also.length + ' source' + (i.also.length > 1 ? 's' : '') + '</span>' : '')
-      + (itemDate(i) === daysAgo(0) ? '<span class="newtag">NEW</span>' : '') + '</div>'
+      + (isFresh(i) || itemDate(i) === daysAgo(0) ? '<span class="newtag">New</span>' : '') + '</div>'
       + '<a class="t" href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>'
       + (i.snippet ? '<p>' + esc(i.snippet) + '</p>' : '') + '</div></div>';
   }
@@ -2458,7 +2570,7 @@ var NxWave = (function(){
     var facts = [["Headquarters", p.hq], ["Founded", p.founded], ["Stage", p.stage], ["Employees", p.employees], ["Listing", p.ticker], ["Customers", p.customers]].filter(function(f){ return f[1]; });
     var html = '<div class="dh"><span class="av" style="--tc:' + TIERC[t] + '">' + esc(initials(name)) + '</span><div style="flex:1;min-width:180px"><div class="sub"><span class="tier ' + t + '">' + (t === "topic" ? (c.workstream ? "Research topic" : "Market topic") : t === "direct" ? "Direct competitor" : "Indirect competitor") + '</span> ' + esc(catOf(c)) + '</div>'
       + '<h3 id="dTitle">' + esc(name) + '</h3><div class="sub">' + (c.website ? '<a href="' + esc(safeUrl(c.website)) + '" target="_blank" rel="noopener">' + esc(c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + ' ' + ic("ext") + '</a>' : '') + '</div></div>'
-      + '<div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="dCsv">' + ic("download") + 'CSV</button><button class="btn" id="dPrint">' + ic("print") + 'Print</button><button class="btn icon-btn" id="dClose" aria-label="Close">' + ic("close") + '</button></div></div>'
+      + '<div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="dCsv">' + ic("download") + 'CSV</button><button class="btn" id="dLink">' + ic("link") + 'Copy link</button><button class="btn" id="dPrint">' + ic("print") + 'Print</button><button class="btn icon-btn" id="dClose" aria-label="Close">' + ic("close") + '</button></div></div>'
       + '<div class="db">'
       + '<div class="mini"><div><b>' + recent.length + '</b><span>items · 30 days</span></div><div><b>' + recent.filter(isSig).length + '</b><span>key moves · 30 days</span></div>' + (isTopic
         ? '<div><b>' + mine.length + '</b><span>items on record</span></div><div><b>' + sourcesFor(name).length + '</b><span>sources watched</span></div></div>'
@@ -2495,6 +2607,8 @@ var NxWave = (function(){
     dr.querySelectorAll(".mini b").forEach(function(b){ var v = +b.textContent; if (!isNaN(v)) countUp(b, v); });
     dr.classList.add("on"); $("scrim").classList.add("on"); document.body.style.overflow = "hidden"; document.body.classList.add("drawer-open");
     $("dClose").onclick = closeCompany; $("dPrint").onclick = function(){ window.print(); };
+    $("dLink").onclick = function(){ var u = location.origin + location.pathname + "#c=" + encodeURIComponent(name);
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ toast("Link copied: share it to open " + name + " directly"); }, function(){ window.prompt("Copy this link", u); }); };
     $("dCsv").onclick = function(){ downloadCSV(mine, "nanodx-" + name.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".csv"); toast(mine.length + " rows exported"); };
     setTimeout(function(){ $("dClose").focus({preventScroll:true}); }, 60);
     try { history.replaceState(null, "", "#c=" + encodeURIComponent(name)); } catch(e){}
@@ -2558,6 +2672,7 @@ var NxWave = (function(){
     var since = range ? daysAgo(range) : "";
     return S.items.filter(function(i){
       if (S.day && itemDate(i) !== S.day) return false;
+      if (S.fresh && !isFresh(i)) return false;
       if (co && i.competitor !== co) return false;
       if (src && i.source !== src) return false;
       if (sig && !isSig(i)) return false;
@@ -2571,11 +2686,13 @@ var NxWave = (function(){
     var rows = filtered(), shown = rows.slice(0, S.limit), html = "", last = "";
     shown.forEach(function(i, n){
       var d = itemDate(i);
-      if (d !== last) { html += '<div class="note" style="padding:12px 6px 2px;font-weight:700;letter-spacing:.05em;text-transform:uppercase">' + esc(new Date(d + "T12:00:00").toLocaleDateString([], {weekday:"long", month:"short", day:"numeric"})) + '</div>'; last = d; }
+      if (d !== last) { html += '<div class="dayh">' + esc(new Date(d + "T12:00:00").toLocaleDateString([], {weekday:"long", month:"short", day:"numeric"})) + '</div>'; last = d; }
       html += itemHTML(i, Math.min(n, 12));
     });
     $("feed").innerHTML = html || '<div class="empty">' + (S.items.length ? "No results — try a wider date range or clear the filters." : "No data yet. Click “Run a lookup” to start.") + '</div>';
-    $("count").innerHTML = rows.length + " result" + (rows.length === 1 ? "" : "s") + (S.day ? ' on ' + esc(S.day) + ' · <a href="#" id="clrDay">show all days</a>' : "");
+    $("count").innerHTML = rows.length + " result" + (rows.length === 1 ? "" : "s") + (S.day ? ' on ' + esc(S.day) + ' · <a href="#" id="clrDay">show all days</a>' : "")
+      + (S.fresh ? ' new since your last visit · <a href="#" id="clrFresh">show everything</a>' : "");
+    var cf = $("clrFresh"); if (cf) cf.onclick = function(e){ e.preventDefault(); S.fresh = false; $("fRange").value = "30"; renderFeed(); };
     var c = $("clrDay"); if (c) c.onclick = function(e){ e.preventDefault(); S.day = null; $("fRange").value = "30"; renderFeed(); };
     $("more").hidden = rows.length <= S.limit;
     if (!$("more").hidden) $("more").textContent = "Show more (" + (rows.length - S.limit) + ")";
