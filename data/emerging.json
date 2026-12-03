@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-02T12:42:26+00:00",
+ "checked": "2026-12-03T13:23:38+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -321,6 +321,32 @@
  ],
  "news": [
   {
+   "id": "3f8c80b51f04e708",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Revealed: Prolific North’s 2026 Tech Start-ups to Watch list",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMXF3OEF6WFZvVHZuMmMyemFjUlpUa3dRampzaEFqOTNUUVpLa3V4WDBDcFFpVkFENGpBam4wZjNfUDdwZHkxR0JNLUF1Zkh2TnF1VW1WSUlnN2J6ck9xNVY2TUNIY3JqWTYzZmYzM3JGTEd4Z3liNjRPWk5vUGY3cFdXNmItZ1pvbUstWHFqZHIxM09aSmh4bGVIeWM?oc=5",
+   "date": "2026-12-03",
+   "snippet": "",
+   "publisher": "Prolific North",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-03T13:23:38+00:00"
+  },
+  {
+   "id": "1ab35b78c78d879e",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Concussion Market: How Rapid Biomarker-Based Diagnostics Are Transforming Industry Progress",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNenF1dFRua3hYalRreHJseExnRGtYY2Z5UHNDd3FaRHI3SHpCQVpsSFRVWGZDcEFhWVphanNFTG1EVU9KQjZkNXRyTW1RV1hKNW1ybEVSTG0tZGxfUVppM3lpeUNyaHhKX2Foak9OX1RTSm5OelZ2OU55Y19tZ05ybE1Rd2NNMzZjc1ptNXNkeDNHekpDMEE?oc=5",
+   "date": "2026-12-03",
+   "snippet": "",
+   "publisher": "openPR.com",
+   "query": "\"rapid test\" \"brain injury\"",
+   "tbi": true,
+   "first_seen": "2026-12-03T13:23:38+00:00"
+  },
+  {
    "id": "20e2c137f31128cf",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -332,6 +358,32 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-02T12:42:26+00:00"
+  },
+  {
+   "id": "e6ebd848861090e6",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "UNILAG showcases 20 innovations developed by Nigerian universities",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGVQRlVkN0NjbEg0U2NyT3A2NGtZTTVkbWx2VFd0LXdhTHhPd3ZyQnNDU0RUYTVsbHpaRGJmUlQ2XzBsRnJienMtZ0ZCZTlKUzlDOTRVUWFHSXV4Rl9BeF94YTJyT1YxdWc4OEl6Mmc3MTFzdk5XTFBlbXpvaEZ2eGk4eDlnUDlkNzlSY1JqMk00Q0JNQkdSU05iM25tQ2lET0poZEZTYXVTekQtaW81Z24yeUpvV1dGancxdE01V3R2QQ?oc=5",
+   "date": "2026-12-02",
+   "snippet": "",
+   "publisher": "Premium Times Nigeria",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-03T13:23:38+00:00"
+  },
+  {
+   "id": "d5d9e1dfc75928ee",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Shepherd Ventures III Portfolio Company AmplifiDx Announces Launch of STI NG Plus™ Research-Use-Only Molecular Assay",
+   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQRmpDNDRFaWNfVWw5T1ktMV8taTNBbXhzRU01UVVZT20xa0pKX0s3c2psckJUZ0FBOEZFa2ZENmVJaDcxNFVMZ2lDbVIwdkJEakpvSXNURVRKQlI1M1BIQ3Bhci0tOE9SemZqWERvTS1yM2lXMWlFRkRVZUJ4Mk83QUpMY0F1NWlEbDc1d3kwMk0wOWdsYklma3pMS0NZYWJxcHIxcTNYRWJ3b2dkSUZVMGNkSE1lSU50bVdfQVBPQWJHaFV2bDFkc19aTVRUM3BUQmVSS0hNTTFGbkpuZnVsb3lQOW9kNFdtQlFPUmhPNldtVm1CRVVlaVc5UjdLS1NnbklWVXJVY2o?oc=5",
+   "date": "2026-12-02",
+   "snippet": "",
+   "publisher": "The Des Moines Register",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-03T13:23:38+00:00"
   },
   {
    "id": "e58c027b4278df0c",
@@ -475,6 +527,19 @@
    "query": "\"traumatic brain injury\" diagnostic startup",
    "tbi": false,
    "first_seen": "2026-12-01T14:15:09+00:00"
+  },
+  {
+   "id": "2293e53e1bc5e0c9",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Gates Foundation Backs Remidio’s AI Retinal Scans to Detect Pregnancy Risks in Africa & India",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOYjBPbi1PQXRSTkoyaGlBc1JVQm5LcWFXTlo5S1lBRUNlU2FUbUViNmppQWlpQ3VkZ0RRSXdvY0pYN2NScldFdmxoYTZQOS03WkViWGEyTUNvZGNDSmFSVWtNVTZkVW9EOW9hYkoyWHVlWk0xakdWQ2lBQXZjamk2a2Q0VHFqcXMwRUZsX3hxMThtWkphUnVISTFDWEp1LW1Ma0tRWE5FaFZRWkRnNWJyYTEyS18ybG1yVUpzUUZKcnU1UjQ?oc=5",
+   "date": "2026-11-29",
+   "snippet": "",
+   "publisher": "Digital Health News",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-03T13:23:38+00:00"
   },
   {
    "id": "764484072e192e5f",
@@ -2852,71 +2917,6 @@
    "snippet": "",
    "publisher": "Nature",
    "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "fa8fe37806d78dde",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Tech, business and education: Discover 5 CWRU student startups",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxObjRnaEdxQUlKSzBvYjlVNkJkTXQwM1JuZzVlTEs1TlJ4REtkQmRzcVFROWZoTFNWMjI0RHRTWFlGaWVwWlNjWmt4RElxeFhhRVFwLXNSeDBVUEV2eFpjVG9PbUdhU0hMU0NIYWRBd2JiQVZxZUxPSlMwN3ZRTGdlcndBYmw2SWhyQ2c?oc=5",
-   "date": "2026-10-05",
-   "snippet": "",
-   "publisher": "Case Western Reserve University",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-09T11:09:23+00:00"
-  },
-  {
-   "id": "071479408c78489d",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Long Shortz with Optiscan: US FDA 510(k) submission for InVue",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNWnoyZ21QT0dfQnM4WnM3ZWp4UmtocFNXRmJlM1FBQ3BjM3hPc1NKWEpBWjFuQzA4TENuYXY2Vi1ua0g5ZXhWRjBpY0R4RWhibVA4aFVkNHNPanZjOHllU3NrZ3BqN191NVJMaFpCemxtaDJpZV9RbmY4aHNNTXctMlBnSWYzOWRBQXpQNEU4M0lFWXRSazZsU2tmYlRwNWtvdjIwU0szb3VFbGVLcFdSejBwREZJVTNVWHBJeXRfWFFmdXlpbGY1TEJ4X1Zfa0NxSFBacGtvZ0hTTHluOE9YbVBhQnR2X3NHY0ZJaU1n?oc=5",
-   "date": "2026-10-04",
-   "snippet": "",
-   "publisher": "Toowoomba Chronicle",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "c8f8b66aed428dbd",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "India Deepens Pharma Innovation Push With INR 4,620 Crore R&D Pipeline Under PRIP",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWUpmb0h4LVI4c1FnVDNXbkR4MG4xTkZJZDhNWFU0WWpmT2lUdlRCaGxhdFRYU0Z5bGdrZ1YtSTNScWZHSEJTbXVXZ2JMUXNBaFEwNG1hbEJUMVJqSGdfWkcyNTFBOXAxSGpwWkxuYkxENkR0b0RUa0M0Q29GU285bkhYdWx4NW9rYmMxTDBmNERmanZzVzFWckd5R0J6X0xyVV9QdjRrNDU3QnpnNVVGNGh0Y0lCZ2FK?oc=5",
-   "date": "2026-10-02",
-   "snippet": "",
-   "publisher": "India Business Trade",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "7a7881d18d00d6d3",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "QIAGEN Expands US QIAstat-Dx Portfolio With New FDA-Cleared Panel",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVWxTZkhsWHdfTXBOdFQwc2l0RU1oeUgtQVBfQXkxeTZmZjN5V0tQa09EWHVMc1pJSHNwbkNyV0lRZUJxQjljTjRfNzQyYktoTUo5TjJ3Q1dZdms3UlRzcE1rSklMWFllR19ObEt1ckNud29RTENkMVNINjRVQndlejA2QQ?oc=5",
-   "date": "2026-10-02",
-   "snippet": "",
-   "publisher": "Yahoo Finance UK",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "ceda92c405e28933",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "PRIP funds 41 pharma projects, opens new discovery track",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOamhNcFhzSk1sR2ZfRkduWFJmZzhWaWd6bkNFSWJ1U0I2UHdTaUtaLWdpZGh5QzRtVUx4OGk3bFRaTzBEMmtnMUpLa1Voa3NQY0hzcDR2UXVZcl9SLU1oQVNhOVJ3Y2JaSDh6WkgyLUJKdWR0Qm8xS3IzLXByUHN2QjAwcHlUMUpMQjNz?oc=5",
-   "date": "2026-10-01",
-   "snippet": "",
-   "publisher": "Medical Buyer",
-   "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-10-08T19:57:39+00:00"
   }

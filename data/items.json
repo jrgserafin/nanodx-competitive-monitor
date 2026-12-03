@@ -1,5 +1,59 @@
 [
  {
+  "id": "afd77803843762e7",
+  "competitor": "Oculogica",
+  "source": "News",
+  "title": "OSU hockey team using new eye-tracking technology to help detect concussions",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYUk1dHlSbHEtVU5MX1p4RnRuZ19JRGY5ZWlSMDZKR3hUeXlWQmhUT3hQSG5nU185cGNkeG42Vmd2VlBoVFB2eUpRRkM0UGhLdVRXa2pFc2NPNVI3WnBySnZvLXhvOHF6THE0QUJKb3pTVGVTRGFPUm43YWxoWF9DZFJla183ZzVUcmRDVHRfWUxIODJJVmNWck0xQzRZTHhhS0xIX0JFNzVhWFV0UVHSAa4BQVVfeXFMT2FJNXR5UmxxLVVOTF9aeEZ0bmdfSURmOWVpUjA2Skd4VHl5VkJoVE94UEhuZ1NfOXBjZHhuNlZndlZQaFRQdnlKUUZDNFBoS3VUV2tqRXNjTzVSN1pwckp2by14bzhxekxxNEFCSm96U1RlU0RhT1JuN2FsaFhfQ2RSZWtfN2c1VHJkQ1R0X1lMSDgySVZjVnJNMUM0WUx4YUtMSF9CRTc1YVhVdFFR?oc=5",
+  "date": "2026-12-02",
+  "snippet": "",
+  "publisher": "KFOR",
+  "query": "\"Oculogica\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": [
+   "concussion"
+  ]
+ },
+ {
+  "id": "f388b3aa405f5435",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "QuidelOrtho (NASDAQ:QDEL) and CareDx (NASDAQ:CDNA) Head a Rally in Diagnostics and Digital Health Shares",
+  "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOLVYyeV81Yjc3VVF5VjhUWmFtbVJqdVd1bGQ0bll5dUhUaEN0M2RTYnNIenpFaUJPb2tlQmNQcndsbWxiWjExcmZ5WDlLMU5nd0tHSkNtaE1UV1RJY25SMzRXbnFFTE80OEh3bVFPcnpHM2Q5cFhhYUhYT012U0pyU3pPWWZ0ZGhFYmZsYXFOTVJxYV9RQlVGNHN0NnoxTk4zQ2pOVUd5cVctdDMzQUhVUDRIWGEzNDVFakkydm5iX2JDb0gyLUoweW5LZVhWdVJ0?oc=5",
+  "date": "2026-12-02",
+  "snippet": "",
+  "publisher": "kalkine.ca",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": []
+ },
+ {
+  "id": "9085df297e638429",
+  "competitor": "Lab reimbursement (CMS)",
+  "source": "News",
+  "title": "Medicare Payment Rules Follow Different Schedules, Obscure Access",
+  "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0xSVppdm5JSU96UnFDdEpQbkFjYmxDWmRiXzNKQjJpQkVQUkRPRHp0ZUltb05oUUF2NldtUFo3bDI4UU5ZZmN3ekotR0xyWUpsX0FnSGRiSEpNOXczdzFxb054R3drQ19kSWtmdy1hSm9JTklwU3dqX2x4RFNvQQ?oc=5",
+  "date": "2026-12-02",
+  "snippet": "",
+  "publisher": "Legis1",
+  "query": "CMS \"clinical laboratory fee schedule\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": []
+ },
+ {
+  "id": "b51d20ec0e3795d7",
+  "competitor": "Military TBI screening",
+  "source": "News",
+  "title": "Strategic Military Medical Lessons from Operation Epic Fury",
+  "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPVE1QaFZtcVRJMDhMYmtNeHk4Qy02OTByUm1tZUc1NWo5c0oxdkpyZDgwU0s1bGoyYi1jT29RZjhlSWJpVHZ2SnNQNUswZC1aUnU4ZDNwMXBkcVRJNTQzRmJ2OTZjV1JqTnBfWDI2N0oxRnV0VHZyb0FwQ3NzUThkcE9oTWhyQ1Q5VkM5UHZ3QUl0WFVLbnphTEtySTJOc2pqMHM0eTRqTWcwM09qN3dKdEJQQUktRlVrZFE?oc=5",
+  "date": "2026-12-02",
+  "snippet": "",
+  "publisher": "Army University Press (.mil)",
+  "query": "military \"traumatic brain injury\" blood test OR screening OR biomarker",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": []
+ },
+ {
   "id": "bb0e69423837e6ca",
   "competitor": "BrainScope",
   "source": "Website",
@@ -48,6 +102,71 @@
   "publisher": "Bioengineer.org",
   "query": "(GFAP OR S100B OR \"UCH-L1\") \"brain injury\" blood test",
   "first_seen": "2026-12-02T08:58:16+00:00",
+  "signal": []
+ },
+ {
+  "id": "e22ba1b80d1b72bc",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Kevin Sayer",
+  "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZUFlpMFZ1ZUxWbG1fVFlqTU1DSXNHSmFja3hfTWxGSFpaRWcyY0l1b0s5SU5aRUt6T0EtTmxycnc4RW54Y1kxaWIyeVRuR01DT2RwbEllWnNEUDBQanc?oc=5",
+  "date": "2026-12-01",
+  "snippet": "",
+  "publisher": "Asian Hospital & Healthcare Management",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": []
+ },
+ {
+  "id": "fb930b35d2e69107",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Worst-performing stocks of 2026 year to date - page 3",
+  "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBvV1NPUS1QZ0Fxbk1VaUxiekFqWVEzenlpWi1UUl9SdDU3SzdnM0I5TlM3QTlxWk5uS3BYNWRocnRaclNIQ3FuQzkyTzllNmdiZHhQS21iLWFWNGRCa2tNcmhTUQ?oc=5",
+  "date": "2026-12-01",
+  "snippet": "",
+  "publisher": "Quantisnow",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": []
+ },
+ {
+  "id": "005c38d30dd5fb1f",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Thomas Shea",
+  "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9SWGN4bkFOaWtRMm9mSmJiMmwyYnBEbjk3VjB4T0JQbkdlRm1EX1JvSFYtZGVJSnRrMGZfRlk2Y2lsOFZMUThyOV92TUF0Qm5LVTNuaHdZY25FeW94VlE?oc=5",
+  "date": "2026-12-01",
+  "snippet": "",
+  "publisher": "Asian Hospital & Healthcare Management",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": []
+ },
+ {
+  "id": "5a4d3bfd77228d0d",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Dr. Jeffrey M. Bundy",
+  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5saEQxdjFiNUVmSjhuOTZaejY2T1hSOFgwNUo2M2hjMnhlbGszcmZhTWwyWk42a00zUGVzLXUyc19FZ3BSamxrWmMzd05WTlZLdGliand6ZzBzTTlkLWNNeTN1bUs5OEE?oc=5",
+  "date": "2026-12-01",
+  "snippet": "",
+  "publisher": "Asian Hospital & Healthcare Management",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": []
+ },
+ {
+  "id": "bf6c889b77e9d46a",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Miha Debelak",
+  "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ra2ZwTWlqTnBXcmgyMDh5enhnUnQtSklSNmRwdHBidzcxd3FoOGRiS095cjR6NHd1VXBHYUVuaDdqZkdJSi1Ncnl6RS1FZGNONlFVR3BPOUZUVGFyYjNN?oc=5",
+  "date": "2026-12-01",
+  "snippet": "",
+  "publisher": "Asian Hospital & Healthcare Management",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
   "signal": []
  },
  {
@@ -206,6 +325,32 @@
   "signal": []
  },
  {
+  "id": "6d87f93c78b9197b",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Insider buys: Casdin adds Standard BioTools, Cardinale buys Skydance",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZ3VPTVBUMlRTRXlXOWhtX2pfRzBsclZPeUpsRVMzaS0temQtRVY3NHJQSmp2MWVlekM2dGVzRnRHeloyYnBUZDJJSkFTTXFKazgxMlNWWUZNZGpQM3pCaUUzRTZJZC1hQ3U2b3hPTXNOSFRRYXZtM2FRcTBWR0VkZnY5M2NncUZXUGF3bWFIT28?oc=5",
+  "date": "2026-11-28",
+  "snippet": "",
+  "publisher": "MLQ.ai",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": []
+ },
+ {
+  "id": "ad152c98ee5ad5c4",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix director buys $542,500 in common stock By Investing.com",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcjY2RVU4aHpWYkpzZEc3TGFhNGZ2Z3hRc1lMczktZ3FaTkNtblNHUmpEXzNpdG1ubnpVLXNXRl8tb2FSNEwzR1pGY0tHbmtYRVhWSW5YbFhOS2w4cFNsNUNJM3JyVEVPTjY4Q3JxaTBGcE1raVR5NVA5ZUxtbUZQQjFrVVg3UkdBR1dwT085cjcxbVAzOUlONWpZdlNWNGhveC1rbUZqejEycUE?oc=5",
+  "date": "2026-11-27",
+  "snippet": "",
+  "publisher": "Investing.com Canada",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": []
+ },
+ {
   "id": "177d715b5c3df4e4",
   "competitor": "Quanterix",
   "source": "News",
@@ -331,6 +476,21 @@
   "page": "https://www.brainscope.com",
   "first_seen": "2026-11-25T20:19:30+00:00",
   "signal": []
+ },
+ {
+  "id": "fd5f3ddb5be8887b",
+  "competitor": "Military TBI screening",
+  "source": "News",
+  "title": "Comedian Rob Riggle raises awareness about veteran mental health",
+  "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUHg0Mk1seTQ1eGs4NWNTTUhwRFp1QkFGTktqY1ZNZ19mTFR0VUVabXphZHVISC01NGpDeHRhT2ViNHl5R0NuWVFJblVacjdETnFwTGtyT0lFZ3lsY0tNZThnSzA2WHJacE9OU0k3bGEzQzltcGJnZVg2cUg1RXlpZm8yMzBKY3kyMWlDaGhsQlVpRmRYTGM0dWNHT3hydw?oc=5",
+  "date": "2026-11-24",
+  "snippet": "",
+  "publisher": "Brain and Life Magazine",
+  "query": "military \"traumatic brain injury\" blood test OR screening OR biomarker",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": [
+   "raises"
+  ]
  },
  {
   "id": "630451781b669fc0",
@@ -519,6 +679,19 @@
   "alert": true
  },
  {
+  "id": "bda52fd83720f05d",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Gaurav Khanna",
+  "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBFRVQwQlYzb0RRRlV3eklud0U2VTJrdENaMTRuNEVOT28weElydXVpQ3prUGRadGhDM0VfUURyZV9mTWxrNXB3V2NQM2FxT2lBUHJpVDh3Y3dZNUxTX2k3a3REZm9nMEpOMXdVdExMZnlla2ppSFR2bDE3TVF6RFU?oc=5",
+  "date": "2026-11-21",
+  "snippet": "",
+  "publisher": "Asian Hospital & Healthcare Management",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
+  "signal": []
+ },
+ {
   "id": "8cae452a174a2721",
   "competitor": "Quanterix",
   "source": "News",
@@ -542,6 +715,19 @@
   "publisher": "Law and Crime News",
   "query": "\"traumatic brain injury\" blood test",
   "first_seen": "2026-11-25T20:19:30+00:00",
+  "signal": []
+ },
+ {
+  "id": "b4d8fc77356cbe26",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Chutes & Ladders—Teva loses R&D head as innovation pivot advances",
+  "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4yeFJEWWxCQmZGTk4zcmpYVXlMbzZ2MnJYNEV0dk1NOU4weldVY3RlZkk1NkRUNVV1NDhOUXBYX0NaV3J0MXA5SU1pWDg0WDdyT3dsSERNR2MtSlFQSUYxdWFEa0htZS1jQjVhMVNDdk9YUGY2QlF3cGdPcw?oc=5",
+  "date": "2026-11-20",
+  "snippet": "",
+  "publisher": "Fierce Biotech",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-03T13:21:06+00:00",
   "signal": []
  },
  {
