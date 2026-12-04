@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-03T16:56:24+00:00",
+ "checked": "2026-12-04T09:52:07+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -347,6 +347,19 @@
    "first_seen": "2026-12-03T13:23:38+00:00"
   },
   {
+   "id": "6abb7c409bbc9219",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "DCA Vantage Analyzer: HbA1c, FDA Record, Ranges",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9CbzJEVElZRjVqOGh3dHNuTmk4d2k5UW1oMXJpc3BRZllmM0pkSTEydExwaWtwdzQ3eUM0VFhOaFljaG52RGVhY0NRQ25NQQ?oc=5",
+   "date": "2026-12-03",
+   "snippet": "",
+   "publisher": "CASRAI",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-04T09:52:07+00:00"
+  },
+  {
    "id": "20e2c137f31128cf",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -553,6 +566,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-03T13:23:38+00:00"
+  },
+  {
+   "id": "eba7605ebb05e5a1",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "List of 429 Genomics Startups in India & Market Trends (Nov 2026)",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSnFLanlwaDJlRkpkQjRYRzgyYjczQV92ckxUMlRHV0J1TUR5LVJ2cHVhM2o2d3VJVjczWFA4ZkNaNXVYSFRrNjEzX0tlY0dRVkgta3JDay0zX1BtU1owXzZ1ZE42Zm9JMF9Va1ZQREY5Sm9peVBGWHI3R2ROdGRXb0lQOXZoVTAzYzVUaHJZNzZ5UUJIT09OTlpRcVRHajNzZUdn?oc=5",
+   "date": "2026-11-29",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-04T09:52:07+00:00"
   },
   {
    "id": "764484072e192e5f",
@@ -2893,32 +2919,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "d0eaede71b82962d",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Lumos Diagnostics Holdings (ASX:LDX): FebriDx Expansion, FY26 Results and US Commercial Progress",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTU91aDU3c3FqZDdIVy0xOUZWWGZUVzlUYWRKQjB5MlgzTGtFQUNnTHIxR29wMWFpdFZHZUpxdDYwTFNTVEZjVE9YaVpnclBMTmNMOW95RExWYmJlT3p1MDkwaVlab0c5WllwTUl6VmN6ckRGZU5VWk9ROGJHSThpOEgtajdyU3FwRS01NTQwMWkwNjhSVmYya3FxY1dfX3pWcGVnaGVWSE1MVnpwNEJpVldscEw4Rzl3VExWS1VkMFR0NjRqOU1TMTB3?oc=5",
-   "date": "2026-10-06",
-   "snippet": "",
-   "publisher": "Kalkine",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "b867e895d151558e",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "AXIM Biotechnologies Submits 510(k) to FDA for Next-Generation, Rapid Point-of-Care Tear Lactoferrin Test for Dry Eye Disease",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYjBXcVdsR0k4WkdTZG1WZ0VVMG1kWU5HczNjR2FmOEZmQjRYSFdfRVNySDNkX2ZVOWVueGlVaGpvRXFicEk2NzVHUHRKdHFucC16U0tpNjRPQllGRHdMeUU5UjNYTjNVaWxDWWJUSXVDT1ZCYVB0N2MtVnkwbTltNTBsTnkwWDBialJkY1Jfa0x4blphaE8xZW5QRQ?oc=5",
-   "date": "2026-10-06",
-   "snippet": "",
-   "publisher": "Yahoo Finance",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-09T23:11:24+00:00"
   }
  ],
  "scope": {
