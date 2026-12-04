@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-04T19:45:21+00:00",
+ "checked": "2026-12-04T22:12:37+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -592,6 +592,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-04T09:52:07+00:00"
+  },
+  {
+   "id": "a92598c6c596ba3c",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "List of 15.1k Sustainability Tech Startups in India & Market Trends (Nov 2026)",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdVNtNnlnV2dsUUFCRC1ZVVB3czVuSDVwUHNZMzhVRU9RMTNVNkVFOGtIcWpTa3JUbmNENUppeUU3UTREaGxxOWx6ejV3b2hYeWRpWXZGNlpzbkIxUkVlNjU4R1RTVXNycXZseHo3OEVXbGRlQzNaeEpTeEpOaDE4YmRWa3lFaTRvdVpNUkpKYm9zRE9XNUMzakowQXRWak5LeU1tRTlVSnRtS0h5NGxHMGJn?oc=5",
+   "date": "2026-11-29",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-04T22:12:37+00:00"
   },
   {
    "id": "764484072e192e5f",
@@ -2906,19 +2919,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": true,
    "first_seen": "2026-10-14T11:22:14+00:00"
-  },
-  {
-   "id": "8e022c7087d283c9",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Jharkhand Health Minister Invites ‘Doctors On Duty’ to Digi Health Conclave Jharkhand- 2026, Sees ‘DOD",
-   "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNOWRVYTZVQkpMbFFtVjhVUjJoRi1xMkFxLTNBczgtTjc1SWwwOUJ6TmhlUDZfQ1duSUg0bFJYZGJ6T3RseFc3bWdSSVNIMnNnb2stOXhIc096N0h4dDV6dmM1R2VUOU8xalpFbDVmR0x6MnJRZ2ZHMFZGX1M3SGdrcFNNd0dYYVRJNnpCOHozQjFYTzNrT25GZTJHSnlwSlNkNzN1OWplY25PbjNhN1U3d1h1bzRzUE5ycmN1aFBnbG10MURVWWJ3UHN3SXRlTElBOW1mVDlXYV93dE5uemNyNWR3N0NOVjRFREJ1eUphYl9Fb1g4Y21HNHRqeE11OEVuUjIybVFsN00zbklGejRmeW05eUxlVlZMdDVjR1oxaXBkWVlfOFHSAaYCQVVfeXFMTTlkVWE2VUJKTGxRbVY4VVIyaEYtcTJBcS0zQXM4LU43NUlsMDlCek5oZVA2X0NXbklINGxSWGRiek90bHhXN21nUklTSDJzZ29rLTl4SHNPejdIeHQ1enZjNUdlVDlPMWpaRWw1ZkdMejJyUWdmRzBWRl9TN0hna3BTTXdHWGFUSTZ6Qjh6M0IxWE8za09uRmUyR0p5cEpTZDczdTlqZWNuT24zYTdVN3dYdW80c1BOcnJjdWhQZ2xtdDFEVVlid1Bzd0l0ZUxJQTltZlQ5V2Ffd3RObnpjcjVkdzdDTlY0RURCdXlKYWJfRW9YOGNtRzR0anhNdThFblIyMm1RbDdNM25JRno0ZnltOXlMZVZWTHQ1Y0daMWlwZFlZXzhR?oc=5",
-   "date": "2026-10-06",
-   "snippet": "",
-   "publisher": "Startup Story",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
   }
  ],
  "scope": {
