@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-04T09:52:07+00:00",
+ "checked": "2026-12-04T19:45:21+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -320,6 +320,19 @@
   }
  ],
  "news": [
+  {
+   "id": "6514b6720c71a97f",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "New point-of-care test can detect syphilis, herpes and monkeypox in 15 minutes",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOcmd2TTZZMDMzUFNXSGhiOHhCM3dHRjRVWi1SWXM3OGM4aG9pUDNqLXVXemx1TVZfVHY2NUR1UEU3MUxuNDlPTlZIbUtIUnNzSTRIaWk3Q0NfRjdsUDZOanBZMnVvWDRhbTNzQXY0ZmlsaEFYTHBmUndRVXczRkI2N2pnVG1veElnQmpDTUQtajdYNlRMTzFsUFRIVm1Pc2gwN2lub29oRnF2ZFA4WXY2dkdPWGdGeGZUTWN5R2REcw?oc=5",
+   "date": "2026-12-04",
+   "snippet": "",
+   "publisher": "Gulf Coast Media",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-04T19:45:21+00:00"
+  },
   {
    "id": "3f8c80b51f04e708",
    "competitor": "Emerging (POC)",
@@ -2904,19 +2917,6 @@
    "snippet": "",
    "publisher": "Startup Story",
    "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "b2f1b743f9afd494",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Procalcitonin Testing Market Size & Share Report, 2026-2033",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONlpUcy1DalJSNEotUzA3OE9QT3kzdlhOR2xLMm1sTVJMYVc5NmFtU050UmttX2JkRnVPUFRRSE1WUThzQWZPem5neTlQT2ctWXR2T09sS2IxakF1RVIyUHhDRkpROUhwUUZFOFlHWnRsT0hhRFNGQ203UXpNVUZ1eUpIdjZsSFdfMXRXVnhBVE4?oc=5",
-   "date": "2026-10-06",
-   "snippet": "",
-   "publisher": "Grand View Research",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-08T19:57:39+00:00"
   }

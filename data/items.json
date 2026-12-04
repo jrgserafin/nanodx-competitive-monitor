@@ -1,5 +1,33 @@
 [
  {
+  "id": "2b7f9c178a13cc8c",
+  "competitor": "BrainBox Solutions",
+  "source": "News",
+  "title": "Prolight posts operating profit – partnership with BRAINBox leads the way",
+  "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNU1hER0h1NjZHR0xsN3U0SDRaclV6SWFVR2p3ay1adHRDa1RZcnk2cFNOVlV3T2tOMUk4Y1EyN2ZObFVRUFlTN1FvXzZKWlBTS2VGZXpEamFhMl9YTTVxTkdCbXlXU1JRMUw2THpIR3BYSENxbjhkenllTjFNdzl5NEQ3TVFaVGNtaXpsb3pPbmpQVW5rakV1MWZsMUxTWnZ6SGlKeGhIV1ZKMnNYaU5lcGxwVzZjUk1zUGU1SUxOQUdrN1ZXVHBtdTVXMWx4R0t0eGxJ?oc=5",
+  "date": "2026-12-04",
+  "snippet": "",
+  "publisher": "TradingView",
+  "query": "\"BrainBox Solutions\"",
+  "first_seen": "2026-12-04T19:42:59+00:00",
+  "signal": [
+   "partnership"
+  ]
+ },
+ {
+  "id": "935b5dedd524d276",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix at piper sandler healthcare conference: turnaround gains pace",
+  "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPc0YxNFZoVzltZHRCMzZJeXczX2F3bnBXekFBN3pBQmtxSGdfSER2MjV6dFpqOGtGakYwWlMtZkJxSEpaSS1QWlFldXJLdE02Mk1QbnN1SU9aRXVRUTN1anFNeEFROF9pMmtqYU9JNy1oU0tObnBYVnZNT0dHYnN3TjNEOTR6eXhINmlrTUdyYmhsVjVQQjNwN1NfcTF3cEhiUHd3U0x6MVB2eHZoYXJ3SC0xWmZzWnVpVU5sYThDMThPcmlw?oc=5",
+  "date": "2026-12-03",
+  "snippet": "",
+  "publisher": "Investing.com",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-04T19:42:59+00:00",
+  "signal": []
+ },
+ {
   "id": "b62f123bc1e9c4b5",
   "competitor": "Quanterix",
   "source": "News",
@@ -712,6 +740,19 @@
   "publisher": "TradingView",
   "query": "\"QuidelOrtho\"",
   "first_seen": "2026-11-23T22:21:18+00:00",
+  "signal": []
+ },
+ {
+  "id": "18e8ae02fad7fad8",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Bronstein, Gewirtz & Grossman, LLC Announces an Investigation Aga",
+  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQbzg5NHA1QTlLZ09JdU4tNHdFT0JFcDE2NjY3MjlBT3I4RUNzdWZXZV9VWEVsOEkta0tzLVJraVRyaUlzREV2SGF1WlJkTE9xUDFhTlBGYTVtOXNock1Nek9mNTVGSWE1djhuaXZPMXdkUW9lLWprbXhRTEREYlIzT3ROYTdqNXRPVmFYSVJuNTlWYWdkV1c0blVzSXRoNVJNNl9pR2NQVFZ2VGNERWczbE93cDJ1Rzg?oc=5",
+  "date": "2026-11-22",
+  "snippet": "",
+  "publisher": "The National Law Review",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-04T19:42:59+00:00",
   "signal": []
  },
  {
