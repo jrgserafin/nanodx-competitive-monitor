@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-05T03:52:09+00:00",
+ "checked": "2026-12-07T20:09:38+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -321,6 +321,32 @@
  ],
  "news": [
   {
+   "id": "0ac7a6192fb75d0b",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Cancer Diagnostics Startup PathnSitu Raises ₹105 Cr To Expand Globally",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQdmphOXdMbXJNUkRCNTJKVDhSeXd3b0RmVkZLanlLTVB3cWNjc3U0NlZiQlV4SWRXNnBXTEwxSF92THZFVnZVT2pIbEwxMGZ5eWRrcElFSW9meGtqSnpaMWJMT1Y2SXBWbUNLQUxxRWJiNE00V2d2azY2RkEzZndzZUpsTjM0WnpuQnVNR1pYV0Z4THFDTzk4MWZBTXNOWnFrOHQ4Zg?oc=5",
+   "date": "2026-12-07",
+   "snippet": "",
+   "publisher": "Inc42",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-07T20:09:38+00:00"
+  },
+  {
+   "id": "1cf4f023fcd591f4",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "In-Vitro Clinical Test Equipment Market to Reach US$148.6",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSFZENlZmQklKdWt1TDJmVTkyRFNpWEcxRmt2QnVTY0dXMGE4NEJZQXZYWjhTV2J6Q1FXYTR1VG1MdFluSnBINmhUV2lwMEVxZDNqLXl6M2hRRzl2QWFPbXlBMVZ6eXB0cEJ5dWlTMHRGYVozY0ZHdUh6ZFh2VVZpMGpVUXo3UFhOZk9TSk9jNU1DMGpheVloUw?oc=5",
+   "date": "2026-12-07",
+   "snippet": "",
+   "publisher": "openPR.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-07T20:09:38+00:00"
+  },
+  {
    "id": "6514b6720c71a97f",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -477,6 +503,19 @@
    "first_seen": "2026-12-02T09:00:42+00:00"
   },
   {
+   "id": "32873617f6603dbe",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "23 Health Care Business Ideas for Entrepreneurs in 2026",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5wTHRUOWNFWVMwbGo5RnFnY04xVUNkWnRJTTMyQ19HcVBzazdnMzNQWUcxUDFTV21mZFJIeXJaYjkyUDBhWlZjRUFVS2JNVEFrSVhTbFpzQlozY3ltcUJ0T182UGw?oc=5",
+   "date": "2026-12-01",
+   "snippet": "",
+   "publisher": "Shopify",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-07T20:09:38+00:00"
+  },
+  {
    "id": "310ab32f6997dfea",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -605,6 +644,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-04T22:12:37+00:00"
+  },
+  {
+   "id": "25e44cd2182ef54f",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "List of 6,226 HealthTech Startups in Germany & Market Trends (Nov 2026)",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZktZVmNUYjZ5S3B4NjdhekRHbVZQeUxRdktoeWxka3BzS0lpX1VmWFhVbUdsbjNWeXhUdzJxSXNtdU80WGw1SlJQX1RWRDNxUmNGbFc3WW9RUGxpeWpVS05SZzdLbDFkT1Q1djJZY2o2dGZlV1hrY2xza0V3bFYxeUtuUElEblRLZWsxUFo0WFVQcFM4OEcxUmxGTlpzZzM4Z3JuZFVBMEg?oc=5",
+   "date": "2026-11-29",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-07T20:09:38+00:00"
   },
   {
    "id": "764484072e192e5f",
@@ -2867,58 +2919,6 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "822f4ecc00f760d5",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "BATL Stock Jumps To Near Three-Week High — WTI Rally, Russell Microcap Inclusion Fuel Gains",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNQ0tMMW9XbmZyZkV2b2ZnejhqdTY3Y2k2eTFRLU5KUHA3MWkyUHg1X0QtR2FUSDIzdWdBdlN3eUdtZEVyU0FYRmpLRlNtdDhiVUxxN3ZKTWgtNFpBcENOSno5M2hHcmpHN0lXNVBLVjc4a25MdkNJOVNnUmM3Q3lZU1lGYW1rZnhOY3VyM04zS2ZLWG9RWkNiNk1zc2c0MFZWT3ZwU3NKQ2JqRklBS2ZhM2Y0TDhxTWEzdGc4elJHbFFOaHlGdWc0Wmw3TTViWUlIa1U3Ym1fWmN0a1dtdk5MNmpTZ0NYOE0?oc=5",
-   "date": "2026-10-07",
-   "snippet": "",
-   "publisher": "Stocktwits",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-09T00:13:02+00:00"
-  },
-  {
-   "id": "d1f128f5ce3ee3e0",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Advancing Next Generation AMR Diagnostics for Lower Respiratory Tract Infections Programme",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWHNQS0NTTS1WdDVTTU1IdjJwaEZCMUtPOWFoQWJrSWF5VUgyV016MVF4eE5McExHZF9vNU1DeTcxUGhZRzVDXy1Sb0dQVDBELXVONjFyT19vWUtXU3JZU2p6UmdER3ZUWFpjM0poZkJPb3R5ZFpEWHYtNGU3WHprYW1hNkdoT1YxS2dQUTR3RFRSbUdWWXFJZFZFUmhaVzEzNU1TczY0dlRMOVBMa3VxRzByNU5uTnBkYVUxaThHb3ZNakNodUU2SkZScmfSAdIBQVVfeXFMT0ZKMnhqdW1lbDNmUHZGMElOdG4wcVJBVUQ3dEdYRVAwSi15MkQ3MU5pbDJZNnk5N25LcTNUQVBLaWxqVWpnWVFDT0lRX2N3V3lHZmRINkkySDl3UUxnQzllVlJoYVQ5NXRlaXBLTFpHVG9iYVVmaGFOOG0tdFIxWmxGcjZNS2lFLUJBam10SmlBMFpoNnhwWGp1SW01Q1BwdkVFSk8wSWxyQm84VUhGS0JsSnFEeGNhVVYzaHJ5TmNncXVpVXVGSTg5aGFQY252YWpR?oc=5",
-   "date": "2026-10-07",
-   "snippet": "",
-   "publisher": "fundsforNGOs - Grants and Resources for Sustainability",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-12T11:12:10+00:00"
-  },
-  {
-   "id": "93ecbd25f56a47c9",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Butterfly Network (NYSE:BFLY) Stock Forecast & Analyst Predictions",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVGE1cl9TTDg3TU8xam5xbzRUQ2daRHl3MmV3Mjh4QlZoOXlHRjE2azBic2pUcmxaSTlvTnB3Y3pBLTNiRTZyMjg0V0o5bG1WUkdsSkhjdGdmRGUyMEs0T3JhYVRpc2d2QUFHYTdmVTFMaWRVVUhXWGtNNzlGalZIT2pBVQ?oc=5",
-   "date": "2026-10-07",
-   "snippet": "",
-   "publisher": "Simply Wall Street",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-10-12T11:12:10+00:00"
-  },
-  {
-   "id": "38a4121c9be84108",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "CraniUS Therapeutics Secures Second FDA 510(k) Clearance in Six Weeks and Earns U.S. Patent for NeuroPASS™ 3 Cranial Drug Delivery System",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOE5md0VrWmVCT3hweWNWMlZBaGwyQzBhT0FPeko3bFFLa01SUG9pdGZOTTdIcEcyMEpxZ1BmOTBPWkduRS1ESGR4VzFrOEV0TmJieE5sSDUwSFhmY1VpcW11RkxTSlI1cFBFb3pqcklJZDgtRXgtaEpfVVhKaExvUHlhaG5EQzF6ck0teHE5b05VRmVRU0ZBQl9udVAyQ2dCa0E?oc=5",
-   "date": "2026-10-07",
-   "snippet": "",
-   "publisher": "Yahoo Finance",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": true,
-   "first_seen": "2026-10-14T11:22:14+00:00"
   }
  ],
  "scope": {
