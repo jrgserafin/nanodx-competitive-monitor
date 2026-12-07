@@ -19,8 +19,10 @@ Commands (run in this order by the GitHub Action):
 Secrets (GitHub repo secrets; all optional — features switch on when present):
   GMAIL_USER, GMAIL_APP_PASSWORD, DIGEST_RECIPIENTS, ALERT_RECIPIENTS
   ANTHROPIC_API_KEY      AI analyst briefs and battlecard summaries
-  PATENTSVIEW_API_KEY    US patent grants
-  SEC_CONTACT            contact email SEC asks automated clients to declare
+  PATENTSVIEW_API_KEY    US patent grants (PatentsView is paused while it moves to the USPTO Open Data Portal)
+  OPENFDA_API_KEY        openFDA key: 120,000 requests a day instead of 1,000 per shared runner IP
+  NCBI_API_KEY           NCBI E-utilities key: 10 requests a second instead of 3
+  SEC_CONTACT            contact email SEC asks automated clients to declare (also sent to NCBI)
 Emails only go out when SEND_EMAIL=true.
 """
 from __future__ import annotations
@@ -125,12 +127,33 @@ def parse_date(value) -> str | None:
 _THROTTLED: dict = {}   # host -> consecutive "busy" answers (429/5xx) in this run
 
 
+def _with_source_keys(host: str, kw: dict) -> dict:
+    """Add the identification and keys each public API asks automated clients to send.
+    NCBI E-utilities: tool + email (+ api_key raises the limit from 3 to 10 requests a second).
+    openFDA: api_key raises the daily cap from 1,000 per IP (shared on GitHub runners) to 120,000."""
+    extra = {}
+    if host == "eutils.ncbi.nlm.nih.gov":
+        extra["tool"] = "nanodx-competitive-monitor"
+        if os.environ.get("SEC_CONTACT"):
+            extra["email"] = os.environ["SEC_CONTACT"]
+        if os.environ.get("NCBI_API_KEY"):
+            extra["api_key"] = os.environ["NCBI_API_KEY"]
+    elif host == "api.fda.gov" and os.environ.get("OPENFDA_API_KEY"):
+        extra["api_key"] = os.environ["OPENFDA_API_KEY"]
+    if not extra:
+        return kw
+    params = dict(kw.get("params") or {})
+    params.update(extra)
+    return {**kw, "params": params}
+
+
 def get(url: str, **kw) -> requests.Response:
     """GET with retries. A host that keeps answering "busy" (rate limiting) is skipped for the
     rest of the run, so one throttled source cannot stall the whole collection."""
     host = urllib.parse.urlsplit(url).netloc
     if _THROTTLED.get(host, 0) >= 4:
         raise RuntimeError(f"{url}: skipped, {host} is rate-limiting this run")
+    kw = _with_source_keys(host, kw)
     last = None
     for attempt in range(3):
         try:
@@ -364,7 +387,7 @@ def collect_pubmed(name, query, cfg, ent):
     ids = get(base + "esearch.fcgi", params=params).json()["esearchresult"].get("idlist", [])
     if not ids:
         return []
-    time.sleep(0.4)  # NCBI rate limit (3 req/s without key)
+    time.sleep(0.12 if os.environ.get("NCBI_API_KEY") else 0.4)  # NCBI: 3 req/s without a key, 10 with one
     res = get(base + "esummary.fcgi", params={"db": "pubmed", "id": ",".join(ids), "retmode": "json"}).json()["result"]
     out = []
     for pid in ids:
@@ -436,6 +459,9 @@ def collect_sec(name, ticker, cfg, ent):
 
 # --- Patents (PatentsView PatentSearch API, free key) -------------------------
 def collect_patents(name, assignee, cfg, ent):
+    # PatentsView moved to the USPTO Open Data Portal on 2026-03-20 and paused its APIs;
+    # search.patentsview.org no longer resolves. Re-enable when the ODP query API is available.
+    raise SkipSource("paused: PatentsView moved to the USPTO Open Data Portal and its API is not available yet")
     key = os.environ.get("PATENTSVIEW_API_KEY")
     if not key:
         raise SkipSource("add a PATENTSVIEW_API_KEY secret to enable patent tracking")

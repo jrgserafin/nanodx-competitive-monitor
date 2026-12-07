@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+<script>if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -1332,6 +1333,7 @@ aside.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255
 
 /* readability (Dec 1): larger text, sentence case, less chrome */
 .nw{white-space:nowrap}
+html{scroll-padding-top:150px}
 .hero .chips{display:none!important}
 .card[hidden]{display:none!important}
 @media (max-width:600px){nav.tabs .tabx{display:none}header .status #statusTxt{display:none}header .status{padding:10px!important}}
@@ -2207,8 +2209,12 @@ var NxWave = (function(){
     var srcs = S.health.sources || [];
     var skip = srcs.filter(function(s){ return s.skipped; }).length, ok = srcs.filter(function(s){ return s.ok && !s.skipped; }).length, bad = srcs.length - ok - skip;
     var when = S.health.checked ? new Date(S.health.checked) : null;
-    $("statusTxt").innerHTML = !srcs.length ? "Waiting for first run" : (bad ? bad + " source" + (bad > 1 ? "s" : "") + " need attention" : "All " + ok + " sources healthy") + (when ? '<span class="long"> · updated ' + esc(when.toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})) + "</span>" : "");
-    $("dot").classList.toggle("bad", !!bad);
+    /* weekday runs: data older than ~1.5 days (or ~3.5 days across a weekend) means runs stopped */
+    var ageH = when ? (Date.now() - when.getTime()) / 36e5 : 0, dow = new Date().getDay(), stale = when && ageH > (dow === 0 || dow === 1 || dow === 6 ? 84 : 36);
+    $("statusTxt").innerHTML = !srcs.length ? "Waiting for first run" : stale ? "Data is " + Math.round(ageH / 24) + " days old" + (bad ? " · " + bad + " sources failing" : "")
+      : (bad ? bad + " source" + (bad > 1 ? "s" : "") + " need attention" : "All " + ok + " sources healthy") + (when ? '<span class="long"> · updated ' + esc(when.toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})) + "</span>" : "");
+    $("statusTxt").parentNode.title = stale ? "No update since " + when.toLocaleString() + ". The scheduled collection may have stopped." : "Source status";
+    $("dot").classList.toggle("bad", !!bad || !!stale);
     $("healthSum").textContent = srcs.length ? "— " + ok + " working" + (skip ? ", " + skip + " waiting for a key or setup" : "") + (bad ? ", " + bad + " failing" : "") : "";
 
     var latest = S.digests[0], d30 = daysAgo(30), last30 = S.items.filter(function(i){ return itemDate(i) >= d30; });
