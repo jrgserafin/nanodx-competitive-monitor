@@ -149,7 +149,7 @@
       "id": "A5",
       "area": "AI",
       "title": "AI relevance triage + threat level",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "After the rule filters, each new item gets relevant yes/no, a threat level of high/med/low using the DESIGN.md definitions, and a one-line 'why it matters to NanoDx'. Irrelevant items are kept in a hidden filtered list for auditing. Results are cached by item id.",
       "verify": [
         "pytest with mocked responses",
@@ -158,7 +158,7 @@
       "blocked_by": [
         "ANTHROPIC_API_KEY for a live check (the code and tests can be finished without it)"
       ],
-      "evidence": ""
+      "evidence": "200555a: mocked pytest passes for relevance, threat, why, caching, filtered list, fail-open and cost logging; live API check pending the ANTHROPIC_API_KEY secret (the feature's own note allows finishing without it)."
     },
     {
       "id": "A6",
