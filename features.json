@@ -27,7 +27,19 @@
     "P5",
     "P6",
     "P7",
-    "P8"
+    "P8",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12"
   ],
   "features": [
     {
@@ -381,6 +393,165 @@
       ],
       "blocked_by": [],
       "evidence": "11d6fea: tests/test_polish.py P8 (2 tests): AI off shows 'Matched: X' and the note about AI ranking and the key, no 'Why it matters' and no invented threat levels (all 'Threat not rated'); AI on keeps the 'Why it matters' line and hides the note; test_today updated; screenshot tests/screenshots/P8-today-ai-off.png; full pytest 121 passed"
+    },
+    {
+      "id": "R1",
+      "area": "Platform",
+      "title": "Windows-safe file handling",
+      "status": "todo",
+      "acceptance": "Every file read and write in monitor.py and the tests uses explicit utf-8, so build-site and the test suite work on Windows without PYTHONUTF8.",
+      "verify": [
+        "a test that runs build-site in a subprocess with PYTHONUTF8=0, PYTHONUTF8 unset and a cp1252 locale and gets exit code 0 and a built index.html",
+        "a grep test that fails on any read_text, write_text or open() in monitor.py without an encoding"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R2",
+      "area": "Data",
+      "title": "Real upcoming catalysts",
+      "status": "todo",
+      "acceptance": "Today 'Upcoming' and the one-pager list future-dated events that come from real sources: ClinicalTrials.gov primary and study completion dates of tracked competitors' trials, and dated FDA or Federal Register items. Each shows its date and a source link. Nothing is guessed or estimated.",
+      "verify": [
+        "parser tests on saved ClinicalTrials.gov, openFDA and Federal Register responses",
+        "a test that an item without a source URL or a real date is never listed",
+        "a Playwright test that Today Upcoming shows the dated entries with links"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R3",
+      "area": "Product",
+      "title": "Company profile",
+      "status": "todo",
+      "acceptance": "Clicking a company opens a deep-linkable profile at #company/<slug> with its emblem, a 90-day timeline of all items, trials with status and dates, FDA records, publications, jobs, website changes and the sources watched. Reloading the URL opens the same profile. Unknown slugs show a clear message.",
+      "verify": [
+        "a Playwright test that opens #company/<slug> directly and from a click, at 1440 and 390 px",
+        "phone and desktop screenshots",
+        "axe run with 0 violations on the profile"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R4",
+      "area": "Data",
+      "title": "Story clustering",
+      "status": "todo",
+      "acceptance": "The same news from several outlets shows as one story with 'N sources' (title similarity plus a date window). Different stories are never merged.",
+      "verify": [
+        "a labeled fixture of same-story and different-story pairs; the test requires every same-story group merged and 0 wrongly merged",
+        "a Playwright test that the merged story shows its source count and all links"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R5",
+      "area": "Product",
+      "title": "Momentum",
+      "status": "todo",
+      "acceptance": "Each competitor shows rising, steady or falling activity (last 30 days against the prior 30), computed from the data, on Companies and Overview.",
+      "verify": [
+        "unit tests of the math including empty, equal and small-count cases",
+        "a Playwright test that the labels render on both tabs"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R6",
+      "area": "AI",
+      "title": "AI ready to switch on",
+      "status": "todo",
+      "acceptance": "python monitor.py ai-smoke triages 3 items, writes one brief and prints the cost when ANTHROPIC_API_KEY exists, and does nothing and says so when it does not. Prompts use COMPANY_CONTEXT when set. Weekly battlecards for direct competitors are cached. Cost caps and publish_strategy are respected. COMPANY_CONTEXT text is never written to the repo.",
+      "verify": [
+        "mocked-API tests of smoke, caching, caps, publish_strategy false storing no strategy, and no key meaning no calls",
+        "a test that COMPANY_CONTEXT is in the prompt but not in any output file"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R7",
+      "area": "Product",
+      "title": "Search upgrade",
+      "status": "todo",
+      "acceptance": "Ctrl-K opens a search over items and companies with filters (type, company, date range), keyboard navigation (arrows, Enter, Escape) and highlighted matches.",
+      "verify": [
+        "a Playwright test of open, type, filter, arrow, Enter and Escape",
+        "a test that matches are highlighted and the dialog is axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R8",
+      "area": "Product",
+      "title": "Landscape matrix",
+      "status": "todo",
+      "acceptance": "A technology by care setting by stage grid built from competitors.yaml, filterable, with a presentation-mode panel. Cells come only from fields in competitors.yaml.",
+      "verify": [
+        "a unit test that the grid matches the yaml",
+        "a Playwright test of filtering and presentation mode at 1440 and 390 px",
+        "axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R9",
+      "area": "Product",
+      "title": "Export",
+      "status": "todo",
+      "acceptance": "A CSV of the current Activity filter downloads, and a company profile prints cleanly.",
+      "verify": [
+        "a Playwright test that the downloaded CSV matches the filtered rows",
+        "a print-media screenshot of a profile"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R10",
+      "area": "Quality",
+      "title": "Visual regression",
+      "status": "todo",
+      "acceptance": "Baseline screenshots of every tab at 1440 and 390 px with a tolerance check, so accidental breakage is caught. Baselines are made from fixed data and reduced motion.",
+      "verify": [
+        "a test that passes against the baselines and fails when a deliberate change is made (shown once in the evidence)"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R11",
+      "area": "Performance",
+      "title": "Speed",
+      "status": "todo",
+      "acceptance": "First meaningful paint under 1 s on a repeat visit; older items load lazily. Numbers are recorded in PROGRESS.md.",
+      "verify": [
+        "a Playwright measurement of a repeat visit (cached) with the numbers recorded",
+        "a test that older items are not in the first data request and load on demand"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "R12",
+      "area": "Content",
+      "title": "Help for leadership",
+      "status": "todo",
+      "acceptance": "A plain-English 'how to read this dashboard' section and a glossary (GFAP, UCH-L1, 510(k), De Novo and more) with a source link for each term.",
+      "verify": [
+        "a test that every glossary term has an http source link",
+        "a Playwright test that the section and glossary render on Help at 390 px",
+        "axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": ""
     }
   ]
 }
