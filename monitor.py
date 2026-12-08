@@ -2213,6 +2213,19 @@ def health_issue():
     print(f"Health issue: {sync_health_issue(problems, github_api(token), repo, run)} ({len(problems)} problem(s))")
 
 
+ITEMS_WINDOW_DAYS = 120   # items.json holds this many days (and anything dated in the future); older items go to items-archive.json
+
+
+def split_recent(items, today=None, days=ITEMS_WINDOW_DAYS):
+    """R11: (recent, older). The dashboard loads `recent` first and fetches `older` only when someone asks for it."""
+    cutoff = ((today or today_et()) - dt.timedelta(days=days)).isoformat()
+    recent, older = [], []
+    for it in items:
+        d = item_date(it)
+        (older if d and d < cutoff else recent).append(it)
+    return recent, older
+
+
 def build_site():
     out = ROOT / "_site"
     shutil.rmtree(out, ignore_errors=True)
@@ -2227,11 +2240,14 @@ def build_site():
     if items_file.exists():  # published items are always de-duplicated, even before the next collect run
         published = dedupe_items(json.loads(items_file.read_text(encoding="utf-8")))
         published.sort(key=lambda h: (item_date(h), h.get("first_seen") or ""), reverse=True)
-        items_file.write_text(json.dumps(group_stories(published), ensure_ascii=False), encoding="utf-8")   # R4: one story, N sources
+        grouped = group_stories(published)                                        # R4: one story, N sources
+        recent, older = split_recent(grouped)
+        items_file.write_text(json.dumps(recent, ensure_ascii=False), encoding="utf-8")                      # R11: the first load is small
+        (out / "data" / "items-archive.json").write_text(json.dumps(older, ensure_ascii=False), encoding="utf-8")   # loaded on demand
         # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
     defaults = {"items.json": [], "competitors.json": [], "health.json": {"sources": []}, "battlecards.json": {},
                 "regulatory.json": {}, "jobs.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
-                "digests/index.json": [], "weekly/index.json": [], "status.json": {}}
+                "digests/index.json": [], "weekly/index.json": [], "status.json": {}, "items-archive.json": []}
     for rel, val in defaults.items():
         f = out / "data" / rel
         if not f.exists():

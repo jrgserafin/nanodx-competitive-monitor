@@ -2308,6 +2308,22 @@ var NxWave = (function(){
     S.cards = r[4] || {}; S.reg = r[5] || {}; S.jobs = r[6] || {}; S.alerts = Array.isArray(r[7]) ? r[7] : []; S.weeks = Array.isArray(r[8]) ? r[8] : [];
     S.em = (r[9] && r[9].companies) ? r[9] : {companies:[], news:[]}; S.status = (r[10] && typeof r[10] === "object" && !Array.isArray(r[10])) ? r[10] : {};
   }
+  /* R11: items older than the recent window are in data/items-archive.json and are fetched only when asked for
+     (the "All time" range or the search box), so the first load stays small */
+  var ARCH = {done:false, busy:false, waiting:[]};
+  function loadArchive(cb){
+    if (ARCH.done) { if (cb) cb(); return; }
+    if (cb) ARCH.waiting.push(cb);
+    if (ARCH.busy) return;
+    ARCH.busy = true;
+    fetch("data/items-archive.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }).then(function(old){
+      var have = {}; S.items.forEach(function(i){ have[i.id || i.url] = 1; });
+      (Array.isArray(old) ? old : []).forEach(function(i){ if (!i.stale && !have[i.id || i.url]) S.items.push(i); });
+      ARCH.done = true; ARCH.busy = false;
+      var w = ARCH.waiting; ARCH.waiting = []; w.forEach(function(f){ try { f(); } catch(e){ console.error(e); } });
+    });
+  }
+  window.nxArchive = function(){ return {done: ARCH.done, items: S.items.length}; };
   function fetchFresh(path, fb){ return fetch(path + "?nc=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : fb; }).catch(function(){ return fb; }); }
   Promise.all(DATA.map(function(d){ return get(d[0], d[1]); }))
   .then(function(r){
@@ -2719,7 +2735,7 @@ var NxWave = (function(){
 
   /* ---------- quick search ---------- */
   var qsSel = 0, qsRows = [], qsLast = null;
-  function openQS(){ if (!$("qs").hidden) return; qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; QSF = {type: "all", co: "", days: ""}; $("qsCo").value = ""; $("qsDate").value = ""; setQSFilter(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }
+  function openQS(){ if (!$("qs").hidden) return; loadArchive(function(){ if (!$("qs").hidden) renderQS(); }); qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; QSF = {type: "all", co: "", days: ""}; $("qsCo").value = ""; $("qsDate").value = ""; setQSFilter(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }
   function closeQS(){ $("qs").classList.remove("on"); $("qs").hidden = true; if (qsLast && qsLast.focus) { try { qsLast.focus({preventScroll:true}); } catch(e){} } }
   function hit(hay, words){ hay = hay.toLowerCase(); return words.every(function(w){ return hay.indexOf(w) >= 0; }); }
   var QSF = {type: "all", co: "", days: ""};
@@ -3243,6 +3259,8 @@ var NxWave = (function(){
     }).sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)) || (isSig(b) ? 1 : 0) - (isSig(a) ? 1 : 0); });
   }
   function renderFeed(){
+    var wantOld = +$("fRange").value === 0 && !ARCH.done;
+    if (wantOld) loadArchive(function(){ renderFeed(); });
     var rows = filtered(), shown = rows.slice(0, S.limit), html = "", last = "";
     shown.forEach(function(i, n){
       var d = itemDate(i);
@@ -3250,7 +3268,7 @@ var NxWave = (function(){
       html += itemHTML(i, Math.min(n, 12));
     });
     $("feed").innerHTML = html || '<div class="empty">' + (S.items.length ? "No results — try a wider date range or clear the filters." : "No data yet. Click “Run a lookup” to start.") + '</div>';
-    $("count").innerHTML = rows.length + " result" + (rows.length === 1 ? "" : "s") + (S.day ? ' on ' + esc(S.day) + ' · <a href="#" id="clrDay">show all days</a>' : "")
+    $("count").innerHTML = rows.length + " result" + (rows.length === 1 ? "" : "s") + (wantOld ? " · loading older items…" : "") + (S.day ? ' on ' + esc(S.day) + ' · <a href="#" id="clrDay">show all days</a>' : "")
       + (S.fresh ? ' new since your last visit · <a href="#" id="clrFresh">show everything</a>' : "");
     var cf = $("clrFresh"); if (cf) cf.onclick = function(e){ e.preventDefault(); S.fresh = false; $("fRange").value = "30"; renderFeed(); };
     var c = $("clrDay"); if (c) c.onclick = function(e){ e.preventDefault(); S.day = null; $("fRange").value = "30"; renderFeed(); };
