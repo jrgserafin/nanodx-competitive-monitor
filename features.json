@@ -530,14 +530,14 @@
       "id": "R11",
       "area": "Performance",
       "title": "Speed",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "First meaningful paint under 1 s on a repeat visit; older items load lazily. Numbers are recorded in PROGRESS.md.",
       "verify": [
         "a Playwright measurement of a repeat visit (cached) with the numbers recorded",
         "a test that older items are not in the first data request and load on demand"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "0324d71: Full suite 194 passed plus one search axe test made to wait for the archive (rerun green). Repeat visit on localhost, median of 3: loading screen gone at 492 ms, first contentful paint 324 ms, DOM ready 134 ms. items.json now holds 120 days (254 KB); items-archive.json (29 KB now) is fetched only for All time or search, once. tests/test_speed.py."
     },
     {
       "id": "R12",

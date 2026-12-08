@@ -50,3 +50,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-08 · R8 · passing · aa2cd40 · R8: technology by care setting grid with stage on each company, filters, presentation panel; derived only from competitors.yaml text
 - 2026-12-08 · R9 · passing · 96dca4b · R9 export: CSV of current Activity filter, print-friendly profile. Suite 187 passed. Known limit: emblem blank in print.
 - 2026-12-08 · R10 · passing · e345058 · R10 visual regression: 14 baselines, tolerance 0.5 percent, deliberate change caught at 24 percent.
+- 2026-12-08 · R11 · passing · 0324d71 · R11 speed: repeat visit median 492 ms to ready (localhost), older items lazy-loaded. items.json 254 KB, archive 29 KB. Network latency on the live site is not included.
