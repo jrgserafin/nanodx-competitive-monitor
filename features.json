@@ -23,7 +23,11 @@
     "P1",
     "P2",
     "P3",
-    "P4"
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
   ],
   "features": [
     {
@@ -328,6 +332,55 @@
       ],
       "blocked_by": [],
       "evidence": "2efb1b0: tests/test_docs.py 5 passed: secrets, commands, settings, files and workflow inputs named in README and OPERATIONS.md exist in the code, every workflow secret is documented; manual read fixed the Source status location; third-party screen names not verifiable offline; full pytest 110 passed"
+    },
+    {
+      "id": "P5",
+      "area": "Design",
+      "title": "Unrated threat is plain text",
+      "status": "todo",
+      "acceptance": "On Today, an unrated threat shows as plain muted text, not a pill that looks like a button. Rated levels (high, medium, low) get distinct glass chips.",
+      "verify": [
+        "a screenshot test of rated and unrated items"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "P6",
+      "area": "Design",
+      "title": "Scrollable tab bar on phones",
+      "status": "todo",
+      "acceptance": "At 390 px the tab bar scrolls horizontally with a fade edge, no tab is clipped without a hint, and the active tab is kept in view.",
+      "verify": [
+        "a Playwright test at 390 px"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "P7",
+      "area": "Design",
+      "title": "Stronger glass on Today",
+      "status": "todo",
+      "acceptance": "Today panels show a clearly frosted look with a stronger edge highlight per DESIGN.md, and stay WCAG AA (axe clean).",
+      "verify": [
+        "before and after screenshots",
+        "axe color-contrast and full-rule run with 0 violations"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "P8",
+      "area": "Product",
+      "title": "Today without AI",
+      "status": "todo",
+      "acceptance": "When AI is off, Today replaces 'Why it matters: flagged for X' with 'Matched: X' and a small note that AI ranking turns on when the key is added. No threat level is invented.",
+      "verify": [
+        "a Playwright test with AI off and an unrated item"
+      ],
+      "blocked_by": [],
+      "evidence": ""
     }
   ]
 }
