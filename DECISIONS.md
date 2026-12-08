@@ -104,3 +104,8 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - Stage: seed, pre-, early development, late-stage development, clinical = Pre-commercial; mature or enterprise = Mature; public = Public company; growth or commercial = Growing.
 - The presentation mode (D7) now has a fifth panel, the matrix, placed after the landscape panel. tests/test_present.py asserted exactly four panels, so its list of titles was updated to five; it still checks that every panel renders at 1080p, that P opens and Esc closes, and that it wraps around.
 - To change a placement, edit the category or stage text in competitors.yaml (or the rules in `landClass()`); a unit test lists 13 hand-checked companies.
+
+## R10-R12 (run 3)
+- R10: baselines are per platform; only win32 exists. Other platforms skip the visual test until UPDATE_VISUAL=1 creates theirs. Tolerance is 0.5 percent of pixels at a channel step of 12.
+- R11: items.json keeps 120 days (ITEMS_WINDOW_DAYS) plus anything dated in the future; older items go to items-archive.json and load only for the All time range or the search box. The Help baselines and the search test were adjusted for this and for R12, not loosened.
+- R12: glossary definitions are written in plain English from the cited pages; every outside term links to a page confirmed reachable on 2026-12-08. Terms the dashboard defines itself (Signal, Momentum, N sources, TBI) are marked "Defined by this dashboard" instead of citing a source.

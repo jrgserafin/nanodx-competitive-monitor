@@ -543,7 +543,7 @@
       "id": "R12",
       "area": "Content",
       "title": "Help for leadership",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A plain-English 'how to read this dashboard' section and a glossary (GFAP, UCH-L1, 510(k), De Novo and more) with a source link for each term.",
       "verify": [
         "a test that every glossary term has an http source link",
@@ -551,7 +551,7 @@
         "axe clean"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "84a9a8d: Full suite 197 passed, 1 failed: test_search axe phone caught the dialog mid fade-in; fixed by waiting for it to settle, test_search.py passed 3 runs in a row afterwards. tests/test_help.py: guide questions, 15 glossary terms (GFAP, UCH-L1, 510(k), De Novo, PMA, CLIA, IVD, point-of-care, trial dates, NCT, plus dashboard terms), each outside term links to a live pubmed/fda/clinicaltrials page (checked with HTTP 200 on 2026-12-08), 390 px no sideways scroll, axe clean. Help baselines refreshed as an intended change."
     }
   ]
 }
