@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-08T12:23:33+00:00",
+ "checked": "2026-12-08T16:34:38+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -347,6 +347,19 @@
    "first_seen": "2026-12-07T20:09:38+00:00"
   },
   {
+   "id": "0b23008415bd4978",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Conexeu Sciences (Nasdaq:CNXU) - Stock Analysis",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQRGdHMm1rb2RJb0RET0NJT09NUUIzWXRySUhzalNWM2I0V0JLLTdyMktQZUM2R1Job2NSVTExMkZpV1h6V3llSGl3SzdYNm1CVHRlYXZQX0JrbV9HMEw0SkRMbjlZalZORUZUemhLT2VzaG1oX1lJWDBqalBGT0FUY2p3SlhTWm1NUkZDOA?oc=5",
+   "date": "2026-12-06",
+   "snippet": "",
+   "publisher": "Simply Wall St",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-08T16:34:38+00:00"
+  },
+  {
    "id": "6514b6720c71a97f",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -683,6 +696,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-07T20:09:38+00:00"
+  },
+  {
+   "id": "4dd9a00520e3c852",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "List of 33 Ophthalmology Startups in Nordics & Market Trends (Nov 2026)",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObHE2QjUtVWluRjBxYjhPRV9tak1kSzZqYV9Gbm1UN2Y4dXRZOVhyTGQyWnNaRUdvUUN4ZndIeE5wTnZ5dGllM0ZqVTRqV2pObGd0cGE3TmFhLXZBcW4xTUdVcDNFaXpQZWNfS0JlSEdISUk4cXBjSE44QkhIakFrSm95Zm5VVkQ5QTNRaFJnUWIwc1JUTHdHQW4zZW9GTm0tZm9IR1c0b1VxV1lh?oc=5",
+   "date": "2026-11-29",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-08T16:34:38+00:00"
   },
   {
    "id": "764484072e192e5f",
@@ -2893,32 +2919,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-12T11:12:10+00:00"
-  },
-  {
-   "id": "263cc435af650e3a",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Funding Tracker '26: Ours Privacy, Arintra and Happy Health",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaFJTdWtYZzBuMHVULWhJWFV3dVB3d0NfeEE1V0RMcV82Z2VFZ2ZtV2x2ZDBYTG1ZUnQ1RGFsZ0pFWmNFZW1rczNCOFRDUjFCTlFvUEplLVFuZmpHRVpfS2pZX3M1ZjZDaFUzZVV3QURjclpScmZlVndpaWlaN3hBNU11dWRpMkxmamp5ZXhR?oc=5",
-   "date": "2026-10-08",
-   "snippet": "",
-   "publisher": "Fierce Healthcare",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "b5d503bdba4eefaf",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "FDA Clears NeuraNova’s STEDI Device",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBNVlpBWFlCNlBCdjdPVmN1dDFhMDl0bF9DMjhIOGdkWWlJdU50XzRtSkV3LUZWMTMzZWl5dWlXOTk3ZmVjT3JadDFwRXVGVGhLV2tPUmJiQXc2RVNmMUk0RldGamxpUXNBc2FuSmdDdFp1REItWURuYnl1TGd5UQ?oc=5",
-   "date": "2026-10-08",
-   "snippet": "",
-   "publisher": "Medical Product Outsourcing",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
   }
  ],
  "scope": {
