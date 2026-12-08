@@ -1574,6 +1574,18 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
 .mom-vs{font-size:12.5px;color:var(--ink3)}
 #rank.rank button{grid-template-columns:minmax(0,120px) auto minmax(0,1fr) 30px}
 #rank button .mom{font-size:12px}
+
+/* R7: search filters and highlighted matches */
+.qs-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.qs-seg{display:inline-flex;border:1px solid rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.qs-seg button{background:none;border:0;color:var(--ink2);font:500 13.5px var(--font);padding:6px 12px;cursor:pointer}
+.qs-seg button[aria-pressed="true"]{background:rgba(142,242,187,.16);color:var(--ink)}
+.qs-f select{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:999px;font:500 13.5px var(--font);padding:6px 10px;max-width:190px}
+.qs-f select option{color:#101828;background:#fff}
+.qs mark{background:rgba(142,242,187,.3);color:inherit;border-radius:3px;padding:0 2px}
+:root[data-theme="light"] .qs-seg,:root[data-theme="light"] .qs-f select,:root[data-theme="light"] .qs-f{border-color:rgba(7,14,33,.2)}
+:root[data-theme="light"] .qs mark{background:rgba(16,185,129,.28)}
+:root[data-theme="light"] .qs-seg button[aria-pressed="true"]{background:rgba(16,185,129,.16)}
 </style>
 </head>
 <body class="gated">
@@ -1918,6 +1930,14 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
 <div class="toast" id="toast" role="status"></div>
 <div class="qs" id="qs" hidden><div class="qs-box" role="dialog" aria-modal="true" aria-label="Search everything">
   <label class="qs-in"><span class="sr">Search</span><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="qsIn" type="text" placeholder="Search companies, emerging companies, headlines or pages…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="qsRes"><kbd>Esc</kbd></label>
+  <div class="qs-f" id="qsF">
+    <div class="qs-seg" role="group" aria-label="Result type">
+      <button type="button" data-qt="all" aria-pressed="true">All</button><button type="button" data-qt="co" aria-pressed="false">Companies</button><button type="button" data-qt="item" aria-pressed="false">Headlines</button><button type="button" data-qt="page" aria-pressed="false">Pages</button>
+    </div>
+    <label><span class="sr">Company</span><select id="qsCo"><option value="">All companies</option></select></label>
+    <label><span class="sr">Date range</span><select id="qsDate"><option value="">Any date</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>
+  </div>
+  <div class="sr" id="qsCount" role="status" aria-live="polite"></div>
   <div class="qs-res" id="qsRes" role="listbox"></div>
   <div class="qs-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
 </div></div>
@@ -2652,30 +2672,51 @@ var NxWave = (function(){
 
   /* ---------- quick search ---------- */
   var qsSel = 0, qsRows = [], qsLast = null;
-  function openQS(){ if (!$("qs").hidden) return; qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; renderQS(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }
+  function openQS(){ if (!$("qs").hidden) return; qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; QSF = {type: "all", co: "", days: ""}; $("qsCo").value = ""; $("qsDate").value = ""; setQSFilter(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }
   function closeQS(){ $("qs").classList.remove("on"); $("qs").hidden = true; if (qsLast && qsLast.focus) { try { qsLast.focus({preventScroll:true}); } catch(e){} } }
   function hit(hay, words){ hay = hay.toLowerCase(); return words.every(function(w){ return hay.indexOf(w) >= 0; }); }
+  var QSF = {type: "all", co: "", days: ""};
+  function hl(text, words){
+    text = String(text == null ? "" : text);
+    if (!words.length) return esc(text);
+    var re = new RegExp("(" + words.map(function(w){ return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "gi");
+    return text.split(re).map(function(part, k){ return k % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part); }).join("");
+  }
   function renderQS(){
-    var q = $("qsIn").value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), rows = [];
+    var sel = $("qsCo"); if (sel.options.length <= 1) S.comps.map(function(c){ return c.name; }).sort().forEach(function(n){ var o = document.createElement("option"); o.value = n; o.textContent = n; sel.appendChild(o); });
+    var q = $("qsIn").value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), rows = [], T = QSF.type;
+    var narrowed = !!(QSF.co || QSF.days), cutoff = QSF.days ? daysAgo(+QSF.days) : "";
+    var want = function(k){ return T === "all" || T === k || (k === "em" && T === "co"); };
     var pages = VIEWS.map(function(v){ return {kind:"page", val:v, t:VNAME[v] || v, s:"Go to page"}; });
-    if (!words.length) {
+    var itemRows = function(n){ return S.items.filter(function(i){
+        return (!QSF.co || hasTag(i, QSF.co)) && (!cutoff || itemDate(i) >= cutoff) && (!words.length || hit(i.title + " " + i.competitor + " " + i.source, words)); })
+      .sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)); }).slice(0, n)
+      .map(function(i){ return {kind:"item", val:i.url, t:i.title, s:i.competitor + " · " + i.source + " · " + ago(itemDate(i))}; }); };
+    if (!words.length && !narrowed && T === "all") {
       rows = pages.concat(S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return {kind:"co", val:c.name, t:c.name, s:(c.category || "").replace(/\s*·\s*/g, " · "), n:S.items.filter(function(i){ return hasTag(i, c.name); }).length}; })
         .sort(function(a,b){ return b.n - a.n; }).slice(0, 5));
     } else {
-      rows = pages.filter(function(r){ return hit(r.t, words); })
-        .concat(S.comps.filter(function(c){ return hit(c.name + " " + (c.category || ""), words); }).slice(0, 6).map(function(c){ return {kind:"co", val:c.name, t:c.name, s:c.category || ""}; }))
-        .concat((S.em.companies || []).filter(function(c){ return hit(c.name + " " + ((c.latest && c.latest.title) || ""), words); }).slice(0, 4).map(function(c){ return {kind:"em", val:c.name, t:c.name, s:"Emerging competitor" + (c.tbi ? " · TBI-relevant" : "")}; }))
-        .concat(S.items.filter(function(i){ return hit(i.title + " " + i.competitor, words); }).slice(0, 6).map(function(i){ return {kind:"item", val:i.url, t:i.title, s:i.competitor + " · " + i.source + " · " + ago(itemDate(i))}; }));
+      if (want("page") && !narrowed) rows = rows.concat(pages.filter(function(r){ return !words.length || hit(r.t, words); }));
+      if (want("co")) rows = rows.concat(S.comps.filter(function(c){ return (!QSF.co || c.name === QSF.co) && (!words.length || hit(c.name + " " + (c.category || ""), words)); }).slice(0, words.length ? 6 : 12)
+        .map(function(c){ return {kind:"co", val:c.name, t:c.name, s:c.category || ""}; }));
+      if (want("em") && !narrowed) rows = rows.concat((S.em.companies || []).filter(function(c){ return words.length && hit(c.name + " " + ((c.latest && c.latest.title) || ""), words); }).slice(0, 4)
+        .map(function(c){ return {kind:"em", val:c.name, t:c.name, s:"Emerging competitor" + (c.tbi ? " · TBI-relevant" : "")}; }));
+      if (want("item") && (words.length || narrowed || T === "item")) rows = rows.concat(itemRows(T === "item" ? 30 : 8));
     }
     qsRows = rows; qsSel = 0;
     var GL = {page:"Pages", co:"Companies", em:"Emerging competitors", item:"Headlines"}, last = "", html = "";
     rows.forEach(function(r, n){
-      var g = (!words.length && r.kind === "co") ? "Most active companies" : GL[r.kind];
+      var g = (!words.length && !narrowed && T === "all" && r.kind === "co") ? "Most active companies" : GL[r.kind];
       if (g !== last) { html += '<div class="qs-g">' + esc(g) + '</div>'; last = g; }
-      html += '<button type="button" class="qs-r" role="option" id="qsr' + n + '" data-n="' + n + '"><span class="qs-t">' + esc(r.t) + '</span><span class="qs-s">' + esc(r.s) + '</span></button>';
+      html += '<button type="button" class="qs-r" role="option" id="qsr' + n + '" data-n="' + n + '" data-kind="' + r.kind + '"><span class="qs-t">' + hl(r.t, words) + '</span><span class="qs-s">' + hl(r.s, words) + '</span></button>';
     });
-    $("qsRes").innerHTML = html || '<div class="qs-empty">No matches. Try a company, product or keyword such as GFAP or 510(k).</div>';
+    $("qsRes").innerHTML = html || '<div class="qs-empty">No matches. Try a company, product or keyword such as GFAP or 510(k), or loosen the filters.</div>';
+    $("qsCount").textContent = rows.length + (rows.length === 1 ? " result" : " results");
     markQS();
+  }
+  function setQSFilter(){
+    document.querySelectorAll("#qsF [data-qt]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.qt === QSF.type ? "true" : "false"); });
+    renderQS();
   }
   function markQS(){ document.querySelectorAll("#qsRes .qs-r").forEach(function(b){ var on = +b.dataset.n === qsSel; b.setAttribute("aria-selected", on); if (on) b.scrollIntoView({block:"nearest"}); });
     $("qsIn").setAttribute("aria-activedescendant", qsRows.length ? "qsr" + qsSel : ""); }
@@ -2689,6 +2730,9 @@ var NxWave = (function(){
   function initQS(){
     $("qsBtn").onclick = openQS;
     $("qsIn").addEventListener("input", renderQS);
+    $("qsF").addEventListener("click", function(e){ var b = e.target.closest("[data-qt]"); if (b) { QSF.type = b.dataset.qt; setQSFilter(); $("qsIn").focus(); } });
+    $("qsCo").addEventListener("change", function(){ QSF.co = this.value; setQSFilter(); });
+    $("qsDate").addEventListener("change", function(){ QSF.days = this.value; setQSFilter(); });
     $("qsIn").addEventListener("keydown", function(e){
       if (e.key === "ArrowDown") { e.preventDefault(); qsSel = Math.min(qsRows.length - 1, qsSel + 1); markQS(); }
       else if (e.key === "ArrowUp") { e.preventDefault(); qsSel = Math.max(0, qsSel - 1); markQS(); }
