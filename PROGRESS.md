@@ -45,3 +45,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-08 · R3 · passing · ad2e393 · R3: #company/<slug> profile with emblem, 90-day timeline, trials, FDA, publications, jobs, website changes and sources; drawer is now a div so axe is clean
 - 2026-12-08 · R4 · passing · ab9047e · R4: same news from several outlets is one story with N sources; conservative rules, labeled real-headline fixture, no wrong merges
 - 2026-12-08 · R5 · passing · 8b6adf2 · R5: rising, steady or falling (last 30 days against the 30 before) on Companies and Overview, with the counts in the tooltip
+- 2026-12-08 · R6 · passing · ac6a30d · R6: python monitor.py ai-smoke; weekly battlecards for direct competitors with an input-hash cache; strategy stays out of the repo

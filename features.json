@@ -465,14 +465,14 @@
       "id": "R6",
       "area": "AI",
       "title": "AI ready to switch on",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "python monitor.py ai-smoke triages 3 items, writes one brief and prints the cost when ANTHROPIC_API_KEY exists, and does nothing and says so when it does not. Prompts use COMPANY_CONTEXT when set. Weekly battlecards for direct competitors are cached. Cost caps and publish_strategy are respected. COMPANY_CONTEXT text is never written to the repo.",
       "verify": [
         "mocked-API tests of smoke, caching, caps, publish_strategy false storing no strategy, and no key meaning no calls",
         "a test that COMPANY_CONTEXT is in the prompt but not in any output file"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "ac6a30d: tests/test_ai_smoke.py (10 tests, API mocked): with no key the command says nothing was called and makes 0 requests; with a key it sends 3 items to the triage model in 1 call and writes 1 brief with the brief model, prints per-step and total cost, and writes no file to data/; with publish_strategy off threat levels, reasons and brief text are withheld from the output, --show prints them locally and is refused in GitHub Actions; COMPANY_CONTEXT is in the system prompt of both calls and in no output or file, and absent it the default NanoDx text is used; a tiny per-run cap stops the calls and reports it; battlecards are built for direct competitors only, a card with unchanged inputs costs no call when strategy may be published and an added item rebuilds it, with publish_strategy off the strategy stays out of the public card (and is asked for again each week, see DECISIONS.md), no key builds nothing; test_docs and test_utf8_safe still pass; full pytest 175 passed. Live key check is in BLOCKERS.md"
     },
     {
       "id": "R7",
