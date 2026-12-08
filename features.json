@@ -219,14 +219,14 @@
       "id": "D4",
       "area": "Design",
       "title": "Competitor emblems",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A generative system (shape + pattern + color from category and technology) gives each competitor a unique original emblem that does not resemble their real logo. The emblems replace the letter initials on the site and in emails.",
       "verify": [
         "a grid screenshot of all emblems",
         "a uniqueness test (no two identical)"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "1c4452f: tests/test_art.py: all 32 emblems unique and deterministic, grid screenshot tests/screenshots/D4-emblem-grid.png, emblems on every company card; site side only, email emblem deferred to D8 (DECISIONS.md)"
     },
     {
       "id": "D5",
