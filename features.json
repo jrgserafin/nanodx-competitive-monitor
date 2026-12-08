@@ -96,7 +96,7 @@
       "id": "A1",
       "area": "Autonomy",
       "title": "On-time schedule",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The workflow accepts repository_dispatch (types digest, alerts), with cron kept as a backup. A digest is never sent twice on the same ET day (a guard stored in data/state.json). docs/SCHEDULER.md explains setting up cron-job.org with a fine-grained token.",
       "verify": [
         "pytest for the duplicate-digest guard",
@@ -104,7 +104,7 @@
         "the doc exists"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "04eeb99: pytest digest-guard tests pass (second same-day digest not sent, guard only set on a real send); actionlint clean and workflow tests confirm repository_dispatch types digest/alerts with cron kept; docs/SCHEDULER.md exists."
     },
     {
       "id": "A2",
