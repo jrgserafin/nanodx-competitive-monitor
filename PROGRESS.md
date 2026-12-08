@@ -37,3 +37,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-07 · P4 · passing · 2efb1b0 · P4: README updated, docs/OPERATIONS.md added, docs tested against code
 - 2026-12-08 · fix · source count · Today counted all sources (141) while the header, intro and Overview counted working ones (117). All four now use one sourceStats() computation; tests/test_source_counts.py checks header, intro, Today and Overview agree at 1440 and 390 px; full pytest 112 passed
 - 2026-12-08 · P5 · passing · cfd944f · P5: unrated threat is muted plain text; high, medium, low get distinct glass chips
+- 2026-12-08 · P6 · passing · bab4cd8 · P6: tab bar scrolls at 390 px with side fades; active tab kept in view

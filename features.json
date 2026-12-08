@@ -349,13 +349,13 @@
       "id": "P6",
       "area": "Design",
       "title": "Scrollable tab bar on phones",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "At 390 px the tab bar scrolls horizontally with a fade edge, no tab is clipped without a hint, and the active tab is kept in view.",
       "verify": [
         "a Playwright test at 390 px"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "bab4cd8: tests/test_polish.py::test_p6: scrollable with mask fade, right fade at start and left fade at the end, every selected tab fully in view (emerging, reports, help, today, arrow-key), no page overflow; screenshots tests/screenshots/P6-tabs-390-{start,end}.png"
     },
     {
       "id": "P7",
