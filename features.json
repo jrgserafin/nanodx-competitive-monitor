@@ -2,10 +2,10 @@
   "_readme": "Source of truth for what 'done' means. status: todo | in_progress | passing | blocked. Only mark 'passing' after running every step in 'verify' and recording evidence (commit + what you checked). Never weaken 'acceptance' or 'verify' to make an item pass; if an item is wrong, propose the change in DECISIONS.md instead. Work in 'order'.",
   "order": ["T1","T2","T3","T4","S1","A1","A2","A3","A4","A5","A6","D1","D2","D3","D4","D5","D6","D7","D8","P1","P2","P3","P4"],
   "features": [
-    {"id":"T1","area":"Trust","title":"Honest feature-status flags","status":"todo",
+    {"id":"T1","area":"Trust","title":"Honest feature-status flags","status":"passing",
      "acceptance":"Each run writes data/status.json with booleans only (email_enabled, ai_enabled, patents_enabled, sec_contact_set) plus last_run_utc and last_run_mode, and no secret values. The Overview alerts tile never says 'sent as instant emails' when email_enabled is false (it says 'detected (email not set up)'). The Help tab lists which features are on and off.",
      "verify":["pytest test for status.json contents (no secret-looking strings)","build-site, then a screenshot of Overview with email_enabled=false shows the honest wording","grep confirms no secret values in data/"],
-     "blocked_by":[],"evidence":""},
+     "blocked_by":[],"evidence":"2026-12-07: pytest tests/test_status.py 7 passed (keys, booleans, no secret values, email needs switch+credentials+recipients, patents off while source paused). build-site with email secrets unset + Playwright at 1440x900 and 390x844: Overview alerts tile reads 'detected (email not set up)', Help tab lists Email/AI/Patents/SEC as Off, 0 console errors; with email_enabled=true the tile reads 'sent as instant emails'; with an empty status.json it reads 'detected' and rows show Unknown. grep of data/ and _site/data/ for sk-ant-, ghp_, github_pat_, AKIA, BEGIN, GMAIL_APP_PASSWORD found nothing. Commit hash is in PROGRESS.md run log."},
     {"id":"T2","area":"Trust","title":"Noise filter overhaul","status":"todo",
      "acceptance":"A labeled fixture set of 80 or more recent items (tests/fixtures/labeled_items.json) exists. Rule filters drop at least 90% of the junk and at most 1 real item. Known junk is covered: bare person-name titles, insider-trading/holdings pages, unrelated executive moves (for example a Daktronics CFO item tagged Quanterix) and multi-ticker 'stocks surging' roundups.",
      "verify":["pytest tests/test_filters.py passes","the before/after counts for the last 30 days are written in PROGRESS.md"],

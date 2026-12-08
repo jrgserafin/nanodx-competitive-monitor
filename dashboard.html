@@ -1333,6 +1333,12 @@ aside.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255
 
 /* readability (Dec 1): larger text, sentence case, less chrome */
 .nw{white-space:nowrap}
+.feat{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid var(--line2,rgba(255,255,255,.25))}
+.feat-on{color:#8ef2bb;border-color:rgba(142,242,187,.5)}
+.feat-off{color:#ffb4a8;border-color:rgba(255,180,168,.5)}
+.feat-unknown{color:var(--ink3)}
+:root[data-theme="light"] .feat-on{color:#0b5f57;border-color:rgba(11,95,87,.5)}
+:root[data-theme="light"] .feat-off{color:#a12d1a;border-color:rgba(161,45,26,.5)}
 html{scroll-padding-top:150px}
 .hero .chips{display:none!important}
 .card[hidden]{display:none!important}
@@ -1545,7 +1551,7 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
     <div class="grid g4 mt">
       <div class="card kpi reveal" style="--i:1"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-digest"/></svg></div><div><div class="l">New in latest digest</div><div class="v" id="kNew">0</div><div class="s" id="kNewS">&nbsp;</div></div></div>
       <div class="card kpi hot reveal" style="--i:2"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></div><div><div class="l">Key moves · 30 days</div><div class="v" id="kSig">0</div><div class="s">FDA decisions, launches, deals</div></div></div>
-      <div class="card kpi alert reveal" style="--i:3"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></div><div><div class="l">Alerts · 7 days</div><div class="v" id="kAlerts">0</div><div class="s">sent as instant emails</div></div></div>
+      <div class="card kpi alert reveal" style="--i:3"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></div><div><div class="l">Alerts · 7 days</div><div class="v" id="kAlerts">0</div><div class="s" id="kAlertsS">detected</div></div></div>
       <div class="card kpi cov reveal" style="--i:4"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-hexcheck"/></svg></div><div><div class="l">Companies monitored</div><div class="v" id="kCos">0</div><div class="s" id="kCosS">&nbsp;</div></div></div>
     </div>
 
@@ -1682,6 +1688,10 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
       <div class="card pad step reveal" style="--i:0"><div class="n">1</div><b>Scan the Overview</b><p>The landscape map shows who is most active; “Needs attention” lists FDA decisions, launches, deals and reimbursement news.</p></div>
       <div class="card pad step reveal" style="--i:1"><div class="n">2</div><b>Open a company</b><p>Click any company (or bubble) for its profile: key facts, milestones, FDA record, recent moves, trials, publications and filings. Print it or export it as CSV.</p></div>
       <div class="card pad step reveal" style="--i:2"><div class="n">3</div><b>Watch the newcomers</b><p>“Emerging competitors” lists point-of-care companies not yet on the watchlist. Use “Add to watchlist” to copy a ready-made entry for <code>competitors.yaml</code>.</p></div>
+    </div>
+    <div class="card pad mt" id="featCard">
+      <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-hexcheck"/></svg></span>What is on and off</span><span class="note" id="featMeta"></span></h2>
+      <div class="tw"><table><thead><tr><th>Feature</th><th>Status</th><th>What it needs</th></tr></thead><tbody id="featRows"></tbody></table></div>
     </div>
     <div class="card pad mt">
       <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-cycle"/></svg></span>What runs automatically</span></h2>
@@ -1964,16 +1974,16 @@ var NxWave = (function(){
   function isFresh(i){ return !!VISIT && (i.first_seen || "") > VISIT; }
   var LNAME = {"data/items.json":"Signal feed synced","data/competitors.json":"Watchlist loaded","data/digests/index.json":"Digest archive indexed","data/health.json":"Source health verified",
     "data/battlecards.json":"Battlecards compiled","data/regulatory.json":"FDA regulatory record linked","data/jobs.json":"Hiring signals parsed","data/alerts.json":"Alert channel armed",
-    "data/weekly/index.json":"Weekly reviews indexed","data/emerging.json":"Point-of-care radar scanned"};
+    "data/weekly/index.json":"Weekly reviews indexed","data/emerging.json":"Point-of-care radar scanned","data/status.json":"Feature status checked"};
   function get(path, fb){ return fetch(path, {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : fb; }).catch(function(){ return fb; }).then(function(v){ lprog(LNAME[path]); return v; }); }
   var DATA = [["data/items.json", []], ["data/competitors.json", []], ["data/digests/index.json", []], ["data/health.json", {sources:[]}],
     ["data/battlecards.json", {}], ["data/regulatory.json", {}], ["data/jobs.json", {}], ["data/alerts.json", []], ["data/weekly/index.json", []],
-    ["data/emerging.json", {companies:[], news:[]}]];
+    ["data/emerging.json", {companies:[], news:[]}], ["data/status.json", {}]];
   function applyData(r){
     S.items = groupStories((Array.isArray(r[0]) ? r[0] : []).filter(function(i){ return !i.stale; }));
     S.comps = Array.isArray(r[1]) ? r[1] : []; S.digests = Array.isArray(r[2]) ? r[2] : []; S.health = r[3] || {sources:[]};
     S.cards = r[4] || {}; S.reg = r[5] || {}; S.jobs = r[6] || {}; S.alerts = Array.isArray(r[7]) ? r[7] : []; S.weeks = Array.isArray(r[8]) ? r[8] : [];
-    S.em = (r[9] && r[9].companies) ? r[9] : {companies:[], news:[]};
+    S.em = (r[9] && r[9].companies) ? r[9] : {companies:[], news:[]}; S.status = (r[10] && typeof r[10] === "object" && !Array.isArray(r[10])) ? r[10] : {};
   }
   function fetchFresh(path, fb){ return fetch(path + "?nc=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : fb; }).catch(function(){ return fb; }); }
   Promise.all(DATA.map(function(d){ return get(d[0], d[1]); }))
@@ -2229,6 +2239,8 @@ var NxWave = (function(){
       countUp($("kNew"), latest ? latest.count : 0);
       countUp($("kSig"), last30.filter(isSig).length);
       countUp($("kAlerts"), alerts7);
+      /* only claim emails were sent when the status file says email is on */
+      $("kAlertsS").textContent = S.status.email_enabled === true ? "sent as instant emails" : S.status.email_enabled === false ? "detected (email not set up)" : "detected";
       $("kCos").textContent = (srcs.length ? watched : cos.length) + "/" + cos.length;
       countUp($("hcTracked"), cos.length); countUp($("hcEmerging"), emN); countUp($("hcSources"), ok);
       document.querySelectorAll("#rank .fill").forEach(function(f){ f.style.width = f.dataset.w + "%"; });
@@ -2241,13 +2253,25 @@ var NxWave = (function(){
     S.comps.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).forEach(function(c){ var o = document.createElement("option"); o.value = c.name; o.textContent = c.name; $("fCo").appendChild(o); });
     ["fSrc","fCo"].forEach(function(id){ var sel = $(id); if (sel._keep) sel.value = sel._keep; });
     renderAttention(); renderBrief(latest); renderChart(); renderRank(last30); renderDonut(last30); renderLandscape(d30);
-    renderEmMini(); emCounts(); renderTicker(); renderSince();
+    renderEmMini(); emCounts(); renderTicker(); renderSince(); renderFeatures();
     if (!first) {   /* refresh the sections that were already built */
       if (LAZY.companies === null) renderCompanies();
       if (LAZY.emerging === null) { renderEmerging(); animateScores(); }
       if (LAZY.activity === null) renderFeed();
       if (LAZY.reports === null) { renderReports(); renderHealth(); }
     }
+  }
+  function renderFeatures(){
+    var st = S.status || {}, known = typeof st.email_enabled === "boolean";
+    var rows = [
+      ["Email digest and alerts", st.email_enabled, "Gmail secrets, recipients and sending switched on"],
+      ["AI analyst briefs", st.ai_enabled, "An Anthropic API key"],
+      ["Patent tracking", st.patents_enabled, "A working patent data source (PatentsView is paused)"],
+      ["SEC filings", st.sec_contact_set, "A contact email for the SEC fair-access policy"]];
+    $("featRows").innerHTML = rows.map(function(r){
+      var s = !known ? "Unknown" : r[1] ? "On" : "Off";
+      return "<tr><td>" + esc(r[0]) + '</td><td><span class="feat feat-' + s.toLowerCase() + '">' + s + "</span></td><td>" + esc(r[2]) + "</td></tr>"; }).join("");
+    $("featMeta").textContent = st.last_run_utc ? "Checked " + new Date(st.last_run_utc).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) + " · " + (st.last_run_mode || "") + " run" : "Shown after the next scheduled run";
   }
   function renderSince(){
     var n = S.items.filter(isFresh).length, el = $("since"), off = false;

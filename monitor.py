@@ -458,10 +458,13 @@ def collect_sec(name, ticker, cfg, ent):
 
 
 # --- Patents (PatentsView PatentSearch API, free key) -------------------------
+# PatentsView moved to the USPTO Open Data Portal on 2026-03-20 and paused its API. Set True when a working API exists.
+PATENTS_AVAILABLE = False
+
+
 def collect_patents(name, assignee, cfg, ent):
-    # PatentsView moved to the USPTO Open Data Portal on 2026-03-20 and paused its APIs;
-    # search.patentsview.org no longer resolves. Re-enable when the ODP query API is available.
-    raise SkipSource("paused: PatentsView moved to the USPTO Open Data Portal and its API is not available yet")
+    if not PATENTS_AVAILABLE:
+        raise SkipSource("paused: PatentsView moved to the USPTO Open Data Portal and its API is not available yet")
     key = os.environ.get("PATENTSVIEW_API_KEY")
     if not key:
         raise SkipSource("add a PATENTSVIEW_API_KEY secret to enable patent tracking")
@@ -1502,6 +1505,27 @@ def weekly():
 
 
 # ------------------------------------------------------------------ site
+def build_status(mode: str, env=None) -> dict:
+    """Which optional features are on. Booleans and run info only; never a secret value."""
+    env = os.environ if env is None else env
+    recipients = env.get("DIGEST_RECIPIENTS") or env.get("ALERT_RECIPIENTS")
+    return {
+        "email_enabled": bool(env.get("SEND_EMAIL", "").lower() == "true" and env.get("GMAIL_USER")
+                              and env.get("GMAIL_APP_PASSWORD") and recipients),
+        "ai_enabled": bool(env.get("ANTHROPIC_API_KEY")),
+        "patents_enabled": bool(PATENTS_AVAILABLE and env.get("PATENTSVIEW_API_KEY")),
+        "sec_contact_set": bool(env.get("SEC_CONTACT")),
+        "last_run_utc": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "last_run_mode": mode,
+    }
+
+
+def write_status(mode: str, dest: Path | None = None) -> dict:
+    status = build_status(mode)
+    save_json((dest or DATA) / "status.json", status)
+    return status
+
+
 def build_site():
     out = ROOT / "_site"
     shutil.rmtree(out, ignore_errors=True)
@@ -1515,7 +1539,7 @@ def build_site():
     # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
     defaults = {"items.json": [], "competitors.json": [], "health.json": {"sources": []}, "battlecards.json": {},
                 "regulatory.json": {}, "jobs.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
-                "digests/index.json": [], "weekly/index.json": []}
+                "digests/index.json": [], "weekly/index.json": [], "status.json": {}}
     for rel, val in defaults.items():
         f = out / "data" / rel
         if not f.exists():
@@ -1537,6 +1561,8 @@ def main():
     for name in ("alerts", "digest", "weekly", "build-site", "preview-email"):
         sub.add_parser(name)
     a = ap.parse_args()
+    if a.cmd in ("collect", "alerts", "digest", "weekly"):
+        write_status(a.cmd)  # before the run, so it is recorded even if a later step fails
     if a.cmd == "collect":
         collect(a.only)
     elif a.cmd == "alerts":

@@ -24,4 +24,5 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - Competitor emblems are original designs, not real logos (to avoid trademark issues).
 
 ## Made by Claude Code
-_(append here)_
+- 2026-12-07 · Claude Code · **T1 status flags.** `data/status.json` is written at the start of each `collect`, `alerts`, `digest` and `weekly` run, so it exists even if a later step fails. `email_enabled` is true only when SEND_EMAIL=true, GMAIL_USER, GMAIL_APP_PASSWORD and a recipient list are all set. `patents_enabled` also needs the new `PATENTS_AVAILABLE` constant (False while PatentsView is paused). Why: the page must never claim something that did not happen. Undo: edit `build_status` in monitor.py.
+- 2026-12-07 · Claude Code · If status.json is missing or empty, the dashboard shows neutral wording ("detected", status "Unknown") instead of guessing. `build_site` adds an empty `{}` file so the browser never gets a 404. `data/status.json` is not committed from a local machine; the workflow creates it on the next run.
