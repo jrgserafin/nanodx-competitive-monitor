@@ -232,14 +232,14 @@
       "id": "D5",
       "area": "Design",
       "title": "Data as art",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The landscape map and charts are redrawn as luminous visuals that stay accurate and labeled (the values shown match the data).",
       "verify": [
         "screenshots",
         "a test that the chart values equal the computed data"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "8ab2977: tests/test_charts.py 2 passed: bar totals per day, 30-day sum, donut total and segments, landscape bubble counts all equal values computed from the fed items; screenshots tests/screenshots/D5-overview-{desktop,phone}.png; full pytest 87 passed; axe 0 failures; 0 console errors"
     },
     {
       "id": "D6",

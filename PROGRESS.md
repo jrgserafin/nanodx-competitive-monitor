@@ -35,3 +35,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-07 · D3 · passing · c4768a2 · D3/D4/D6 built together: 8 SVG sources in assets/art, generative emblems, illustrated empty/error states
 - 2026-12-07 · D4 · passing · 1c4452f · D4: emblems replace initials on Companies cards and drawer; email part deferred (DECISIONS.md)
 - 2026-12-07 · D6 · passing · 64017c9 · D6: every .empty gets a line illustration; Today error state
+- 2026-12-07 · D5 · passing · 8ab2977 · D5: glowing landscape/bars/donut, values exposed as data-*, tests/test_charts.py
