@@ -164,7 +164,7 @@
       "id": "A6",
       "area": "Email",
       "title": "Email cadence",
-      "status": "todo",
+      "status": "blocked",
       "acceptance": "A daily digest goes out each weekday morning. Instant alerts go out for high-threat items only, with at most one email per item. The Monday weekly review is folded into the Monday digest.",
       "verify": [
         "pytest for alert dedupe and the high-only rule",
@@ -173,7 +173,7 @@
       "blocked_by": [
         "GMAIL_USER, GMAIL_APP_PASSWORD and DIGEST_RECIPIENTS secrets for a live check"
       ],
-      "evidence": ""
+      "evidence": "99a5dc4: pytest 68 passed (test_email_cadence.py: high-only, one email per item, Monday fold-in); actionlint clean. Remaining: live test send to DIGEST_RECIPIENTS after the email secrets exist (BLOCKERS.md)."
     },
     {
       "id": "D1",
