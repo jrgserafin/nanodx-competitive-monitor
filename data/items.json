@@ -82,6 +82,19 @@
   "signal": []
  },
  {
+  "id": "37017807d36848a0",
+  "competitor": "Military TBI screening",
+  "source": "News",
+  "title": "The Science Behind CTE in Athletes & Veterans",
+  "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9TZy02Nl9xNEs1MFFhczhyVDUzd1gxYlBOVF9hcENZSExRV1pKWTI5VnFhdmNZc3lXS1JjQ0RuZVdyYnlvUWhBQTlkTjNmZjh4T3VOSmYyV1FYTFI1Y1ctNW5NTnU2S1l1a0FZQ1p2OU1fdGwxdUFN?oc=5",
+  "date": "2026-12-06",
+  "snippet": "",
+  "publisher": "Britannica",
+  "query": "military \"traumatic brain injury\" blood test OR screening OR biomarker",
+  "first_seen": "2026-12-08T12:21:14+00:00",
+  "signal": []
+ },
+ {
   "id": "cab67384ec39e2a7",
   "competitor": "Quanterix",
   "source": "Publication",
@@ -113,6 +126,19 @@
   "ids": [
    "3d6e431de05d919a"
   ]
+ },
+ {
+  "id": "9dd66682d3cce83f",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "QuidelOrtho (QDEL) Earnings Dates, Call Summary & Reports",
+  "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ldVhzd194MmFFdGxNaTdPWV9RNWNWdFVMa2JfYWt2Z2h3VWRqY0hsWkdxMWFxWGpjVS12Z3BIT1NlVkJ5TTFQLXcxUl9PbGZkbXZEQjY0dTg?oc=5",
+  "date": "2026-12-05",
+  "snippet": "",
+  "publisher": "TipRanks",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-08T12:21:14+00:00",
+  "signal": []
  },
  {
   "id": "8874e07d53a7b08b",
