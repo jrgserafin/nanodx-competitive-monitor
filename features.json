@@ -70,13 +70,13 @@
       "id": "T4",
       "area": "Trust",
       "title": "Consistent numbers everywhere",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The source, company and signal counts on the intro loader equal the Overview counts (one shared computation).",
       "verify": [
         "Playwright reads both sets of numbers and asserts they are equal"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "9fc3578: tests/test_ui_numbers.py (Playwright, desktop and phone) asserts loader numbers equal Overview numbers (117/21/18/16), 0 console errors; pytest 17 passed."
     },
     {
       "id": "S1",
