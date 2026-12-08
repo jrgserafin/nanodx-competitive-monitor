@@ -2159,8 +2159,9 @@ var NxWave = (function(){
     var start = performance.now(), dur = 1100;
     (function step(now){ var p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e) + suffix; if (p < 1) requestAnimationFrame(step); })(start);
   }
-  function byCompany(name){ return S.items.filter(function(i){ return i.competitor === name; }); }
-  function lastDate(name){ var d = ""; S.items.forEach(function(i){ if (i.competitor === name && itemDate(i) > d) d = itemDate(i); }); return d; }
+  function hasTag(i, name){ return i.competitor === name || (i.tags || []).indexOf(name) >= 0; }  /* one article, all its topic tags */
+  function byCompany(name){ return S.items.filter(function(i){ return hasTag(i, name); }); }
+  function lastDate(name){ var d = ""; S.items.forEach(function(i){ if (hasTag(i, name) && itemDate(i) > d) d = itemDate(i); }); return d; }
   function sourcesFor(name){ return (S.health.sources || []).filter(function(s){ return s.entity === name; }); }
   var pending = [];
   document.addEventListener("animationend", function(e){ var t = e.target; if (t.classList && t.classList.contains("reveal") && (e.animationName === "rise" || e.animationName === "fadeUp")) t.classList.add("rv-done"); });
@@ -2327,7 +2328,7 @@ var NxWave = (function(){
     var q = $("qsIn").value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), rows = [];
     var pages = VIEWS.map(function(v){ return {kind:"page", val:v, t:VNAME[v] || v, s:"Go to page"}; });
     if (!words.length) {
-      rows = pages.concat(S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return {kind:"co", val:c.name, t:c.name, s:(c.category || "").replace(/\s*·\s*/g, " · "), n:S.items.filter(function(i){ return i.competitor === c.name; }).length}; })
+      rows = pages.concat(S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return {kind:"co", val:c.name, t:c.name, s:(c.category || "").replace(/\s*·\s*/g, " · "), n:S.items.filter(function(i){ return hasTag(i, c.name); }).length}; })
         .sort(function(a,b){ return b.n - a.n; }).slice(0, 5));
     } else {
       rows = pages.filter(function(r){ return hit(r.t, words); })
@@ -2371,7 +2372,7 @@ var NxWave = (function(){
   /* ---------- overview widgets ---------- */
   function itemHTML(i, n){
     return '<div class="item reveal" style="--i:' + (n || 0) + ';--c:' + colorOf(i.source) + '"><span class="edge"></span><div>'
-      + '<div class="meta"><span class="co">' + esc(i.competitor) + '</span><span class="tag" style="--c:' + colorOf(i.source) + '"><i></i>' + esc(i.source) + '</span>'
+      + '<div class="meta"><span class="co">' + esc((i.tags && i.tags.length ? i.tags : [i.competitor]).join(" · ")) + '</span><span class="tag" style="--c:' + colorOf(i.source) + '"><i></i>' + esc(i.source) + '</span>'
       + (i.publisher ? '<span>' + esc(i.publisher) + '</span>' : '') + '<span>' + esc(ago(itemDate(i))) + '</span>'
       + (isSig(i) ? '<span class="sig">' + ic("bolt") + esc(i.signal.slice(0,2).join(" · ")) + '</span>' : '')
       + (i.also && i.also.length ? '<span class="also" title="Also reported by: ' + esc(i.also.map(function(a){ return a.publisher || "another outlet"; }).join(", ")) + '">+' + i.also.length + ' source' + (i.also.length > 1 ? 's' : '') + '</span>' : '')
@@ -2454,7 +2455,7 @@ var NxWave = (function(){
       S.day = days[+r.dataset.ix]; $("fRange").value = "0"; renderFeed(); show("activity"); window.scrollTo({top:0, behavior:"smooth"}); });
   }
   function renderRank(last30){
-    var rows = S.comps.filter(function(c){ return !c.workstream; }).map(function(c){ return [c.name, last30.filter(function(i){ return i.competitor === c.name; }).length]; })
+    var rows = S.comps.filter(function(c){ return !c.workstream; }).map(function(c){ return [c.name, last30.filter(function(i){ return hasTag(i, c.name); }).length]; })
       .filter(function(r){ return r[1] > 0; }).sort(function(a,b){ return b[1] - a[1]; }).slice(0, 6);
     var max = Math.max(1, rows.length ? rows[0][1] : 1);
     $("rank").innerHTML = rows.map(function(r){ return '<button type="button" data-co="' + esc(r[0]) + '" title="Open ' + esc(r[0]) + '"><span class="n">' + esc(r[0]) + '</span><span class="track"><span class="fill" data-w="' + (r[1] / max * 100) + '"></span></span><span class="c">' + r[1] + '</span></button>'; }).join("")
@@ -2558,7 +2559,7 @@ var NxWave = (function(){
   }
   function spark(name){
     var N = 30, vals = [];
-    for (var k = N - 1; k >= 0; k--) { var d = daysAgo(k); vals.push(S.items.filter(function(i){ return i.competitor === name && itemDate(i) === d; }).length); }
+    for (var k = N - 1; k >= 0; k--) { var d = daysAgo(k); vals.push(S.items.filter(function(i){ return hasTag(i, name) && itemDate(i) === d; }).length); }
     var max = Math.max(1, Math.max.apply(null, vals)), W = 110, H = 34;
     var pts = vals.map(function(v, ix){ return (ix / (N - 1) * W).toFixed(1) + "," + (H - 3 - v / max * (H - 8)).toFixed(1); });
     return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M0,' + H + ' L' + pts.join(" L") + ' L' + W + ',' + H + 'Z" fill="var(--brand)" opacity=".1"/><path class="ln" d="M' + pts.join(" L") + '" fill="none" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
@@ -2703,11 +2704,11 @@ var NxWave = (function(){
     return S.items.filter(function(i){
       if (S.day && itemDate(i) !== S.day) return false;
       if (S.fresh && !isFresh(i)) return false;
-      if (co && i.competitor !== co) return false;
+      if (co && !hasTag(i, co)) return false;
       if (src && i.source !== src) return false;
       if (sig && !isSig(i)) return false;
       if (since && itemDate(i) < since) return false;
-      if (q) { var hay = (i.title + " " + (i.snippet || "") + " " + (i.publisher || "") + " " + i.competitor + " " + i.source).toLowerCase();
+      if (q) { var hay = (i.title + " " + (i.snippet || "") + " " + (i.publisher || "") + " " + (i.tags || [i.competitor]).join(" ") + " " + i.source).toLowerCase();
         if (q.split(/\s+/).some(function(w){ return hay.indexOf(w) < 0; })) return false; }
       return true;
     }).sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)) || (isSig(b) ? 1 : 0) - (isSig(a) ? 1 : 0); });

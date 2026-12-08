@@ -221,6 +221,49 @@ def item(competitor, source, title, url, date=None, snippet="", extra=None, uid=
     }
 
 
+def _title_key(title):
+    return re.sub(r"[^a-z0-9]+", " ", (title or "").lower()).strip()
+
+
+def dedupe_items(items):
+    """T3: one article that matched several topics becomes one item carrying every tag.
+    Items are merged on their normalised title. The base is the earliest-seen item, preferring a company over a topic;
+    `tags` lists every competitor/topic it matched and `ids` the ids merged into it (so none is collected again as new)."""
+    companies = set(_ALIASES)
+    groups, order = {}, []
+    for it in items:
+        key = _title_key(it.get("title"))
+        if len(key) < 12:                      # too short to trust as an identity
+            key = "id:" + it["id"]
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(it)
+    out = []
+    for key in order:
+        g = groups[key]
+        if len(g) == 1 and not g[0].get("tags"):
+            out.append(g[0])
+            continue
+        base = min(g, key=lambda x: (x["competitor"] not in companies, x.get("first_seen") or "~"))
+        tags, ids = [], []
+        for x in [base] + [y for y in g if y is not base]:
+            for t in x.get("tags") or [x["competitor"]]:
+                if t not in tags:
+                    tags.append(t)
+            for i in [x["id"]] + list(x.get("ids") or []):
+                if i != base["id"] and i not in ids:
+                    ids.append(i)
+        merged = dict(base)
+        merged["tags"] = tags
+        if ids:
+            merged["ids"] = ids
+        sig = [s for x in g for s in (x.get("signal") or [])]
+        merged["signal"] = list(dict.fromkeys(sig))
+        out.append(merged)
+    return out
+
+
 def item_date(it) -> str:
     return it.get("date") or it.get("first_seen", "")[:10]
 
@@ -804,8 +847,9 @@ def collect(only: str | None = None):
     rules = {e["name"]: (e.get("relevance_keywords"), e in cfg["topics"] or bool(e.get("relevance_all_sources")))
              for e in entities(cfg)}
     history = load_json(DATA / "items.json", [])
-    known = {h["id"] for h in history}
     history = [h for h in history if relevant(h, rules)]  # re-apply if keywords were added later
+    history = dedupe_items(history)
+    known = {i for h in history for i in [h["id"]] + list(h.get("ids") or [])}
     for h in history:  # Federal Register: flag on the title only (abstracts mention "FDA" constantly)
         if h["source"] == "Federal Register":
             h["signal"] = keyword_hits({"title": h["title"]}, s["signal_keywords"])
@@ -849,6 +893,7 @@ def collect(only: str | None = None):
         history.append(it)
         new += 0 if it.get("stale") else 1
 
+    history = dedupe_items(history)   # an article that matched several topics shows once
     history.sort(key=lambda h: (item_date(h), h["first_seen"]), reverse=True)
     save_json(DATA / "items.json", history[:MAX_HISTORY])
     if not only:
@@ -1609,7 +1654,11 @@ def build_site():
     (out / "index.html").write_text(page)
     if DATA.exists():
         shutil.copytree(DATA, out / "data", ignore=shutil.ignore_patterns("pages", "email-preview.html", "state.json"))
-    # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
+    items_file = out / "data" / "items.json"
+    if items_file.exists():  # published items are always de-duplicated, even before the next collect run
+        items_file.write_text(json.dumps(dedupe_items(json.loads(items_file.read_text(encoding="utf-8"))),
+                                         ensure_ascii=False), encoding="utf-8")
+        # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
     defaults = {"items.json": [], "competitors.json": [], "health.json": {"sources": []}, "battlecards.json": {},
                 "regulatory.json": {}, "jobs.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
                 "digests/index.json": [], "weekly/index.json": [], "status.json": {}}
