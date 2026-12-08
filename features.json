@@ -245,13 +245,13 @@
       "id": "D6",
       "area": "Design",
       "title": "Empty, loading and error illustrations",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Every empty, loading and error state has a small original line illustration and plain text.",
       "verify": [
         "screenshots of each state, forced with fake data"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "64017c9: tests/test_art.py: empty and error modes forced with fake data on 4 tabs plus a forced loading state; screenshots tests/screenshots/D6-*.png"
     },
     {
       "id": "D7",
