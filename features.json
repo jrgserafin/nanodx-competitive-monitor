@@ -206,14 +206,14 @@
       "id": "D3",
       "area": "Design",
       "title": "Original scientific SVG art",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Original fine-line SVGs (neurons, brain outline, droplet, biomarker ribbons, fingerstick) in the brand gradient are used in the headers, section breaks and intro.",
       "verify": [
         "screenshots",
         "the art lives in the repo as SVG source"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "c4768a2: tests/test_art.py (6 tests): SVG sources match page, art used in header/break/intro, screenshots D6-*.png; full pytest 85 passed; 0 console errors; axe 0 contrast failures"
     },
     {
       "id": "D4",
