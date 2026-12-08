@@ -82,3 +82,10 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - README brought up to date (Today tab, presentation mode, first-visit intro, one-pager, high-threat alerts, new secrets, tests). New `docs/OPERATIONS.md` covers adding a competitor, rotating each token, handling the health issue and changing recipients.
 - "Reviewed against the current code" is enforced by `tests/test_docs.py`: every secret, command, setting and file the docs name must exist, and every workflow secret must be documented. A manual read also corrected where source status lives (Help tab, not Reports).
 - Not verified: the rotation steps for third-party sites (Google, Anthropic, Cloudflare, cron-job.org) describe their screens from memory of those products and may have moved; the repository-secret steps match GitHub's current layout as far as known.
+
+## R2 · Real upcoming catalysts (2026-12-08)
+- Dated events come from two sources only: ClinicalTrials.gov primary and study completion dates (from the trial response the collector already fetches, so no extra requests) and Federal Register `comments_close_on` and `effective_on`. Only future dates become events, each with the source link. The registry's estimated or actual flag is written in the snippet.
+- A month-only registry date (for example 2031-10) is stored as the last day of that month for sorting and shown as the month ("Oct 2031"). No day is invented, and it appears in the next-30-days list only when the end of that month falls inside the window.
+- A changed registry date creates a new event id; `current_events` keeps only the newest item per event_key so the old date disappears.
+- FDA: openFDA 510(k) and PMA records carry decision dates only (past). Advisory-committee meeting dates are not in a structured source we can verify offline, so none are added. Add one later only with a saved real response and a parser test.
+- Trial milestones keep source "Clinical trial" (title starts "Primary completion due" or "Study completion due") so the existing trial source filters and tests apply unchanged.

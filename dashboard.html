@@ -2510,7 +2510,7 @@ var NxWave = (function(){
         return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("")
         + (by[c].length > 5 ? "<li>and " + (by[c].length - 5) + " more in Activity</li>" : "") + "</ul></div>"; }).join("");
     $("tdEventsBody").innerHTML = events.length ? '<ul class="td-grp" style="list-style:none;padding:0;display:grid;gap:8px">' + events.map(function(i){
-      return "<li><b>" + esc(new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})) + "</b> · " + esc(i.competitor) + " · "
+      return "<li><b>" + esc(i.date_label || new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})) + "</b> · " + esc(i.competitor) + " · "
         + '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("") + "</ul>"
       : '<p class="td-none">No dated events in the next 30 days. Only items that carry a future date appear here.</p>';
     $("tdEvents").hidden = quiet;
@@ -2529,7 +2529,7 @@ var NxWave = (function(){
         + "<ul class=\"pr-list\">" + (Array.prototype.map.call($("tdMattersList").querySelectorAll("li"), function(l){ return "<li>" + esc(l.querySelector("a").textContent) + "<small>" + esc(l.querySelector(".td-meta").textContent) + "</small></li>"; }).join("") || "<li>Quiet night. Nothing new to report.</li>") + "</ul>"; }},
       {t:"Competitive landscape", h:function(){ return "<h2>Competitive landscape</h2><div class=\"pr-land\">" + ($("land").innerHTML || "").replace(/ id=\"[^\"]*\"/g, "") + "</div>"; }},
       {t:"Top moves · 30 days", h:function(){ return "<h2>Top moves in the last 30 days</h2><ul class=\"pr-list\">" + (moves.map(function(i){ return li(i); }).join("") || "<li>No flagged moves in the last 30 days.</li>") + "</ul>"; }},
-      {t:"Next 30 days", h:function(){ return "<h2>Coming up in the next 30 days</h2><ul class=\"pr-list\">" + (events.map(function(i){ return li(i, new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})); }).join("") || "<li>No dated events in the next 30 days.</li>") + "</ul>"; }}
+      {t:"Next 30 days", h:function(){ return "<h2>Coming up in the next 30 days</h2><ul class=\"pr-list\">" + (events.map(function(i){ return li(i, i.date_label || new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})); }).join("") || "<li>No dated events in the next 30 days.</li>") + "</ul>"; }}
     ];
   }
   function prShow(n){

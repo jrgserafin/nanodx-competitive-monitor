@@ -403,6 +403,44 @@ def collect_fda(name, applicant, cfg, ent):
     return [fda_item(name, k, r) for k, r in fda_records(applicant, since)]
 
 
+def milestone_date(struct):
+    """R2: a ClinicalTrials.gov date struct -> (iso date, label) or None. A month-only date ('2031-10') is kept as the
+    LAST day of that month with a month label, never as a made-up day; nothing is guessed for a missing date."""
+    raw = (struct or {}).get("date") or ""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        return raw, ""
+    m = re.fullmatch(r"(\d{4})-(\d{2})", raw)
+    if m and 1 <= int(m.group(2)) <= 12:
+        y, mo = int(m.group(1)), int(m.group(2))
+        last = (dt.date(y + (mo == 12), mo % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
+        return last, dt.date(y, mo, 1).strftime("%b %Y")
+    return None
+
+
+def trial_milestones(name, study, today=None):
+    """R2: future primary and study completion dates of one trial, as dated events with the trial link. Only dates the
+    registry actually states; the label says whether the registry marks them estimated or actual."""
+    today = today or now_utc().date()
+    p = study.get("protocolSection", {})
+    nct = p.get("identificationModule", {}).get("nctId", "")
+    if not nct:
+        return []
+    brief = p.get("identificationModule", {}).get("briefTitle", "")
+    status = p.get("statusModule", {})
+    out = []
+    for key, kind in (("primaryCompletionDateStruct", "Primary completion"), ("completionDateStruct", "Study completion")):
+        got = milestone_date(status.get(key))
+        if not got or got[0] <= today.isoformat():
+            continue
+        iso, label = got
+        basis = (status[key].get("type") or "").title()
+        out.append(item(name, "Clinical trial", f"{kind} due: {brief}", f"https://clinicaltrials.gov/study/{nct}", iso,
+                        f"{nct} · {kind.lower()} date {label or iso} ({basis.lower() or 'basis not stated'}) as stated on ClinicalTrials.gov",
+                        {"event": True, "event_key": f"{nct}:{kind}", **({"date_label": label} if label else {})},
+                        uid=make_id("CTM", nct, kind, iso)))
+    return out
+
+
 def collect_trials(name, sponsor, cfg, ent):
     url = ("https://clinicaltrials.gov/api/v2/studies?query.spons=" + urllib.parse.quote(sponsor)
            + "&sort=LastUpdatePostDate:desc&pageSize=10")
@@ -420,6 +458,7 @@ def collect_trials(name, sponsor, cfg, ent):
         out.append(item(name, "Clinical trial", title, f"https://clinicaltrials.gov/study/{nct}",
                         parse_date(updated), f"{nct} · lead sponsor {sponsor_name} · updated {updated}",
                         uid=make_id("CT", nct, updated or "")))
+        out.extend(trial_milestones(name, s))
     return out
 
 
@@ -558,15 +597,30 @@ def collect_jobs(name, board, cfg, ent):
 
 
 # --- Federal Register (CMS / FDA rules & notices) ----------------------------
+def federal_register_events(name, d, today=None):
+    """R2: dated Federal Register milestones (comments due, takes effect) that lie in the future. Real fields only."""
+    today = (today or now_utc().date()).isoformat()
+    out = []
+    for field, kind in (("comments_close_on", "Comments due"), ("effective_on", "Takes effect")):
+        day = parse_date(d.get(field))
+        if not day or day <= today or not d.get("html_url"):
+            continue
+        out.append(item(name, "Federal Register", f"{kind} {day}: {d.get('title', '')}", d["html_url"], day,
+                        f"{d.get('type', '')} · {kind.lower()} date from the Federal Register notice",
+                        {"event": True, "event_key": f"{d['html_url']}:{kind}"}, uid=make_id("FRE", d["html_url"], kind, day)))
+    return out
+
+
 def collect_federal_register(name, query, cfg, ent):
     params = [("conditions[term]", query), ("order", "newest"), ("per_page", str(cfg["max_items_per_source"]))]
-    params += [("fields[]", f) for f in ("title", "html_url", "publication_date", "abstract", "agencies", "type")]
+    params += [("fields[]", f) for f in ("title", "html_url", "publication_date", "abstract", "agencies", "type", "comments_close_on", "effective_on")]
     out = []
     for d in get("https://www.federalregister.gov/api/v1/documents.json", params=params).json().get("results", []):
         agencies = ", ".join(a.get("name", "") for a in d.get("agencies", []) if a)
         out.append(item(name, "Federal Register", d.get("title", ""), d.get("html_url"),
                         parse_date(d.get("publication_date")), f"{d.get('type', '')} · {agencies}. {d.get('abstract') or ''}",
                         uid=make_id("FR", d.get("html_url", ""))))
+        out.extend(federal_register_events(name, d))
     return out
 
 
@@ -897,6 +951,7 @@ def collect(only: str | None = None):
         new += 0 if it.get("stale") else 1
 
     history = dedupe_items(history)   # an article that matched several topics shows once
+    history = current_events(history)   # R2: a changed milestone date replaces the older dated item
     history = apply_triage(history, added, cfg)   # A5: AI relevance check on new items (no key: unchanged)
     history.sort(key=lambda h: (item_date(h), h["first_seen"]), reverse=True)
     save_json(DATA / "items.json", history[:MAX_HISTORY])
@@ -1828,10 +1883,22 @@ def threat_changes(direct, threats, prev):
     return out
 
 
+def current_events(items):
+    """R2: when a registry changes a milestone date, the old dated item is superseded. Keep only the newest item per event_key."""
+    newest = {}
+    for i in items:
+        k = i.get("event_key")
+        if k and (k not in newest or (i.get("first_seen") or "") > (newest[k].get("first_seen") or "")):
+            newest[k] = i
+    return [i for i in items if not i.get("event_key") or newest[i["event_key"]] is i]
+
+
 def upcoming_catalysts(history, today, days=30):
-    """Items that carry a future date inside the window. The collectors store no calendar of events, so this is often empty."""
+    """Items that carry a real future date inside the window (trial and Federal Register milestones, plus any dated item).
+    Events need a source link; a changed registry date supersedes the older one."""
     end = (today + dt.timedelta(days=days)).isoformat()
-    return sorted([i for i in history if today.isoformat() < item_date(i) <= end], key=item_date)
+    return sorted([i for i in current_events(history) if today.isoformat() < item_date(i) <= end
+                   and (i.get("url") or "").startswith("http")], key=item_date)
 
 
 def threat_section_html(changes, strategy_note=""):
