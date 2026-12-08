@@ -110,14 +110,14 @@
       "id": "A2",
       "area": "Autonomy",
       "title": "Self-monitoring",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A failed run, or a source failing for 3 days or more, opens or updates one GitHub issue labeled monitor-health, which closes automatically on recovery. The dashboard shows a 'data is stale' banner when last_run_utc is more than 30 h old on a weekday.",
       "verify": [
         "a simulated-failure test of the issue logic (mocked GitHub API)",
         "a Playwright screenshot of the stale banner with a fake old timestamp"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "d8413ea: mocked-GitHub tests of open/update/close pass; Playwright screenshot of the stale banner with a fake 53 h old timestamp; banner hidden when fresh, weekend and early Monday; actionlint clean."
     },
     {
       "id": "A3",
