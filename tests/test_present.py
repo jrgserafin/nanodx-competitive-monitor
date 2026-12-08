@@ -28,13 +28,13 @@ def test_p_opens_esc_closes_and_panels_screenshot_at_1080p(site):
             pg.keyboard.press("p")
             pg.locator("#present").wait_for(state="visible")
             titles = []
-            for k in range(4):
+            for k in range(5):
                 pg.wait_for_timeout(500)
                 titles.append(pg.locator("#prTitle").text_content())
                 assert pg.locator("#prStage").inner_text().strip()
                 pg.screenshot(path=str(ua.SHOTS / f"D7-panel{k + 1}-1920x1080.png"))
                 pg.keyboard.press("ArrowRight")
-            assert titles == ["Today", "Competitive landscape", "Top moves · 30 days", "Next 30 days"]
+            assert titles == ["Today", "Competitive landscape", "Landscape matrix", "Top moves · 30 days", "Next 30 days"]   # R8 added the matrix panel
             assert pg.locator("#prTitle").text_content() == "Today"                  # wrapped round
             pg.keyboard.press("Escape")
             pg.locator("#present").wait_for(state="hidden")

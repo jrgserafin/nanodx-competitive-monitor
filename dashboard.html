@@ -1586,6 +1586,22 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
 :root[data-theme="light"] .qs-seg,:root[data-theme="light"] .qs-f select,:root[data-theme="light"] .qs-f{border-color:rgba(7,14,33,.2)}
 :root[data-theme="light"] .qs mark{background:rgba(16,185,129,.28)}
 :root[data-theme="light"] .qs-seg button[aria-pressed="true"]{background:rgba(16,185,129,.16)}
+
+/* R8: landscape matrix */
+.mx{margin:0 0 18px}.mx h3{margin:0 0 4px;font-size:18px}
+.mx-f{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.mx-f select{background:transparent;color:var(--ink);border:1px solid var(--line2,rgba(255,255,255,.2));border-radius:999px;font:500 13.5px var(--font);padding:7px 12px}
+.mx-f select option{color:#101828;background:#fff}
+.mx-t{border-collapse:collapse;width:100%;min-width:620px}
+.mx-t th,.mx-t td{border:1px solid var(--line2,rgba(255,255,255,.14));padding:8px 10px;vertical-align:top;text-align:left;font-size:13.5px}
+.mx-t thead th{color:var(--ink2);font-weight:600}.mx-t tbody th{color:var(--ink);font-weight:600;width:150px}
+.mx-chip{display:inline-flex;align-items:baseline;gap:6px;margin:0 6px 6px 0;padding:4px 10px;border-radius:999px;border:1px solid var(--line2,rgba(255,255,255,.2));background:transparent;color:var(--ink);font:500 13px var(--font)}
+button.mx-chip{cursor:pointer}button.mx-chip:hover{background:rgba(142,242,187,.12)}
+.mx-chip small{color:var(--ink3);font-size:12px}
+.mx-direct{border-color:rgba(142,242,187,.55)}.mx-indirect{border-style:dashed}
+.mx-none{color:var(--ink3)}
+.pr-mx{overflow:auto}.pr-mx .mx-t{min-width:0;font-size:16px}.pr-mx .mx-t th,.pr-mx .mx-t td{font-size:16px}
+:root[data-theme="light"] .mx-t th,:root[data-theme="light"] .mx-t td,:root[data-theme="light"] .mx-chip,:root[data-theme="light"] .mx-f select{border-color:rgba(7,14,33,.2)}
 </style>
 </head>
 <body class="gated">
@@ -1798,6 +1814,19 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
   <section class="view" id="v-companies" hidden>
     <h1 class="sr">Companies</h1>
     <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched.</p></header>
+    <section class="card pad mx" id="matrix" aria-labelledby="mxH">
+      <h3 id="mxH">Landscape matrix</h3>
+      <p class="note">Technology by care setting, with the stage on each company. Every cell is read from the category and stage text in competitors.yaml; &ldquo;Not stated&rdquo; means that text does not say.</p>
+      <div class="mx-f">
+        <label><span class="sr">Type</span><select id="mxTier"><option value="all">Direct and indirect</option><option value="direct">Direct only</option><option value="indirect">Indirect only</option></select></label>
+        <label><span class="sr">Stage</span><select id="mxStage"><option value="all">Any stage</option></select></label>
+        <label><span class="sr">Technology</span><select id="mxTech"><option value="all">Any technology</option></select></label>
+        <label><span class="sr">Care setting</span><select id="mxSet"><option value="all">Any care setting</option></select></label>
+        <button type="button" class="btn" id="mxReset">Reset</button>
+      </div>
+      <p class="note" id="mxCount" role="status" aria-live="polite"></p>
+      <div class="tw" id="mxGrid" tabindex="0" role="region" aria-label="Landscape matrix table"></div>
+    </section>
     <div class="toolbar">
       <div class="seg" id="tierSeg" role="group" aria-label="Filter by type">
         <button type="button" data-tier="all" aria-pressed="true">All</button>
@@ -2541,6 +2570,7 @@ var NxWave = (function(){
       {t:"Today", h:function(){ return "<h2>" + esc($("tdGreet").textContent) + "</h2><p class=\"pr-sub\">" + $("tdStatus").innerHTML + "</p>"
         + "<ul class=\"pr-list\">" + (Array.prototype.map.call($("tdMattersList").querySelectorAll("li"), function(l){ return "<li>" + esc(l.querySelector("a").textContent) + "<small>" + esc(l.querySelector(".td-meta").textContent) + "</small></li>"; }).join("") || "<li>Quiet night. Nothing new to report.</li>") + "</ul>"; }},
       {t:"Competitive landscape", h:function(){ return "<h2>Competitive landscape</h2><div class=\"pr-land\">" + ($("land").innerHTML || "").replace(/ id=\"[^\"]*\"/g, "") + "</div>"; }},
+      {t:"Landscape matrix", h:function(){ return "<h2>Technology by care setting</h2><p class=\"pr-sub\">Stage is shown on each company. Read from the category and stage text in competitors.yaml.</p><div class=\"pr-mx\">" + matrixHtml(matrixRows(), false) + "</div>"; }},
       {t:"Top moves · 30 days", h:function(){ return "<h2>Top moves in the last 30 days</h2><ul class=\"pr-list\">" + (moves.map(function(i){ return li(i); }).join("") || "<li>No flagged moves in the last 30 days.</li>") + "</ul>"; }},
       {t:"Next 30 days", h:function(){ return "<h2>Coming up in the next 30 days</h2><ul class=\"pr-list\">" + (events.map(function(i){ return li(i, i.date_label || new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})); }).join("") || "<li>No dated events in the next 30 days.</li>") + "</ul>"; }}
     ];
@@ -2645,7 +2675,7 @@ var NxWave = (function(){
       this.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); renderEmerging(); animateScores(); };
     $("emQ").addEventListener("input", function(){ S.emLimit = 24; renderEmerging(); animateScores(); });
     $("emMore").onclick = function(){ S.emLimit += 24; renderEmerging(); animateScores(); };
-    $("coQ").addEventListener("input", renderCompanies); $("coSort").addEventListener("input", renderCompanies);
+    $("coQ").addEventListener("input", renderCompanies); $("coSort").addEventListener("input", renderCompanies); initMatrix();
     document.addEventListener("click", function(e){ var c = e.target.closest("[data-co]"); if (c && !e.target.closest("a")) openCompany(c.dataset.co); });
     $("emGrid").addEventListener("click", function(e){ var b = e.target.closest("[data-add]"); if (b) copyWatch(b.dataset.add); });
     document.addEventListener("keydown", function(e){
@@ -2962,6 +2992,47 @@ var NxWave = (function(){
     var pts = vals.map(function(v, ix){ return (ix / (N - 1) * W).toFixed(1) + "," + (H - 3 - v / max * (H - 8)).toFixed(1); });
     return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M0,' + H + ' L' + pts.join(" L") + ' L' + W + ',' + H + 'Z" fill="var(--brand)" opacity=".1"/><path class="ln" d="M' + pts.join(" L") + '" fill="none" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
   }
+  /* ---------- R8: landscape matrix (technology x care setting, stage on each company) ---------- */
+  var MX_TECH = ["Biomarker assay", "Neuro device", "General diagnostics", "Not stated"],
+      MX_SET = ["Point of care", "Lab", "Point of care and lab", "Not stated"],
+      MX_STAGE = ["Pre-commercial", "Growing", "Mature", "Public company", "Not stated"], MX = {tier: "all", stage: "all", tech: "all", set: "all"};
+  function landClass(c){
+    var cat = catOf(c), st = (c.profile && c.profile.stage) || "";
+    var tech = /EEG|eye-tracking|near-infrared|scanner|hematoma|imaging/i.test(cat) ? "Neuro device"
+      : /blood test|biomarker|immunoassay|microRNA|fingerstick|multiplex|saliva|urine/i.test(cat) ? "Biomarker assay"
+      : /IVD|diagnostics/i.test(cat) ? "General diagnostics" : "Not stated";
+    var poc = /\bPOC\b|point-of-care/i.test(cat), lab = /\blab\b/i.test(cat);
+    var setting = poc && lab ? "Point of care and lab" : poc ? "Point of care" : lab ? "Lab" : "Not stated";
+    var stage = !st ? "Not stated" : /seed|pre-|early development|late-stage development|late clinical|clinical/i.test(st) ? "Pre-commercial"
+      : /mature|enterprise/i.test(st) ? "Mature" : /public/i.test(st) ? "Public company" : /growth|commercial/i.test(st) ? "Growing" : "Not stated";
+    return {tech: tech, setting: setting, stage: stage};
+  }
+  window.nxLandClass = landClass;
+  function matrixRows(){
+    return S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return {c: c, t: tierOf(c), k: landClass(c)}; });
+  }
+  function matrixHtml(rows, interactive){
+    var colsUsed = MX_SET.filter(function(x){ return x !== "Not stated" || rows.some(function(r){ return r.k.setting === x; }); });
+    var rowsUsed = MX_TECH.filter(function(x){ return x !== "Not stated" || rows.some(function(r){ return r.k.tech === x; }); });
+    var chip = function(r){ var lab = esc(r.c.name) + ' <small>' + esc(r.k.stage) + '</small>';
+      return interactive ? '<button type="button" class="mx-chip mx-' + r.t + '" data-co="' + esc(r.c.name) + '">' + lab + '</button>' : '<span class="mx-chip mx-' + r.t + '">' + lab + '</span>'; };
+    return '<table class="mx-t"><thead><tr><th scope="col">Technology</th>' + colsUsed.map(function(x){ return '<th scope="col">' + esc(x) + '</th>'; }).join("") + '</tr></thead><tbody>'
+      + rowsUsed.map(function(t){ return '<tr><th scope="row">' + esc(t) + '</th>' + colsUsed.map(function(st){
+          var cell = rows.filter(function(r){ return r.k.tech === t && r.k.setting === st; });
+          return '<td>' + (cell.length ? cell.map(chip).join("") : '<span class="mx-none">None</span>') + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table>';
+  }
+  function renderMatrix(){
+    var fill = function(id, vals, first){ var el = $(id); if (el.options.length <= 1) vals.forEach(function(v){ var o = document.createElement("option"); o.value = v; o.textContent = v; el.appendChild(o); }); };
+    fill("mxStage", MX_STAGE); fill("mxTech", MX_TECH); fill("mxSet", MX_SET);
+    var all = matrixRows(), rows = all.filter(function(r){
+      return (MX.tier === "all" || r.t === MX.tier) && (MX.stage === "all" || r.k.stage === MX.stage) && (MX.tech === "all" || r.k.tech === MX.tech) && (MX.set === "all" || r.k.setting === MX.set); });
+    $("mxCount").textContent = rows.length + " of " + all.length + " companies shown";
+    $("mxGrid").innerHTML = rows.length ? matrixHtml(rows, true) : '<p class="note">No company matches these filters. Reset them to see everyone.</p>';
+  }
+  function initMatrix(){
+    [["mxTier", "tier"], ["mxStage", "stage"], ["mxTech", "tech"], ["mxSet", "set"]].forEach(function(p){ $(p[0]).addEventListener("change", function(){ MX[p[1]] = this.value; renderMatrix(); }); });
+    $("mxReset").onclick = function(){ MX = {tier: "all", stage: "all", tech: "all", set: "all"}; ["mxTier", "mxStage", "mxTech", "mxSet"].forEach(function(id){ $(id).value = "all"; }); renderMatrix(); };
+  }
   function renderCompanies(){
     var q = $("coQ").value.trim().toLowerCase(), sort = $("coSort").value, d30 = daysAgo(30), TO = {direct:0, indirect:1, topic:2};
     var rows = S.comps.filter(function(c){
@@ -2973,6 +3044,7 @@ var NxWave = (function(){
       : sort === "recent" ? function(a,b){ return (b.last || "").localeCompare(a.last || ""); }
       : sort === "active" ? function(a,b){ return b.n30 - a.n30 || a.c.name.localeCompare(b.c.name); }
       : function(a,b){ return TO[a.t] - TO[b.t] || b.n30 - a.n30 || a.c.name.localeCompare(b.c.name); });
+    renderMatrix();
     $("cos").innerHTML = rows.map(function(r, n){
       var cov = coverage(r.c.name), p = r.c.profile || {}, tc = TIERC[r.t];
       return '<button type="button" class="card co-card reveal" style="--i:' + Math.min(n, 16) + ';--tc:' + tc + '" data-co="' + esc(r.c.name) + '">'

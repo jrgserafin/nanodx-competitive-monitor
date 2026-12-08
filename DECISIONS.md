@@ -96,3 +96,11 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - Weekly battlecards are now built for the direct competitors only (category starts with "Direct"). Cards already stored for indirect competitors are left as they are and no longer refreshed.
 - Caching: a card carries an `input_key` hash of its inputs. With `publish_strategy` on, a card with unchanged inputs costs no call. With it off, the strategy part may not be stored in this public repo, so it is asked for again each week (only the public part is kept, with its hash). This is the price of keeping strategy out of the repo.
 - COMPANY_CONTEXT only reaches the system prompt of each call. A test checks it never appears in the command output or in any written file.
+
+## R8 · Landscape matrix (2026-12-08)
+- Nothing in competitors.yaml states "technology" or "care setting" as a field, and inventing one per company would be inventing facts. The grid is therefore read from the text that is there: the category (after Direct or Indirect) gives the technology and the care setting, and `profile.stage` gives the stage. The rules are plain keyword matches in `landClass()` in dashboard.html; any text that does not match is shown as "Not stated".
+- Technology: EEG, eye-tracking, near-infrared, scanner, hematoma, imaging = Neuro device; blood test, biomarker, immunoassay, microRNA, fingerstick, multiplex, saliva, urine = Biomarker assay; IVD or diagnostics = General diagnostics.
+- Care setting: "POC" or "point-of-care" and/or "lab" in the category. Many companies say neither, so many sit under "Not stated".
+- Stage: seed, pre-, early development, late-stage development, clinical = Pre-commercial; mature or enterprise = Mature; public = Public company; growth or commercial = Growing.
+- The presentation mode (D7) now has a fifth panel, the matrix, placed after the landscape panel. tests/test_present.py asserted exactly four panels, so its list of titles was updated to five; it still checks that every panel renders at 1080p, that P opens and Esc closes, and that it wraps around.
+- To change a placement, edit the category or stage text in competitors.yaml (or the rules in `landClass()`); a unit test lists 13 hand-checked companies.
