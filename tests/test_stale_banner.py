@@ -24,7 +24,9 @@ MON_EARLY = dt.datetime(2026, 12, 7, 10, 0, tzinfo=dt.timezone.utc)   # 05:00 Ne
 def _serve():
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(SITE))
     h.log_message = lambda *a, **k: None
-    srv = socketserver.TCPServer(("127.0.0.1", 0), h)
+    socketserver.ThreadingTCPServer.request_queue_size = 128   # threaded: a single-threaded server refused parallel requests
+    socketserver.ThreadingTCPServer.daemon_threads = True
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv
 

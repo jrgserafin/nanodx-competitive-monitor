@@ -1,9 +1,6 @@
 """T4: the intro loader numbers equal the Overview numbers. Needs playwright and a built site; skipped otherwise.
 Run: python monitor.py build-site && python -m pytest tests/test_ui_numbers.py"""
-import functools
-import http.server
-import socketserver
-import threading
+import sys
 from pathlib import Path
 
 import pytest
@@ -14,10 +11,9 @@ pytestmark = pytest.mark.skipif(not (SITE / "index.html").exists(), reason="run 
 
 
 def _serve():
-    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(SITE))
-    h.log_message = lambda *a, **k: None
-    srv = socketserver.TCPServer(("127.0.0.1", 0), h)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import ui_audit
+    srv, _ = ui_audit.serve()      # threaded server: the old single-threaded one refused parallel requests (flaky console error)
     return srv
 
 

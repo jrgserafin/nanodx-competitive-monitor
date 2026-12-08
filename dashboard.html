@@ -1428,9 +1428,61 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
   .ldsteps{display:none}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+/* ===== D1 · dark liquid-glass design system (DESIGN.md) =====================================================
+   Five components, one token set, used by every tab through the existing class names:
+   panel  .card .em-hero .em-card .co-card      (frosted, 24px blur, bright top edge, pointer sheen)
+   tile   .kpi                                  (a panel that holds one big number)
+   chip   .chip .tag .pill                      (small glass, 12px blur)
+   button .btn                                  (glass with a visible focus ring)
+   drawer aside.drawer                          (the most opaque glass: reading surface)
+   Text stays above AA contrast because every glass layer sits on a dark tint, never on bare waves.
+   Without backdrop-filter (old browsers, or html.no-bdf) all five fall back to solid #0d1117. */
+:root:not([data-theme="light"]){
+  --bg:#000; --gl-tint:rgba(6,10,16,.60);
+  --gl-fill:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045));
+  --gl-edge:rgba(255,255,255,.14); --gl-top:rgba(255,255,255,.34); --gl-solid:#0d1117;
+  --gl-blur:blur(24px) saturate(160%); --gl-blur-s:blur(12px) saturate(140%);
+  --gl-shadow:0 12px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
+  --ink:#f4f8fc; --ink2:#c3d1de; --ink3:#a3b6c6;     /* body 92%+, secondary 70%+ of white, all AA on the glass tint */
+}
+:root:not([data-theme="light"]) body{background:#000}
+#bgw{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.30}
+:root[data-theme="light"] #bgw{display:none}
+:root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi){
+  background:var(--gl-fill),var(--gl-tint)!important;
+  -webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);
+  border:1px solid var(--gl-edge)!important;border-top-color:var(--gl-top)!important;
+  box-shadow:var(--gl-shadow)!important}
+:root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi):hover{
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.11),transparent 62%),var(--gl-fill),var(--gl-tint)!important}
+:root:not([data-theme="light"]) :is(.mini div,.tip){background:rgba(255,255,255,.06)!important;border:1px solid var(--gl-edge)!important}
+:root:not([data-theme="light"]) :is(.chip,.tag,.pill){
+  background:rgba(255,255,255,.07);border:1px solid var(--gl-edge);
+  -webkit-backdrop-filter:var(--gl-blur-s);backdrop-filter:var(--gl-blur-s)}
+:root:not([data-theme="light"]) .btn{
+  background:rgba(255,255,255,.09)!important;border:1px solid var(--gl-edge)!important;border-top-color:var(--gl-top)!important;
+  -webkit-backdrop-filter:var(--gl-blur-s);backdrop-filter:var(--gl-blur-s)}
+:root:not([data-theme="light"]) .btn:hover{background:rgba(255,255,255,.16)!important}
+:root:not([data-theme="light"]) :is(.btn,button,a,input,select,summary):focus-visible{outline:2px solid #a5f2cc;outline-offset:2px}
+:root:not([data-theme="light"]) aside.drawer{
+  background:var(--gl-fill),rgba(5,8,13,.84)!important;border-left:1px solid var(--gl-top)!important;
+  -webkit-backdrop-filter:blur(32px) saturate(160%);backdrop-filter:blur(32px) saturate(160%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi,aside.drawer){background:var(--gl-solid)!important}
+  :root:not([data-theme="light"]) :is(.chip,.tag,.pill,.btn){background:#161b22!important}
+  #bgw{display:none}}
+html.no-bdf:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi,aside.drawer){
+  background:var(--gl-solid)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.no-bdf:not([data-theme="light"]) :is(.chip,.tag,.pill,.btn){background:#161b22!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.no-bdf #bgw{display:none}
+@media (prefers-reduced-motion: reduce){
+  :root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi):hover{background:var(--gl-fill),var(--gl-tint)!important}}
+@media print{#bgw{display:none}}
 </style>
 </head>
 <body class="gated">
+<script>try{ if(!(window.CSS && (CSS.supports("backdrop-filter","blur(1px)") || CSS.supports("-webkit-backdrop-filter","blur(1px)")))) document.documentElement.classList.add("no-bdf"); }catch(e){ document.documentElement.classList.add("no-bdf"); }</script>
+<canvas id="bgw" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" id="iconset">
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.5 4.5v15l12-7.5z"/></symbol>
@@ -2181,7 +2233,8 @@ var NxWave = (function(){
   document.addEventListener("animationend", function(e){ var t = e.target; if (t.classList && t.classList.contains("reveal") && (e.animationName === "rise" || e.animationName === "fadeUp")) t.classList.add("rv-done"); });
   function quiet(){ return document.body.classList.contains("drawer-open") || !$("xfer").hidden; }
   var canvStarted = false;
-  function startAnimations(){ if (!canvStarted) { canvStarted = true; try { NxWave.start($("hw"), {base: .64}); } catch(e){ console.error(e); } }
+  function startAnimations(){ if (!canvStarted) { canvStarted = true; try { NxWave.start($("hw"), {base: .64}); } catch(e){ console.error(e); }
+      try { if ($("bgw")) NxWave.start($("bgw"), {base: .55}); } catch(e){ console.error(e); } }
     pending.forEach(function(f){ f(); }); pending = []; decodeView(curView); try { afterBoot(); } catch(e){ console.error(e); }
     revReady = true; if (revIO) watchReveals(); else document.querySelectorAll(".wait").forEach(function(el){ el.classList.remove("wait"); });
     var hero = document.querySelector(".hero"); if (hero) hero.classList.add("go");
