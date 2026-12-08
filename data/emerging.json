@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-08T03:49:50+00:00",
+ "checked": "2026-12-08T12:09:31+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -607,6 +607,19 @@
    "first_seen": "2026-12-03T16:56:24+00:00"
   },
   {
+   "id": "35f9467f06c78e09",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "List of 11 Women Health Startups in South Korea & Market Trends (Nov 2026)",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMjJxWlFTNmVQbkZKV25wREU3d0toZFBadkkxSnpNOTZ4Zi15WDNmbTBCZjQ1ck8zSUxBTDI1aWR4OC14Ti1Hd2w4TDlHZV9Sbm1lZmFqWnRIWmNTSHFrOEhVRGdjU2w5dnZuZjdjNVQ0QXBLMjlycURTUWNPNWl2WW85UG1YX19FVXktV3pNejNQcW1LLXc1Nk1vdFNpb29TbEY4WURrRnF5c0ZkcG84Rw?oc=5",
+   "date": "2026-11-30",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-08T12:09:31+00:00"
+  },
+  {
    "id": "64257a5fa8be2a86",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -698,6 +711,19 @@
    "first_seen": "2026-11-27T19:47:32+00:00"
   },
   {
+   "id": "f9800f611edfe415",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Krish Mendapara Is Developing a 15-Minute At-Home Blood-Testing Platform",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQ2hOYnh6cnVkNUpGd0tCeU1oOGhUTGl5QjhIMlY4N1ZCT0tkejZHZGZ2YnItTEl0NWZrQVN2VzJJdXRBTENjOG1VQ3BOT3B2d2NyM0VRbUpzYU5BQl93SmdkVjF0QU5hX1A2WWllek54U2szWkxJb3g0V2EzZThiUVpUTHQtSDNXaTFwdlMtaEZPMVhzaXhYTUtGVzMwOTJDeVluQV9HLS1rSFVueHh5UWJkWkxzbWPSAcQBQVVfeXFMUDFNRDVsUGJoWW1jbzYwRXJXOTZjYkhyUl9wcUxfdVp3VlZqbGE0YVFvTGU2N0w0ZmVRdmNRSVRJVm85Q2NqallrQjE1V0UzRkszT0t6ZWFMT1A2eG1SZ1BEOU1FQ2FyNGpoTDVacWtOQm5VakhFRl9VSW1hd1NZdEpCWFd6OVQ5WXpPUGd3VmVrODNVanpDX0l2aE1qVmcyM3VlVEFyYlhBYzZ1T0p3UkpFdlFNWlVURW1fVDJ4dTVFRFFDZg?oc=5",
+   "date": "2026-11-27",
+   "snippet": "",
+   "publisher": "Analytics Insight",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-08T12:09:31+00:00"
+  },
+  {
    "id": "51115b12168bdaaa",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -722,6 +748,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-11-25T20:22:52+00:00"
+  },
+  {
+   "id": "a962eb3f20c97772",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Ultra-Rapid Breast Cancer Assay Shows Strong Agreement With Established 21-Gene Test",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQazk1WEtpSzRqcHJRbDI3V3VYQ0ZPVGxEdHpmVUFrQjVMMnRrOFNydHRNSW42Tk81eUdEd1hEaldRQnRDOFhsUUdzSmoxMGsyaEFfbE1NSDRJMkJTem9tbDRTcC1zRWxEczAxMmdzb3JJX0NlLWt2SFlJb01NX3ZfdUlrd21qdjdZakNDdzR0bkFPTnQ3SHNMVC1wYmkyZ2hDTzdYQVJYSUhUZw?oc=5",
+   "date": "2026-11-25",
+   "snippet": "",
+   "publisher": "Clinical Lab Products",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-08T12:09:31+00:00"
   },
   {
    "id": "cdc94d8e9aea9857",
@@ -2878,45 +2917,6 @@
    "snippet": "",
    "publisher": "Medical Product Outsourcing",
    "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "32174be47c11f5af",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "AI-Enabled Digital Stethoscope Market Size, Share, Trends 2036",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQQ0lieUZORWdDWDNSUXgxcFlkYl9ZY21jSlhNM2dJeTNMZXBvdFlOSVRrVnlabXRwOGNUTmZxNnlkb0NoSS1udEl6OUlfNmgzQVlzTnA5Vl9CUWt3Mnp2eVU1RkRoUmhEdTVkSVFzaDZwTFo5Y3Jkc0FNYTRXeWc0ODJidndvXzZ0Zmc?oc=5",
-   "date": "2026-10-08",
-   "snippet": "",
-   "publisher": "Future Market Insights",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-09T11:09:23+00:00"
-  },
-  {
-   "id": "ca8258e921cbd009",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Targeting solutions: Inside the ISEB’s Precision Diagnostics & Therapeutics research cluster at Case Western Reserve University",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQU2NxcXBCclBnX1RlNDBIUWdBWlE0OGFpa0VsWmV3REluV1JieXhVNUEzRm9UbjlBQWJmc01LUVhZLUs3dnpWRmQtaTBLRzkyOS1Pd1plQVE4RkFXbC1PYmpMcXByUGZwWk9RZzltY2hxbXR4VFh2RlprNGlqYVBoUFpGcHNCbS1fbUkzNkNjQkk0RFZJbDR1c19fOUJ6LUhTdEwySy1MQkZlWjVvX0YwdEZNeVkyV0FVcmxESFZsX0hjTWJGNTBGY3RwYzk5dW9CVzg1TQ?oc=5",
-   "date": "2026-10-07",
-   "snippet": "",
-   "publisher": "Case Western Reserve University",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "9e0a85dce824aa6f",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Faster, more accurate newborn sepsis test in development",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1VZWpqTzVnZWRGVXRMZHlSRHRZQTV1UjVPN3VFaTdHUGxOc1lEbXV3NkJxZmJ6SktKZGNrYTBlMm5fMzkxdEtsbGhhX1h1MG1kRkNuZFFJQnVTai1aaXJDRGlyQzBkTW1KNGQ4SjRhNElfT1pJVF8xUFdpX0dCZkE?oc=5",
-   "date": "2026-10-07",
-   "snippet": "",
-   "publisher": "Medical Xpress",
-   "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-10-08T19:57:39+00:00"
   }
