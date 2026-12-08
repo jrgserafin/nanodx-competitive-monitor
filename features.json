@@ -308,14 +308,14 @@
       "id": "P3",
       "area": "Polish",
       "title": "Accessibility + mobile pass",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Keyboard navigation and visible focus work everywhere, there are 0 axe serious/critical issues, and every tab is usable at 390 px.",
       "verify": [
         "the axe report is saved in PROGRESS.md",
         "390 px screenshots of every tab"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "bc50c00: tests/test_a11y.py 3 passed: axe wcag2a/aa/21a/21aa/best-practice 0 violations (report in PROGRESS.md and tests/screenshots/axe-report.json), focus ring on every focused control, arrow-key tabs, Ctrl+K and Esc; no horizontal scroll at 390 px on any tab; screenshots P3-<tab>-390.png; full pytest passed"
     },
     {
       "id": "P4",
