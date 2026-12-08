@@ -179,7 +179,7 @@
       "id": "D1",
       "area": "Design",
       "title": "Dark liquid-glass design system",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Glass panel, button, chip, KPI tile and drawer components are built per DESIGN.md and used on every tab. There is a solid fallback without backdrop-filter. All text meets WCAG AA contrast. Reduced motion stops the waves.",
       "verify": [
         "desktop + mobile screenshots of every tab",
@@ -187,7 +187,7 @@
         "an emulated prefers-reduced-motion screenshot"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "5d76aec: Tests: tests/test_design_system.py 3 passed (blur on every tab at 1440 and 390, no-backdrop solid fallback, reduced-motion waves static vs animated); ui_audit: axe color-contrast 0 failures on 6 tabs x 2 viewports, 0 console errors, screenshots tests/screenshots/D1-*.png incl. reduced-motion; full pytest 71 passed twice"
     },
     {
       "id": "D2",
