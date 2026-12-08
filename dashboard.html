@@ -1632,7 +1632,7 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
     <div class="pc" id="pc"><b>01</b> / 06</div>
     <span class="status" title="Source status"><span class="dot" id="dot"></span><span id="statusTxt">Loading…</span></span>
     <a class="btn primary" id="runLink" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Run a lookup</a>
-    <button class="btn qs-btn" id="qsBtn" type="button" aria-label="Search everything (Ctrl+K)" title="Search everything · Ctrl+K"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="qs-lbl">Search</span><kbd>Ctrl K</kbd></button>
+    <button class="btn qs-btn" id="qsBtn" type="button" title="Search everything · Ctrl+K"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="qs-lbl">Search</span><kbd>Ctrl K</kbd></button>
     <button class="btn icon-btn" id="presentBtn" type="button" aria-label="Presentation mode (P)" title="Presentation mode · P"><svg class="i" aria-hidden="true"><use href="#i-landscape"/></svg></button>
     <button class="btn icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Intro music" title="Intro music on / off"><svg class="i s-on" aria-hidden="true"><use href="#i-sound"/></svg><svg class="i s-off" aria-hidden="true"><use href="#i-mute"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <audio id="intro" src="assets/intro.mp3" preload="none"></audio>
@@ -1654,7 +1654,7 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
   </nav>
 </header>
 <div id="xfer" hidden aria-hidden="true"><div class="g"></div><div class="ln" id="xl"></div><div class="lb"><span id="xn">01 / 06</span><b id="xt">Overview</b></div></div>
-<div class="ticker no-print" id="ticker" hidden><span class="live mono"><i></i>LIVE</span><div class="tk"><div class="tkr" id="tkr"></div></div></div>
+<div class="ticker no-print" id="ticker" role="region" aria-label="Latest headlines" hidden><span class="live mono"><i></i>LIVE</span><div class="tk"><div class="tkr" id="tkr"></div></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b9be8"/><stop offset="1" stop-color="#a5f2cc"/></linearGradient></defs></svg>
 
@@ -1747,6 +1747,7 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
 
   <!-- ================= COMPANIES ================= -->
   <section class="view" id="v-companies" hidden>
+    <h1 class="sr">Companies</h1>
     <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched.</p></header>
     <div class="toolbar">
       <div class="seg" id="tierSeg" role="group" aria-label="Filter by type">
@@ -1766,6 +1767,7 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
 
   <!-- ================= EMERGING ================= -->
   <section class="view" id="v-emerging" hidden>
+    <h1 class="sr">Emerging competitors</h1>
     <div class="em-hero reveal">
       <svg class="radar" viewBox="0 0 260 260" aria-hidden="true">
         <defs><radialGradient id="rgR" cx="0" cy="0" r="1"><stop offset="0" stop-color="#5fc4c8" stop-opacity=".5"/><stop offset="1" stop-color="#5fc4c8" stop-opacity="0"/></radialGradient></defs>
@@ -1807,6 +1809,7 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
 
   <!-- ================= ACTIVITY ================= -->
   <section class="view" id="v-activity" hidden>
+    <h1 class="sr">Activity</h1>
     <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Activity</h2><p>Every signal from every source, newest first. Search, filter and export.</p></header>
     <div class="toolbar">
       <label class="search"><span class="sr">Search</span>
@@ -1826,15 +1829,17 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
 
   <!-- ================= REPORTS ================= -->
   <section class="view" id="v-reports" hidden>
+    <h1 class="sr">Reports</h1>
     <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Reports</h2><p>Weekly reviews, daily digests and the health of every source.</p></header>
     <div class="grid g2">
       <div class="card pad"><h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span>Weekly review</span><span class="note" id="wkMeta"></span></h2><div id="weekly"></div></div>
-      <div class="card pad"><h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></span>Daily digests</span></h2><div class="tw"><table><thead><tr><th>Date</th><th>New items</th><th></th></tr></thead><tbody id="digests"></tbody></table></div></div>
+      <div class="card pad"><h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></span>Daily digests</span></h2><div class="tw"><table><thead><tr><th>Date</th><th>New items</th><th><span class="sr">Open</span></th></tr></thead><tbody id="digests"></tbody></table></div></div>
     </div>
   </section>
 
   <!-- ================= HELP ================= -->
   <section class="view" id="v-help" hidden>
+    <h1 class="sr">Help</h1>
     <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>How it works</h2><p>What the monitor watches, how often it runs and how to read each page.</p></header>
     <div class="steps">
       <div class="card pad step reveal" style="--i:0"><div class="n">1</div><b>Scan the Overview</b><p>The landscape map shows who is most active; “Needs attention” lists FDA decisions, launches, deals and reimbursement news.</p></div>
@@ -1868,8 +1873,8 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
     </div>
   </section>
 
-  <footer>NanoDx Competitive Intelligence · public sources only · <a href="#" id="topLink">back to top</a> · <a href="#today" id="replayIntro">replay intro</a></footer>
 </div>
+<footer>NanoDx Competitive Intelligence · public sources only · <a href="#" id="topLink">back to top</a> · <a href="#today" id="replayIntro">replay intro</a></footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="dTitle"></aside>
