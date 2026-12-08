@@ -50,3 +50,7 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - D4 emblems: shape comes from the category, pattern and colour detail from the name (the data has no separate technology field, so category stands in for it). Pure abstract geometry; no letters or marks taken from any real logo. A uniqueness test covers all 32 tracked names.
 - **D4 in emails is not done**: email clients (Gmail, Outlook) do not render inline SVG or data-URI images, and the digest has never shown initials, so there is nothing to replace. A PNG route would need a rasteriser dependency or a hosted image; left for D8 to decide. The site side is complete.
 - D6: one MutationObserver adds an illustration to every `.empty` block (quiet, loading or error picked from its text); Today also shows an error state when `data/items.json` fails to load.
+
+## D5 data as art
+- Only styling changed: glow (drop-shadow) on bars, bubbles and donut segments, a soft radial wash behind each chart, and three decorative flowing contour lines behind the landscape map (aria-hidden, no values). The computations are untouched.
+- Each shown value is now also exposed as a data attribute (`data-total`, `data-n`, `data-day`) so `tests/test_charts.py` can feed known items and check bars, donut and bubbles against counts computed in Python.
