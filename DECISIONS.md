@@ -89,3 +89,10 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - A changed registry date creates a new event id; `current_events` keeps only the newest item per event_key so the old date disappears.
 - FDA: openFDA 510(k) and PMA records carry decision dates only (past). Advisory-committee meeting dates are not in a structured source we can verify offline, so none are added. Add one later only with a saved real response and a parser test.
 - Trial milestones keep source "Clinical trial" (title starts "Primary completion due" or "Study completion due") so the existing trial source filters and tests apply unchanged.
+
+## R6 · AI ready to switch on (2026-12-08)
+- `python monitor.py ai-smoke` is a local command only. It is not a workflow button: the Actions log of a public repository is public, and with `publish_strategy: false` it prints only counts, models and cost there (threat levels, reasons and the brief text are withheld; `--show` is refused inside Actions).
+- It sends the 3 newest collected items to the triage model in one call and the same items to the brief model in a second call, writes nothing to data/ (only the AI spend numbers are saved, as for any run), and exits 1 if either answer is missing or a cost cap stopped a call.
+- Weekly battlecards are now built for the direct competitors only (category starts with "Direct"). Cards already stored for indirect competitors are left as they are and no longer refreshed.
+- Caching: a card carries an `input_key` hash of its inputs. With `publish_strategy` on, a card with unchanged inputs costs no call. With it off, the strategy part may not be stored in this public repo, so it is asked for again each week (only the public part is kept, with its hash). This is the price of keeping strategy out of the repo.
+- COMPANY_CONTEXT only reaches the system prompt of each call. A test checks it never appears in the command output or in any written file.

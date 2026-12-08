@@ -13,6 +13,7 @@ Commands (run in this order by the GitHub Action):
   python monitor.py alerts                  email high-signal items not yet alerted
   python monitor.py digest                  build + email the digest of everything new since the last digest
   python monitor.py weekly                  week-in-review, battlecards, full FDA regulatory record
+  python monitor.py ai-smoke                check the AI key: triage 3 items, write one brief, print the cost
   python monitor.py build-site              assemble _site/ for GitHub Pages
   python monitor.py preview-email           write data/email-preview.html from the latest digest
 
@@ -1971,6 +1972,60 @@ a{{color:#175cd3}}.tbl{{border-collapse:collapse;width:100%}}.tbl td,.tbl th{{bo
 </body></html>"""
 
 
+def battlecard_key(name, its, regs, prof):
+    """R6: a short hash of everything a battlecard is built from. Same inputs, same card: no new call."""
+    basis = json.dumps([name, prof, [(r.get("title"), r.get("date")) for r in regs],
+                        [(i["id"], i.get("title")) for i in its[:40]]], sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(basis.encode("utf-8")).hexdigest()[:16]
+
+
+def build_battlecards(cfg, history, reg, end, cards):
+    """Weekly battlecards for the DIRECT competitors only. Returns (public cards, private strategy cards).
+    With publish_strategy on, a card whose inputs have not changed is kept and no call is made (cached).
+    With it off, the strategy part is email only and this public repo may not store it, so it is asked for again each
+    week; the public part keeps an input hash only."""
+    private_cards = {}
+    if not ai_enabled():
+        return cards, private_cards
+    publish = bool(cfg["settings"]["publish_strategy"])
+    direct = set(direct_names(cfg))
+    d90 = (end - dt.timedelta(days=90)).isoformat()
+    for c in cfg["competitors"]:
+        if c["name"] not in direct:
+            continue
+        its = [i for i in history if i["competitor"] == c["name"] and item_date(i) >= d90]
+        its.sort(key=lambda i: (not i.get("signal"), item_date(i)), reverse=False)
+        regs = reg.get(c["name"], {}).get("records", [])[:10]
+        prof = c.get("profile") or {}
+        key = battlecard_key(c["name"], its, regs, prof)
+        if publish and (cards.get(c["name"]) or {}).get("input_key") == key:
+            continue
+        raw = ask_claude(analyst_system(cfg),
+                         f"Build a battlecard for {c['name']}. Return ONLY JSON with keys: "
+                         '"summary" (2-3 sentences), "threat_level" ("high"|"medium"|"low"), '
+                         '"threat_reason" (1 sentence), "recent_moves" (list of up to 5 short strings with [n] cites), '
+                         '"strengths" (up to 3 strings), "weaknesses" (up to 3 strings), '
+                         '"talk_track" (up to 3 strings: how NanoDx sales should position against them). '
+                         "Use only the facts given; say 'insufficient data' where needed.\n\n"
+                         f"Profile notes (from NanoDx team): {json.dumps(prof)}\n"
+                         f"FDA record: {json.dumps([{'t': r['title'], 'd': r.get('date')} for r in regs])}\n"
+                         f"Items (last 90 days):\n{items_block(its, 40)}", cfg, 900)
+        if raw:
+            try:
+                data = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+                data["cites"] = [{"n": n + 1, "url": i.get("url"), "title": i["title"]} for n, i in enumerate(its[:40])]
+                data["updated"] = stamp()
+                data["input_key"] = key
+                if not publish:
+                    private_cards[c["name"]] = {k: data.pop(k, None) for k in STRATEGY_KEYS}
+                    private_cards[c["name"]]["cites"] = data["cites"]
+                    data["strategy_emailed"] = True
+                cards[c["name"]] = data
+            except Exception as ex:  # noqa: BLE001
+                print(f"  ! battlecard JSON for {c['name']}: {ex}", file=sys.stderr)
+    return cards, private_cards
+
+
 def weekly(embed=False):
     """Weekly review. embed=True returns (email_html, text) for the Monday digest instead of sending its own email."""
     cfg = load_config()
@@ -2000,38 +2055,10 @@ def weekly(embed=False):
     items_for_cites = sorted(this_wk, key=lambda i: not i.get("signal"))
     brief_html = md_to_html(brief, items_for_cites) if brief else ""
 
-    # Battlecard summaries (AI) from each competitor's last 90 days + regulatory record
+    # Battlecard summaries (AI) for the direct competitors, from the last 90 days + regulatory record
     cards = load_json(DATA / "battlecards.json", {})
-    private_cards = {}
+    cards, private_cards = build_battlecards(cfg, history, reg, end, cards)
     if ai_enabled():
-        d90 = (end - dt.timedelta(days=90)).isoformat()
-        for c in cfg["competitors"]:
-            its = [i for i in history if i["competitor"] == c["name"] and item_date(i) >= d90]
-            its.sort(key=lambda i: (not i.get("signal"), item_date(i)), reverse=False)
-            regs = reg.get(c["name"], {}).get("records", [])[:10]
-            prof = c.get("profile") or {}
-            raw = ask_claude(analyst_system(cfg),
-                             f"Build a battlecard for {c['name']}. Return ONLY JSON with keys: "
-                             '"summary" (2-3 sentences), "threat_level" ("high"|"medium"|"low"), '
-                             '"threat_reason" (1 sentence), "recent_moves" (list of up to 5 short strings with [n] cites), '
-                             '"strengths" (up to 3 strings), "weaknesses" (up to 3 strings), '
-                             '"talk_track" (up to 3 strings: how NanoDx sales should position against them). '
-                             "Use only the facts given; say 'insufficient data' where needed.\n\n"
-                             f"Profile notes (from NanoDx team): {json.dumps(prof)}\n"
-                             f"FDA record: {json.dumps([{'t': r['title'], 'd': r.get('date')} for r in regs])}\n"
-                             f"Items (last 90 days):\n{items_block(its, 40)}", cfg, 900)
-            if raw:
-                try:
-                    data = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
-                    data["cites"] = [{"n": n + 1, "url": i.get("url"), "title": i["title"]} for n, i in enumerate(its[:40])]
-                    data["updated"] = stamp()
-                    if not cfg["settings"]["publish_strategy"]:
-                        private_cards[c["name"]] = {k: data.pop(k, None) for k in STRATEGY_KEYS}
-                        private_cards[c["name"]]["cites"] = data["cites"]
-                        data["strategy_emailed"] = True
-                    cards[c["name"]] = data
-                except Exception as ex:  # noqa: BLE001
-                    print(f"  ! battlecard JSON for {c['name']}: {ex}", file=sys.stderr)
         save_json(DATA / "battlecards.json", cards)
 
     iso_year, iso_week, _ = end.isocalendar()
@@ -2218,11 +2245,57 @@ def build_site():
     print(f"Site built in {out}")
 
 
+def ai_smoke(show=False, items=None, out=print):
+    """R6: prove the AI path works before the first scheduled run. With ANTHROPIC_API_KEY set it triages 3 items, writes
+    one short brief and prints what it cost; without a key it says so and calls nothing. Nothing is written to data/ except
+    the spend numbers saved by main(). Because Actions logs of a public repo are public, with publish_strategy off the
+    threat levels, reasons and brief text are withheld from the output unless `--show` is given on a local run."""
+    cfg = load_config()
+    if not ai_enabled():
+        out("ai-smoke: ANTHROPIC_API_KEY is not set, so nothing was called. Add the secret (see BLOCKERS.md) and run it again.")
+        return 0
+    publish = bool(cfg["settings"].get("publish_strategy"))
+    if show and not publish and os.environ.get("GITHUB_ACTIONS"):
+        out("ai-smoke: --show is refused in GitHub Actions while publish_strategy is off; the log of a public repository is public.")
+        return 2
+    if items is None:
+        items = [i for i in load_json(DATA / "items.json", []) if not i.get("stale")][:3]
+    if not items:
+        out("ai-smoke: there are no collected items to test with. Run collect first.")
+        return 1
+    out(f"ai-smoke: models {cfg['settings']['ai_triage_model']} (triage) and {cfg['settings']['ai_model']} (brief); "
+        f"caps ${float(cfg['settings']['ai_cap_run_usd']):.2f} per run and ${float(cfg['settings']['ai_cap_month_usd']):.2f} per month; "
+        f"company context {'set' if os.environ.get('COMPANY_CONTEXT') else 'not set (default text)'}")
+    BUDGET.reset()
+    _TRIAGE_MEM.clear()
+    spent = BUDGET.run_usd
+    triaged = triage_items(items, cfg, state={})
+    out(f"triage: {len(triaged)} of {len(items)} item(s) answered, ${BUDGET.run_usd - spent:.4f}")
+    spent = BUDGET.run_usd
+    brief = ask_claude(analyst_system(cfg), "Write a brief of at most 3 sentences on what these items mean for NanoDx. "
+                       "Cite items as [n].\n\nItems:\n" + items_block(items, 3), cfg, 400)
+    out(f"brief: {'written, ' + str(len(brief.split())) + ' words' if brief else 'not written (no answer or a cost cap was hit)'}, ${BUDGET.run_usd - spent:.4f}")
+    if BUDGET.capped:
+        out(f"a cost cap stopped a call: {BUDGET.capped}")
+    out(f"ai-smoke cost: ${BUDGET.run_usd:.4f} in {BUDGET.calls} call(s); this month ${BUDGET.month_usd + BUDGET.run_usd:.2f}")
+    if show or publish:
+        for n, i in enumerate(items, 1):
+            r = triaged.get(i["id"])
+            out(f"  {n}. {i['competitor']}: {i['title'][:90]} -> " + (f"relevant={r['relevant']} threat={r['threat']} why={r['why']}" if r else "no answer"))
+        if brief:
+            out("brief text:\n" + brief)
+    else:
+        out("(threat levels, reasons and the brief text are withheld: publish_strategy is off. Use --show on a local run to read them.)")
+    return 0 if triaged and brief else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
     c.add_argument("--only", help="limit to competitors/topics whose name contains this text")
+    sm = sub.add_parser("ai-smoke", help="triage 3 items and write one brief with the AI key, then print the cost")
+    sm.add_argument("--show", action="store_true", help="print the threat levels, reasons and brief text (local runs only while publish_strategy is off)")
     for name in ("alerts", "digest", "weekly", "build-site", "preview-email", "health-issue"):
         sp = sub.add_parser(name)
         if name == "digest":
@@ -2240,6 +2313,11 @@ def main():
         weekly()
     elif a.cmd == "build-site":
         build_site()
+    elif a.cmd == "ai-smoke":
+        code = ai_smoke(show=a.show)
+        if BUDGET.calls or BUDGET.capped:
+            save_state(load_json(DATA / "state.json", {}))
+        sys.exit(code)
     elif a.cmd == "health-issue":
         health_issue()
     elif a.cmd == "preview-email":

@@ -8,6 +8,7 @@ in features.json, and move on to the next feature. Never ask for secret values; 
 - [ ] **Email secrets**: GMAIL_USER, GMAIL_APP_PASSWORD, DIGEST_RECIPIENTS (optional: ALERT_RECIPIENTS). Affects A6 and D8 live checks.
 - [ ] **AI secrets**: ANTHROPIC_API_KEY, and COMPANY_CONTEXT (drafted by the conductor from George's PowerPoint). Affects A5.
 - [ ] **Data secrets**: SEC_CONTACT (an email for SEC's fair-access policy); optional: PATENTSVIEW_API_KEY, OPENFDA_API_KEY, NCBI_API_KEY.
+- [ ] **Live AI check**: once ANTHROPIC_API_KEY is added, run `python monitor.py ai-smoke --show` locally once and confirm the cost line (R6 is tested with a mocked API only).
 - [ ] **Company login**: once S1 is done, create a Cloudflare account and follow docs/ACCESS.md; give the board invite list in Cloudflare only.
 - [ ] **External scheduler**: once A1 is done, follow docs/SCHEDULER.md.
 
