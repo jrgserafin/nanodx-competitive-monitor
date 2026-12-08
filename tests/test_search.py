@@ -135,6 +135,7 @@ def test_search_dialog_is_axe_clean_and_fits(site, vp_name):
         try:
             pg.wait_for_function("nxArchive().done")                       # opening search loads older items (R11); let it settle before checking
             pg.keyboard.type("zebracell")
+            pg.wait_for_timeout(900)                                       # the dialog fades in; axe must measure the settled colours
             res = Axe().run(pg, options={"runOnly": {"type": "tag", "values": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]}})
             bad = [(v["id"], [n["target"] for n in v["nodes"]][:3]) for v in res.response.get("violations", [])]
             assert bad == [], bad
