@@ -205,7 +205,7 @@ def test_jobs_greenhouse_lever_ashby_formats(monkeypatch):
         out = monitor.collect_jobs("Example Corp", {kind: "example"}, dict(CFG), {})
         check_items(out, "Example Corp", "Hiring")
         assert out[0]["title"] == title
-        assert json.loads((monitor.DATA / "jobs.json").read_text())["Example Corp"]["open_roles"] == 1
+        assert json.loads((monitor.DATA / "jobs.json").read_text(encoding="utf-8"))["Example Corp"]["open_roles"] == 1
     with pytest.raises(RuntimeError, match="unknown job board"):
         monitor.collect_jobs("Example Corp", {"workday": "example"}, dict(CFG), {})
 

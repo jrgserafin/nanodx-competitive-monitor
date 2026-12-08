@@ -27,14 +27,14 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(monitor, "send_email", lambda subject, page, text, env="DIGEST_RECIPIENTS": sent.append((subject, page, text, env)) or True)
     monkeypatch.setattr(monitor, "ask_claude", lambda *a, **k: None)      # the brief text is not under test
     monkeypatch.setattr(monitor, "regulatory_record", lambda cfg: {})     # weekly() would otherwise call openFDA
-    (tmp_path / "state.json").write_text(json.dumps({"alerts_initialized": "x", "alerted": []}))
+    (tmp_path / "state.json").write_text(json.dumps({"alerts_initialized": "x", "alerted": []}), encoding="utf-8")
     yield tmp_path, sent
     monitor.BUDGET.reset()
     monitor._TRIAGE_MEM.clear()
 
 
 def put_items(tmp, items):
-    (tmp / "items.json").write_text(json.dumps(items))
+    (tmp / "items.json").write_text(json.dumps(items), encoding="utf-8")
 
 
 def fake_triage(levels):
@@ -51,7 +51,7 @@ def test_only_high_threat_items_are_emailed_and_the_rest_are_marked_handled(worl
     monitor.alerts()
     assert len(sent) == 1 and sent[0][3] == "ALERT_RECIPIENTS"
     assert "K1" in sent[0][0] and all(k not in sent[0][1] for k in ("K2:", "K3:", "K4:"))
-    state = json.loads((tmp / "state.json").read_text())
+    state = json.loads((tmp / "state.json").read_text(encoding="utf-8"))
     assert {"id1", "id2", "id3", "id4"} <= set(state["alerted"])           # medium/low never get emailed later either
 
 
@@ -73,7 +73,7 @@ def test_merged_duplicate_ids_count_as_alerted(world, monkeypatch):
     put_items(tmp, [mk(1, "FDA 510(k) K1: A", ids=["dupA", "dupB"])])
     monkeypatch.setattr(monitor, "triage_items", fake_triage({"id1": "high"}))
     monitor.alerts()
-    assert {"dupA", "dupB"} <= set(json.loads((tmp / "state.json").read_text())["alerted"])
+    assert {"dupA", "dupB"} <= set(json.loads((tmp / "state.json").read_text(encoding="utf-8"))["alerted"])
 
 
 def test_unanswered_item_stays_an_alert_and_no_key_uses_the_rules(world, monkeypatch):

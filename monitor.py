@@ -198,14 +198,14 @@ def post_json(url: str, payload: dict) -> dict:
 
 def load_json(path: Path, default):
     try:
-        return json.loads(path.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return default
 
 
 def save_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False))
+    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def item(competitor, source, title, url, date=None, snippet="", extra=None, uid=None):
@@ -639,7 +639,7 @@ _RESEARCH_TOPICS: set = set()
 
 
 def load_config():
-    cfg = yaml.safe_load(CONFIG.read_text())
+    cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     _CFG_CACHE.clear(); _CFG_CACHE.update(cfg)
     s = {"digest_title": "Competitive Digest", "lookback_days": 14, "send_when_empty": True,
          "max_items_per_source": 15, "signal_keywords": [], "alert_keywords": DEFAULT_ALERT_KEYWORDS,
@@ -1746,7 +1746,7 @@ def digest(with_weekly=False):
     save_json(ddir / f"{day}.json", {"date": day, "generated": stamp(), "title": s["digest_title"], "items": items,
                                      "brief": brief if pub else None, "brief_html": brief_html if pub else "",
                                      "brief_emailed": bool(brief) and not pub})
-    (ddir / f"{day}.html").write_text(archive_page)
+    (ddir / f"{day}.html").write_text(archive_page, encoding="utf-8")
     items = new_items
     index = sorted({p.stem for p in ddir.glob("20*.json")}, reverse=True)
     save_json(ddir / "index.json", [{"date": d, "count": len(load_json(ddir / f"{d}.json", {}).get("items", []))} for d in index])
@@ -1970,13 +1970,13 @@ def weekly(embed=False):
     email_page = shell(key, title, intro, email_body, "#5b4bd6")
     wdir = DATA / "weekly"
     wdir.mkdir(parents=True, exist_ok=True)
-    (wdir / f"{end.isoformat()}.html").write_text(one_public)
+    (wdir / f"{end.isoformat()}.html").write_text(one_public, encoding="utf-8")
     save_json(wdir / f"{key}.json", {"week": key, "start": start.isoformat(), "end": end.isoformat(), "generated": stamp(),
                                      "onepager": f"{end.isoformat()}.html", "threats": threats if pub_now else None,
                                      "counts": counts, "top": top, "brief": brief if pub else None,
                                      "brief_html": brief_html if pub else "", "brief_emailed": bool(brief) and not pub,
                                      "cites": [{"url": i.get("url"), "title": i["title"]} for i in items_for_cites[:60]]})
-    (wdir / f"{key}.html").write_text(page)
+    (wdir / f"{key}.html").write_text(page, encoding="utf-8")
     save_json(wdir / "index.json", sorted([{"week": p.stem, **{k: v for k, v in load_json(p, {}).items() if k in ("start", "end", "onepager")}}
                                            for p in wdir.glob("20*.json")], key=lambda x: x["week"], reverse=True))
     print(f"Weekly {key}: {len(this_wk)} items, battlecards={len(cards)}")
@@ -2088,10 +2088,10 @@ def build_site():
     out = ROOT / "_site"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir()
-    page = (ROOT / "dashboard.html").read_text()
+    page = (ROOT / "dashboard.html").read_text(encoding="utf-8")
     if not page.lstrip().lower().startswith("<!doctype html>") or 'name="viewport"' not in page:
         sys.exit("dashboard.html must start with <!doctype html> and include a viewport meta tag")
-    (out / "index.html").write_text(page)
+    (out / "index.html").write_text(page, encoding="utf-8")
     if DATA.exists():
         shutil.copytree(DATA, out / "data", ignore=shutil.ignore_patterns("pages", "email-preview.html", "state.json"))
     items_file = out / "data" / "items.json"
@@ -2106,12 +2106,12 @@ def build_site():
         f = out / "data" / rel
         if not f.exists():
             f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(json.dumps(val))
+            f.write_text(json.dumps(val), encoding="utf-8")
     if (ROOT / "assets").exists():
         shutil.copytree(ROOT / "assets", out / "assets")
     if (ROOT / "preview").exists():  # static design preview, served at /preview/
         shutil.copytree(ROOT / "preview", out / "preview")
-    (out / ".nojekyll").write_text("")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Site built in {out}")
 
 
