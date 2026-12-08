@@ -374,13 +374,13 @@
       "id": "P8",
       "area": "Product",
       "title": "Today without AI",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "When AI is off, Today replaces 'Why it matters: flagged for X' with 'Matched: X' and a small note that AI ranking turns on when the key is added. No threat level is invented.",
       "verify": [
         "a Playwright test with AI off and an unrated item"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "11d6fea: tests/test_polish.py P8 (2 tests): AI off shows 'Matched: X' and the note about AI ranking and the key, no 'Why it matters' and no invented threat levels (all 'Threat not rated'); AI on keeps the 'Why it matters' line and hides the note; test_today updated; screenshot tests/screenshots/P8-today-ai-off.png; full pytest 121 passed"
     }
   ]
 }

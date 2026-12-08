@@ -39,3 +39,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-08 · P5 · passing · cfd944f · P5: unrated threat is muted plain text; high, medium, low get distinct glass chips
 - 2026-12-08 · P6 · passing · bab4cd8 · P6: tab bar scrolls at 390 px with side fades; active tab kept in view
 - 2026-12-08 · P7 · passing · 3f9c7eb · P7: Today panels use 28 px blur, brighter top edge, colour glow and stronger waves; AA verified on real pixels
+- 2026-12-08 · P8 · passing · 11d6fea · P8: Today with AI off says 'Matched: X' plus a note that AI ranking turns on with the key; no invented threat levels; full pytest 121 passed
