@@ -57,3 +57,9 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 
 ## D7 presentation mode
 - Panels: Today (greeting, status, top 3), Competitive landscape (copy of the live map), Top moves (flagged items, 30 days), Next 30 days (dated items only, same data limit as D2). Auto-advances every 12 s; arrow keys move, P or Esc exits, and the browser goes full screen when it allows it. The key is ignored while typing in a field and before the intro has finished.
+
+## P1 fast load, intro on first visit only
+- `assets/intro.mp3` was 5.9 MB (320 kbps stereo, 2:27). It is now 588 KB: same full song, mono, 22 kHz, 30 kbps. That is clearly lower fidelity (fine for background music through laptop speakers, thin on good headphones). The original stays in git history (commit 048b2b5) if a better cut is wanted; a shorter clip at higher quality is the alternative.
+- Visitors who already have the old `ndx-intro-at` flag count as returning, so nobody sees the intro again just because of this change. The old 12-hour rule is gone.
+- Returning visitors get a 250 ms boot and a short outro, so Today shows in well under a second locally. Footer link "replay intro" clears the flags and reloads.
+- Tooling: the re-encode used `imageio-ffmpeg` installed in the test venv only (not in requirements.txt, not in the repo).

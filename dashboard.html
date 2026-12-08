@@ -1868,7 +1868,7 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
     </div>
   </section>
 
-  <footer>NanoDx Competitive Intelligence · public sources only · <a href="#" id="topLink">back to top</a></footer>
+  <footer>NanoDx Competitive Intelligence · public sources only · <a href="#" id="topLink">back to top</a> · <a href="#today" id="replayIntro">replay intro</a></footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -2031,7 +2031,8 @@ var NxWave = (function(){
   function lprog(label){ loaded++; if (label) lmsg = label; }
   function hideLoader(){ dataReady = true; }
   var BOOT_MS = 8000, seen = false, skipReq = false;
-  try { var lastIntro = +localStorage.getItem("ndx-intro-at") || 0; seen = sessionStorage.getItem("ndx-intro") === "1" || Date.now() - lastIntro < 12 * 3600e3; } catch(e){}
+  /* P1: the full intro plays on the first visit only; every later visit goes straight to Today ("ndx-intro-at" is the older flag, kept so existing visitors count as returning) */
+  try { seen = localStorage.getItem("ndx-intro-seen") === "1" || !!localStorage.getItem("ndx-intro-at") || sessionStorage.getItem("ndx-intro") === "1"; } catch(e){}
   var LD = $("loader"), music = $("intro"), fadeT, wantMusic = true;
   try { wantMusic = localStorage.getItem("ndx-sound") !== "off"; } catch(e){}
   function fadeTo(v, ms, done){ clearInterval(fadeT); var from = music.volume, t0 = performance.now();
@@ -2069,7 +2070,7 @@ var NxWave = (function(){
   var STEPS = [["Calibrating sensor", 0], ["Uplinking live sources", .2], ["Scanning FDA, trials & filings", .4], ["Mapping the competitive landscape", .6], ["Sweeping the point-of-care radar", .8]];
   function boot(withMusic){
     if (booting) return; booting = true;
-    try { sessionStorage.setItem("ndx-intro", "1"); localStorage.setItem("ndx-intro-at", String(Date.now())); } catch(e){}
+    try { sessionStorage.setItem("ndx-intro", "1"); localStorage.setItem("ndx-intro-seen", "1"); } catch(e){}
     if (withMusic && wantMusic) playMusic();
     LD.classList.remove("gate"); LD.classList.add("run");
     var dur = BOOT_MS, t0 = performance.now(), step = -1, lis = $("ldSteps").children;
@@ -2091,15 +2092,16 @@ var NxWave = (function(){
     for (var j = 0; j < $("ldSteps").children.length; j++) $("ldSteps").children[j].className = "ok";
     scramble($("ldm"), "Ready"); $("ldn").textContent = 100; $("ldRing").style.strokeDashoffset = 0;
     var hc = headlineCounts(); $("lsA").textContent = hc.sources; $("lsB").textContent = hc.companies; $("lsC").textContent = hc.signals; $("lsD").textContent = hc.emerging;
-    setTimeout(function(){ LD.classList.add("out"); }, RM ? 0 : 350);
-    setTimeout(function(){ document.body.classList.remove("gated"); }, RM ? 0 : 300);
-    setTimeout(function(){ bootDone = true; LD.classList.add("done"); startAnimations(); setTimeout(function(){ LD.style.display = "none"; }, 950); }, RM ? 50 : 1150);
+    var FAST = RM || LD.classList.contains("quick");   /* returning visitors: no long outro */
+    setTimeout(function(){ LD.classList.add("out"); }, FAST ? 0 : 350);
+    setTimeout(function(){ document.body.classList.remove("gated"); }, FAST ? 0 : 300);
+    setTimeout(function(){ bootDone = true; LD.classList.add("done"); startAnimations(); setTimeout(function(){ LD.style.display = "none"; }, 950); }, RM ? 50 : FAST ? 80 : 1150);
   }
   $("ldGo").onclick = function(){ boot(true); };
   function skipBoot(){ if (booting && !bootDone) skipReq = true; }
   $("ldSkip").onclick = skipBoot;
   document.addEventListener("keydown", function(e){ if (!bootDone && booting && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) { e.preventDefault(); skipBoot(); } });
-  if (seen || RM) { BOOT_MS = RM ? 300 : 900; LD.classList.add("quick"); boot(false); }
+  if (seen || RM) { BOOT_MS = RM ? 300 : 250; LD.classList.add("quick"); boot(false); }
   setTimeout(function(){ try { $("ldGo").focus({preventScroll:true}); } catch(e){} }, 1200);
 
   /* ---------- theme / links ---------- */
@@ -2117,6 +2119,7 @@ var NxWave = (function(){
     $("runLink").href = repoBase + "/actions/workflows/monitor.yml";
     $("editLink").href = repoBase + "/edit/main/competitors.yaml";
   } else { $("runLink").hidden = true; }
+  $("replayIntro").onclick = function(e){ e.preventDefault(); try { localStorage.removeItem("ndx-intro-seen"); localStorage.removeItem("ndx-intro-at"); sessionStorage.removeItem("ndx-intro"); } catch(x){} location.hash = "#today"; location.reload(); };
   $("topLink").onclick = function(e){ e.preventDefault(); window.scrollTo({top:0, behavior:"smooth"}); };
 
   /* ---------- tabs ---------- */
