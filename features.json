@@ -282,14 +282,14 @@
       "id": "P1",
       "area": "Polish",
       "title": "Fast load, intro on first visit only",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "intro.mp3 is under 600 KB. The full intro plays on the first visit only (localStorage in try/catch), and returning visitors land on Today. A 'replay intro' link sits in the footer.",
       "verify": [
         "the file size is checked",
         "a Playwright second-visit test lands on Today in under 1 s locally"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "8c1e057: tests/test_intro.py 2 passed: intro.mp3 587,877 bytes (<600,000); second visit lands on Today in under 1 s locally (loader done + Today visible); replay link restores the intro gate; screenshot tests/screenshots/P1-second-visit-today.png; full pytest passed; axe 0 failures"
     },
     {
       "id": "P2",
