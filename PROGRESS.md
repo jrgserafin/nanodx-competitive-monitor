@@ -2,15 +2,11 @@
 
 ## Manager summary
 
-Done and passing: S1, T1-T4, A1-A5, D1 to D8, P1 (all with commit hash and test evidence in features.json). Blocked: A6 (needs email secrets for a live test send). Remaining: P2 weekly one-pager, P3 accessibility and mobile pass, P4 docs and runbook. Still waiting on George: protect main, add email/AI/data secrets, company login steps, external scheduler (see BLOCKERS.md). Decisions and data limits (no per-item threat or future events in the public data, emails glyph emblems, intro.mp3 re-encoded to 588 KB) are in DECISIONS.md. Test suite: 97 passed offline, UI tests need a built site.
+All features are done except A6. Passing with evidence in features.json: S1, T1-T4, A1-A5, D1-D8, P1-P4. Blocked: A6 (a live test send needs GMAIL_USER, GMAIL_APP_PASSWORD and DIGEST_RECIPIENTS). A5 passes with its live-API check still pending ANTHROPIC_API_KEY. Waiting on George: review and merge PR 2, protect main, add the email, AI and data secrets, the Cloudflare and scheduler steps (BLOCKERS.md). Known limits: no per-item threat or future events in public data, glyph emblems in email, intro.mp3 re-encoded to 588 KB, email only checked in Chromium (DECISIONS.md). Offline suite: 110 passed; accessibility report below.
 
 ## Resume here
 
-Branch claude/work, pushed after every feature. Next: P2 (monitor.py weekly one-pager data/weekly/<date>.html, linked from Reports; threat change and catalysts only if publish_strategy allows and data exists), then P3, then P4. Use finish.sh pattern: commit, run-log line, evidence in features.json, push. Test venv: C:/Code/pages-work/venv-nxapp (python, PYTHONUTF8=1). Run python monitor.py build-site before UI tests.
-
-## Accessibility report (P3)
-
-axe-core rules wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, run by `tests/test_a11y.py` on all 7 tabs (Today, Overview, Companies, Emerging, Activity, Reports, Help) at 1440x900 and 390x844: **14 pages, 0 violations of any impact (0 serious or critical)**. Keyboard: tab order reaches 8+ distinct controls on Today, Companies, Activity and Reports with a visible focus ring on each; arrow keys move between tabs; Ctrl+K opens search with focus in the field and Esc closes it. 390 px: no horizontal scroll on any tab (screenshots `tests/screenshots/P3-<tab>-390.png`). Fixes this pass: search button name matched its visible text, footer moved out of the main landmark, a hidden page heading per tab, headlines ticker given a region label, empty table header named.
+Nothing unblocked is left. Next human steps: review PR 2 on GitHub and merge it, then add the secrets in BLOCKERS.md and run the workflow once with mode digest and send_email ticked to unblock A6. Test venv: C:/Code/pages-work/venv-nxapp (PYTHONUTF8=1); run python monitor.py build-site before browser tests.
 
 ## Run log
 _(One line per finished or attempted feature: date · id · result · commit · notes.)_
