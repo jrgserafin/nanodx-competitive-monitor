@@ -321,13 +321,13 @@
       "id": "P4",
       "area": "Docs",
       "title": "Docs and runbook",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The README is current. docs/OPERATIONS.md covers adding a competitor, rotating a token, handling a health issue and changing recipients.",
       "verify": [
         "the docs are reviewed against the current code"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "2efb1b0: tests/test_docs.py 5 passed: secrets, commands, settings, files and workflow inputs named in README and OPERATIONS.md exist in the code, every workflow secret is documented; manual read fixed the Source status location; third-party screen names not verifiable offline; full pytest 110 passed"
     }
   ]
 }

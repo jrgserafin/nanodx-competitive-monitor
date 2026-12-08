@@ -38,3 +38,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-07 · D8 · passing · 8b4ace3 · D8: dark emails at 600/390 px, emblem tiles, why-it-matters lines; strategy fields email-only
 - 2026-12-07 · P2 · passing · 735c2d3 · P2: dated print-friendly one-pager linked from Reports; threat section follows publish_strategy
 - 2026-12-07 · P3 · passing · bc50c00 · P3: axe 0 violations on 7 tabs x 2 sizes, keyboard and focus tests, 390 px screenshots
+- 2026-12-07 · P4 · passing · 2efb1b0 · P4: README updated, docs/OPERATIONS.md added, docs tested against code
