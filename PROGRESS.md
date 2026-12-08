@@ -44,3 +44,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-08 · R2 · passing · ec9a7d3 · R2: Today Upcoming and the one-pager list real trial completion dates and Federal Register due dates with source links
 - 2026-12-08 · R3 · passing · ad2e393 · R3: #company/<slug> profile with emblem, 90-day timeline, trials, FDA, publications, jobs, website changes and sources; drawer is now a div so axe is clean
 - 2026-12-08 · R4 · passing · ab9047e · R4: same news from several outlets is one story with N sources; conservative rules, labeled real-headline fixture, no wrong merges
+- 2026-12-08 · R5 · passing · 8b6adf2 · R5: rising, steady or falling (last 30 days against the 30 before) on Companies and Overview, with the counts in the tooltip

@@ -452,14 +452,14 @@
       "id": "R5",
       "area": "Product",
       "title": "Momentum",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Each competitor shows rising, steady or falling activity (last 30 days against the prior 30), computed from the data, on Companies and Overview.",
       "verify": [
         "unit tests of the math including empty, equal and small-count cases",
         "a Playwright test that the labels render on both tabs"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "8b6adf2: tests/test_momentum.py (Playwright, 4 tests): the math table of 16 (last 30, prior 30) pairs run through the page's own function (rising needs +3 and 25 percent more, falling needs -3 and 25 percent fewer, 0 and 0 is no activity); from a fixture, Abbott 10 now and 2 before reads rising, Quanterix 2 and 8 falling, Roche 3 and 3 steady, day 29 counts as now and day 31 as before, a future event is not activity; labels and tooltips on Companies and in the Overview ranking at 1440 and 390 px with no overflow; axe color-contrast 0 failures on both tabs; a first look showed the Overview ranking wrapping on a phone, fixed with a four-column grid; screenshots tests/screenshots/R5-*.png; full pytest 165 passed"
     },
     {
       "id": "R6",
