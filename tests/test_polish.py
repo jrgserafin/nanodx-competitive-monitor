@@ -179,3 +179,33 @@ def test_p7_text_contrast_on_the_brightest_glass_pixel_is_at_least_aa(site, vp):
                 assert (_lum(col) + .05) / (worst + .05) >= 4.5, f"{vp} {name} below AA on the brightest glass pixel"
         finally:
             b.close()
+
+
+def test_p8_ai_off_says_matched_and_notes_that_ai_ranking_comes_with_the_key(site):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b, pg, errs = ua.open_dashboard(p, site, ua.VIEWPORTS["desktop"], route=feed(cards={}, status={"ai_enabled": False, "email_enabled": False}))
+        try:
+            lis = pg.locator("#tdMatters li")
+            assert lis.count() == 3
+            first = lis.first.inner_text()
+            assert "Matched: FDA, approval, 510(k)" in first and "Why it matters" not in first
+            assert pg.locator("#tdAiNote").is_visible() and "AI ranking and threat levels turn on when the Anthropic key is added" in pg.locator("#tdAiNote").inner_text()
+            assert pg.locator(".td-meta .threat").count() == 0                       # no invented threat levels
+            assert pg.locator(".td-unrated").count() == 3
+            pg.screenshot(path=str(ua.SHOTS / "P8-today-ai-off.png"))
+            assert errs == [], errs
+        finally:
+            b.close()
+
+
+def test_p8_ai_on_keeps_the_why_line_and_hides_the_note(site):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b, pg, errs = ua.open_dashboard(p, site, ua.VIEWPORTS["desktop"], route=feed(cards={}, status={"ai_enabled": True}))
+        try:
+            assert "Why it matters: flagged for FDA, approval, 510(k)." in pg.locator("#tdMatters li").first.inner_text()
+            assert not pg.locator("#tdAiNote").is_visible()
+            assert errs == [], errs
+        finally:
+            b.close()

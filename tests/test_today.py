@@ -73,7 +73,7 @@ def test_sections_fill_from_data_and_group_by_competitor(site):
         try:
             assert not pg.locator("#tdQuiet").is_visible()
             assert pg.locator("#tdMatters li").count() == 3                      # top 3 only
-            assert "Why it matters" in pg.locator("#tdMatters li").first.inner_text()
+            assert "Matched: " in pg.locator("#tdMatters li").first.inner_text()
             assert "Threat not rated" in pg.locator("#tdMatters").inner_text()    # no battlecard data in this fixture
             heads = pg.locator("#tdNewBody h3").all_inner_texts()
             assert any(h.startswith("Quanterix") for h in heads) and len(heads) >= 2

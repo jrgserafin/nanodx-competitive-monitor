@@ -1561,6 +1561,7 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
 .td-grp{margin-top:14px}.td-grp h3{font-size:15px;margin:0 0 6px;font-weight:600}
 .td-grp ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .td-grp li{font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.td-note{color:var(--ink3);font-size:12.5px;margin:6px 0 0}
 .td-none{color:var(--ink2);font-size:14.5px;margin:10px 0 0}
 @media (max-width:520px){.td-head{margin-top:16px}}
 </style>
@@ -1702,7 +1703,7 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
       <svg class="art" aria-hidden="true" focusable="false"><use href="#a-quiet"/></svg>
       <div id="tdQuietTxt"><b>Quiet night.</b> Nothing new has been picked up since your last visit, and nothing is dated in the next 30 days. Check back after the next morning run.</div>
     </div>
-    <div class="card pad sect" id="tdMatters" hidden><h2 class="h">What matters</h2><ol class="td-list" id="tdMattersList"></ol></div>
+    <div class="card pad sect" id="tdMatters" hidden><h2 class="h">What matters</h2><ol class="td-list" id="tdMattersList"></ol><p class="td-note" id="tdAiNote" hidden>Ranked by how many keywords matched and how recent the item is. AI ranking and threat levels turn on when the Anthropic key is added.</p></div>
     <div class="card pad sect" id="tdNew" hidden><h2 class="h" id="tdNewH">New since your last visit</h2><div id="tdNewBody"></div></div>
     <div class="brk" aria-hidden="true"><span></span><svg class="art"><use href="#a-ribbon"/></svg><span></span></div>
     <div class="card pad sect" id="tdEvents"><h2 class="h">Next 30 days</h2><div id="tdEventsBody"></div></div>
@@ -2493,12 +2494,14 @@ var NxWave = (function(){
     $("tdQuiet").querySelector("use").setAttribute("href", broken ? "#a-error" : "#a-quiet");
     $("tdQuietTxt").innerHTML = broken ? "<b>The data could not be loaded.</b> Check the connection and reload the page. If it keeps happening, the latest scheduled run may have failed." : "<b>Quiet night.</b> Nothing new has been picked up since your last visit, and nothing is dated in the next 30 days. Check back after the next morning run.";
     $("tdMatters").hidden = !matters.length;
+    var aiOn = !!(S.status && S.status.ai_enabled === true);   /* P8: without AI there is no ranking or threat level, so the line only says what matched */
     $("tdMattersList").innerHTML = matters.map(function(i){
       var card = S.cards && S.cards[i.competitor], lvl = card && card.threat_level;
       return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>'
         + '<div class="td-meta"><span>' + esc(i.competitor) + "</span><span>" + esc(i.source) + " · " + esc(ago(itemDate(i))) + "</span>"
         + (lvl ? '<span class="threat ' + esc(lvl) + '">' + esc(lvl) + " threat</span>" : '<span class="td-unrated">Threat not rated</span>') + "</div>"
-        + '<p class="td-why">Why it matters: flagged for ' + esc(i.signal.slice(0, 4).join(", ")) + ".</p></li>"; }).join("");
+        + '<p class="td-why">' + (aiOn ? "Why it matters: flagged for " : "Matched: ") + esc(i.signal.slice(0, 4).join(", ")) + (aiOn ? "." : "") + "</p></li>"; }).join("");
+    $("tdAiNote").hidden = aiOn || !matters.length;
     $("tdNew").hidden = !fresh.length;
     $("tdNewH").textContent = VISIT ? "New since your last visit" : "New in the last two days";
     var by = {}; fresh.forEach(function(i){ (by[i.competitor] = by[i.competitor] || []).push(i); });
