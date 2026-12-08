@@ -19,3 +19,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 
 - 2026-12-07 · setup · CLAUDE.md, features.json, DESIGN.md, PROGRESS.md, DECISIONS.md and BLOCKERS.md created by the conductor.
 - 2026-12-07 · T1 · passing · c8d9f92 · pytest 7 passed; Playwright at 1440x900 and 390x844 shows 'detected (email not set up)' with email off and 0 console errors; grep of data/ for secrets found none. Screenshots in tests/screenshots/ (gitignored): T1-overview-desktop.png, T1-help-desktop.png and the phone versions.
+- 2026-12-07 · T2 · passing · 06fbf55 · pytest 12 passed. Fixture of 127 labeled items: rules drop 49 of 53 junk (92%) and 0 of 74 real items. Last 30 days of data/items.json (by item date): 201 items before, 153 after, 48 dropped (insider/holdings 15, bare names 10, stock roundups 9, law-firm 9, unrelated exec moves 3, market-report farm 2). data/ is not hand-edited; the next collect re-applies the filter to history.

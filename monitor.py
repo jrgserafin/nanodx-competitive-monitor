@@ -607,6 +607,7 @@ def load_config():
     cfg["topics"] = [dict(t, kind="topic") for t in cfg.get("topics") or []]
     _RESEARCH_TOPICS.clear(); _RESEARCH_TOPICS.update(t["name"] for t in cfg["topics"] if t.get("workstream"))
     cfg["emerging"] = cfg.get("emerging") or {}
+    _ALIASES.clear(); _ALIASES.update({c["name"]: _alias_set(c) for c in cfg["competitors"]})
     return cfg
 
 
@@ -656,6 +657,78 @@ DEFAULT_EXCLUDE_PATTERNS = [
     r"\bclass action (lawsuit )?(filed|deadline|reminder)\b", r"\binvestigation (on behalf|of) .*(shareholders|investors)\b",
 ]
 _EXCLUDE_RE = None
+
+# T2: junk that is not competitive intelligence. Each group is a list of case-insensitive title regexes.
+JUNK_TITLE_PATTERNS = {
+    # insider trades, fund holdings and share-count bookkeeping
+    "insider_holdings": [
+        r"\bForm\s+4\b", r"\binsider\s+(trades?|buys?|buying|sells?|selling|trading|transactions?)\b",
+        r"\b(director|officer|chair(man)?|executive chair|CEO|CFO)\s+(buys|bought|purchased?|sells|sold|acquires)\b",
+        r"\b(bought|buys|purchased|acquires|sells|trims|adds|boosts|cuts)\b.{0,60}\b(\d+(\.\d+)?%\s+more|stake by)\b",
+        r"\b(trims|lifts|raises|lowers|cuts|boosts)\b.{0,40}\bstake\b", r"weighted average of \$",
+        r"delivered or withheld", r"one-for-one conversion", r"disclose[sd]?\s+over\s+\d+(\.\d+)?%\s+ownership",
+    ],
+    # stock-chatter roundups that mention a company only in passing
+    "stock_roundup": [
+        r"\bstocks?\b.{0,30}\b(surging|soaring|jumping|falling|plunging|moving|to watch)\b",
+        r"\b(worst|best|top|bottom)[- ](and\s+bottom[- ])?(performing|rated)\b.*\bstocks?\b",
+        r"\bthis session\b", r"\bhead(s)? a rally\b", r"\bseasonal returns chart\b",
+        r"\([A-Z]+:[A-Z.]+\).*\([A-Z]+:[A-Z.]+\)", r"^[A-Z]{2,5}(,\s*[A-Z]{2,5}){2,}\s*:",
+        r"\bbefore a \d+% (fall|drop|decline)\b", r"\bsince its \d+% (fall|drop|decline)\b",
+    ],
+    # law-firm "investigation" and investor-notice press releases
+    "law_firm": [
+        r"\b(investigat(ion|es|ing))\b.*\b(officers|directors|investors|shareholders|securities|on behalf)\b",
+        r"\b(securities|shareholder)\s+(investigation|claims|rights)\b", r"\binvestor\s+notice\b",
+        r"Bronstein, Gewirtz|Levi\s*&\s*Korsinsky|Kahn Swick|SueWallSt|Rosen Law|Pomerantz|Faruqi|Schall Law",
+    ],
+}
+JUNK_PUBLISHERS = {"openpr.com"}   # press-release farms that only sell market-research reports
+# a headline that is only a person's name, or only a website name
+_BARE_NAME = re.compile(r"^(?:(?:Dr|Prof|Mr|Ms|Mrs)\.?\s+)?[A-Z][A-Za-z'’-]+(?:\s+(?:[A-Z]\.?|[A-Z][A-Za-z'’-]+)){1,3}$")
+_BARE_DOMAIN = re.compile(r"^[\w-]+(\.[\w-]+)*\.(com|net|org|co|in|io)$", re.I)
+_ORG_WORDS = {"inc", "corp", "corporation", "company", "ltd", "llc", "group", "holdings", "diagnostics", "medical", "health",
+              "labs", "systems", "solutions", "technologies", "biotech", "sciences", "therapeutics", "pharma"}
+# an executive-move headline. When it never names the company it was filed under, it is about someone else.
+_EXEC_MOVE = re.compile(r"\b(CFO|CEO|COO|CTO|chief\s+\w+(\s+\w+)?\s+officer|president|appoints?|names?|hires?|"
+                        r"steps?\s+down|resigns?|loses|head)\b", re.I)
+_ALIASES: dict = {}   # competitor name -> lowercase strings that identify it in a headline
+_JUNK_RE = {g: re.compile("|".join(f"(?:{p})" for p in ps), re.I) for g, ps in JUNK_TITLE_PATTERNS.items()}
+
+
+def _alias_set(c):
+    out = {c["name"].lower(), norm_company(c["name"]).lower()}
+    fw = _first_word(norm_company(c["name"]))
+    if fw:
+        out.add(fw)
+    for v in [c.get("sec_ticker")] + list(c.get("aliases") or []) + [(c.get("profile") or {}).get("ticker")]:
+        v = (str(v or "").split("(")[0].strip()).lower()
+        if v and v != "private":
+            out.add(v)
+    return {a for a in out if len(a) >= 2}
+
+
+def junk_reason(it):
+    """Why a headline is noise, or '' when it is fine. Rules only; nothing here calls an AI."""
+    title = (it.get("title") or "").strip()
+    if (it.get("publisher") or "").strip().lower() in JUNK_PUBLISHERS:
+        return "market_report"
+    if it.get("source") == "News":
+        words = title.split()
+        if (_BARE_DOMAIN.match(title) or (_BARE_NAME.match(title) and len(words) <= 4
+                                          and not {w.lower().strip(".,") for w in words} & _ORG_WORDS)):
+            return "bare_name"
+    for group, rx in _JUNK_RE.items():
+        if rx.search(title):
+            return group
+    aliases = _ALIASES.get(it.get("competitor"))
+    if aliases and it.get("source") == "News" and _EXEC_MOVE.search(title):
+        hay = f"{title} {it.get('snippet') or ''}".lower()
+        if not any(a in hay for a in aliases):
+            return "unrelated_exec"
+    return ""
+
+
 # Federal awards / NIH grants for a company are kept only when they touch our space
 AWARD_SOURCES = ("Federal award", "NIH grant")
 AWARD_KEYWORDS = ["brain", "concussion", "TBI", "neuro", "head injur", "GFAP", "S100B", "UCH-L1", "biomarker",
@@ -667,7 +740,7 @@ def noise(it):
     if _EXCLUDE_RE is None:
         pats = DEFAULT_EXCLUDE_PATTERNS + list((_CFG_CACHE.get("settings") or {}).get("exclude_title_patterns") or [])
         _EXCLUDE_RE = re.compile("|".join(f"(?:{p})" for p in pats), re.I)
-    return bool(_EXCLUDE_RE.search(it.get("title") or ""))
+    return bool(_EXCLUDE_RE.search(it.get("title") or "")) or bool(junk_reason(it))
 
 
 def relevant(it, rules):
