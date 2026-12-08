@@ -505,14 +505,14 @@
       "id": "R9",
       "area": "Product",
       "title": "Export",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A CSV of the current Activity filter downloads, and a company profile prints cleanly.",
       "verify": [
         "a Playwright test that the downloaded CSV matches the filtered rows",
         "a print-media screenshot of a profile"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "96dca4b: Full suite 187 passed. tests/test_export.py: CSV rows equal the Activity filter (company, source, range), formula-safe cells, sources column, descriptive filename; print emulation gives a white page, no buttons, links followed by address; screenshot and PDF in tests/screenshots."
     },
     {
       "id": "R10",
