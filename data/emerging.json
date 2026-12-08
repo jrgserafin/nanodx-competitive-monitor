@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-08T00:33:00+00:00",
+ "checked": "2026-12-08T03:49:50+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -514,6 +514,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-07T20:09:38+00:00"
+  },
+  {
+   "id": "afc1670a19be8de5",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Roche Makes The Case For pTau217 Blood Testing As Its Alzheimer’s Pipeline Moves Upstream",
+   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNWU5KQmJkcEd1cnpSQnNhdXVkMWZtSXZ5LTJhT1M0ZXk1TU9HVm1KQWc5WjhNdEdNUDh4OVV5R0tTMnN5LUgtekdRQTIwTldyWUZ0cDdVSlpyQkJkV1RseEdnNTNUUnBwMTdiaU03S1BSTEhRNDVvRmpOOVRHQTNXVVdGa1U1cVRXM3JNcXFkME1qUVF3a2JOdWdPeFR1bjZTbDhpc3MyeXg5MGR6ZmdjQVFVajUtbDRaVDVhOFQtaGllRlBScjhpemFFX2RCVGVzQ21xZzJJOXQ4OVVCczhNbmt5YWx0dFZHSXBhcFBVNGEwQjZrZVEyNlg1ZmJrNGttclcxQTYwY1BuXzVkQ0lqaXln?oc=5",
+   "date": "2026-12-01",
+   "snippet": "",
+   "publisher": "insights.citeline.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-08T03:49:50+00:00"
   },
   {
    "id": "310ab32f6997dfea",
@@ -2903,19 +2916,6 @@
    "date": "2026-10-07",
    "snippet": "",
    "publisher": "Medical Xpress",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-08T19:57:39+00:00"
-  },
-  {
-   "id": "6276396e3896deda",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Med-tech startup Sunfox Technologies raises $7 Mn in Series A round",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOa3Y2WU1ZSWdkQi1faWZXOHVxYXVVcm5DTXRiZXh6cTR5bVFFLURiSjdWLU9rWWhLN25mVUloUFVrRjZOLU1mc0tXNU9JMGhPUG40a3J3V0JIWi14VkEzd0s3VmtUbmpTVUxlVC1udnRRTENmb21mS3FTdlIyaVBYVXVZQ21ZQllrSkFKd1NKS1JkZnVfNWJNWWZpQWFlbE14eVZDckJqeU_SAagBQVVfeXFMTmt2NllNWUlnZEItX2lmVzh1cWF1VXJuQ010YmV4enE0eW1RRS1EYko3Vi1Pa1loSzduZlVJaFBVa0Y2Ti1NZnNLVzVPSTBoT1BuNGtyd1dCSFoteFZBM3dLN1ZrVG5qU1VMZVQtbnZ0UUxDZm9tZktxU3ZSMmlQWFV1WUNtWUJZa0pBSndTSktSZGZ1XzViTVlmaUFhZWxNeHlWQ3JCanlP?oc=5",
-   "date": "2026-10-07",
-   "snippet": "",
-   "publisher": "Entrackr",
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-10-08T19:57:39+00:00"
