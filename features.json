@@ -257,14 +257,14 @@
       "id": "D7",
       "area": "Design",
       "title": "Presentation mode",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The P key or a button opens a full-screen, big-type, auto-advancing view (Today, landscape, top moves, upcoming). Esc exits.",
       "verify": [
         "1920×1080 screenshots of each panel",
         "a Playwright test for the keyboard enter and exit"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "2130159: tests/test_present.py 3 passed (P opens, 4 panels cycle and wrap, Esc closes, button opens, P ignored while typing, auto-advance after 12 s); 1920x1080 screenshots tests/screenshots/D7-panel{1-4}-1920x1080.png; full pytest passed; axe 0 failures; 0 console errors"
     },
     {
       "id": "D8",

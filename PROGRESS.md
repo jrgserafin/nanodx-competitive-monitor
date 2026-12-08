@@ -36,3 +36,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-07 · D4 · passing · 1c4452f · D4: emblems replace initials on Companies cards and drawer; email part deferred (DECISIONS.md)
 - 2026-12-07 · D6 · passing · 64017c9 · D6: every .empty gets a line illustration; Today error state
 - 2026-12-07 · D5 · passing · 8ab2977 · D5: glowing landscape/bars/donut, values exposed as data-*, tests/test_charts.py
+- 2026-12-07 · D7 · passing · 2130159 · D7: full-screen presentation mode with 4 panels, P/Esc/arrows, header button
