@@ -82,7 +82,7 @@
       "id": "S1",
       "area": "Security",
       "title": "Company login (prepared)",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "docs/ACCESS.md gives click-by-click steps for Cloudflare Pages + Cloudflare Access (NanoDx email domain plus an invited list), and covers making the repo private afterwards. The workflow has a Cloudflare Pages deploy job that is skipped cleanly when the CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secrets are missing. GitHub Pages stays live until George confirms the switch.",
       "verify": [
         "the workflow YAML is valid (actionlint, or a parse check)",
@@ -90,7 +90,7 @@
         "the doc is reviewed for completeness"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "fb6e3b3: actionlint clean; test_workflow.py proves the job's check outputs ready=false when either secret is absent and the later steps are gated on it; GitHub Pages deploy job unchanged; docs/ACCESS.md covers account, project, token, secrets, Access policy, domain, test, make-private and undo."
     },
     {
       "id": "A1",
