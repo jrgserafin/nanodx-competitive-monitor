@@ -3047,7 +3047,7 @@ var NxWave = (function(){
       $("weekly").innerHTML = (d.brief ? '<div class="md" style="margin-bottom:12px">' + mdToHtml(d.brief, d.cites) + '</div>' : d.brief_emailed ? '<p class="note">The written review was emailed to the team.</p>' : '')
         + '<div class="tw"><table><thead><tr><th>Company</th><th>This week</th><th>Last week</th><th>Change</th></tr></thead><tbody>'
         + (rows.map(function(c){ var diff = c.this_week - c.last_week; return '<tr><td>' + esc(c.name) + '</td><td><b>' + c.this_week + '</b></td><td>' + c.last_week + '</td><td style="color:' + (diff > 0 ? 'var(--good)' : diff < 0 ? 'var(--bad)' : 'var(--ink3)') + '">' + ic(diff > 0 ? "tup" : diff < 0 ? "tdown" : "flat", "delta") + Math.abs(diff) + '</td></tr>'; }).join("") || '<tr><td colspan="4" class="empty">No activity this week.</td></tr>')
-        + '</tbody></table></div><p class="note" style="margin-top:10px">Full reports: ' + S.weeks.map(function(x){ return '<a href="data/weekly/' + esc(x.week) + '.html" target="_blank" rel="noopener">' + esc(x.week) + '</a>'; }).join(" · ") + '</p>';
+        + '</tbody></table></div><p class="note" style="margin-top:10px">Full reports: ' + S.weeks.map(function(x){ return '<a href="data/weekly/' + esc(x.week) + '.html" target="_blank" rel="noopener">' + esc(x.week) + '</a>' + (x.onepager ? ' (<a href="data/weekly/' + esc(x.onepager) + '" target="_blank" rel="noopener">one-pager</a>)' : ''); }).join(" · ") + '</p>';
     });
   }
   function renderHealth(){

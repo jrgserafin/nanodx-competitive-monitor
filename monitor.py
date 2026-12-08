@@ -1804,6 +1804,71 @@ def strategy_email_section(private_cards):
     return "".join(out)
 
 
+# ------------------------------------------------------------------ P2: executive weekly one-pager
+def direct_names(cfg):
+    return [c["name"] for c in cfg["competitors"] if str(c.get("category", "")).lower().startswith("direct")]
+
+
+def top_moves(this_wk, n=5):
+    """The week's top moves: flagged items first (most signal tags, then newest). Only items that carry a signal count as moves."""
+    flagged = [i for i in this_wk if i.get("signal")]
+    return sorted(flagged, key=lambda i: (-len(i["signal"]), [-ord(c) for c in item_date(i)]))[:n]
+
+
+def threat_changes(direct, threats, prev):
+    """[(name, level, previous level or None, note)] for each direct competitor that has a rating."""
+    out = []
+    for n in direct:
+        lvl = (threats or {}).get(n)
+        if not lvl:
+            continue
+        before = (prev or {}).get(n)
+        note = "new rating" if not before else "unchanged" if before == lvl else f"was {before}"
+        out.append((n, lvl, before, note))
+    return out
+
+
+def upcoming_catalysts(history, today, days=30):
+    """Items that carry a future date inside the window. The collectors store no calendar of events, so this is often empty."""
+    end = (today + dt.timedelta(days=days)).isoformat()
+    return sorted([i for i in history if today.isoformat() < item_date(i) <= end], key=item_date)
+
+
+def threat_section_html(changes, strategy_note=""):
+    if not changes:
+        return f"<p class='muted'>{e(strategy_note or 'No threat ratings available this week.')}</p>"
+    rows = "".join(f"<tr><td>{e(n)}</td><td><b>{e(l)}</b></td><td class='muted'>{e(note)}</td></tr>" for n, l, _b, note in changes)
+    return f"<table class='tbl'><tr><th>Direct competitor</th><th>Threat</th><th>Change</th></tr>{rows}</table>"
+
+
+def threat_section_email(changes):
+    return table(f"<tr><td style='padding:6px 0;border-bottom:1px solid #232b36'>{e(n)}</td><td style='padding:6px 0;border-bottom:1px solid #232b36;color:{THREAT_COLORS.get(l, '#c3d1de')};font-weight:600'>{e(l)}</td>"
+                 f"<td style='padding:6px 0;border-bottom:1px solid #232b36;color:#a3b6c6;text-align:right'>{e(note)}</td></tr>" for n, l, _b, note in changes)
+
+
+def onepager_html(key, start, end, moves, changes, strategy_note, catalysts):
+    """Print-friendly executive page: light, one Letter page, no scripts. Moves/catalysts are public data; threat levels follow publish_strategy."""
+    mv = "".join(f"<li><a href='{e(i.get('url') or '#')}'>{e(i['title'])}</a><span class='muted'>{e(i['competitor'])} \u00b7 {e(i['source'])} \u00b7 {e(item_date(i))}"
+                 f" \u00b7 flagged for {e(', '.join(i['signal'][:4]))}</span></li>" for i in moves) or "<li class='muted'>No flagged moves this week.</li>"
+    cat = "".join(f"<li><b>{e(item_date(i))}</b> \u00b7 {e(i['competitor'])}: <a href='{e(i.get('url') or '#')}'>{e(i['title'])}</a></li>" for i in catalysts[:6]) \
+        or "<li class='muted'>No dated catalysts in the next 30 days. Only items that carry a future date are listed.</li>"
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly one-pager {e(key)}</title><style>
+@page{{size:Letter;margin:.6in}}
+body{{font:14px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#101828;background:#fff;max-width:7.2in;margin:24px auto;padding:0 16px}}
+h1{{font-size:24px;margin:0 0 2px}}h2{{font-size:15px;margin:20px 0 6px;border-bottom:2px solid #5b4bd6;padding-bottom:3px;text-transform:uppercase;letter-spacing:.06em}}
+.muted{{color:#475467;font-size:12.5px}}ul{{margin:0;padding-left:18px}}li{{margin:0 0 7px}}li span{{display:block}}
+a{{color:#175cd3}}.tbl{{border-collapse:collapse;width:100%}}.tbl td,.tbl th{{border-bottom:1px solid #d0d5dd;padding:4px 8px 4px 0;text-align:left;font-size:13px}}
+@media print{{body{{margin:0;padding:0;max-width:none}}a{{color:#101828;text-decoration:none}}}}
+</style></head><body>
+<h1>Weekly one-pager</h1><div class="muted">{e(key)} \u00b7 {start + dt.timedelta(days=1):%b %d} \u2013 {end:%b %d, %Y} \u00b7 NanoDx competitive monitor</div>
+<h2>Top moves</h2><ol>{mv}</ol>
+<h2>Threat change, direct competitors</h2>{threat_section_html(changes, strategy_note)}
+<h2>Upcoming catalysts (next 30 days)</h2><ul>{cat}</ul>
+<p class="muted" style="margin-top:22px">Public sources only. Headlines are links to the original reporting; verify before acting.</p>
+</body></html>"""
+
+
 def weekly(embed=False):
     """Weekly review. embed=True returns (email_html, text) for the Monday digest instead of sending its own email."""
     cfg = load_config()
@@ -1869,6 +1934,21 @@ def weekly(embed=False):
 
     iso_year, iso_week, _ = end.isocalendar()
     key = f"{iso_year}-W{iso_week:02d}"
+    # P2: one-pager. Threat levels are strategy: shown publicly only when publish_strategy is on, otherwise email only.
+    pub_now = cfg["settings"]["publish_strategy"]
+    direct = direct_names(cfg)
+    levels_src = cards if pub_now else private_cards
+    threats = {n: (levels_src.get(n) or {}).get("threat_level") for n in direct if (levels_src.get(n) or {}).get("threat_level")}
+    prev_threats = {}
+    for pj in sorted((DATA / "weekly").glob("20*.json"), reverse=True):
+        if pj.stem < key:
+            prev_threats = load_json(pj, {}).get("threats") or {}
+            break
+    changes = threat_changes(direct, threats, prev_threats)
+    moves5 = top_moves([i for i in this_wk if item_date(i) <= end.isoformat()])   # a future-dated item is a catalyst, not a move
+    catalysts = upcoming_catalysts(history, end)
+    note_public = "" if pub_now else "Threat levels are sent by email only (publish_strategy is off for this public repository)."
+    one_public = onepager_html(key, start, end, moves5, changes if pub_now else [], note_public, catalysts)
     rows_html = "".join(
         f"<tr><td style='padding:6px 0;border-bottom:1px solid #eaecf0'>{e(c['name'])}</td>"
         f"<td style='padding:6px 0;border-bottom:1px solid #eaecf0;text-align:right'>{c['this_week']}</td>"
@@ -1881,7 +1961,7 @@ def weekly(embed=False):
               "<td>Competitor</td><td style='text-align:right'>This wk</td><td style='text-align:right'>Last wk</td>"
               "<td style='text-align:right'>Change</td><td style='text-align:right'>Signal</td></tr>" + rows_html + "</table>"
             + (h2("Top high-signal items") + table(row(i) for i in top) if top else ""))
-    email_body = body + strategy_email_section(private_cards)
+    email_body = body + (h2("Threat change, direct competitors") + threat_section_email(changes) if changes else "") + strategy_email_section(private_cards)
     pub = cfg["settings"]["publish_strategy"]
     public_body = body if pub else body.replace(brief_box(brief_html), "") if brief_html else body
     title = f"Weekly competitive review · {key}"
@@ -1889,12 +1969,15 @@ def weekly(embed=False):
     page = shell(key, title, intro, public_body, "#5b4bd6")
     email_page = shell(key, title, intro, email_body, "#5b4bd6")
     wdir = DATA / "weekly"
+    wdir.mkdir(parents=True, exist_ok=True)
+    (wdir / f"{end.isoformat()}.html").write_text(one_public)
     save_json(wdir / f"{key}.json", {"week": key, "start": start.isoformat(), "end": end.isoformat(), "generated": stamp(),
+                                     "onepager": f"{end.isoformat()}.html", "threats": threats if pub_now else None,
                                      "counts": counts, "top": top, "brief": brief if pub else None,
                                      "brief_html": brief_html if pub else "", "brief_emailed": bool(brief) and not pub,
                                      "cites": [{"url": i.get("url"), "title": i["title"]} for i in items_for_cites[:60]]})
     (wdir / f"{key}.html").write_text(page)
-    save_json(wdir / "index.json", sorted([{"week": p.stem, **{k: v for k, v in load_json(p, {}).items() if k in ("start", "end")}}
+    save_json(wdir / "index.json", sorted([{"week": p.stem, **{k: v for k, v in load_json(p, {}).items() if k in ("start", "end", "onepager")}}
                                            for p in wdir.glob("20*.json")], key=lambda x: x["week"], reverse=True))
     print(f"Weekly {key}: {len(this_wk)} items, battlecards={len(cards)}")
     if embed:

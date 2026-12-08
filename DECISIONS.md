@@ -70,3 +70,10 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - "Why it matters": the item's own signal tags everywhere. The AI reason and threat level are added only in the sent email (`strategy=True`) or when `publish_strategy` is on, so the committed public digest archive never carries them. Tested.
 - Source label colours were lightened (axe contrast on the rendered email caught the old dark ones).
 - Not verified: real mail clients (Gmail, Outlook, Apple Mail). Verified in Chromium at 600 and 390 px only; a live test send needs the email secrets (BLOCKERS.md).
+
+## P2 executive weekly one-pager
+- `weekly()` now also writes `data/weekly/<Monday date>.html` (light, print-friendly, one Letter page) and records it as `onepager` in `weekly/index.json`; the Reports tab links it next to each week.
+- Top moves = the five flagged items of the week (most signal tags, then newest); future-dated items are excluded from moves.
+- **Threat change**: threat levels are strategy, so with `publish_strategy: false` the public page says they are sent by email only, and the Monday email carries the table. Week-over-week change needs last week's levels, which are only stored (in the weekly JSON) when `publish_strategy` is on. With it off, the email shows each current level as "new rating" every week. Persisting them privately would need a private store (a secret or a separate private repo); not built.
+- **Catalysts**: same data limit as D2/D7. Only future-dated items appear; otherwise the page says none.
+- Verified: generated sample page screenshot and a print-preview PDF (exactly one page). Real battlecard ratings were not exercised because no Anthropic key is set.
