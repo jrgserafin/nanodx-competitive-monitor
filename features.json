@@ -425,7 +425,7 @@
       "id": "R3",
       "area": "Product",
       "title": "Company profile",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Clicking a company opens a deep-linkable profile at #company/<slug> with its emblem, a 90-day timeline of all items, trials with status and dates, FDA records, publications, jobs, website changes and the sources watched. Reloading the URL opens the same profile. Unknown slugs show a clear message.",
       "verify": [
         "a Playwright test that opens #company/<slug> directly and from a click, at 1440 and 390 px",
@@ -433,7 +433,7 @@
         "axe run with 0 violations on the profile"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "ad2e393: tests/test_profile.py (Playwright, 6 tests): #company/abbott opens the profile at 1440 and 390 px with emblem, 90-day timeline (an item 120 days old is excluded, a future event is not a timeline entry), trials table with status, NCT id and registry date, FDA record, publications, website changes, jobs and sources watched; a click on a company sets #company/<slug> and a reload reopens the same profile, Escape returns to #companies; an unknown slug shows 'No tracked company matches'; axe wcag2a/aa/21a/21aa/best-practice 0 violations on both sizes (this found aria-allowed-role on aside role=dialog, fixed by making the drawer a div); no horizontal overflow at 390; screenshots tests/screenshots/R3-profile-{desktop,phone}.png; full pytest 136 passed"
     },
     {
       "id": "R4",
