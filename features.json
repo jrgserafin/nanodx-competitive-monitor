@@ -491,7 +491,7 @@
       "id": "R8",
       "area": "Product",
       "title": "Landscape matrix",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A technology by care setting by stage grid built from competitors.yaml, filterable, with a presentation-mode panel. Cells come only from fields in competitors.yaml.",
       "verify": [
         "a unit test that the grid matches the yaml",
@@ -499,7 +499,7 @@
         "axe clean"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "aa2cd40: tests/test_matrix.py (Playwright, 5 tests): all 21 tracked competitors are classified from their category and stage text in competitors.yaml (13 hand-checked placements, and every non-'Not stated' value is backed by words in the text), each appears once in the grid in the right cell (Abbott: Biomarker assay x Point of care), topics are excluded; type, stage, technology and care-setting filters and Reset work and the count line updates; a chip opens the #company/<slug> profile; presentation mode has a Landscape matrix panel with no buttons; axe 0 violations and no page overflow at 1440 and 390 px (the table scrolls in its own focusable region); screenshots tests/screenshots/R8-*.png; full pytest 184 passed plus tests/test_present.py (which asserted exactly 4 panels, updated to 5, see DECISIONS.md) rerun green. Cells are derived from yaml text because it has no technology or care-setting fields (DECISIONS.md)"
     },
     {
       "id": "R9",
