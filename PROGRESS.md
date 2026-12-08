@@ -43,3 +43,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-08 · R1 · passing · 570cc2e · R1: every file read and write names utf-8; build-site and the suite run on Windows without PYTHONUTF8
 - 2026-12-08 · R2 · passing · ec9a7d3 · R2: Today Upcoming and the one-pager list real trial completion dates and Federal Register due dates with source links
 - 2026-12-08 · R3 · passing · ad2e393 · R3: #company/<slug> profile with emblem, 90-day timeline, trials, FDA, publications, jobs, website changes and sources; drawer is now a div so axe is clean
+- 2026-12-08 · R4 · passing · ab9047e · R4: same news from several outlets is one story with N sources; conservative rules, labeled real-headline fixture, no wrong merges

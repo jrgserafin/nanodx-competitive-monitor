@@ -439,14 +439,14 @@
       "id": "R4",
       "area": "Data",
       "title": "Story clustering",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The same news from several outlets shows as one story with 'N sources' (title similarity plus a date window). Different stories are never merged.",
       "verify": [
         "a labeled fixture of same-story and different-story pairs; the test requires every same-story group merged and 0 wrongly merged",
         "a Playwright test that the merged story shows its source count and all links"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "ab9047e: tests/test_story_clusters.py (24 tests): a labeled set of real headlines, 8 same-story pairs all merge and 13 different-story pairs never merge (8-K vs 10-Q, Q2 vs Q3, transcript vs live blog or summary, Hold vs Add, two share moves, two analyst targets, a different partner, a different company); sources counts distinct outlets (Investing.com editions are one); non-news sources never merge; tests/test_story_ui.py (Playwright): the merged story is one Activity row with '2 sources' and a link to each outlet, screenshot R4-activity-sources-desktop.png; clustering now runs once on the server in build-site and the older looser browser rule was removed; on the real data the new rules merge 9 groups, all reviewed by hand and correct; full pytest 161 passed"
     },
     {
       "id": "R5",
