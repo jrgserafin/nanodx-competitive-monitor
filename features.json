@@ -411,7 +411,7 @@
       "id": "R2",
       "area": "Data",
       "title": "Real upcoming catalysts",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Today 'Upcoming' and the one-pager list future-dated events that come from real sources: ClinicalTrials.gov primary and study completion dates of tracked competitors' trials, and dated FDA or Federal Register items. Each shows its date and a source link. Nothing is guessed or estimated.",
       "verify": [
         "parser tests on saved ClinicalTrials.gov, openFDA and Federal Register responses",
@@ -419,7 +419,7 @@
         "a Playwright test that Today Upcoming shows the dated entries with links"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "ec9a7d3: tests/test_collectors.py (5 new): trial milestones only for real future registry dates, month-only dates keep a month label with no invented day, past/missing/malformed dates make no event, the saved real trials response yields events only for future dates, Federal Register comments-due and effective dates, changed date supersedes the old event, undated or unlinked items never listed; tests/test_catalysts.py (Playwright): Today Upcoming shows 3 dated entries in date order each with its source link and the month label; full pytest 130 passed. FDA 510(k)/PMA have no future dates (DECISIONS.md)"
     },
     {
       "id": "R3",
