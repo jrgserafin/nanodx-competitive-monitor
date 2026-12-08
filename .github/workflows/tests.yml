@@ -1,0 +1,25 @@
+name: Tests
+
+# Runs on every push to any branch and on pull requests, so a change is checked before it can reach main.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - run: python -m py_compile monitor.py
+      # tests never use the network; browser tests skip themselves when playwright is not installed
+      - run: python -m pytest -q

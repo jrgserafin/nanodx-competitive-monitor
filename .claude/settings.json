@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read", "Edit", "Write", "Glob", "Grep", "NotebookEdit", "TodoWrite",
+      "Bash", "PowerShell", "WebFetch", "WebSearch"
+    ],
+    "deny": [
+      "Bash(git push origin main:*)", "Bash(git push origin HEAD:main:*)", "Bash(git push --force:*)", "Bash(git push -f:*)",
+      "Bash(git push origin --delete:*)", "Bash(git reset --hard:*)", "Bash(git rebase:*)", "Bash(git filter-branch:*)", "Bash(git clean:*)",
+      "Bash(gh pr merge:*)", "Bash(gh secret:*)", "Bash(gh repo edit:*)", "Bash(gh repo delete:*)", "Bash(gh release:*)",
+      "Bash(rm -rf /:*)", "Bash(rm -rf ~:*)", "Bash(rm -rf data:*)", "Bash(rm -rf .git:*)", "Bash(sudo:*)", "Bash(shutdown:*)",
+      "PowerShell(Remove-Item -Recurse:*)", "PowerShell(git push origin main:*)",
+      "Read(./.env)", "Read(./.env.*)"
+    ]
+  }
+}

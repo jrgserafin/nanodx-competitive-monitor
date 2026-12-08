@@ -7,6 +7,9 @@ on:
     - cron: "17 11 * * 1-5"
     # Daytime alert sweeps, Mon–Fri ~11:00, 15:00 and 19:00 ET (summer)
     - cron: "43 14,18,22 * * 1-5"
+  # An external scheduler (docs/SCHEDULER.md) calls this at exact times; the cron lines above stay as a backup.
+  repository_dispatch:
+    types: [digest, alerts]
   workflow_dispatch:
     inputs:
       mode:
@@ -30,6 +33,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write   # the monitor-health issue (A2)
 
 concurrency:
   group: competitive-monitor
@@ -60,15 +64,20 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt pytest
 
       - name: Check script parses
         run: python -m py_compile monitor.py
+
+      # A3: a broken parser or filter fails the run before anything is collected, emailed or published
+      - name: Run tests
+        run: python -m pytest -q
 
       - name: Decide what to run
         id: plan
         env:
           EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
           SCHEDULE: ${{ github.event.schedule }}
           IN_MODE: ${{ inputs.mode }}
           IN_SEND: ${{ inputs.send_email }}
@@ -77,6 +86,14 @@ jobs:
           if [ "$EVENT" = "schedule" ]; then
             SEND=true
             if [ "$SCHEDULE" = "17 11 * * 1-5" ]; then
+              MODE=digest
+              if [ "$(date -u +%u)" = "1" ]; then WEEKLY=true; fi
+            else
+              MODE=alerts
+            fi
+          elif [ "$EVENT" = "repository_dispatch" ]; then
+            SEND=true
+            if [ "$ACTION" = "digest" ]; then
               MODE=digest
               if [ "$(date -u +%u)" = "1" ]; then WEEKLY=true; fi
             else
@@ -113,10 +130,14 @@ jobs:
         if: steps.plan.outputs.mode == 'digest'
         env:
           SEND_EMAIL: ${{ steps.plan.outputs.send }}
-        run: python monitor.py digest
+          # a manual run may resend; scheduled and dispatched runs never email a second digest on the same ET day
+          FORCE_DIGEST: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ "${{ steps.plan.outputs.weekly }}" = "true" ]; then python monitor.py digest --weekly; else python monitor.py digest; fi
 
-      - name: Weekly review + battlecards
-        if: steps.plan.outputs.weekly == 'true'
+      # On Mondays the weekly review is folded into the digest email above; a manual `weekly` run still sends it alone.
+      - name: Weekly review + battlecards (standalone)
+        if: steps.plan.outputs.weekly == 'true' && steps.plan.outputs.mode != 'digest'
         env:
           SEND_EMAIL: ${{ steps.plan.outputs.send }}
         run: python monitor.py weekly
@@ -142,6 +163,21 @@ jobs:
         with:
           path: _site
 
+      # a plain copy of the site for the optional Cloudflare job below
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 3
+
+      # A2: open/update one "monitor-health" issue on a failed run or a source failing 3+ days; close it on recovery.
+      - name: Update monitor-health issue
+        if: always() && steps.plan.outputs.mode != 'deploy'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_STATUS: ${{ job.status }}
+        run: python monitor.py health-issue || echo "Health issue update failed (non-fatal)"
+
   deploy:
     needs: monitor
     runs-on: ubuntu-24.04
@@ -151,3 +187,33 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # S1: private hosting on Cloudflare Pages (put behind Cloudflare Access, see docs/ACCESS.md).
+  # Skipped cleanly until BOTH repository secrets exist. GitHub Pages above stays live until the switch is confirmed.
+  cloudflare:
+    needs: monitor
+    runs-on: ubuntu-24.04
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check Cloudflare secrets
+        id: cf
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Cloudflare secrets not set: skipping the Cloudflare Pages deploy."
+          fi
+      - if: steps.cf.outputs.ready == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - if: steps.cf.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=nanodx-competitive-monitor --branch=main

@@ -1,0 +1,333 @@
+{
+  "_readme": "Source of truth for what 'done' means. status: todo | in_progress | passing | blocked. Only mark 'passing' after running every step in 'verify' and recording evidence (commit + what you checked). Never weaken 'acceptance' or 'verify' to make an item pass; if an item is wrong, propose the change in DECISIONS.md instead. Work in 'order'.",
+  "order": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "S1",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "features": [
+    {
+      "id": "T1",
+      "area": "Trust",
+      "title": "Honest feature-status flags",
+      "status": "passing",
+      "acceptance": "Each run writes data/status.json with booleans only (email_enabled, ai_enabled, patents_enabled, sec_contact_set) plus last_run_utc and last_run_mode, and no secret values. The Overview alerts tile never says 'sent as instant emails' when email_enabled is false (it says 'detected (email not set up)'). The Help tab lists which features are on and off.",
+      "verify": [
+        "pytest test for status.json contents (no secret-looking strings)",
+        "build-site, then a screenshot of Overview with email_enabled=false shows the honest wording",
+        "grep confirms no secret values in data/"
+      ],
+      "blocked_by": [],
+      "evidence": "2026-12-07: pytest tests/test_status.py 7 passed (keys, booleans, no secret values, email needs switch+credentials+recipients, patents off while source paused). build-site with email secrets unset + Playwright at 1440x900 and 390x844: Overview alerts tile reads 'detected (email not set up)', Help tab lists Email/AI/Patents/SEC as Off, 0 console errors; with email_enabled=true the tile reads 'sent as instant emails'; with an empty status.json it reads 'detected' and rows show Unknown. grep of data/ and _site/data/ for sk-ant-, ghp_, github_pat_, AKIA, BEGIN, GMAIL_APP_PASSWORD found nothing. Commit hash is in PROGRESS.md run log."
+    },
+    {
+      "id": "T2",
+      "area": "Trust",
+      "title": "Noise filter overhaul",
+      "status": "passing",
+      "acceptance": "A labeled fixture set of 80 or more recent items (tests/fixtures/labeled_items.json) exists. Rule filters drop at least 90% of the junk and at most 1 real item. Known junk is covered: bare person-name titles, insider-trading/holdings pages, unrelated executive moves (for example a Daktronics CFO item tagged Quanterix) and multi-ticker 'stocks surging' roundups.",
+      "verify": [
+        "pytest tests/test_filters.py passes",
+        "the before/after counts for the last 30 days are written in PROGRESS.md"
+      ],
+      "blocked_by": [],
+      "evidence": "087f0aa: pytest tests/test_filters.py passes (12 tests total); labeled fixture 127 items, 49/53 junk dropped, 0/74 real dropped; 30-day before/after counts (201 to 153) recorded in PROGRESS.md."
+    },
+    {
+      "id": "T3",
+      "area": "Trust",
+      "title": "No cross-topic duplicates",
+      "status": "passing",
+      "acceptance": "The same article that matches several topics shows once in Activity, with all its tags. There are 0 duplicate titles in the last-30-days Activity view.",
+      "verify": [
+        "pytest dedupe test",
+        "a script that counts duplicate titles in the built site data reports 0"
+      ],
+      "blocked_by": [],
+      "evidence": "8867877: pytest 15 passed incl. dedupe tests; tests/count_duplicate_titles.py on built site reports 0 duplicate titles in last 30 days (8 before); Playwright Activity feed 0 duplicates, 0 console errors."
+    },
+    {
+      "id": "T4",
+      "area": "Trust",
+      "title": "Consistent numbers everywhere",
+      "status": "passing",
+      "acceptance": "The source, company and signal counts on the intro loader equal the Overview counts (one shared computation).",
+      "verify": [
+        "Playwright reads both sets of numbers and asserts they are equal"
+      ],
+      "blocked_by": [],
+      "evidence": "9fc3578: tests/test_ui_numbers.py (Playwright, desktop and phone) asserts loader numbers equal Overview numbers (117/21/18/16), 0 console errors; pytest 17 passed."
+    },
+    {
+      "id": "S1",
+      "area": "Security",
+      "title": "Company login (prepared)",
+      "status": "passing",
+      "acceptance": "docs/ACCESS.md gives click-by-click steps for Cloudflare Pages + Cloudflare Access (NanoDx email domain plus an invited list), and covers making the repo private afterwards. The workflow has a Cloudflare Pages deploy job that is skipped cleanly when the CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secrets are missing. GitHub Pages stays live until George confirms the switch.",
+      "verify": [
+        "the workflow YAML is valid (actionlint, or a parse check)",
+        "the job condition is skipped when the secrets are absent",
+        "the doc is reviewed for completeness"
+      ],
+      "blocked_by": [],
+      "evidence": "fb6e3b3: actionlint clean; test_workflow.py proves the job's check outputs ready=false when either secret is absent and the later steps are gated on it; GitHub Pages deploy job unchanged; docs/ACCESS.md covers account, project, token, secrets, Access policy, domain, test, make-private and undo."
+    },
+    {
+      "id": "A1",
+      "area": "Autonomy",
+      "title": "On-time schedule",
+      "status": "passing",
+      "acceptance": "The workflow accepts repository_dispatch (types digest, alerts), with cron kept as a backup. A digest is never sent twice on the same ET day (a guard stored in data/state.json). docs/SCHEDULER.md explains setting up cron-job.org with a fine-grained token.",
+      "verify": [
+        "pytest for the duplicate-digest guard",
+        "the YAML parse check",
+        "the doc exists"
+      ],
+      "blocked_by": [],
+      "evidence": "04eeb99: pytest digest-guard tests pass (second same-day digest not sent, guard only set on a real send); actionlint clean and workflow tests confirm repository_dispatch types digest/alerts with cron kept; docs/SCHEDULER.md exists."
+    },
+    {
+      "id": "A2",
+      "area": "Autonomy",
+      "title": "Self-monitoring",
+      "status": "passing",
+      "acceptance": "A failed run, or a source failing for 3 days or more, opens or updates one GitHub issue labeled monitor-health, which closes automatically on recovery. The dashboard shows a 'data is stale' banner when last_run_utc is more than 30 h old on a weekday.",
+      "verify": [
+        "a simulated-failure test of the issue logic (mocked GitHub API)",
+        "a Playwright screenshot of the stale banner with a fake old timestamp"
+      ],
+      "blocked_by": [],
+      "evidence": "d8413ea: mocked-GitHub tests of open/update/close pass; Playwright screenshot of the stale banner with a fake 53 h old timestamp; banner hidden when fresh, weekend and early Monday; actionlint clean."
+    },
+    {
+      "id": "A3",
+      "area": "Autonomy",
+      "title": "Tests run in CI",
+      "status": "passing",
+      "acceptance": "The workflow runs pytest before collect and fails fast. Every collector has a parser test using saved sample responses (no live network in tests).",
+      "verify": [
+        "pytest passes locally",
+        "the workflow step exists, and a run on the branch is green"
+      ],
+      "blocked_by": [],
+      "evidence": "d6d322e: pytest 48 passed locally; collectors replayed from saved responses with unexpected network calls failing the test; pytest step precedes Collect in monitor.yml; actionlint clean on both workflows. Branch CI run 47975547865 (Tests workflow, push to claude/work) succeeded."
+    },
+    {
+      "id": "A4",
+      "area": "AI",
+      "title": "AI models and cost caps",
+      "status": "passing",
+      "acceptance": "settings.ai_model (default claude-opus-5-5) and settings.ai_triage_model (default claude-haiku-5-5) are configurable. Per-run ($8) and per-month ($150) caps are enforced, and usage is stored as numbers in data/state.json. With no API key everything still works.",
+      "verify": [
+        "pytest with a mocked API proves the caps stop calls",
+        "a dry run without a key succeeds"
+      ],
+      "blocked_by": [],
+      "evidence": "e7ec339: pytest with a mocked API proves both caps stop calls; usage numbers land in state.json; no-key paths pass (ask_claude returns None without calling the API, digest tests run keyless, build-site keyless)."
+    },
+    {
+      "id": "A5",
+      "area": "AI",
+      "title": "AI relevance triage + threat level",
+      "status": "passing",
+      "acceptance": "After the rule filters, each new item gets relevant yes/no, a threat level of high/med/low using the DESIGN.md definitions, and a one-line 'why it matters to NanoDx'. Irrelevant items are kept in a hidden filtered list for auditing. Results are cached by item id.",
+      "verify": [
+        "pytest with mocked responses",
+        "the cost per run is logged"
+      ],
+      "blocked_by": [
+        "ANTHROPIC_API_KEY for a live check (the code and tests can be finished without it)"
+      ],
+      "evidence": "200555a: mocked pytest passes for relevance, threat, why, caching, filtered list, fail-open and cost logging; live API check pending the ANTHROPIC_API_KEY secret (the feature's own note allows finishing without it)."
+    },
+    {
+      "id": "A6",
+      "area": "Email",
+      "title": "Email cadence",
+      "status": "blocked",
+      "acceptance": "A daily digest goes out each weekday morning. Instant alerts go out for high-threat items only, with at most one email per item. The Monday weekly review is folded into the Monday digest.",
+      "verify": [
+        "pytest for alert dedupe and the high-only rule",
+        "a test send to DIGEST_RECIPIENTS after the secrets exist"
+      ],
+      "blocked_by": [
+        "GMAIL_USER, GMAIL_APP_PASSWORD and DIGEST_RECIPIENTS secrets for a live check"
+      ],
+      "evidence": "99a5dc4: pytest 68 passed (test_email_cadence.py: high-only, one email per item, Monday fold-in); actionlint clean. Remaining: live test send to DIGEST_RECIPIENTS after the email secrets exist (BLOCKERS.md)."
+    },
+    {
+      "id": "D1",
+      "area": "Design",
+      "title": "Dark liquid-glass design system",
+      "status": "passing",
+      "acceptance": "Glass panel, button, chip, KPI tile and drawer components are built per DESIGN.md and used on every tab. There is a solid fallback without backdrop-filter. All text meets WCAG AA contrast. Reduced motion stops the waves.",
+      "verify": [
+        "desktop + mobile screenshots of every tab",
+        "an automated contrast check (axe or equivalent) with 0 contrast failures",
+        "an emulated prefers-reduced-motion screenshot"
+      ],
+      "blocked_by": [],
+      "evidence": "5d76aec: Tests: tests/test_design_system.py 3 passed (blur on every tab at 1440 and 390, no-backdrop solid fallback, reduced-motion waves static vs animated); ui_audit: axe color-contrast 0 failures on 6 tabs x 2 viewports, 0 console errors, screenshots tests/screenshots/D1-*.png incl. reduced-motion; full pytest 71 passed twice"
+    },
+    {
+      "id": "D2",
+      "area": "Design",
+      "title": "Today check-in screen",
+      "status": "passing",
+      "acceptance": "Today is the first tab. It shows a greeting and status line, 'What matters' (the top 3 items with why and threat level), new since last visit grouped by competitor, and events in the next 30 days. It shows a plain 'quiet night' message when there's nothing. It works well at 390 px.",
+      "verify": [
+        "390 px and 1440 px screenshots",
+        "a Playwright test of the quiet-night state with empty data"
+      ],
+      "blocked_by": [],
+      "evidence": "aa2f019: Tests: tests/test_today.py 4 passed (landing tab, quiet night with empty data at 390 px, top-3 + grouping + events from fixture, no horizontal overflow at 390); screenshots tests/screenshots/D1-today-{desktop,phone}.png at 1440x900 and 390x844; axe contrast 0 failures on 7 tabs x 2 viewports; 0 console errors; threat level and events limits in DECISIONS.md"
+    },
+    {
+      "id": "D3",
+      "area": "Design",
+      "title": "Original scientific SVG art",
+      "status": "passing",
+      "acceptance": "Original fine-line SVGs (neurons, brain outline, droplet, biomarker ribbons, fingerstick) in the brand gradient are used in the headers, section breaks and intro.",
+      "verify": [
+        "screenshots",
+        "the art lives in the repo as SVG source"
+      ],
+      "blocked_by": [],
+      "evidence": "c4768a2: tests/test_art.py (6 tests): SVG sources match page, art used in header/break/intro, screenshots D6-*.png; full pytest 85 passed; 0 console errors; axe 0 contrast failures"
+    },
+    {
+      "id": "D4",
+      "area": "Design",
+      "title": "Competitor emblems",
+      "status": "passing",
+      "acceptance": "A generative system (shape + pattern + color from category and technology) gives each competitor a unique original emblem that does not resemble their real logo. The emblems replace the letter initials on the site and in emails.",
+      "verify": [
+        "a grid screenshot of all emblems",
+        "a uniqueness test (no two identical)"
+      ],
+      "blocked_by": [],
+      "evidence": "1c4452f: tests/test_art.py: all 32 emblems unique and deterministic, grid screenshot tests/screenshots/D4-emblem-grid.png, emblems on every company card; site side only, email emblem deferred to D8 (DECISIONS.md)"
+    },
+    {
+      "id": "D5",
+      "area": "Design",
+      "title": "Data as art",
+      "status": "passing",
+      "acceptance": "The landscape map and charts are redrawn as luminous visuals that stay accurate and labeled (the values shown match the data).",
+      "verify": [
+        "screenshots",
+        "a test that the chart values equal the computed data"
+      ],
+      "blocked_by": [],
+      "evidence": "8ab2977: tests/test_charts.py 2 passed: bar totals per day, 30-day sum, donut total and segments, landscape bubble counts all equal values computed from the fed items; screenshots tests/screenshots/D5-overview-{desktop,phone}.png; full pytest 87 passed; axe 0 failures; 0 console errors"
+    },
+    {
+      "id": "D6",
+      "area": "Design",
+      "title": "Empty, loading and error illustrations",
+      "status": "passing",
+      "acceptance": "Every empty, loading and error state has a small original line illustration and plain text.",
+      "verify": [
+        "screenshots of each state, forced with fake data"
+      ],
+      "blocked_by": [],
+      "evidence": "64017c9: tests/test_art.py: empty and error modes forced with fake data on 4 tabs plus a forced loading state; screenshots tests/screenshots/D6-*.png"
+    },
+    {
+      "id": "D7",
+      "area": "Design",
+      "title": "Presentation mode",
+      "status": "passing",
+      "acceptance": "The P key or a button opens a full-screen, big-type, auto-advancing view (Today, landscape, top moves, upcoming). Esc exits.",
+      "verify": [
+        "1920×1080 screenshots of each panel",
+        "a Playwright test for the keyboard enter and exit"
+      ],
+      "blocked_by": [],
+      "evidence": "2130159: tests/test_present.py 3 passed (P opens, 4 panels cycle and wrap, Esc closes, button opens, P ignored while typing, auto-advance after 12 s); 1920x1080 screenshots tests/screenshots/D7-panel{1-4}-1920x1080.png; full pytest passed; axe 0 failures; 0 console errors"
+    },
+    {
+      "id": "D8",
+      "area": "Email",
+      "title": "Email design matches the site",
+      "status": "passing",
+      "acceptance": "The digest and alert emails use email-safe dark cards, emblems and 'why it matters' lines, and render cleanly at 600 px and on mobile.",
+      "verify": [
+        "rendered HTML screenshots at 600 px and 390 px"
+      ],
+      "blocked_by": [],
+      "evidence": "8b4ace3: tests/test_email_design.py 5 passed: dark shell, emblem tile per item, why lines, public archive carries no AI reason or threat, no horizontal scroll and axe contrast 0 failures at 600 and 390 px; screenshots tests/screenshots/D8-email-{600,390}.png; full pytest 97 passed; real mail clients not tested"
+    },
+    {
+      "id": "P1",
+      "area": "Polish",
+      "title": "Fast load, intro on first visit only",
+      "status": "passing",
+      "acceptance": "intro.mp3 is under 600 KB. The full intro plays on the first visit only (localStorage in try/catch), and returning visitors land on Today. A 'replay intro' link sits in the footer.",
+      "verify": [
+        "the file size is checked",
+        "a Playwright second-visit test lands on Today in under 1 s locally"
+      ],
+      "blocked_by": [],
+      "evidence": "8c1e057: tests/test_intro.py 2 passed: intro.mp3 587,877 bytes (<600,000); second visit lands on Today in under 1 s locally (loader done + Today visible); replay link restores the intro gate; screenshot tests/screenshots/P1-second-visit-today.png; full pytest passed; axe 0 failures"
+    },
+    {
+      "id": "P2",
+      "area": "Polish",
+      "title": "Executive weekly one-pager",
+      "status": "passing",
+      "acceptance": "On Mondays, a print-friendly data/weekly/<date>.html is produced with the top 5 moves, the threat change per direct competitor and upcoming catalysts, linked from Reports. Strategy content follows the publish_strategy setting.",
+      "verify": [
+        "the generated sample page is screenshotted",
+        "a print-preview PDF is checked"
+      ],
+      "blocked_by": [],
+      "evidence": "735c2d3: tests/test_onepager.py 5 passed: five ranked moves (future item excluded), threat-change notes, dated file + index link, public page hides threat levels when publish_strategy is off, print-preview PDF is 1 page; screenshot tests/screenshots/P2-onepager.png and .pdf; full pytest 102 passed; live battlecard ratings not exercised (no API key)"
+    },
+    {
+      "id": "P3",
+      "area": "Polish",
+      "title": "Accessibility + mobile pass",
+      "status": "passing",
+      "acceptance": "Keyboard navigation and visible focus work everywhere, there are 0 axe serious/critical issues, and every tab is usable at 390 px.",
+      "verify": [
+        "the axe report is saved in PROGRESS.md",
+        "390 px screenshots of every tab"
+      ],
+      "blocked_by": [],
+      "evidence": "bc50c00: tests/test_a11y.py 3 passed: axe wcag2a/aa/21a/21aa/best-practice 0 violations (report in PROGRESS.md and tests/screenshots/axe-report.json), focus ring on every focused control, arrow-key tabs, Ctrl+K and Esc; no horizontal scroll at 390 px on any tab; screenshots P3-<tab>-390.png; full pytest passed"
+    },
+    {
+      "id": "P4",
+      "area": "Docs",
+      "title": "Docs and runbook",
+      "status": "passing",
+      "acceptance": "The README is current. docs/OPERATIONS.md covers adding a competitor, rotating a token, handling a health issue and changing recipients.",
+      "verify": [
+        "the docs are reviewed against the current code"
+      ],
+      "blocked_by": [],
+      "evidence": "2efb1b0: tests/test_docs.py 5 passed: secrets, commands, settings, files and workflow inputs named in README and OPERATIONS.md exist in the code, every workflow secret is documented; manual read fixed the Source status location; third-party screen names not verifiable offline; full pytest 110 passed"
+    }
+  ]
+}
