@@ -23,7 +23,11 @@
     "P1",
     "P2",
     "P3",
-    "P4"
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
   ],
   "features": [
     {
@@ -328,6 +332,55 @@
       ],
       "blocked_by": [],
       "evidence": "2efb1b0: tests/test_docs.py 5 passed: secrets, commands, settings, files and workflow inputs named in README and OPERATIONS.md exist in the code, every workflow secret is documented; manual read fixed the Source status location; third-party screen names not verifiable offline; full pytest 110 passed"
+    },
+    {
+      "id": "P5",
+      "area": "Design",
+      "title": "Unrated threat is plain text",
+      "status": "passing",
+      "acceptance": "On Today, an unrated threat shows as plain muted text, not a pill that looks like a button. Rated levels (high, medium, low) get distinct glass chips.",
+      "verify": [
+        "a screenshot test of rated and unrated items"
+      ],
+      "blocked_by": [],
+      "evidence": "cfd944f: tests/test_polish.py 2 tests: unrated has no fill, border or padding and no chip class; high, medium and low chips have distinct fill, border and colour and a blur; screenshots tests/screenshots/P5-today-threat-chips.png and P5-today-unrated.png"
+    },
+    {
+      "id": "P6",
+      "area": "Design",
+      "title": "Scrollable tab bar on phones",
+      "status": "passing",
+      "acceptance": "At 390 px the tab bar scrolls horizontally with a fade edge, no tab is clipped without a hint, and the active tab is kept in view.",
+      "verify": [
+        "a Playwright test at 390 px"
+      ],
+      "blocked_by": [],
+      "evidence": "bab4cd8: tests/test_polish.py::test_p6: scrollable with mask fade, right fade at start and left fade at the end, every selected tab fully in view (emerging, reports, help, today, arrow-key), no page overflow; screenshots tests/screenshots/P6-tabs-390-{start,end}.png"
+    },
+    {
+      "id": "P7",
+      "area": "Design",
+      "title": "Stronger glass on Today",
+      "status": "passing",
+      "acceptance": "Today panels show a clearly frosted look with a stronger edge highlight per DESIGN.md, and stay WCAG AA (axe clean).",
+      "verify": [
+        "before and after screenshots",
+        "axe color-contrast and full-rule run with 0 violations"
+      ],
+      "blocked_by": [],
+      "evidence": "3f9c7eb: tests/test_polish.py P7 (4 tests): blur 28 px and 0.6 top edge, axe all rules 0 violations on Today at both sizes, solid fallback without backdrop-filter, brightest glass pixel keeps ink, ink2 and ink3 at 4.5:1 or better (lowest 5.09 on phone); first attempt failed at 3.76:1 and was toned down; before and after screenshots tests/screenshots/P7-today-{before,after}-{desktop,phone}.png"
+    },
+    {
+      "id": "P8",
+      "area": "Product",
+      "title": "Today without AI",
+      "status": "passing",
+      "acceptance": "When AI is off, Today replaces 'Why it matters: flagged for X' with 'Matched: X' and a small note that AI ranking turns on when the key is added. No threat level is invented.",
+      "verify": [
+        "a Playwright test with AI off and an unrated item"
+      ],
+      "blocked_by": [],
+      "evidence": "11d6fea: tests/test_polish.py P8 (2 tests): AI off shows 'Matched: X' and the note about AI ranking and the key, no 'Why it matters' and no invented threat levels (all 'Threat not rated'); AI on keeps the 'Why it matters' line and hides the note; test_today updated; screenshot tests/screenshots/P8-today-ai-off.png; full pytest 121 passed"
     }
   ]
 }

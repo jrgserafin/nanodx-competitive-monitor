@@ -36,3 +36,7 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-07 · P3 · passing · bc50c00 · P3: axe 0 violations on 7 tabs x 2 sizes, keyboard and focus tests, 390 px screenshots
 - 2026-12-07 · P4 · passing · 2efb1b0 · P4: README updated, docs/OPERATIONS.md added, docs tested against code
 - 2026-12-08 · fix · source count · Today counted all sources (141) while the header, intro and Overview counted working ones (117). All four now use one sourceStats() computation; tests/test_source_counts.py checks header, intro, Today and Overview agree at 1440 and 390 px; full pytest 112 passed
+- 2026-12-08 · P5 · passing · cfd944f · P5: unrated threat is muted plain text; high, medium, low get distinct glass chips
+- 2026-12-08 · P6 · passing · bab4cd8 · P6: tab bar scrolls at 390 px with side fades; active tab kept in view
+- 2026-12-08 · P7 · passing · 3f9c7eb · P7: Today panels use 28 px blur, brighter top edge, colour glow and stronger waves; AA verified on real pixels
+- 2026-12-08 · P8 · passing · 11d6fea · P8: Today with AI off says 'Matched: X' plus a note that AI ranking turns on with the key; no invented threat levels; full pytest 121 passed

@@ -1519,6 +1519,32 @@ body.presenting{overflow:hidden}
 .av .emb{width:100%;height:100%;display:block}
 .empty .art{display:block;width:52px;height:52px;margin:0 auto 10px}
 td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;margin:0 10px 0 0}
+/* ===== P7 stronger glass on Today (DESIGN.md: 0.06 to 0.10 white fill, blur 24px, brighter top edge). Text always sits on a dark tint, so AA holds. ===== */
+body[data-view="today"] #bgw{opacity:.5}
+#v-today{position:relative}
+#v-today::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(520px 320px at 10% 6%,rgba(95,196,200,.24),transparent 70%),radial-gradient(560px 360px at 92% 40%,rgba(139,155,232,.22),transparent 70%),radial-gradient(500px 320px at 28% 88%,rgba(165,242,204,.15),transparent 70%)}
+:root:not([data-theme="light"]) #v-today .card{
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07)),rgba(6,10,16,.5)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid rgba(255,255,255,.22)!important;border-top-color:rgba(255,255,255,.6)!important;
+  box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.04),inset 0 -24px 40px -32px rgba(165,242,204,.22)!important}
+:root:not([data-theme="light"]) #v-today .card:hover{
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.07),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07)),rgba(6,10,16,.5)!important}
+@media (prefers-reduced-motion: reduce){:root:not([data-theme="light"]) #v-today .card:hover{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07)),rgba(6,10,16,.5)!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root:not([data-theme="light"]) #v-today .card{background:#0d1117!important}#v-today::before{display:none}}
+html.no-bdf:not([data-theme="light"]) #v-today .card{background:#0d1117!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.no-bdf #v-today::before{display:none}
+/* ===== P6 tab bar: scrolls sideways when it does not fit, with a fade on the side that has more ===== */
+nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);scroll-behavior:smooth;overscroll-behavior-x:contain}
+@media (prefers-reduced-motion: reduce){nav.tabs{scroll-behavior:auto}}
+/* ===== P5 threat display on Today: unrated is plain text, rated levels are distinct glass chips ===== */
+.td-unrated{color:var(--ink3);font-size:13px;font-style:italic;background:none;border:0;padding:0}
+.td-meta .threat{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:3px 11px;border:1px solid;
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.td-meta .threat.high{color:#ffc2bb;background:rgba(255,99,85,.18);border-color:rgba(255,138,128,.65)}
+.td-meta .threat.medium{color:#ffe0a3;background:rgba(255,184,64,.16);border-color:rgba(255,207,112,.6)}
+.td-meta .threat.low{color:#b8f2d0;background:rgba(80,200,130,.15);border-color:rgba(143,227,176,.55)}
 /* ===== D2 · Today check-in ===== */
 .td-head{margin:28px 0 16px}
 .td-greet{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
@@ -1535,6 +1561,7 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
 .td-grp{margin-top:14px}.td-grp h3{font-size:15px;margin:0 0 6px;font-weight:600}
 .td-grp ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .td-grp li{font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.td-note{color:var(--ink3);font-size:12.5px;margin:6px 0 0}
 .td-none{color:var(--ink2);font-size:14.5px;margin:10px 0 0}
 @media (max-width:520px){.td-head{margin-top:16px}}
 </style>
@@ -1676,7 +1703,7 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
       <svg class="art" aria-hidden="true" focusable="false"><use href="#a-quiet"/></svg>
       <div id="tdQuietTxt"><b>Quiet night.</b> Nothing new has been picked up since your last visit, and nothing is dated in the next 30 days. Check back after the next morning run.</div>
     </div>
-    <div class="card pad sect" id="tdMatters" hidden><h2 class="h">What matters</h2><ol class="td-list" id="tdMattersList"></ol></div>
+    <div class="card pad sect" id="tdMatters" hidden><h2 class="h">What matters</h2><ol class="td-list" id="tdMattersList"></ol><p class="td-note" id="tdAiNote" hidden>Ranked by how many keywords matched and how recent the item is. AI ranking and threat levels turn on when the Anthropic key is added.</p></div>
     <div class="card pad sect" id="tdNew" hidden><h2 class="h" id="tdNewH">New since your last visit</h2><div id="tdNewBody"></div></div>
     <div class="brk" aria-hidden="true"><span></span><svg class="art"><use href="#a-ribbon"/></svg><span></span></div>
     <div class="card pad sect" id="tdEvents"><h2 class="h">Next 30 days</h2><div id="tdEventsBody"></div></div>
@@ -2135,6 +2162,11 @@ var NxWave = (function(){
 
   /* ---------- tabs ---------- */
   var VIEWS = ["today","overview","companies","emerging","activity","reports","help"];
+  function tabFade(){ var n = document.querySelector("nav.tabs"); if (!n) return;
+    n.style.setProperty("--fl", n.scrollLeft > 2 ? "28px" : "0px"); n.style.setProperty("--fr", n.scrollLeft + n.clientWidth < n.scrollWidth - 2 ? "28px" : "0px"); }
+  function keepTabInView(){ var n = document.querySelector("nav.tabs"), b = document.querySelector('nav.tabs button[aria-selected="true"]'); if (!n || !b) return;
+    n.scrollLeft = Math.max(0, b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2); tabFade(); }
+  (function(){ var n = document.querySelector("nav.tabs"); if (n) n.addEventListener("scroll", tabFade, {passive:true}); window.addEventListener("resize", function(){ keepTabInView(); }); setTimeout(tabFade, 300); })();
   function moveInk(){ var b = document.querySelector('nav.tabs button[aria-selected="true"]'); if (!b) return; $("ink").style.left = b.offsetLeft + 10 + "px"; $("ink").style.width = (b.offsetWidth - 20) + "px"; }
   var VNAME = {today:"Today", overview:"Overview", companies:"Companies", emerging:"Emerging competitors", activity:"Activity", reports:"Reports", help:"Help"}, curView = "today", xbusy = false;
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
@@ -2151,7 +2183,7 @@ var NxWave = (function(){
     if ($("pc")) $("pc").innerHTML = "<b>" + pad2(VIEWS.indexOf(name) + 1) + "</b> / " + pad2(VIEWS.length);
     document.querySelectorAll("nav.tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === name); });
     VIEWS.forEach(function(v){ var el = $("v-" + v); if (v === name) { el.hidden = false; el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; } else el.hidden = true; });
-    moveInk();
+    moveInk(); keepTabInView();
     if (name === "emerging") animateScores();
     if ($("loader").classList.contains("done")) decodeView(name);
     document.body.setAttribute("data-view", name);
@@ -2462,12 +2494,14 @@ var NxWave = (function(){
     $("tdQuiet").querySelector("use").setAttribute("href", broken ? "#a-error" : "#a-quiet");
     $("tdQuietTxt").innerHTML = broken ? "<b>The data could not be loaded.</b> Check the connection and reload the page. If it keeps happening, the latest scheduled run may have failed." : "<b>Quiet night.</b> Nothing new has been picked up since your last visit, and nothing is dated in the next 30 days. Check back after the next morning run.";
     $("tdMatters").hidden = !matters.length;
+    var aiOn = !!(S.status && S.status.ai_enabled === true);   /* P8: without AI there is no ranking or threat level, so the line only says what matched */
     $("tdMattersList").innerHTML = matters.map(function(i){
       var card = S.cards && S.cards[i.competitor], lvl = card && card.threat_level;
       return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>'
         + '<div class="td-meta"><span>' + esc(i.competitor) + "</span><span>" + esc(i.source) + " · " + esc(ago(itemDate(i))) + "</span>"
-        + (lvl ? '<span class="threat ' + esc(lvl) + '">' + esc(lvl) + " threat</span>" : '<span class="chip">Threat not rated</span>') + "</div>"
-        + '<p class="td-why">Why it matters: flagged for ' + esc(i.signal.slice(0, 4).join(", ")) + ".</p></li>"; }).join("");
+        + (lvl ? '<span class="threat ' + esc(lvl) + '">' + esc(lvl) + " threat</span>" : '<span class="td-unrated">Threat not rated</span>') + "</div>"
+        + '<p class="td-why">' + (aiOn ? "Why it matters: flagged for " : "Matched: ") + esc(i.signal.slice(0, 4).join(", ")) + (aiOn ? "." : "") + "</p></li>"; }).join("");
+    $("tdAiNote").hidden = aiOn || !matters.length;
     $("tdNew").hidden = !fresh.length;
     $("tdNewH").textContent = VISIT ? "New since your last visit" : "New in the last two days";
     var by = {}; fresh.forEach(function(i){ (by[i.competitor] = by[i.competitor] || []).push(i); });
