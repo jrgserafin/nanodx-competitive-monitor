@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Read", "Edit", "Write", "Glob", "Grep",
+      "Bash(python:*)", "Bash(python3:*)", "Bash(pip install:*)", "Bash(pytest:*)",
+      "Bash(npx playwright:*)", "Bash(playwright:*)", "Bash(ffmpeg:*)", "Bash(ffprobe:*)",
+      "Bash(ls:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(grep:*)", "Bash(find:*)", "Bash(wc:*)", "Bash(du:*)", "Bash(mkdir:*)", "Bash(cp:*)", "Bash(mv:*)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git show:*)", "Bash(git add:*)", "Bash(git commit:*)",
+      "Bash(git checkout:*)", "Bash(git switch:*)", "Bash(git branch:*)", "Bash(git pull:*)", "Bash(git fetch:*)", "Bash(git merge:*)", "Bash(git stash:*)",
+      "Bash(git push origin claude/work:*)", "Bash(git push -u origin claude/work:*)",
+      "Bash(gh pr create:*)", "Bash(gh pr edit:*)", "Bash(gh pr view:*)", "Bash(gh pr list:*)", "Bash(gh run list:*)", "Bash(gh run view:*)"
+    ],
+    "deny": [
+      "Bash(git push origin main:*)", "Bash(git push --force:*)", "Bash(git push -f:*)", "Bash(git push origin HEAD:main:*)",
+      "Bash(git reset --hard:*)", "Bash(git rebase:*)", "Bash(git filter-branch:*)",
+      "Bash(gh pr merge:*)", "Bash(gh secret:*)", "Bash(gh repo edit:*)", "Bash(gh repo delete:*)", "Bash(gh api:*)",
+      "Bash(rm -rf:*)", "Bash(sudo:*)",
+      "Read(./.env)", "Read(./.env.*)"
+    ]
+  }
+}
