@@ -33,6 +33,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write   # the monitor-health issue (A2)
 
 concurrency:
   group: competitive-monitor
@@ -162,6 +163,14 @@ jobs:
           name: site
           path: _site
           retention-days: 3
+
+      # A2: open/update one "monitor-health" issue on a failed run or a source failing 3+ days; close it on recovery.
+      - name: Update monitor-health issue
+        if: always() && steps.plan.outputs.mode != 'deploy'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_STATUS: ${{ job.status }}
+        run: python monitor.py health-issue || echo "Health issue update failed (non-fatal)"
 
   deploy:
     needs: monitor

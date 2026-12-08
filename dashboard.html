@@ -61,6 +61,9 @@ header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--b
 .status{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:pulse 2.4s infinite}
 .dot.bad{background:var(--bad)}
+.stale-banner{display:flex;align-items:center;gap:10px;margin:0;padding:10px clamp(16px,4vw,32px);background:var(--hot-soft);color:var(--hot);border-bottom:1px solid var(--hot);font:600 14px/1.4 var(--font)}
+.stale-banner[hidden]{display:none}
+.stale-banner .i{width:18px;height:18px;flex:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,195,143,.5)}70%{box-shadow:0 0 0 7px rgba(52,195,143,0)}100%{box-shadow:0 0 0 0 rgba(52,195,143,0)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 13px;border-radius:10px;font-size:13.5px;font-weight:500;text-decoration:none;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
 .btn:hover{border-color:var(--line2);transform:translateY(-1px);box-shadow:var(--shadow)}
@@ -1528,6 +1531,7 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b9be8"/><stop offset="1" stop-color="#a5f2cc"/></linearGradient></defs></svg>
 
+<div class="stale-banner no-print" id="staleBanner" role="status" hidden><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="staleTxt"></span></div>
 <div class="wrap" id="main" role="main" tabindex="-1">
   <!-- ================= OVERVIEW ================= -->
   <section class="view" id="v-overview">
@@ -2226,6 +2230,16 @@ var NxWave = (function(){
   document.addEventListener("pointermove", function(e){ var c = e.target.closest && e.target.closest(".card,.hero,.em-hero"); if (!c) return;
     var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); }, {passive:true});
 
+  /* A2: hours since status.last_run_utc when it is over 30 h old on a weekday (Mon-Fri, New York time), else 0.
+     Monday before the morning run is exempt: the previous run was Friday. */
+  function runLateHours(st, now){
+    if (!st || !st.last_run_utc) return 0;
+    var h = (now - new Date(st.last_run_utc)) / 36e5; if (!(h > 30)) return 0;
+    var p = {}; new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", weekday:"short", hour:"numeric", hour12:false}).formatToParts(now).forEach(function(x){ p[x.type] = x.value; });
+    var wd = p.weekday; if (wd === "Sat" || wd === "Sun") return 0;
+    if (wd === "Mon" && (+p.hour % 24) < 8) return 0;
+    return h;
+  }
   function renderData(first){
     var srcs = S.health.sources || [];
     var skip = srcs.filter(function(s){ return s.skipped; }).length, ok = srcs.filter(function(s){ return s.ok && !s.skipped; }).length, bad = srcs.length - ok - skip;
@@ -2236,6 +2250,9 @@ var NxWave = (function(){
       : (bad ? bad + " source" + (bad > 1 ? "s" : "") + " need attention" : "All " + ok + " sources healthy") + (when ? '<span class="long"> · updated ' + esc(when.toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})) + "</span>" : "");
     $("statusTxt").parentNode.title = stale ? "No update since " + when.toLocaleString() + ". The scheduled collection may have stopped." : "Source status";
     $("dot").classList.toggle("bad", !!bad || !!stale);
+    var lateH = runLateHours(S.status, new Date());
+    $("staleBanner").hidden = !lateH;
+    if (lateH) $("staleTxt").textContent = "Data is stale: the last update ran " + Math.round(lateH) + " hours ago. The scheduled run may have stopped.";
     $("healthSum").textContent = srcs.length ? "— " + ok + " working" + (skip ? ", " + skip + " waiting for a key or setup" : "") + (bad ? ", " + bad + " failing" : "") : "";
 
     var latest = S.digests[0], d30 = daysAgo(30), last30 = S.items.filter(function(i){ return itemDate(i) >= d30; });

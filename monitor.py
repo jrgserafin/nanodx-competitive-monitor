@@ -903,6 +903,9 @@ def collect(only: str | None = None):
                 if h["entity"] not in {e["name"] for e in ents}]
         health = prev + health
     save_json(DATA / "health.json", {"checked": ts, "sources": health})
+    state = load_json(DATA / "state.json", {})   # A2: remember how long each source has been failing
+    update_failure_streaks(state, [h for h in health if "entity" in h and "source" in h], today_et().isoformat())
+    save_json(DATA / "state.json", state)
     save_json(DATA / "competitors.json", [
         {k: e.get(k) for k in ("name", "category", "website", "kind", "watch_pages", "news_queries", "fda_applicant",
                                "trials_sponsor", "pubmed_query", "rss", "sec_ticker", "patent_assignee", "jobs",
@@ -1654,6 +1657,82 @@ def write_status(mode: str, dest: Path | None = None) -> dict:
     return status
 
 
+# ------------------------------------------------------------------ A2: self-monitoring (one GitHub issue)
+HEALTH_LABEL = "monitor-health"
+HEALTH_TITLE = "Monitor health: attention needed"
+FAIL_DAYS = 3
+
+
+def update_failure_streaks(state, health, day):
+    """Remember the day each source first started failing in a row. Skipped sources (no key yet) do not count."""
+    streaks = state.setdefault("fail_since", {})
+    for h in health:
+        if h.get("skipped"):
+            continue
+        key = f"{h['entity']} | {h['source']}"
+        if h.get("ok"):
+            streaks.pop(key, None)
+        else:
+            streaks.setdefault(key, day)
+    return streaks
+
+
+def health_problems(state, run_failed, today, min_days=FAIL_DAYS):
+    """Plain-language problems: the last run failed, or a source has failed for min_days or more days in a row."""
+    out = []
+    if run_failed:
+        out.append("The latest workflow run failed.")
+    t = dt.date.fromisoformat(today)
+    for key, since in sorted((state.get("fail_since") or {}).items()):
+        days = (t - dt.date.fromisoformat(since)).days + 1
+        if days >= min_days:
+            out.append(f"{key}: failing for {days} days (since {since}).")
+    return out
+
+
+def sync_health_issue(problems, api, repo, run_url=""):
+    """Open or update the one monitor-health issue while there are problems; close it on recovery.
+    `api(method, path, json=None)` returns decoded JSON. Returns 'opened', 'updated', 'closed' or 'none'."""
+    open_issues = api("GET", f"/repos/{repo}/issues?labels={HEALTH_LABEL}&state=open&per_page=5") or []
+    issue = next((i for i in open_issues if "pull_request" not in i), None)
+    if problems:
+        body = ("The monitor needs attention:\n\n" + "\n".join(f"- {p}" for p in problems)
+                + (f"\n\nRun: {run_url}" if run_url else "")
+                + "\n\nThis issue updates itself and closes when everything recovers.")
+        if issue:
+            api("PATCH", f"/repos/{repo}/issues/{issue['number']}", {"body": body})
+            return "updated"
+        api("POST", f"/repos/{repo}/issues", {"title": HEALTH_TITLE, "body": body, "labels": [HEALTH_LABEL]})
+        return "opened"
+    if issue:
+        api("POST", f"/repos/{repo}/issues/{issue['number']}/comments", {"body": "Recovered: the latest run is healthy and no source has failed for 3 days."})
+        api("PATCH", f"/repos/{repo}/issues/{issue['number']}", {"state": "closed", "state_reason": "completed"})
+        return "closed"
+    return "none"
+
+
+def github_api(token):
+    def call(method, path, json=None):
+        r = requests.request(method, "https://api.github.com" + path, json=json, timeout=TIMEOUT, headers={
+            "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28", "User-Agent": UA})
+        r.raise_for_status()
+        return r.json() if r.content else None
+    return call
+
+
+def health_issue():
+    """CLI step: needs GITHUB_TOKEN and GITHUB_REPOSITORY; RUN_STATUS is the job status so far."""
+    token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not (token and repo):
+        print("Health issue skipped: GITHUB_TOKEN or GITHUB_REPOSITORY not set.")
+        return
+    state = load_json(DATA / "state.json", {})
+    problems = health_problems(state, os.environ.get("RUN_STATUS", "success") == "failure", today_et().isoformat())
+    run = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+    print(f"Health issue: {sync_health_issue(problems, github_api(token), repo, run)} ({len(problems)} problem(s))")
+
+
 def build_site():
     out = ROOT / "_site"
     shutil.rmtree(out, ignore_errors=True)
@@ -1690,7 +1769,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
     c.add_argument("--only", help="limit to competitors/topics whose name contains this text")
-    for name in ("alerts", "digest", "weekly", "build-site", "preview-email"):
+    for name in ("alerts", "digest", "weekly", "build-site", "preview-email", "health-issue"):
         sub.add_parser(name)
     a = ap.parse_args()
     if a.cmd in ("collect", "alerts", "digest", "weekly"):
@@ -1705,6 +1784,8 @@ def main():
         weekly()
     elif a.cmd == "build-site":
         build_site()
+    elif a.cmd == "health-issue":
+        health_issue()
     elif a.cmd == "preview-email":
         latest = sorted((DATA / "digests").glob("20*.html"))
         if not latest:
