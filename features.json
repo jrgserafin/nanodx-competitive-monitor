@@ -478,14 +478,14 @@
       "id": "R7",
       "area": "Product",
       "title": "Search upgrade",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Ctrl-K opens a search over items and companies with filters (type, company, date range), keyboard navigation (arrows, Enter, Escape) and highlighted matches.",
       "verify": [
         "a Playwright test of open, type, filter, arrow, Enter and Escape",
         "a test that matches are highlighted and the dialog is axe clean"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "498ff52: tests/test_search.py (Playwright, 5 tests): Ctrl+K opens with focus in the field; typing highlights each match in a mark element; the type filter (All, Companies, Headlines, Pages), the company filter and the date range (7, 30, 90 days) narrow the results (a 40-day-old headline drops out at 30 days; filter-only browsing lists items from the last 7 days); ArrowDown and ArrowUp move the selection and aria-activedescendant, Enter on a company opens its #company/<slug> profile, Escape closes the dialog; a live result count; axe wcag2a/aa/21a/21aa/best-practice 0 violations with the dialog open at 1440 and 390 px and no overflow; screenshots tests/screenshots/R7-search-{desktop,phone}.png; full pytest 180 passed"
     },
     {
       "id": "R8",
