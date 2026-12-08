@@ -2,17 +2,18 @@
 
 ## Manager summary
 
-- 1 of 23 features passing (4%). T1 (honest feature-status flags) finished on branch `claude/work`, PR #2.
-- The Overview alerts tile now says "detected (email not set up)" until email is really on, and the Help tab lists what is on and off.
-- Still blocked on George (see BLOCKERS.md): email, AI and data secrets, protecting main, the company login.
-- Next: T2, the noise filter overhaul.
+- 9 of 23 features passing (T1 to T4, S1, A1 to A4) on branch `claude/work`; the overnight run is still going.
+- Done this run: the noise filter now drops 92% of labeled junk and 0 real items; one article shows once with all its tags; loader and Overview numbers match; the Cloudflare login deploy and its guide are ready; scheduler guide, once-a-day digest guard, health issue plus stale banner, tests in CI, and AI cost caps are in.
+- Blocked on George (see BLOCKERS.md): email, AI and data secrets, Cloudflare account steps, cron-job.org setup, protecting main.
+- Next: A5 (AI triage and threat level), then A6, then the design features D1 to D8 and P1 to P4.
 
 ## Resume here
 
-- Branch `claude/work`. Next feature: **T2** (noise filter overhaul). Nothing is half-done.
-- Test setup used here: a venv outside the repo (`C:/Code/pages-work/venv-nxapp`) with requirements.txt, pytest and playwright.
-  On Windows set `PYTHONUTF8=1` before `python monitor.py build-site` (monitor.py reads files without an encoding; Linux CI is fine).
-- Commands: `python -m py_compile monitor.py`, `python -m pytest -q`, `python monitor.py build-site`, then serve `_site`.
+- Branch `claude/work`. Next feature: **A5**. Nothing is half-done.
+- Test setup: venv outside the repo at `C:/Code/pages-work/venv-nxapp` (requirements.txt, pytest, playwright, actionlint-py). On Windows set `PYTHONUTF8=1`.
+- Commands: `python -m py_compile monitor.py`, `python -m pytest -q` (the Playwright tests need `python monitor.py build-site` first and a free `_site`: stop any server on port 8765), `actionlint .github/workflows/*.yml`.
+- Use the Edit tool for source changes; shell heredocs with backslashes proved unreliable. New state helpers: `save_state(state)` (merges AI usage), `ask_claude(..., model=None)` with caps in `BUDGET`, `dedupe_items`, `junk_reason`.
+- To record a finished feature: commit code, then add the Run log line and set status and evidence in features.json (a helper script lives in the session scratchpad only).
 
 ## Run log
 _(One line per finished or attempted feature: date · id · result · commit · notes.)_
