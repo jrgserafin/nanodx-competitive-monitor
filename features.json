@@ -295,14 +295,14 @@
       "id": "P2",
       "area": "Polish",
       "title": "Executive weekly one-pager",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "On Mondays, a print-friendly data/weekly/<date>.html is produced with the top 5 moves, the threat change per direct competitor and upcoming catalysts, linked from Reports. Strategy content follows the publish_strategy setting.",
       "verify": [
         "the generated sample page is screenshotted",
         "a print-preview PDF is checked"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "735c2d3: tests/test_onepager.py 5 passed: five ranked moves (future item excluded), threat-change notes, dated file + index link, public page hides threat levels when publish_strategy is off, print-preview PDF is 1 page; screenshot tests/screenshots/P2-onepager.png and .pdf; full pytest 102 passed; live battlecard ratings not exercised (no API key)"
     },
     {
       "id": "P3",
