@@ -1565,6 +1565,15 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
 .td-note{color:var(--ink3);font-size:12.5px;margin:6px 0 0}
 .td-none{color:var(--ink2);font-size:14.5px;margin:10px 0 0}
 @media (max-width:520px){.td-head{margin-top:16px}}
+
+/* R5: momentum badges. The arrow is decoration; the word carries the meaning, so colour is never the only signal. */
+.mom{display:inline-flex;align-items:center;gap:5px;font:600 12.5px var(--body);color:var(--ink2);white-space:nowrap}
+.mom i{font-style:normal;font-size:10px}
+.mom-rising i{color:#34d399}.mom-falling i{color:#fb7185}.mom-steady i{color:#9aa4b5}.mom-none i{color:#9aa4b5}
+:root[data-theme="light"] .mom-rising i{color:#047857}:root[data-theme="light"] .mom-falling i{color:#be123c}:root[data-theme="light"] .mom-steady i,:root[data-theme="light"] .mom-none i{color:#475467}
+.mom-vs{font-size:12.5px;color:var(--ink3)}
+#rank.rank button{grid-template-columns:minmax(0,120px) auto minmax(0,1fr) 30px}
+#rank button .mom{font-size:12px}
 </style>
 </head>
 <body class="gated">
@@ -2780,7 +2789,7 @@ var NxWave = (function(){
     var rows = S.comps.filter(function(c){ return !c.workstream; }).map(function(c){ return [c.name, last30.filter(function(i){ return hasTag(i, c.name); }).length]; })
       .filter(function(r){ return r[1] > 0; }).sort(function(a,b){ return b[1] - a[1]; }).slice(0, 6);
     var max = Math.max(1, rows.length ? rows[0][1] : 1);
-    $("rank").innerHTML = rows.map(function(r){ return '<button type="button" data-co="' + esc(r[0]) + '" title="Open ' + esc(r[0]) + '"><span class="n">' + esc(r[0]) + '</span><span class="track"><span class="fill" data-w="' + (r[1] / max * 100) + '"></span></span><span class="c">' + r[1] + '</span></button>'; }).join("")
+    $("rank").innerHTML = rows.map(function(r){ return '<button type="button" data-co="' + esc(r[0]) + '" title="Open ' + esc(r[0]) + '"><span class="n">' + esc(r[0]) + '</span>' + momentumBadge(r[0]) + '<span class="track"><span class="fill" data-w="' + (r[1] / max * 100) + '"></span></span><span class="c">' + r[1] + '</span></button>'; }).join("")
       || '<div class="empty">No activity in the last 30 days yet.</div>';
   }
   function renderDonut(last30){
@@ -2883,6 +2892,25 @@ var NxWave = (function(){
     sourcesFor(name).forEach(function(s){ var key = s.source.split(":")[0]; COVER.forEach(function(c){ if (c[0] === key && !seen[c[1]] && !s.skipped) { seen[c[1]] = 1; out.push(c[1]); } }); });
     return out;
   }
+  /* ---------- R5: momentum = items in the last 30 days against the 30 days before ---------- */
+  function momentum(cur, prior){
+    if (!cur && !prior) return {k: "none", label: "No activity", icon: "–"};
+    var d = cur - prior;
+    if (d >= 3 && cur >= prior * 1.25) return {k: "rising", label: "Rising", icon: "▲"};
+    if (-d >= 3 && cur <= prior * 0.75) return {k: "falling", label: "Falling", icon: "▼"};
+    return {k: "steady", label: "Steady", icon: "■"};
+  }
+  window.nxMomentum = momentum;
+  function momentumCounts(name){
+    var t = daysAgo(0), a = daysAgo(30), b = daysAgo(60), cur = 0, prior = 0;
+    S.items.forEach(function(i){ if (!hasTag(i, name) || i.event) return; var d = itemDate(i);
+      if (d > a && d <= t) cur++; else if (d > b && d <= a) prior++; });
+    return [cur, prior];
+  }
+  function momentumBadge(name){
+    var c = momentumCounts(name), m = momentum(c[0], c[1]);
+    return '<span class="mom mom-' + m.k + '" data-mom="' + m.k + '" title="' + c[0] + ' items in the last 30 days, ' + c[1] + ' in the 30 days before"><i aria-hidden="true">' + m.icon + '</i>' + m.label + '</span>';
+  }
   function spark(name){
     var N = 30, vals = [];
     for (var k = N - 1; k >= 0; k--) { var d = daysAgo(k); vals.push(S.items.filter(function(i){ return hasTag(i, name) && itemDate(i) === d; }).length); }
@@ -2907,6 +2935,7 @@ var NxWave = (function(){
         + '<div class="hd"><span class="av">' + NxEmblem.svg(r.c.name, catOf(r.c)) + '</span><span class="nm"><b>' + esc(r.c.name) + '</b><span class="cat">' + esc(catOf(r.c)) + '</span></span><span class="tier ' + r.t + '">' + (r.t === "topic" ? (r.c.workstream ? "Research" : "Topic") : r.t === "direct" ? "Direct" : "Indirect") + '</span></div>'
         + (p.hq || p.stage ? '<div class="facts">' + (p.hq ? '<span>' + ic("pin") + esc(p.hq) + '</span>' : '') + (p.stage ? '<span>' + ic("stage") + esc(p.stage) + '</span>' : '') + '</div>' : '')
         + '<div class="row"><div class="num">' + r.n30 + '<small>items · 30 days</small></div>' + spark(r.c.name) + '</div>'
+        + '<div class="note">' + momentumBadge(r.c.name) + ' <span class="mom-vs">against the 30 days before</span></div>'
         + '<div class="cov">' + (cov.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join("") || '<span>starts next run</span>') + '</div>'
         + '<div class="note">Last activity: ' + esc(ago(r.last)) + '</div></button>';
     }).join("") || '<div class="empty">No companies match.</div>';
