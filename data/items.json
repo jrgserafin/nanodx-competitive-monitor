@@ -181,7 +181,8 @@
   "first_seen": "2026-12-08T12:06:38+00:00",
   "signal": [
    "launch"
-  ]
+  ],
+  "alert": true
  },
  {
   "id": "f78654ee58e1d502",
