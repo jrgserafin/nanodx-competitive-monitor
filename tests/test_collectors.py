@@ -205,7 +205,7 @@ def test_jobs_greenhouse_lever_ashby_formats(monkeypatch):
         out = monitor.collect_jobs("Example Corp", {kind: "example"}, dict(CFG), {})
         check_items(out, "Example Corp", "Hiring")
         assert out[0]["title"] == title
-        assert json.loads((monitor.DATA / "jobs.json").read_text())["Example Corp"]["open_roles"] == 1
+        assert json.loads((monitor.DATA / "jobs.json").read_text(encoding="utf-8"))["Example Corp"]["open_roles"] == 1
     with pytest.raises(RuntimeError, match="unknown job board"):
         monitor.collect_jobs("Example Corp", {"workday": "example"}, dict(CFG), {})
 
@@ -246,3 +246,59 @@ def test_every_collector_in_jobs_for_is_covered_here():
     names |= {"collect_page", "collect_rss", "collect_jobs", "collect_sec", "collect_patents", "collect_homepage"}
     missing = sorted(n for n in names if n not in src)
     assert not missing, f"no parser test mentions: {missing}"
+
+
+# ---------------------------------------------------------------- R2: dated catalysts
+import datetime as _dt
+
+
+def _study(nct, primary, completion, p_type="ESTIMATED", c_type="ESTIMATED"):
+    return {"protocolSection": {"identificationModule": {"nctId": nct, "briefTitle": "Example study"},
+                                "statusModule": {"primaryCompletionDateStruct": {"date": primary, "type": p_type},
+                                                 "completionDateStruct": {"date": completion, "type": c_type}}}}
+
+
+TODAY = _dt.date(2026, 12, 8)
+
+
+def test_r2_trial_milestones_use_only_real_future_dates():
+    ev = monitor.trial_milestones("Example Corp", _study("NCT00000001", "2026-12-20", "2027-03"), today=TODAY)
+    assert [(e["title"].split(" due")[0], e["date"]) for e in ev] == [("Primary completion", "2026-12-20"), ("Study completion", "2027-03-31")]
+    assert ev[1]["date_label"] == "Mar 2027" and "date_label" not in ev[0]       # a month-only date keeps its month label
+    assert all(e["url"] == "https://clinicaltrials.gov/study/NCT00000001" and e["event"] and e["source"] == "Clinical trial" for e in ev)
+    assert "estimated" in ev[0]["snippet"] and "ClinicalTrials.gov" in ev[0]["snippet"]
+
+
+def test_r2_past_missing_or_malformed_dates_make_no_event():
+    assert monitor.trial_milestones("X", _study("NCT00000002", "2026-12-08", "2026-01-01"), today=TODAY) == []   # today and past
+    assert monitor.trial_milestones("X", {"protocolSection": {"identificationModule": {"nctId": "NCT3"}, "statusModule": {}}}, today=TODAY) == []
+    assert monitor.trial_milestones("X", _study("NCT00000004", "soon", "2027-13"), today=TODAY) == []
+    assert monitor.trial_milestones("X", {"protocolSection": {"statusModule": {}}}, today=TODAY) == []          # no NCT id, no link
+
+
+def test_r2_the_saved_trials_response_yields_milestones_only_for_future_dates():
+    d = json.loads((RESP / "collect_trials.json").read_text(encoding="utf-8"))
+    body = json.loads(base64.b64decode(d["calls"][0]["body_b64"]))
+    got = [e for s in body["studies"] for e in monitor.trial_milestones("Abbott", s, today=_dt.date(2026, 12, 8))]
+    assert {e["id"] for e in got} and all(e["date"] > "2026-12-08" for e in got)
+    assert any("NCT07835919" in e["url"] for e in got)                                   # the 2031-10 and 2032-01 estimates
+    assert not any("NCT04171960" in e["url"] for e in got)                               # completed in 2023
+
+
+def test_r2_federal_register_dates():
+    doc = {"title": "Example notice", "html_url": "https://www.federalregister.gov/d/2026-00001", "type": "Notice",
+           "comments_close_on": "2027-01-15", "effective_on": "2026-11-01"}
+    ev = monitor.federal_register_events("Example", doc, today=TODAY)
+    assert [(e["date"], e["title"].split(" ")[0]) for e in ev] == [("2027-01-15", "Comments")]
+    assert monitor.federal_register_events("Example", {**doc, "html_url": ""}, today=TODAY) == []
+    assert monitor.federal_register_events("Example", {"title": "x", "html_url": "https://e.com"}, today=TODAY) == []
+
+
+def test_r2_a_changed_registry_date_replaces_the_old_event_and_only_dated_linked_items_are_upcoming():
+    old = {"id": "a", "event_key": "NCT1:Primary completion", "date": "2026-12-20", "first_seen": "2026-12-01T00:00:00Z", "url": "https://x.org/1", "title": "t"}
+    new = {**old, "id": "b", "date": "2026-12-28", "first_seen": "2026-12-05T00:00:00Z"}
+    assert [i["id"] for i in monitor.current_events([old, new])] == ["b"]
+    nolink = {"id": "c", "date": "2026-12-12", "url": "", "title": "no link"}
+    plain = {"id": "d", "date": "2026-12-12", "url": "https://x.org/d", "title": "dated item"}
+    got = monitor.upcoming_catalysts([old, new, nolink, plain], TODAY, days=30)
+    assert [i["id"] for i in got] == ["d", "b"]

@@ -40,7 +40,7 @@ def test_secret_check_output(env, expected):
         e = {k: v for k, v in os.environ.items() if not k.startswith("CLOUDFLARE_")}
         e.update(env, GITHUB_OUTPUT=path)
         subprocess.run(["bash", "-c", script], env=e, check=True, capture_output=True)
-        assert Path(path).read_text().strip() == expected
+        assert Path(path).read_text(encoding="utf-8").strip() == expected
     finally:
         os.unlink(path)
 

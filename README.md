@@ -65,6 +65,7 @@ python monitor.py alerts           # alerts (no email unless SEND_EMAIL=true)
 python monitor.py digest           # daily digest
 python monitor.py digest --weekly  # Monday digest with the weekly review inside
 python monitor.py weekly           # weekly review, battlecards and one-pager on its own
+python monitor.py ai-smoke         # with ANTHROPIC_API_KEY: triage 3 items, write one brief, print the cost (add --show to read the text on a local run)
 python monitor.py health-issue     # update the monitor-health issue (needs GITHUB_TOKEN)
 python monitor.py build-site       # dashboard into _site/
 python -m http.server -d _site     # open http://localhost:8000

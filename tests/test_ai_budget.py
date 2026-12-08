@@ -73,21 +73,21 @@ def test_per_run_cap_stops_calls(api):
 
 def test_monthly_cap_stops_calls_across_runs(api, tmp_path):
     month = monitor.now_utc().strftime("%Y-%m")
-    (tmp_path / "state.json").write_text(json.dumps({"ai_usage": {"month": month, "month_usd": 149.5}}))
+    (tmp_path / "state.json").write_text(json.dumps({"ai_usage": {"month": month, "month_usd": 149.5}}), encoding="utf-8")
     assert monitor.ask_claude("s", "p", cfg(), max_tokens=30000) is None     # worst case $0.60 would pass $150
     assert monitor.BUDGET.capped
     assert api == [] and "monthly cap" in monitor.BUDGET.capped
 
 
 def test_new_month_resets_the_monthly_total(api, tmp_path):
-    (tmp_path / "state.json").write_text(json.dumps({"ai_usage": {"month": "1999-01", "month_usd": 149.9}}))
+    (tmp_path / "state.json").write_text(json.dumps({"ai_usage": {"month": "1999-01", "month_usd": 149.9}}), encoding="utf-8")
     assert monitor.ask_claude("s", "p", cfg(), max_tokens=1000) == "ok"
 
 
 def test_usage_is_stored_as_numbers_in_state(api, tmp_path):
     monitor.ask_claude("s", "p", cfg())
     monitor.save_state({"digested": ["x"]})
-    st = json.loads((tmp_path / "state.json").read_text())
+    st = json.loads((tmp_path / "state.json").read_text(encoding="utf-8"))
     u = st["ai_usage"]
     assert st["digested"] == ["x"]
     assert u["month_usd"] == pytest.approx(6.0) and u["calls_this_run"] == 1
@@ -112,5 +112,5 @@ def test_no_key_everything_still_works(tmp_path, monkeypatch):
     monkeypatch.setattr(monitor.requests, "post", boom)
     assert monitor.ask_claude("s", "p", cfg()) is None
     monitor.save_state({"a": 1})
-    assert "ai_usage" not in json.loads((tmp_path / "state.json").read_text())
+    assert "ai_usage" not in json.loads((tmp_path / "state.json").read_text(encoding="utf-8"))
     assert monitor.BUDGET.run_usd == 0

@@ -254,8 +254,8 @@ select{padding:9px 11px;border:1px solid var(--line);border-radius:11px;backgrou
 /* ================= DRAWER ================= */
 .scrim{position:fixed;inset:0;background:rgba(3,8,18,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
-aside.drawer{position:fixed;top:0;right:0;bottom:0;width:min(780px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.4);visibility:hidden}
-aside.drawer.on{transform:none;visibility:visible}
+div.drawer{position:fixed;top:0;right:0;bottom:0;width:min(780px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.4);visibility:hidden}
+div.drawer.on{transform:none;visibility:visible}
 .dh{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .dh .av{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:var(--tc);flex:none}
 .dh h3{margin:0;font-size:22px;letter-spacing:-.01em}
@@ -314,7 +314,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--ink3)}
 }
 @media print{
   header.top,.scrim,section.view,footer,.no-print,.toast,#loader,.fx,.ticker{display:none!important}
-  aside.drawer{position:static;transform:none;width:auto;box-shadow:none;border:0;visibility:visible;overflow:visible}
+  div.drawer{position:static;transform:none;width:auto;box-shadow:none;border:0;visibility:visible;overflow:visible}
   .db > *{opacity:1;transform:none;animation:none}
   body{background:#fff}
 }
@@ -487,7 +487,7 @@ section.view{animation:none}
 
 /* ---------- misc ---------- */
 .scrim{background:rgba(3,17,27,.72)}
-aside.drawer{background:var(--bg)}
+div.drawer{background:var(--bg)}
 .toast{clip-path:var(--cut-s);background:var(--ink);color:var(--bg);border:0;font-weight:600}
 footer{font:400 12px var(--mono);letter-spacing:.06em;color:var(--ink3);border-top:1px solid var(--line)}
 @media (max-width:640px){.ticker{display:none!important}.brand .bsub{display:none}.pc{display:none}.hero{padding:26px 18px}.chips{width:100%;grid-auto-columns:minmax(0,1fr)}.chip{padding:10px}.chip b{font-size:1.2rem}.bar{flex-wrap:nowrap}.status{min-width:0}#statusTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;display:inline-block}}
@@ -572,7 +572,8 @@ input,select,textarea{font-size:15px!important}
 h2.h a,h2.h button.lnk{transition:color .2s,transform .25s;font-size:12px}
 .live-b{font-size:12px}
 h2.h a:hover,h2.h button.lnk:hover{transform:translateX(3px);color:var(--ink)}
-.also{display:inline-flex;align-items:center;gap:5px;font:500 12px var(--body);color:var(--cyan);border:1px solid var(--line2);padding:1px 7px;cursor:help}
+.also{display:inline-flex;align-items:center;gap:5px;font:500 12px var(--body);color:var(--cyan);border:1px solid var(--line2);padding:1px 7px;cursor:pointer}
+.also-d{display:inline-block;position:relative}.also-d>summary{list-style:none}.also-d>summary::-webkit-details-marker{display:none}.also-d ul{list-style:none;margin:6px 0 0;padding:8px 10px;border:1px solid var(--line2);background:var(--bg);min-width:200px;position:absolute;z-index:5}.also-d li{margin:0 0 4px;font-size:13px}
 .newtag{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:.12em;color:var(--aqua)}
 .newtag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--aqua);box-shadow:0 0 8px var(--aqua);animation:pulseDot 1.6s ease-in-out infinite}
 @keyframes pulseDot{50%{box-shadow:0 0 0 5px rgba(79,209,197,0),0 0 14px var(--aqua);transform:scale(1.25)}}
@@ -732,8 +733,8 @@ th{color:var(--ink2)}
 .ldtrack i{background:var(--grad-acc)}
 #xfer{background:var(--hero)}
 .scrim{background:rgba(2,10,28,.72)}
-aside.drawer{background:linear-gradient(180deg,#05193a,#03112a)}
-:root[data-theme="light"] aside.drawer{background:linear-gradient(180deg,#f7fbff,#eaf3ff)}
+div.drawer{background:linear-gradient(180deg,#05193a,#03112a)}
+:root[data-theme="light"] div.drawer{background:linear-gradient(180deg,#f7fbff,#eaf3ff)}
 .dh{background:color-mix(in srgb,var(--bg) 92%,transparent)}
 .mini div{background:linear-gradient(180deg,var(--panel-top),var(--panel-bot));border:1px solid var(--line)}
 .mini b{color:var(--ink)}
@@ -791,8 +792,8 @@ header.top{background:rgba(3,12,30,.92);border-bottom:1px solid rgba(120,180,255
 .hero::after{background:linear-gradient(90deg,rgba(6,18,41,.95) 0%,rgba(8,26,58,.72) 55%,rgba(12,36,80,.12) 100%)}
 :root[data-theme="light"] .hero::after{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(247,249,253,.75) 55%,rgba(238,243,251,.15) 100%)}
 .mini div{background:var(--surf);border-color:var(--surf-line)}
-aside.drawer{background:linear-gradient(180deg,#081a38,#040d20)!important}
-:root[data-theme="light"] aside.drawer{background:linear-gradient(180deg,#ffffff,#f3f6fb)!important}
+div.drawer{background:linear-gradient(180deg,#081a38,#040d20)!important}
+:root[data-theme="light"] div.drawer{background:linear-gradient(180deg,#ffffff,#f3f6fb)!important}
 .dh{background:rgba(5,16,36,.95)}
 :root[data-theme="light"] .dh{background:rgba(255,255,255,.95)}
 
@@ -1097,7 +1098,7 @@ body.updating .card{animation:cardScan2 3.2s ease-in-out infinite!important}
 .reveal.wait{animation:none!important;opacity:0;transform:none;filter:none}
 /* while the profile drawer is open, freeze what is behind the blurred backdrop */
 body.drawer-open .tkr{animation-play-state:paused!important}
-aside.drawer{will-change:transform;contain:layout paint}
+div.drawer{will-change:transform;contain:layout paint}
 
 /* page gradient on its own fixed layer (background-attachment:fixed repaints the whole viewport on every scroll step) */
 html{background:var(--bg)}
@@ -1324,8 +1325,8 @@ th{letter-spacing:.14em}
 .vhead h2{margin:12px 0 0;font:500 clamp(36px,4.6vw,64px)/1.02 var(--font);letter-spacing:-.02em;color:var(--ink)}
 .vhead p{margin:14px 0 0;max-width:68ch;font-size:17px;color:var(--ink2)}
 section.view > .vhead + *{margin-top:0}
-aside.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255,.12)}
-:root[data-theme="light"] aside.drawer{background:#fff!important;border-left-color:rgba(7,14,33,.14)}
+div.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255,.12)}
+:root[data-theme="light"] div.drawer{background:#fff!important;border-left-color:rgba(7,14,33,.14)}
 .dh{background:rgba(5,7,12,.96)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:20px 24px}
 :root[data-theme="light"] .dh{background:rgba(255,255,255,.97)!important}
 #dTitle{font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-.01em}
@@ -1434,7 +1435,7 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
    tile   .kpi                                  (a panel that holds one big number)
    chip   .chip .tag .pill                      (small glass, 12px blur)
    button .btn                                  (glass with a visible focus ring)
-   drawer aside.drawer                          (the most opaque glass: reading surface)
+   drawer div.drawer                          (the most opaque glass: reading surface)
    Text stays above AA contrast because every glass layer sits on a dark tint, never on bare waves.
    Without backdrop-filter (old browsers, or html.no-bdf) all five fall back to solid #0d1117. */
 :root:not([data-theme="light"]){
@@ -1464,14 +1465,14 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
   -webkit-backdrop-filter:var(--gl-blur-s);backdrop-filter:var(--gl-blur-s)}
 :root:not([data-theme="light"]) .btn:hover{background:rgba(255,255,255,.16)!important}
 :root:not([data-theme="light"]) :is(.btn,button,a,input,select,summary):focus-visible{outline:2px solid #a5f2cc;outline-offset:2px}
-:root:not([data-theme="light"]) aside.drawer{
+:root:not([data-theme="light"]) div.drawer{
   background:var(--gl-fill),rgba(5,8,13,.84)!important;border-left:1px solid var(--gl-top)!important;
   -webkit-backdrop-filter:blur(32px) saturate(160%);backdrop-filter:blur(32px) saturate(160%)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  :root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi,aside.drawer){background:var(--gl-solid)!important}
+  :root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi,div.drawer){background:var(--gl-solid)!important}
   :root:not([data-theme="light"]) :is(.chip,.tag,.pill,.btn){background:#161b22!important}
   #bgw{display:none}}
-html.no-bdf:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi,aside.drawer){
+html.no-bdf:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi,div.drawer){
   background:var(--gl-solid)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.no-bdf:not([data-theme="light"]) :is(.chip,.tag,.pill,.btn){background:#161b22!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.no-bdf #bgw{display:none}
@@ -1564,6 +1565,68 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
 .td-note{color:var(--ink3);font-size:12.5px;margin:6px 0 0}
 .td-none{color:var(--ink2);font-size:14.5px;margin:10px 0 0}
 @media (max-width:520px){.td-head{margin-top:16px}}
+
+/* R5: momentum badges. The arrow is decoration; the word carries the meaning, so colour is never the only signal. */
+.mom{display:inline-flex;align-items:center;gap:5px;font:600 12.5px var(--body);color:var(--ink2);white-space:nowrap}
+.mom i{font-style:normal;font-size:10px}
+.mom-rising i{color:#34d399}.mom-falling i{color:#fb7185}.mom-steady i{color:#9aa4b5}.mom-none i{color:#9aa4b5}
+:root[data-theme="light"] .mom-rising i{color:#047857}:root[data-theme="light"] .mom-falling i{color:#be123c}:root[data-theme="light"] .mom-steady i,:root[data-theme="light"] .mom-none i{color:#475467}
+.mom-vs{font-size:12.5px;color:var(--ink3)}
+#rank.rank button{grid-template-columns:minmax(0,120px) auto minmax(0,1fr) 30px}
+#rank button .mom{font-size:12px}
+
+/* R7: search filters and highlighted matches */
+.qs-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.qs-seg{display:inline-flex;border:1px solid rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.qs-seg button{background:none;border:0;color:var(--ink2);font:500 13.5px var(--font);padding:6px 12px;cursor:pointer}
+.qs-seg button[aria-pressed="true"]{background:rgba(142,242,187,.16);color:var(--ink)}
+.qs-f select{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:999px;font:500 13.5px var(--font);padding:6px 10px;max-width:190px}
+.qs-f select option{color:#101828;background:#fff}
+.qs mark{background:rgba(142,242,187,.3);color:inherit;border-radius:3px;padding:0 2px}
+:root[data-theme="light"] .qs-seg,:root[data-theme="light"] .qs-f select,:root[data-theme="light"] .qs-f{border-color:rgba(7,14,33,.2)}
+:root[data-theme="light"] .qs mark{background:rgba(16,185,129,.28)}
+:root[data-theme="light"] .qs-seg button[aria-pressed="true"]{background:rgba(16,185,129,.16)}
+
+/* R8: landscape matrix */
+.mx{margin:0 0 18px}.mx h3{margin:0 0 4px;font-size:18px}
+.mx-f{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.mx-f select{background:transparent;color:var(--ink);border:1px solid var(--line2,rgba(255,255,255,.2));border-radius:999px;font:500 13.5px var(--font);padding:7px 12px}
+.mx-f select option{color:#101828;background:#fff}
+.mx-t{border-collapse:collapse;width:100%;min-width:620px}
+.mx-t th,.mx-t td{border:1px solid var(--line2,rgba(255,255,255,.14));padding:8px 10px;vertical-align:top;text-align:left;font-size:13.5px}
+.mx-t thead th{color:var(--ink2);font-weight:600}.mx-t tbody th{color:var(--ink);font-weight:600;width:150px}
+.mx-chip{display:inline-flex;align-items:baseline;gap:6px;margin:0 6px 6px 0;padding:4px 10px;border-radius:999px;border:1px solid var(--line2,rgba(255,255,255,.2));background:transparent;color:var(--ink);font:500 13px var(--font)}
+button.mx-chip{cursor:pointer}button.mx-chip:hover{background:rgba(142,242,187,.12)}
+.mx-chip small{color:var(--ink3);font-size:12px}
+.mx-direct{border-color:rgba(142,242,187,.55)}.mx-indirect{border-style:dashed}
+.mx-none{color:var(--ink3)}
+.pr-mx{overflow:auto}.pr-mx .mx-t{min-width:0;font-size:16px}.pr-mx .mx-t th,.pr-mx .mx-t td{font-size:16px}
+:root[data-theme="light"] .mx-t th,:root[data-theme="light"] .mx-t td,:root[data-theme="light"] .mx-chip,:root[data-theme="light"] .mx-f select{border-color:rgba(7,14,33,.2)}
+
+/* R9: a company profile prints as a clean light page: no glass, no buttons, links followed by their address */
+@media print{
+  :root,:root[data-theme="light"]{color-scheme:light}
+  html,body{background:#fff!important;color:#111!important}
+  body *{animation:none!important;transition:none!important}
+  #bgw,#bgfield,.bgwaves,.updbeam,.upd,.qs,.present,.toast,nav.tabs,.ticker{display:none!important}
+  html body div#drawer{background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important;width:auto!important;position:static!important;transform:none!important;visibility:visible!important;overflow:visible!important}
+  html body div#drawer *{color:#111!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:#b8bcc4!important;filter:none!important}
+  html body div#drawer .card,html body div#drawer .sect{border:1px solid #c9ccd3!important;break-inside:avoid;margin:0 0 10px!important}
+  html body div#drawer a{text-decoration:underline}
+  html body div#drawer a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#444!important;word-break:break-all}
+  html body div#drawer button,html body div#drawer .btn,html body div#drawer .no-print,#dClose{display:none!important}
+  html body div#drawer .note,html body div#drawer small,html body div#drawer .mono{color:#444!important}
+  html body div#drawer .av svg{max-width:56px;max-height:56px}
+  html body div#drawer .threat,html body div#drawer .tier,html body div#drawer .pill{border:1px solid #888!important}
+}
+
+/* R12: help for leadership */
+.guide{margin:0;display:grid;gap:10px}
+.guide dt{font-weight:600;color:var(--ink)}
+.guide dd{margin:2px 0 0;color:var(--ink2);font-size:14px;line-height:1.55}
+table.gloss th[scope=row]{white-space:nowrap;text-align:left;font-weight:600;vertical-align:top}
+table.gloss td{vertical-align:top}
+@media(max-width:700px){table.gloss thead{position:absolute;left:-9999px}table.gloss,table.gloss tbody,table.gloss tr,table.gloss th,table.gloss td{display:block;width:100%}table.gloss tr{padding:10px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.25))}table.gloss th[scope=row],table.gloss td{padding:2px 0;border:0;white-space:normal}}
 </style>
 </head>
 <body class="gated">
@@ -1776,6 +1839,19 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
   <section class="view" id="v-companies" hidden>
     <h1 class="sr">Companies</h1>
     <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched.</p></header>
+    <section class="card pad mx" id="matrix" aria-labelledby="mxH">
+      <h3 id="mxH">Landscape matrix</h3>
+      <p class="note">Technology by care setting, with the stage on each company. Every cell is read from the category and stage text in competitors.yaml; &ldquo;Not stated&rdquo; means that text does not say.</p>
+      <div class="mx-f">
+        <label><span class="sr">Type</span><select id="mxTier"><option value="all">Direct and indirect</option><option value="direct">Direct only</option><option value="indirect">Indirect only</option></select></label>
+        <label><span class="sr">Stage</span><select id="mxStage"><option value="all">Any stage</option></select></label>
+        <label><span class="sr">Technology</span><select id="mxTech"><option value="all">Any technology</option></select></label>
+        <label><span class="sr">Care setting</span><select id="mxSet"><option value="all">Any care setting</option></select></label>
+        <button type="button" class="btn" id="mxReset">Reset</button>
+      </div>
+      <p class="note" id="mxCount" role="status" aria-live="polite"></p>
+      <div class="tw" id="mxGrid" tabindex="0" role="region" aria-label="Landscape matrix table"></div>
+    </section>
     <div class="toolbar">
       <div class="seg" id="tierSeg" role="group" aria-label="Filter by type">
         <button type="button" data-tier="all" aria-pressed="true">All</button>
@@ -1873,6 +1949,23 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
       <div class="card pad step reveal" style="--i:1"><div class="n">2</div><b>Open a company</b><p>Click any company (or bubble) for its profile: key facts, milestones, FDA record, recent moves, trials, publications and filings. Print it or export it as CSV.</p></div>
       <div class="card pad step reveal" style="--i:2"><div class="n">3</div><b>Watch the newcomers</b><p>“Emerging competitors” lists point-of-care companies not yet on the watchlist. Use “Add to watchlist” to copy a ready-made entry for <code>competitors.yaml</code>.</p></div>
     </div>
+    <div class="card pad mt" id="readGuide">
+      <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></span>How to read this dashboard</span></h2>
+      <dl class="guide">
+        <dt>What am I looking at?</dt><dd>A daily scan of public sources about companies that make, or may make, blood tests for brain injury: news, FDA records, clinical trials, publications, job postings and company websites. Nothing here is private information.</dd>
+        <dt>Where do I start?</dt><dd>Open <b>Today</b>. It shows what is new since the last visit, what matters this week and the dated events coming up. Open <b>Companies</b> to see who is rising or falling, and click a company for its full profile.</dd>
+        <dt>What does “Upcoming” mean?</dt><dd>Dates that a public source states, such as a trial completion date on ClinicalTrials.gov or a comment deadline in the Federal Register. Every one has a source link. The dashboard never estimates a date.</dd>
+        <dt>What do Rising, Steady and Falling mean?</dt><dd>They compare a company's activity in the last 30 days with the 30 days before. They describe the amount of public news and filings, not the quality of the company or its product.</dd>
+        <dt>Why does a story say “3 sources”?</dt><dd>Three outlets reported the same story. It is shown once with all three links.</dd>
+        <dt>Why is there no threat rating or strategy advice?</dt><dd>Threat levels and AI-written strategy notes stay in the private email unless the owner turns on publishing. This public page shows facts and links only.</dd>
+        <dt>How current is the data?</dt><dd>The page checks every source on weekdays. <b>Source status</b>, at the bottom of this page, lists any source that failed, so a quiet company is not mistaken for a broken source.</dd>
+        <dt>Which terms are used?</dt><dd>See the glossary below. Each term from medicine or regulation links to its source.</dd>
+      </dl>
+    </div>
+    <div class="card pad mt" id="glossary">
+      <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>Glossary</span><span class="note">plain English, with sources</span></h2>
+      <div class="tw"><table class="gloss"><thead><tr><th>Term</th><th>What it means</th><th>Source</th></tr></thead><tbody><tr data-term="TBI (traumatic brain injury)" data-own="1"><th scope="row">TBI (traumatic brain injury)</th><td>Damage to the brain from a blow, jolt or penetrating injury. A concussion is a mild TBI. This dashboard follows companies that build tests to help assess it.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="GFAP"><th scope="row">GFAP</th><td>Glial fibrillary acidic protein, a protein found in support cells of the brain. It can be measured in blood after a head injury and is studied as a way to judge whether a CT scan is needed.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/42931255/" target="_blank" rel="noopener">PubMed: GFAP use in emergency medicine, a narrative review</a></td></tr><tr data-term="UCH-L1"><th scope="row">UCH-L1</th><td>Ubiquitin C-terminal hydrolase L1, a protein found mainly in nerve cells. It is measured in blood, often together with GFAP, after a head injury.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/42822098/" target="_blank" rel="noopener">PubMed: structural blood biomarkers in pediatric TBI (GFAP and UCH-L1)</a></td></tr><tr data-term="Point-of-care"><th scope="row">Point-of-care</th><td>A test run at the patient's side, such as in an emergency department or clinic, instead of being sent to a central laboratory.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/overview-ivd-regulation" target="_blank" rel="noopener">FDA: overview of IVD regulation</a></td></tr><tr data-term="IVD (in vitro diagnostic)"><th scope="row">IVD (in vitro diagnostic)</th><td>A test run on a sample taken from the body, such as blood, rather than on the patient directly. Most products tracked here are IVDs.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/overview-ivd-regulation" target="_blank" rel="noopener">FDA: overview of IVD regulation</a></td></tr><tr data-term="510(k)"><th scope="row">510(k)</th><td>An FDA submission showing that a device is substantially equivalent to a legally marketed device. FDA “clears” a 510(k); it does not “approve” it.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/premarket-notification-510k" target="_blank" rel="noopener">FDA: Premarket Notification 510(k)</a></td></tr><tr data-term="De Novo"><th scope="row">De Novo</th><td>An FDA route for a new kind of device that has no similar device to compare with. A granted De Novo creates a new device type that later products can use as their comparison.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/de-novo-classification-request" target="_blank" rel="noopener">FDA: De Novo Classification Request</a></td></tr><tr data-term="PMA (premarket approval)"><th scope="row">PMA (premarket approval)</th><td>The FDA route for the highest-risk devices. FDA “approves” a PMA after reviewing clinical evidence.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/premarket-approval-pma" target="_blank" rel="noopener">FDA: Premarket Approval (PMA)</a></td></tr><tr data-term="CLIA and CLIA waiver"><th scope="row">CLIA and CLIA waiver</th><td>The U.S. rules that set quality standards for laboratory testing. A CLIA waiver lets a simple test be run outside a full laboratory, for example in a clinic.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/clinical-laboratory-improvement-amendments-clia" target="_blank" rel="noopener">FDA: Clinical Laboratory Improvement Amendments (CLIA)</a></td></tr><tr data-term="Primary completion date"><th scope="row">Primary completion date</th><td>The date the last participant in a clinical trial is examined or treated for the main outcome. The Upcoming list uses it for trials that have not finished.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="Study completion date"><th scope="row">Study completion date</th><td>The date the last participant is examined or treated for all outcomes of a clinical trial. It is the same as or later than the primary completion date.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="NCT number"><th scope="row">NCT number</th><td>The unique identifier of a study on ClinicalTrials.gov, such as NCT01234567. Company profiles show it next to each trial.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="Signal" data-own="1"><th scope="row">Signal</th><td>A headline or record that this dashboard flags as worth a look, such as a launch, an FDA clearance, a deal, a recall or a reimbursement decision.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="Momentum" data-own="1"><th scope="row">Momentum</th><td>Whether a company has more, about the same or less activity than before: the last 30 days compared with the 30 days before that. Rising needs at least 3 more items and 25% more; falling needs at least 3 fewer and 25% fewer.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="N sources" data-own="1"><th scope="row">N sources</th><td>One story that several outlets reported. The dashboard shows it once and lists every outlet, so a widely covered story does not look like many separate events.</td><td><span class="note">Defined by this dashboard</span></td></tr></tbody></table></div>
+    </div>
     <div class="card pad mt" id="featCard">
       <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-hexcheck"/></svg></span>What is on and off</span><span class="note" id="featMeta"></span></h2>
       <div class="tw"><table><thead><tr><th>Feature</th><th>Status</th><th>What it needs</th></tr></thead><tbody id="featRows"></tbody></table></div>
@@ -1904,10 +1997,18 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
 <footer>NanoDx Competitive Intelligence · public sources only · <a href="#" id="topLink">back to top</a> · <a href="#today" id="replayIntro">replay intro</a></footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="dTitle"></aside>
+<div class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="dTitle"></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="qs" id="qs" hidden><div class="qs-box" role="dialog" aria-modal="true" aria-label="Search everything">
   <label class="qs-in"><span class="sr">Search</span><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="qsIn" type="text" placeholder="Search companies, emerging companies, headlines or pages…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="qsRes"><kbd>Esc</kbd></label>
+  <div class="qs-f" id="qsF">
+    <div class="qs-seg" role="group" aria-label="Result type">
+      <button type="button" data-qt="all" aria-pressed="true">All</button><button type="button" data-qt="co" aria-pressed="false">Companies</button><button type="button" data-qt="item" aria-pressed="false">Headlines</button><button type="button" data-qt="page" aria-pressed="false">Pages</button>
+    </div>
+    <label><span class="sr">Company</span><select id="qsCo"><option value="">All companies</option></select></label>
+    <label><span class="sr">Date range</span><select id="qsDate"><option value="">Any date</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>
+  </div>
+  <div class="sr" id="qsCount" role="status" aria-live="polite"></div>
   <div class="qs-res" id="qsRes" role="listbox"></div>
   <div class="qs-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
 </div></div>
@@ -2232,6 +2333,22 @@ var NxWave = (function(){
     S.cards = r[4] || {}; S.reg = r[5] || {}; S.jobs = r[6] || {}; S.alerts = Array.isArray(r[7]) ? r[7] : []; S.weeks = Array.isArray(r[8]) ? r[8] : [];
     S.em = (r[9] && r[9].companies) ? r[9] : {companies:[], news:[]}; S.status = (r[10] && typeof r[10] === "object" && !Array.isArray(r[10])) ? r[10] : {};
   }
+  /* R11: items older than the recent window are in data/items-archive.json and are fetched only when asked for
+     (the "All time" range or the search box), so the first load stays small */
+  var ARCH = {done:false, busy:false, waiting:[]};
+  function loadArchive(cb){
+    if (ARCH.done) { if (cb) cb(); return; }
+    if (cb) ARCH.waiting.push(cb);
+    if (ARCH.busy) return;
+    ARCH.busy = true;
+    fetch("data/items-archive.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }).then(function(old){
+      var have = {}; S.items.forEach(function(i){ have[i.id || i.url] = 1; });
+      (Array.isArray(old) ? old : []).forEach(function(i){ if (!i.stale && !have[i.id || i.url]) S.items.push(i); });
+      ARCH.done = true; ARCH.busy = false;
+      var w = ARCH.waiting; ARCH.waiting = []; w.forEach(function(f){ try { f(); } catch(e){ console.error(e); } });
+    });
+  }
+  window.nxArchive = function(){ return {done: ARCH.done, items: S.items.length}; };
   function fetchFresh(path, fb){ return fetch(path + "?nc=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : fb; }).catch(function(){ return fb; }); }
   Promise.all(DATA.map(function(d){ return get(d[0], d[1]); }))
   .then(function(r){
@@ -2381,25 +2498,8 @@ var NxWave = (function(){
       fetchFresh("data/health.json", {}).then(function(h){ if (h && h.checked && S.health.checked && h.checked !== S.health.checked) refreshNow(false); }); }, 4 * 60e3);
   }
 
-  /* ---------- collapse the same story reported by several outlets ---------- */
-  var STOP = {}; "a an and the of for to in on with by at from as is are be its it this that new says said after over into inc corp ltd llc co plc nasdaq nyse".split(" ").forEach(function(w){ STOP[w] = 1; });
-  function toks(t){ t = String(t || "").split(/\s+[-–|]\s+|\s+by\s+investing\.com/i)[0].toLowerCase();
-    var o = {}; (t.match(/[a-z0-9]+/g) || []).forEach(function(w){ if (w.length > 2 && !STOP[w]) o[w] = 1; }); return o; }
-  function groupStories(items){
-    var heads = [], out = [];
-    items.slice().sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)); }).forEach(function(it){
-      if (["News","Website","RSS"].indexOf(it.source) < 0) { out.push(it); return; }
-      var tk = toks(it.title), keys = Object.keys(tk), hit = null;
-      for (var k = 0; k < heads.length && keys.length; k++) { var h = heads[k];
-        if (h.it.competitor !== it.competitor) continue;
-        if (Math.abs(new Date(itemDate(h.it)) - new Date(itemDate(it))) > 4 * 864e5) continue;
-        var inter = keys.filter(function(w){ return h.tk[w]; }).length, uni = keys.length + h.n - inter;
-        if (inter / uni >= .4 || (inter >= 4 && inter / Math.min(keys.length, h.n) >= .6)) { hit = h.it; break; } }
-      if (hit) { (hit.also = hit.also || []).push({publisher: it.publisher || "", url: it.url}); if (isSig(it) && !isSig(hit)) hit.signal = it.signal; }
-      else { it = Object.assign({}, it); heads.push({it: it, tk: tk, n: keys.length}); out.push(it); }
-    });
-    return out;
-  }
+  /* ---------- the same story from several outlets is merged on the server (R4: monitor.py group_stories); items carry `also` and `sources` ---------- */
+  function groupStories(items){ return items; }
   function countUp(el, to, suffix){
     to = +to || 0; suffix = suffix || "";
     if (RM) { el.textContent = to + suffix; return; }
@@ -2510,7 +2610,7 @@ var NxWave = (function(){
         return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("")
         + (by[c].length > 5 ? "<li>and " + (by[c].length - 5) + " more in Activity</li>" : "") + "</ul></div>"; }).join("");
     $("tdEventsBody").innerHTML = events.length ? '<ul class="td-grp" style="list-style:none;padding:0;display:grid;gap:8px">' + events.map(function(i){
-      return "<li><b>" + esc(new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})) + "</b> · " + esc(i.competitor) + " · "
+      return "<li><b>" + esc(i.date_label || new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})) + "</b> · " + esc(i.competitor) + " · "
         + '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("") + "</ul>"
       : '<p class="td-none">No dated events in the next 30 days. Only items that carry a future date appear here.</p>';
     $("tdEvents").hidden = quiet;
@@ -2528,8 +2628,9 @@ var NxWave = (function(){
       {t:"Today", h:function(){ return "<h2>" + esc($("tdGreet").textContent) + "</h2><p class=\"pr-sub\">" + $("tdStatus").innerHTML + "</p>"
         + "<ul class=\"pr-list\">" + (Array.prototype.map.call($("tdMattersList").querySelectorAll("li"), function(l){ return "<li>" + esc(l.querySelector("a").textContent) + "<small>" + esc(l.querySelector(".td-meta").textContent) + "</small></li>"; }).join("") || "<li>Quiet night. Nothing new to report.</li>") + "</ul>"; }},
       {t:"Competitive landscape", h:function(){ return "<h2>Competitive landscape</h2><div class=\"pr-land\">" + ($("land").innerHTML || "").replace(/ id=\"[^\"]*\"/g, "") + "</div>"; }},
+      {t:"Landscape matrix", h:function(){ return "<h2>Technology by care setting</h2><p class=\"pr-sub\">Stage is shown on each company. Read from the category and stage text in competitors.yaml.</p><div class=\"pr-mx\">" + matrixHtml(matrixRows(), false) + "</div>"; }},
       {t:"Top moves · 30 days", h:function(){ return "<h2>Top moves in the last 30 days</h2><ul class=\"pr-list\">" + (moves.map(function(i){ return li(i); }).join("") || "<li>No flagged moves in the last 30 days.</li>") + "</ul>"; }},
-      {t:"Next 30 days", h:function(){ return "<h2>Coming up in the next 30 days</h2><ul class=\"pr-list\">" + (events.map(function(i){ return li(i, new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})); }).join("") || "<li>No dated events in the next 30 days.</li>") + "</ul>"; }}
+      {t:"Next 30 days", h:function(){ return "<h2>Coming up in the next 30 days</h2><ul class=\"pr-list\">" + (events.map(function(i){ return li(i, i.date_label || new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})); }).join("") || "<li>No dated events in the next 30 days.</li>") + "</ul>"; }}
     ];
   }
   function prShow(n){
@@ -2625,14 +2726,14 @@ var NxWave = (function(){
     renderData(true);
     ["q","fCo","fSrc","fRange","fSig"].forEach(function(id){ $(id).addEventListener("input", function(){ S.limit = 40; ensureView("activity"); renderFeed(); }); });
     $("more").onclick = function(){ S.limit += 40; renderFeed(); };
-    $("csvBtn").onclick = function(){ var rows = filtered(); downloadCSV(rows, "nanodx-intel-" + daysAgo(0) + ".csv"); toast(rows.length + " rows exported"); };
+    $("csvBtn").onclick = function(){ var rows = filtered(); downloadCSV(rows, "nanodx-activity" + ($("fCo").value ? "-" + slugOf($("fCo").value) : "") + ($("fSrc").value ? "-" + slugOf($("fSrc").value) : "") + "-" + daysAgo(0) + ".csv"); toast(rows.length + " rows exported"); };
     $("tierSeg").onclick = function(e){ var b = e.target.closest("[data-tier]"); if (!b) return; S.tier = b.dataset.tier;
       this.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); renderCompanies(); };
     $("emSeg").onclick = function(e){ var b = e.target.closest("[data-em]"); if (!b) return; S.emf = b.dataset.em; S.emLimit = 24;
       this.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); renderEmerging(); animateScores(); };
     $("emQ").addEventListener("input", function(){ S.emLimit = 24; renderEmerging(); animateScores(); });
     $("emMore").onclick = function(){ S.emLimit += 24; renderEmerging(); animateScores(); };
-    $("coQ").addEventListener("input", renderCompanies); $("coSort").addEventListener("input", renderCompanies);
+    $("coQ").addEventListener("input", renderCompanies); $("coSort").addEventListener("input", renderCompanies); initMatrix();
     document.addEventListener("click", function(e){ var c = e.target.closest("[data-co]"); if (c && !e.target.closest("a")) openCompany(c.dataset.co); });
     $("emGrid").addEventListener("click", function(e){ var b = e.target.closest("[data-add]"); if (b) copyWatch(b.dataset.add); });
     document.addEventListener("keydown", function(e){
@@ -2645,42 +2746,65 @@ var NxWave = (function(){
     watchUI();
 
     var h = location.hash.slice(1);
-    if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 900); }
+    if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 900); }
+    else if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 900); }
     else show(h || "today", false);
     requestAnimationFrame(moveInk);
     addEventListener("hashchange", function(){
       var h = location.hash.slice(1);
-      if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 300); }
+      if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 300); }
+      else if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 300); }
       else { closeCompany(); show(h || "today", false); }
     });
   }
 
   /* ---------- quick search ---------- */
   var qsSel = 0, qsRows = [], qsLast = null;
-  function openQS(){ if (!$("qs").hidden) return; qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; renderQS(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }
+  function openQS(){ if (!$("qs").hidden) return; loadArchive(function(){ if (!$("qs").hidden) renderQS(); }); qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; QSF = {type: "all", co: "", days: ""}; $("qsCo").value = ""; $("qsDate").value = ""; setQSFilter(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }
   function closeQS(){ $("qs").classList.remove("on"); $("qs").hidden = true; if (qsLast && qsLast.focus) { try { qsLast.focus({preventScroll:true}); } catch(e){} } }
   function hit(hay, words){ hay = hay.toLowerCase(); return words.every(function(w){ return hay.indexOf(w) >= 0; }); }
+  var QSF = {type: "all", co: "", days: ""};
+  function hl(text, words){
+    text = String(text == null ? "" : text);
+    if (!words.length) return esc(text);
+    var re = new RegExp("(" + words.map(function(w){ return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "gi");
+    return text.split(re).map(function(part, k){ return k % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part); }).join("");
+  }
   function renderQS(){
-    var q = $("qsIn").value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), rows = [];
+    var sel = $("qsCo"); if (sel.options.length <= 1) S.comps.map(function(c){ return c.name; }).sort().forEach(function(n){ var o = document.createElement("option"); o.value = n; o.textContent = n; sel.appendChild(o); });
+    var q = $("qsIn").value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), rows = [], T = QSF.type;
+    var narrowed = !!(QSF.co || QSF.days), cutoff = QSF.days ? daysAgo(+QSF.days) : "";
+    var want = function(k){ return T === "all" || T === k || (k === "em" && T === "co"); };
     var pages = VIEWS.map(function(v){ return {kind:"page", val:v, t:VNAME[v] || v, s:"Go to page"}; });
-    if (!words.length) {
+    var itemRows = function(n){ return S.items.filter(function(i){
+        return (!QSF.co || hasTag(i, QSF.co)) && (!cutoff || itemDate(i) >= cutoff) && (!words.length || hit(i.title + " " + i.competitor + " " + i.source, words)); })
+      .sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)); }).slice(0, n)
+      .map(function(i){ return {kind:"item", val:i.url, t:i.title, s:i.competitor + " · " + i.source + " · " + ago(itemDate(i))}; }); };
+    if (!words.length && !narrowed && T === "all") {
       rows = pages.concat(S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return {kind:"co", val:c.name, t:c.name, s:(c.category || "").replace(/\s*·\s*/g, " · "), n:S.items.filter(function(i){ return hasTag(i, c.name); }).length}; })
         .sort(function(a,b){ return b.n - a.n; }).slice(0, 5));
     } else {
-      rows = pages.filter(function(r){ return hit(r.t, words); })
-        .concat(S.comps.filter(function(c){ return hit(c.name + " " + (c.category || ""), words); }).slice(0, 6).map(function(c){ return {kind:"co", val:c.name, t:c.name, s:c.category || ""}; }))
-        .concat((S.em.companies || []).filter(function(c){ return hit(c.name + " " + ((c.latest && c.latest.title) || ""), words); }).slice(0, 4).map(function(c){ return {kind:"em", val:c.name, t:c.name, s:"Emerging competitor" + (c.tbi ? " · TBI-relevant" : "")}; }))
-        .concat(S.items.filter(function(i){ return hit(i.title + " " + i.competitor, words); }).slice(0, 6).map(function(i){ return {kind:"item", val:i.url, t:i.title, s:i.competitor + " · " + i.source + " · " + ago(itemDate(i))}; }));
+      if (want("page") && !narrowed) rows = rows.concat(pages.filter(function(r){ return !words.length || hit(r.t, words); }));
+      if (want("co")) rows = rows.concat(S.comps.filter(function(c){ return (!QSF.co || c.name === QSF.co) && (!words.length || hit(c.name + " " + (c.category || ""), words)); }).slice(0, words.length ? 6 : 12)
+        .map(function(c){ return {kind:"co", val:c.name, t:c.name, s:c.category || ""}; }));
+      if (want("em") && !narrowed) rows = rows.concat((S.em.companies || []).filter(function(c){ return words.length && hit(c.name + " " + ((c.latest && c.latest.title) || ""), words); }).slice(0, 4)
+        .map(function(c){ return {kind:"em", val:c.name, t:c.name, s:"Emerging competitor" + (c.tbi ? " · TBI-relevant" : "")}; }));
+      if (want("item") && (words.length || narrowed || T === "item")) rows = rows.concat(itemRows(T === "item" ? 30 : 8));
     }
     qsRows = rows; qsSel = 0;
     var GL = {page:"Pages", co:"Companies", em:"Emerging competitors", item:"Headlines"}, last = "", html = "";
     rows.forEach(function(r, n){
-      var g = (!words.length && r.kind === "co") ? "Most active companies" : GL[r.kind];
+      var g = (!words.length && !narrowed && T === "all" && r.kind === "co") ? "Most active companies" : GL[r.kind];
       if (g !== last) { html += '<div class="qs-g">' + esc(g) + '</div>'; last = g; }
-      html += '<button type="button" class="qs-r" role="option" id="qsr' + n + '" data-n="' + n + '"><span class="qs-t">' + esc(r.t) + '</span><span class="qs-s">' + esc(r.s) + '</span></button>';
+      html += '<button type="button" class="qs-r" role="option" id="qsr' + n + '" data-n="' + n + '" data-kind="' + r.kind + '"><span class="qs-t">' + hl(r.t, words) + '</span><span class="qs-s">' + hl(r.s, words) + '</span></button>';
     });
-    $("qsRes").innerHTML = html || '<div class="qs-empty">No matches. Try a company, product or keyword such as GFAP or 510(k).</div>';
+    $("qsRes").innerHTML = html || '<div class="qs-empty">No matches. Try a company, product or keyword such as GFAP or 510(k), or loosen the filters.</div>';
+    $("qsCount").textContent = rows.length + (rows.length === 1 ? " result" : " results");
     markQS();
+  }
+  function setQSFilter(){
+    document.querySelectorAll("#qsF [data-qt]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.qt === QSF.type ? "true" : "false"); });
+    renderQS();
   }
   function markQS(){ document.querySelectorAll("#qsRes .qs-r").forEach(function(b){ var on = +b.dataset.n === qsSel; b.setAttribute("aria-selected", on); if (on) b.scrollIntoView({block:"nearest"}); });
     $("qsIn").setAttribute("aria-activedescendant", qsRows.length ? "qsr" + qsSel : ""); }
@@ -2694,6 +2818,9 @@ var NxWave = (function(){
   function initQS(){
     $("qsBtn").onclick = openQS;
     $("qsIn").addEventListener("input", renderQS);
+    $("qsF").addEventListener("click", function(e){ var b = e.target.closest("[data-qt]"); if (b) { QSF.type = b.dataset.qt; setQSFilter(); $("qsIn").focus(); } });
+    $("qsCo").addEventListener("change", function(){ QSF.co = this.value; setQSFilter(); });
+    $("qsDate").addEventListener("change", function(){ QSF.days = this.value; setQSFilter(); });
     $("qsIn").addEventListener("keydown", function(e){
       if (e.key === "ArrowDown") { e.preventDefault(); qsSel = Math.min(qsRows.length - 1, qsSel + 1); markQS(); }
       else if (e.key === "ArrowUp") { e.preventDefault(); qsSel = Math.max(0, qsSel - 1); markQS(); }
@@ -2711,7 +2838,7 @@ var NxWave = (function(){
       + '<div class="meta"><span class="co">' + esc((i.tags && i.tags.length ? i.tags : [i.competitor]).join(" · ")) + '</span><span class="tag" style="--c:' + colorOf(i.source) + '"><i></i>' + esc(i.source) + '</span>'
       + (i.publisher ? '<span>' + esc(i.publisher) + '</span>' : '') + '<span>' + esc(ago(itemDate(i))) + '</span>'
       + (isSig(i) ? '<span class="sig">' + ic("bolt") + esc(i.signal.slice(0,2).join(" · ")) + '</span>' : '')
-      + (i.also && i.also.length ? '<span class="also" title="Also reported by: ' + esc(i.also.map(function(a){ return a.publisher || "another outlet"; }).join(", ")) + '">+' + i.also.length + ' source' + (i.also.length > 1 ? 's' : '') + '</span>' : '')
+      + (i.also && i.also.length && (i.sources || 2) >= 2 ? '<details class="also-d"><summary class="also">' + (i.sources || i.also.length + 1) + ' sources</summary><ul>' + [{publisher: i.publisher, url: i.url, title: i.title}].concat(i.also).map(function(a){ return '<li><a href="' + esc(safeUrl(a.url)) + '" target="_blank" rel="noopener">' + esc(a.publisher || "another outlet") + '</a></li>'; }).join("") + '</ul></details>' : '')
       + (isFresh(i) || itemDate(i) === daysAgo(0) ? '<span class="newtag">New</span>' : '') + '</div>'
       + '<a class="t" href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>'
       + (i.snippet ? '<p>' + esc(i.snippet) + '</p>' : '') + '</div></div>';
@@ -2794,7 +2921,7 @@ var NxWave = (function(){
     var rows = S.comps.filter(function(c){ return !c.workstream; }).map(function(c){ return [c.name, last30.filter(function(i){ return hasTag(i, c.name); }).length]; })
       .filter(function(r){ return r[1] > 0; }).sort(function(a,b){ return b[1] - a[1]; }).slice(0, 6);
     var max = Math.max(1, rows.length ? rows[0][1] : 1);
-    $("rank").innerHTML = rows.map(function(r){ return '<button type="button" data-co="' + esc(r[0]) + '" title="Open ' + esc(r[0]) + '"><span class="n">' + esc(r[0]) + '</span><span class="track"><span class="fill" data-w="' + (r[1] / max * 100) + '"></span></span><span class="c">' + r[1] + '</span></button>'; }).join("")
+    $("rank").innerHTML = rows.map(function(r){ return '<button type="button" data-co="' + esc(r[0]) + '" title="Open ' + esc(r[0]) + '"><span class="n">' + esc(r[0]) + '</span>' + momentumBadge(r[0]) + '<span class="track"><span class="fill" data-w="' + (r[1] / max * 100) + '"></span></span><span class="c">' + r[1] + '</span></button>'; }).join("")
       || '<div class="empty">No activity in the last 30 days yet.</div>';
   }
   function renderDonut(last30){
@@ -2897,12 +3024,72 @@ var NxWave = (function(){
     sourcesFor(name).forEach(function(s){ var key = s.source.split(":")[0]; COVER.forEach(function(c){ if (c[0] === key && !seen[c[1]] && !s.skipped) { seen[c[1]] = 1; out.push(c[1]); } }); });
     return out;
   }
+  /* ---------- R5: momentum = items in the last 30 days against the 30 days before ---------- */
+  function momentum(cur, prior){
+    if (!cur && !prior) return {k: "none", label: "No activity", icon: "–"};
+    var d = cur - prior;
+    if (d >= 3 && cur >= prior * 1.25) return {k: "rising", label: "Rising", icon: "▲"};
+    if (-d >= 3 && cur <= prior * 0.75) return {k: "falling", label: "Falling", icon: "▼"};
+    return {k: "steady", label: "Steady", icon: "■"};
+  }
+  window.nxMomentum = momentum;
+  function momentumCounts(name){
+    var t = daysAgo(0), a = daysAgo(30), b = daysAgo(60), cur = 0, prior = 0;
+    S.items.forEach(function(i){ if (!hasTag(i, name) || i.event) return; var d = itemDate(i);
+      if (d > a && d <= t) cur++; else if (d > b && d <= a) prior++; });
+    return [cur, prior];
+  }
+  function momentumBadge(name){
+    var c = momentumCounts(name), m = momentum(c[0], c[1]);
+    return '<span class="mom mom-' + m.k + '" data-mom="' + m.k + '" title="' + c[0] + ' items in the last 30 days, ' + c[1] + ' in the 30 days before"><i aria-hidden="true">' + m.icon + '</i>' + m.label + '</span>';
+  }
   function spark(name){
     var N = 30, vals = [];
     for (var k = N - 1; k >= 0; k--) { var d = daysAgo(k); vals.push(S.items.filter(function(i){ return hasTag(i, name) && itemDate(i) === d; }).length); }
     var max = Math.max(1, Math.max.apply(null, vals)), W = 110, H = 34;
     var pts = vals.map(function(v, ix){ return (ix / (N - 1) * W).toFixed(1) + "," + (H - 3 - v / max * (H - 8)).toFixed(1); });
     return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M0,' + H + ' L' + pts.join(" L") + ' L' + W + ',' + H + 'Z" fill="var(--brand)" opacity=".1"/><path class="ln" d="M' + pts.join(" L") + '" fill="none" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+  }
+  /* ---------- R8: landscape matrix (technology x care setting, stage on each company) ---------- */
+  var MX_TECH = ["Biomarker assay", "Neuro device", "General diagnostics", "Not stated"],
+      MX_SET = ["Point of care", "Lab", "Point of care and lab", "Not stated"],
+      MX_STAGE = ["Pre-commercial", "Growing", "Mature", "Public company", "Not stated"], MX = {tier: "all", stage: "all", tech: "all", set: "all"};
+  function landClass(c){
+    var cat = catOf(c), st = (c.profile && c.profile.stage) || "";
+    var tech = /EEG|eye-tracking|near-infrared|scanner|hematoma|imaging/i.test(cat) ? "Neuro device"
+      : /blood test|biomarker|immunoassay|microRNA|fingerstick|multiplex|saliva|urine/i.test(cat) ? "Biomarker assay"
+      : /IVD|diagnostics/i.test(cat) ? "General diagnostics" : "Not stated";
+    var poc = /\bPOC\b|point-of-care/i.test(cat), lab = /\blab\b/i.test(cat);
+    var setting = poc && lab ? "Point of care and lab" : poc ? "Point of care" : lab ? "Lab" : "Not stated";
+    var stage = !st ? "Not stated" : /seed|pre-|early development|late-stage development|late clinical|clinical/i.test(st) ? "Pre-commercial"
+      : /mature|enterprise/i.test(st) ? "Mature" : /public/i.test(st) ? "Public company" : /growth|commercial/i.test(st) ? "Growing" : "Not stated";
+    return {tech: tech, setting: setting, stage: stage};
+  }
+  window.nxLandClass = landClass;
+  function matrixRows(){
+    return S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return {c: c, t: tierOf(c), k: landClass(c)}; });
+  }
+  function matrixHtml(rows, interactive){
+    var colsUsed = MX_SET.filter(function(x){ return x !== "Not stated" || rows.some(function(r){ return r.k.setting === x; }); });
+    var rowsUsed = MX_TECH.filter(function(x){ return x !== "Not stated" || rows.some(function(r){ return r.k.tech === x; }); });
+    var chip = function(r){ var lab = esc(r.c.name) + ' <small>' + esc(r.k.stage) + '</small>';
+      return interactive ? '<button type="button" class="mx-chip mx-' + r.t + '" data-co="' + esc(r.c.name) + '">' + lab + '</button>' : '<span class="mx-chip mx-' + r.t + '">' + lab + '</span>'; };
+    return '<table class="mx-t"><thead><tr><th scope="col">Technology</th>' + colsUsed.map(function(x){ return '<th scope="col">' + esc(x) + '</th>'; }).join("") + '</tr></thead><tbody>'
+      + rowsUsed.map(function(t){ return '<tr><th scope="row">' + esc(t) + '</th>' + colsUsed.map(function(st){
+          var cell = rows.filter(function(r){ return r.k.tech === t && r.k.setting === st; });
+          return '<td>' + (cell.length ? cell.map(chip).join("") : '<span class="mx-none">None</span>') + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table>';
+  }
+  function renderMatrix(){
+    var fill = function(id, vals, first){ var el = $(id); if (el.options.length <= 1) vals.forEach(function(v){ var o = document.createElement("option"); o.value = v; o.textContent = v; el.appendChild(o); }); };
+    fill("mxStage", MX_STAGE); fill("mxTech", MX_TECH); fill("mxSet", MX_SET);
+    var all = matrixRows(), rows = all.filter(function(r){
+      return (MX.tier === "all" || r.t === MX.tier) && (MX.stage === "all" || r.k.stage === MX.stage) && (MX.tech === "all" || r.k.tech === MX.tech) && (MX.set === "all" || r.k.setting === MX.set); });
+    $("mxCount").textContent = rows.length + " of " + all.length + " companies shown";
+    $("mxGrid").innerHTML = rows.length ? matrixHtml(rows, true) : '<p class="note">No company matches these filters. Reset them to see everyone.</p>';
+  }
+  function initMatrix(){
+    [["mxTier", "tier"], ["mxStage", "stage"], ["mxTech", "tech"], ["mxSet", "set"]].forEach(function(p){ $(p[0]).addEventListener("change", function(){ MX[p[1]] = this.value; renderMatrix(); }); });
+    $("mxReset").onclick = function(){ MX = {tier: "all", stage: "all", tech: "all", set: "all"}; ["mxTier", "mxStage", "mxTech", "mxSet"].forEach(function(id){ $(id).value = "all"; }); renderMatrix(); };
   }
   function renderCompanies(){
     var q = $("coQ").value.trim().toLowerCase(), sort = $("coSort").value, d30 = daysAgo(30), TO = {direct:0, indirect:1, topic:2};
@@ -2915,18 +3102,60 @@ var NxWave = (function(){
       : sort === "recent" ? function(a,b){ return (b.last || "").localeCompare(a.last || ""); }
       : sort === "active" ? function(a,b){ return b.n30 - a.n30 || a.c.name.localeCompare(b.c.name); }
       : function(a,b){ return TO[a.t] - TO[b.t] || b.n30 - a.n30 || a.c.name.localeCompare(b.c.name); });
+    renderMatrix();
     $("cos").innerHTML = rows.map(function(r, n){
       var cov = coverage(r.c.name), p = r.c.profile || {}, tc = TIERC[r.t];
       return '<button type="button" class="card co-card reveal" style="--i:' + Math.min(n, 16) + ';--tc:' + tc + '" data-co="' + esc(r.c.name) + '">'
         + '<div class="hd"><span class="av">' + NxEmblem.svg(r.c.name, catOf(r.c)) + '</span><span class="nm"><b>' + esc(r.c.name) + '</b><span class="cat">' + esc(catOf(r.c)) + '</span></span><span class="tier ' + r.t + '">' + (r.t === "topic" ? (r.c.workstream ? "Research" : "Topic") : r.t === "direct" ? "Direct" : "Indirect") + '</span></div>'
         + (p.hq || p.stage ? '<div class="facts">' + (p.hq ? '<span>' + ic("pin") + esc(p.hq) + '</span>' : '') + (p.stage ? '<span>' + ic("stage") + esc(p.stage) + '</span>' : '') + '</div>' : '')
         + '<div class="row"><div class="num">' + r.n30 + '<small>items · 30 days</small></div>' + spark(r.c.name) + '</div>'
+        + '<div class="note">' + momentumBadge(r.c.name) + ' <span class="mom-vs">against the 30 days before</span></div>'
         + '<div class="cov">' + (cov.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join("") || '<span>starts next run</span>') + '</div>'
         + '<div class="note">Last activity: ' + esc(ago(r.last)) + '</div></button>';
     }).join("") || '<div class="empty">No companies match.</div>';
   }
   function listOf(items, n){
     return items.length ? '<ul>' + items.slice(0, n).map(function(i){ return '<li><a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a> <span class="note">' + esc(itemDate(i)) + '</span></li>'; }).join("") + '</ul>' : '<div class="note">Nothing recorded yet.</div>';
+  }
+  /* ---------- R3: company profile pieces ---------- */
+  function slugOf(n){ return String(n).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  function compBySlug(sl){ return S.comps.filter(function(c){ return slugOf(c.name) === sl; })[0]; }
+  function nctOf(i){ var m = String(i.url || "").match(/\/study\/(NCT\d+)/); return m ? m[1] : ""; }
+  function profileExtras(name, mine, isTopic){
+    var d90 = daysAgo(90), today = daysAgo(0);
+    var tl = mine.filter(function(i){ return !i.event && itemDate(i) >= d90 && itemDate(i) <= today; });
+    var tlHtml = tl.length ? '<ul class="tl" id="pfTimeline">' + tl.slice(0, 40).map(function(i){
+        return '<li><b>' + esc(itemDate(i)) + '</b> ' + esc(i.source) + ' · <a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a></li>'; }).join("")
+      + (tl.length > 40 ? '<li>and ' + (tl.length - 40) + ' more in Activity</li>' : '') + '</ul>'
+      : '<div class="note" id="pfTimeline">Nothing collected for ' + esc(name) + ' in the last 90 days.</div>';
+    var trials = {}, miles = {};
+    mine.forEach(function(i){ var n = nctOf(i); if (!n || i.source !== "Clinical trial") return;
+      if (i.event) { (miles[n] = miles[n] || []).push(i); } else if (!trials[n] || itemDate(i) > itemDate(trials[n])) trials[n] = i; });
+    var tr = Object.keys(trials).map(function(n){ return trials[n]; }).sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)); });
+    var trHtml = tr.length ? '<div class="tw"><table id="pfTrials"><thead><tr><th>Trial</th><th>Status</th><th>Updated</th><th>Dates on the registry</th></tr></thead><tbody>' + tr.slice(0, 10).map(function(i){
+        var n = nctOf(i), st = (String(i.title).match(/\(([^()]+)\)\s*$/) || [])[1] || "not stated", ev = (miles[n] || []).sort(function(a,b){ return itemDate(a).localeCompare(itemDate(b)); });
+        return '<tr><td><a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(String(i.title).replace(/\s*\([^()]+\)\s*$/, "")) + '</a> <span class="note">' + esc(n) + '</span></td><td>' + esc(st) + '</td><td class="mono" style="white-space:nowrap">' + esc(itemDate(i)) + '</td><td>'
+          + (ev.length ? ev.map(function(e){ return esc(e.title.split(" due")[0]) + ' ' + esc(e.date_label || itemDate(e)); }).join("<br>") : '<span class="note">none upcoming</span>') + '</td></tr>'; }).join("")
+      + '</tbody></table></div>' : '<div class="note" id="pfTrials">No clinical trials collected for ' + esc(name) + '.</div>';
+    var pubs = mine.filter(function(i){ return i.source === "Publication"; }), web = mine.filter(function(i){ return i.source === "Website" || i.source === "RSS"; });
+    var jobs = S.jobs[name], jobItems = mine.filter(function(i){ return i.source === "Hiring"; });
+    var srcs = sourcesFor(name);
+    return '<div class="card pad sect" id="pfTimelineCard"><h4>Timeline · last 90 days</h4>' + tlHtml + '</div>'
+      + '<div class="card pad sect"><h4>Clinical trials</h4>' + trHtml + '</div>'
+      + '<div class="grid g2c" style="gap:12px">'
+      + '<div class="card pad sect"><h4>Publications</h4>' + listOf(pubs, 6) + '</div>'
+      + '<div class="card pad sect"><h4>Website changes</h4>' + listOf(web, 6) + '</div>'
+      + (isTopic ? '' : '<div class="card pad sect"><h4>Jobs</h4>' + (jobs ? '<p style="margin:0 0 6px"><b>' + esc(jobs.open_roles) + '</b> open roles <span class="note">checked ' + esc(String(jobs.checked || "").slice(0, 10)) + '</span></p>' : '<div class="note">No job board is tracked for this company.</div>') + listOf(jobItems, 4) + '</div>')
+      + '<div class="card pad sect"><h4>Sources watched</h4><div class="watch" id="pfSources">' + (srcs.map(function(x){ return '<span class="pill' + (x.ok ? '' : ' bad') + '">' + esc(x.source.replace(/^([^:]+):\s*/, "$1 · ")) + '</span>'; }).join("") || '<span class="note">Sources start on the next run.</span>') + '</div></div>'
+      + '</div>';
+  }
+  function openProfileSlug(sl){
+    var c = compBySlug(sl);
+    if (c) { openCompany(c.name); return; }
+    var dr = $("drawer"); if (!dr.classList.contains("on")) lastFocus = document.activeElement;
+    dr.innerHTML = '<div class="dh"><div style="flex:1"><h3 id="dTitle">Company not found</h3><p class="note" id="pfMissing">No tracked company matches "' + esc(sl) + '". Open Companies to pick one from the list.</p></div><button class="btn" id="dClose" aria-label="Close">Close</button></div>';
+    dr.classList.add("on"); $("scrim").classList.add("on"); document.body.style.overflow = "hidden"; document.body.classList.add("drawer-open");
+    $("dClose").onclick = closeCompany; setTimeout(function(){ $("dClose").focus({preventScroll:true}); }, 60);
   }
   function openCompany(name){
     var c = S.comps.filter(function(x){ return x.name === name; })[0]; if (!c) return;
@@ -2972,24 +3201,25 @@ var NxWave = (function(){
         + '<div class="card pad sect"><h4>Funding & awards</h4>' + listOf(by(["Federal award","NIH grant"]), 5) + '</div>'
         + '<div class="card pad sect"><h4>Patents & hiring</h4>' + listOf(by(["Patent","Hiring"]), 5) + '</div>')
       + '</div>'
+      + profileExtras(name, mine, isTopic)
       + '<div class="note">Watching: ' + esc(cov.join(" · ") || "sources start on the next run") + '</div>'
       + '</div>';
     var dr = $("drawer"); if (!dr.classList.contains("on")) lastFocus = document.activeElement; dr.innerHTML = html; dr.scrollTop = 0;
     dr.querySelectorAll(".mini b").forEach(function(b){ var v = +b.textContent; if (!isNaN(v)) countUp(b, v); });
     dr.classList.add("on"); $("scrim").classList.add("on"); document.body.style.overflow = "hidden"; document.body.classList.add("drawer-open");
     $("dClose").onclick = closeCompany; $("dPrint").onclick = function(){ window.print(); };
-    $("dLink").onclick = function(){ var u = location.origin + location.pathname + "#c=" + encodeURIComponent(name);
+    $("dLink").onclick = function(){ var u = location.origin + location.pathname + "#company/" + slugOf(name);
       (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ toast("Link copied: share it to open " + name + " directly"); }, function(){ window.prompt("Copy this link", u); }); };
     $("dCsv").onclick = function(){ downloadCSV(mine, "nanodx-" + name.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".csv"); toast(mine.length + " rows exported"); };
     setTimeout(function(){ $("dClose").focus({preventScroll:true}); }, 60);
-    try { history.replaceState(null, "", "#c=" + encodeURIComponent(name)); } catch(e){}
+    try { history.replaceState(null, "", "#company/" + slugOf(name)); } catch(e){}
   }
   var lastFocus = null;
   function closeCompany(){
     if (!$("drawer").classList.contains("on")) return;
     $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); document.body.style.overflow = ""; document.body.classList.remove("drawer-open");
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({preventScroll:true}); } catch(e){} }
-    if (location.hash.indexOf("#c=") === 0) { try { history.replaceState(null, "", "#companies"); } catch(e){} }
+    if (/^#(c=|company\/)/.test(location.hash)) { try { history.replaceState(null, "", "#companies"); } catch(e){} }
   }
 
   /* ---------- emerging ---------- */
@@ -3054,6 +3284,8 @@ var NxWave = (function(){
     }).sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)) || (isSig(b) ? 1 : 0) - (isSig(a) ? 1 : 0); });
   }
   function renderFeed(){
+    var wantOld = +$("fRange").value === 0 && !ARCH.done;
+    if (wantOld) loadArchive(function(){ renderFeed(); });
     var rows = filtered(), shown = rows.slice(0, S.limit), html = "", last = "";
     shown.forEach(function(i, n){
       var d = itemDate(i);
@@ -3061,7 +3293,7 @@ var NxWave = (function(){
       html += itemHTML(i, Math.min(n, 12));
     });
     $("feed").innerHTML = html || '<div class="empty">' + (S.items.length ? "No results — try a wider date range or clear the filters." : "No data yet. Click “Run a lookup” to start.") + '</div>';
-    $("count").innerHTML = rows.length + " result" + (rows.length === 1 ? "" : "s") + (S.day ? ' on ' + esc(S.day) + ' · <a href="#" id="clrDay">show all days</a>' : "")
+    $("count").innerHTML = rows.length + " result" + (rows.length === 1 ? "" : "s") + (wantOld ? " · loading older items…" : "") + (S.day ? ' on ' + esc(S.day) + ' · <a href="#" id="clrDay">show all days</a>' : "")
       + (S.fresh ? ' new since your last visit · <a href="#" id="clrFresh">show everything</a>' : "");
     var cf = $("clrFresh"); if (cf) cf.onclick = function(e){ e.preventDefault(); S.fresh = false; $("fRange").value = "30"; renderFeed(); };
     var c = $("clrDay"); if (c) c.onclick = function(e){ e.preventDefault(); S.day = null; $("fRange").value = "30"; renderFeed(); };
@@ -3069,9 +3301,11 @@ var NxWave = (function(){
     if (!$("more").hidden) $("more").textContent = "Show more (" + (rows.length - S.limit) + ")";
   }
   function downloadCSV(rows, filename){
-    var cols = ["date","competitor","source","title","url","publisher","signal","snippet","also_reported_by"];
+    var cols = ["date","competitor","source","title","url","publisher","signal","snippet","sources","also_reported_by"];
     rows = rows.map(function(i){ return Object.assign({}, i, {also_reported_by: (i.also || []).map(function(a){ return (a.publisher ? a.publisher + " " : "") + (a.url || ""); })}); });
-    var q = function(v){ v = Array.isArray(v) ? v.join("; ") : (v == null ? "" : String(v)); return '"' + v.replace(/"/g, '""') + '"'; };
+    var q = function(v){ v = Array.isArray(v) ? v.join("; ") : (v == null ? "" : String(v));
+      if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;   /* a spreadsheet would run a cell that starts with = + - @ as a formula */
+      return '"' + v.replace(/"/g, '""') + '"'; };
     var csv = cols.join(",") + "\n" + rows.map(function(i){ return cols.map(function(c){ return q(c === "date" ? itemDate(i) : i[c]); }).join(","); }).join("\n");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["﻿" + csv], {type:"text/csv;charset=utf-8"}));

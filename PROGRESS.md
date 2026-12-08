@@ -2,11 +2,11 @@
 
 ## Manager summary
 
-All features are done except A6. Passing with evidence in features.json: S1, T1-T4, A1-A5, D1-D8, P1-P4. Blocked: A6 (a live test send needs GMAIL_USER, GMAIL_APP_PASSWORD and DIGEST_RECIPIENTS). A5 passes with its live-API check still pending ANTHROPIC_API_KEY. Waiting on George: review and merge PR 2, protect main, add the email, AI and data secrets, the Cloudflare and scheduler steps (BLOCKERS.md). Known limits: no per-item threat or future events in public data, glyph emblems in email, intro.mp3 re-encoded to 588 KB, email only checked in Chromium (DECISIONS.md). Offline suite: 110 passed; accessibility report below.
+Run 3 (branch claude/run-3, PR 5): R1-R12 are all passing with evidence in features.json. R1 Windows-safe UTF-8; R2 real upcoming dates from ClinicalTrials.gov and the Federal Register; R3 company profile pages (#company/<slug>); R4 story clustering ("N sources"); R5 momentum badges; R6 `python monitor.py ai-smoke` and weekly battlecards, all mocked; R7 search with filters; R8 landscape matrix; R9 CSV export and print-friendly profile; R10 visual baselines (Windows only, regenerate with UPDATE_VISUAL=1 on another platform); R11 older items load on demand, repeat visit about 0.5 s on localhost; R12 how-to-read guide and glossary with source links. Still waiting on George: review and merge PR 5, and the secrets in BLOCKERS.md (the live `ai-smoke --show` check needs ANTHROPIC_API_KEY). Known limits: the emblem is blank when a profile is printed; the speed numbers exclude real network time; the matrix cells are keyword-derived from competitors.yaml text (DECISIONS.md).
 
 ## Resume here
 
-Nothing unblocked is left. Next human steps: review PR 2 on GitHub and merge it, then add the secrets in BLOCKERS.md and run the workflow once with mode digest and send_email ticked to unblock A6. Test venv: C:/Code/pages-work/venv-nxapp (PYTHONUTF8=1); run python monitor.py build-site before browser tests.
+Nothing unblocked is left. Next human steps: review and merge PR 5, then add the secrets in BLOCKERS.md. Test venv: C:/Code/pages-work/venv-nxapp; run `python monitor.py build-site` before browser tests; run the suite without PYTHONUTF8 (R1 made that work).
 
 ## Run log
 _(One line per finished or attempted feature: date · id · result · commit · notes.)_
@@ -40,3 +40,15 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-08 · P6 · passing · bab4cd8 · P6: tab bar scrolls at 390 px with side fades; active tab kept in view
 - 2026-12-08 · P7 · passing · 3f9c7eb · P7: Today panels use 28 px blur, brighter top edge, colour glow and stronger waves; AA verified on real pixels
 - 2026-12-08 · P8 · passing · 11d6fea · P8: Today with AI off says 'Matched: X' plus a note that AI ranking turns on with the key; no invented threat levels; full pytest 121 passed
+- 2026-12-08 · R1 · passing · 570cc2e · R1: every file read and write names utf-8; build-site and the suite run on Windows without PYTHONUTF8
+- 2026-12-08 · R2 · passing · ec9a7d3 · R2: Today Upcoming and the one-pager list real trial completion dates and Federal Register due dates with source links
+- 2026-12-08 · R3 · passing · ad2e393 · R3: #company/<slug> profile with emblem, 90-day timeline, trials, FDA, publications, jobs, website changes and sources; drawer is now a div so axe is clean
+- 2026-12-08 · R4 · passing · ab9047e · R4: same news from several outlets is one story with N sources; conservative rules, labeled real-headline fixture, no wrong merges
+- 2026-12-08 · R5 · passing · 8b6adf2 · R5: rising, steady or falling (last 30 days against the 30 before) on Companies and Overview, with the counts in the tooltip
+- 2026-12-08 · R6 · passing · ac6a30d · R6: python monitor.py ai-smoke; weekly battlecards for direct competitors with an input-hash cache; strategy stays out of the repo
+- 2026-12-08 · R7 · passing · 498ff52 · R7: search filters by type, company and date, highlights matches, keyboard navigation, result count
+- 2026-12-08 · R8 · passing · aa2cd40 · R8: technology by care setting grid with stage on each company, filters, presentation panel; derived only from competitors.yaml text
+- 2026-12-08 · R9 · passing · 96dca4b · R9 export: CSV of current Activity filter, print-friendly profile. Suite 187 passed. Known limit: emblem blank in print.
+- 2026-12-08 · R10 · passing · e345058 · R10 visual regression: 14 baselines, tolerance 0.5 percent, deliberate change caught at 24 percent.
+- 2026-12-08 · R11 · passing · 0324d71 · R11 speed: repeat visit median 492 ms to ready (localhost), older items lazy-loaded. items.json 254 KB, archive 29 KB. Network latency on the live site is not included.
+- 2026-12-08 · R12 · passing · 84a9a8d · R12 help: how to read this dashboard plus sourced glossary. All of R1-R12 passing.

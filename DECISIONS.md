@@ -82,3 +82,30 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - README brought up to date (Today tab, presentation mode, first-visit intro, one-pager, high-threat alerts, new secrets, tests). New `docs/OPERATIONS.md` covers adding a competitor, rotating each token, handling the health issue and changing recipients.
 - "Reviewed against the current code" is enforced by `tests/test_docs.py`: every secret, command, setting and file the docs name must exist, and every workflow secret must be documented. A manual read also corrected where source status lives (Help tab, not Reports).
 - Not verified: the rotation steps for third-party sites (Google, Anthropic, Cloudflare, cron-job.org) describe their screens from memory of those products and may have moved; the repository-secret steps match GitHub's current layout as far as known.
+
+## R2 · Real upcoming catalysts (2026-12-08)
+- Dated events come from two sources only: ClinicalTrials.gov primary and study completion dates (from the trial response the collector already fetches, so no extra requests) and Federal Register `comments_close_on` and `effective_on`. Only future dates become events, each with the source link. The registry's estimated or actual flag is written in the snippet.
+- A month-only registry date (for example 2031-10) is stored as the last day of that month for sorting and shown as the month ("Oct 2031"). No day is invented, and it appears in the next-30-days list only when the end of that month falls inside the window.
+- A changed registry date creates a new event id; `current_events` keeps only the newest item per event_key so the old date disappears.
+- FDA: openFDA 510(k) and PMA records carry decision dates only (past). Advisory-committee meeting dates are not in a structured source we can verify offline, so none are added. Add one later only with a saved real response and a parser test.
+- Trial milestones keep source "Clinical trial" (title starts "Primary completion due" or "Study completion due") so the existing trial source filters and tests apply unchanged.
+
+## R6 · AI ready to switch on (2026-12-08)
+- `python monitor.py ai-smoke` is a local command only. It is not a workflow button: the Actions log of a public repository is public, and with `publish_strategy: false` it prints only counts, models and cost there (threat levels, reasons and the brief text are withheld; `--show` is refused inside Actions).
+- It sends the 3 newest collected items to the triage model in one call and the same items to the brief model in a second call, writes nothing to data/ (only the AI spend numbers are saved, as for any run), and exits 1 if either answer is missing or a cost cap stopped a call.
+- Weekly battlecards are now built for the direct competitors only (category starts with "Direct"). Cards already stored for indirect competitors are left as they are and no longer refreshed.
+- Caching: a card carries an `input_key` hash of its inputs. With `publish_strategy` on, a card with unchanged inputs costs no call. With it off, the strategy part may not be stored in this public repo, so it is asked for again each week (only the public part is kept, with its hash). This is the price of keeping strategy out of the repo.
+- COMPANY_CONTEXT only reaches the system prompt of each call. A test checks it never appears in the command output or in any written file.
+
+## R8 · Landscape matrix (2026-12-08)
+- Nothing in competitors.yaml states "technology" or "care setting" as a field, and inventing one per company would be inventing facts. The grid is therefore read from the text that is there: the category (after Direct or Indirect) gives the technology and the care setting, and `profile.stage` gives the stage. The rules are plain keyword matches in `landClass()` in dashboard.html; any text that does not match is shown as "Not stated".
+- Technology: EEG, eye-tracking, near-infrared, scanner, hematoma, imaging = Neuro device; blood test, biomarker, immunoassay, microRNA, fingerstick, multiplex, saliva, urine = Biomarker assay; IVD or diagnostics = General diagnostics.
+- Care setting: "POC" or "point-of-care" and/or "lab" in the category. Many companies say neither, so many sit under "Not stated".
+- Stage: seed, pre-, early development, late-stage development, clinical = Pre-commercial; mature or enterprise = Mature; public = Public company; growth or commercial = Growing.
+- The presentation mode (D7) now has a fifth panel, the matrix, placed after the landscape panel. tests/test_present.py asserted exactly four panels, so its list of titles was updated to five; it still checks that every panel renders at 1080p, that P opens and Esc closes, and that it wraps around.
+- To change a placement, edit the category or stage text in competitors.yaml (or the rules in `landClass()`); a unit test lists 13 hand-checked companies.
+
+## R10-R12 (run 3)
+- R10: baselines are per platform; only win32 exists. Other platforms skip the visual test until UPDATE_VISUAL=1 creates theirs. Tolerance is 0.5 percent of pixels at a channel step of 12.
+- R11: items.json keeps 120 days (ITEMS_WINDOW_DAYS) plus anything dated in the future; older items go to items-archive.json and load only for the All time range or the search box. The Help baselines and the search test were adjusted for this and for R12, not loosened.
+- R12: glossary definitions are written in plain English from the cited pages; every outside term links to a page confirmed reachable on 2026-12-08. Terms the dashboard defines itself (Signal, Momentum, N sources, TBI) are marked "Defined by this dashboard" instead of citing a source.

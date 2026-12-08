@@ -27,7 +27,19 @@
     "P5",
     "P6",
     "P7",
-    "P8"
+    "P8",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12"
   ],
   "features": [
     {
@@ -381,6 +393,165 @@
       ],
       "blocked_by": [],
       "evidence": "11d6fea: tests/test_polish.py P8 (2 tests): AI off shows 'Matched: X' and the note about AI ranking and the key, no 'Why it matters' and no invented threat levels (all 'Threat not rated'); AI on keeps the 'Why it matters' line and hides the note; test_today updated; screenshot tests/screenshots/P8-today-ai-off.png; full pytest 121 passed"
+    },
+    {
+      "id": "R1",
+      "area": "Platform",
+      "title": "Windows-safe file handling",
+      "status": "passing",
+      "acceptance": "Every file read and write in monitor.py and the tests uses explicit utf-8, so build-site and the test suite work on Windows without PYTHONUTF8.",
+      "verify": [
+        "a test that runs build-site in a subprocess with PYTHONUTF8=0, PYTHONUTF8 unset and a cp1252 locale and gets exit code 0 and a built index.html",
+        "a grep test that fails on any read_text, write_text or open() in monitor.py without an encoding"
+      ],
+      "blocked_by": [],
+      "evidence": "570cc2e: tests/test_utf8_safe.py: build-site exits 0 with UTF-8 mode off and with PYTHONUTF8 unset under a cp1252 console; an AST check fails on any text read_text, write_text or open() without an encoding in monitor.py and tests (it caught two broken edits of mine); full pytest run without PYTHONUTF8: 124 passed"
+    },
+    {
+      "id": "R2",
+      "area": "Data",
+      "title": "Real upcoming catalysts",
+      "status": "passing",
+      "acceptance": "Today 'Upcoming' and the one-pager list future-dated events that come from real sources: ClinicalTrials.gov primary and study completion dates of tracked competitors' trials, and dated FDA or Federal Register items. Each shows its date and a source link. Nothing is guessed or estimated.",
+      "verify": [
+        "parser tests on saved ClinicalTrials.gov, openFDA and Federal Register responses",
+        "a test that an item without a source URL or a real date is never listed",
+        "a Playwright test that Today Upcoming shows the dated entries with links"
+      ],
+      "blocked_by": [],
+      "evidence": "ec9a7d3: tests/test_collectors.py (5 new): trial milestones only for real future registry dates, month-only dates keep a month label with no invented day, past/missing/malformed dates make no event, the saved real trials response yields events only for future dates, Federal Register comments-due and effective dates, changed date supersedes the old event, undated or unlinked items never listed; tests/test_catalysts.py (Playwright): Today Upcoming shows 3 dated entries in date order each with its source link and the month label; full pytest 130 passed. FDA 510(k)/PMA have no future dates (DECISIONS.md)"
+    },
+    {
+      "id": "R3",
+      "area": "Product",
+      "title": "Company profile",
+      "status": "passing",
+      "acceptance": "Clicking a company opens a deep-linkable profile at #company/<slug> with its emblem, a 90-day timeline of all items, trials with status and dates, FDA records, publications, jobs, website changes and the sources watched. Reloading the URL opens the same profile. Unknown slugs show a clear message.",
+      "verify": [
+        "a Playwright test that opens #company/<slug> directly and from a click, at 1440 and 390 px",
+        "phone and desktop screenshots",
+        "axe run with 0 violations on the profile"
+      ],
+      "blocked_by": [],
+      "evidence": "ad2e393: tests/test_profile.py (Playwright, 6 tests): #company/abbott opens the profile at 1440 and 390 px with emblem, 90-day timeline (an item 120 days old is excluded, a future event is not a timeline entry), trials table with status, NCT id and registry date, FDA record, publications, website changes, jobs and sources watched; a click on a company sets #company/<slug> and a reload reopens the same profile, Escape returns to #companies; an unknown slug shows 'No tracked company matches'; axe wcag2a/aa/21a/21aa/best-practice 0 violations on both sizes (this found aria-allowed-role on aside role=dialog, fixed by making the drawer a div); no horizontal overflow at 390; screenshots tests/screenshots/R3-profile-{desktop,phone}.png; full pytest 136 passed"
+    },
+    {
+      "id": "R4",
+      "area": "Data",
+      "title": "Story clustering",
+      "status": "passing",
+      "acceptance": "The same news from several outlets shows as one story with 'N sources' (title similarity plus a date window). Different stories are never merged.",
+      "verify": [
+        "a labeled fixture of same-story and different-story pairs; the test requires every same-story group merged and 0 wrongly merged",
+        "a Playwright test that the merged story shows its source count and all links"
+      ],
+      "blocked_by": [],
+      "evidence": "ab9047e: tests/test_story_clusters.py (24 tests): a labeled set of real headlines, 8 same-story pairs all merge and 13 different-story pairs never merge (8-K vs 10-Q, Q2 vs Q3, transcript vs live blog or summary, Hold vs Add, two share moves, two analyst targets, a different partner, a different company); sources counts distinct outlets (Investing.com editions are one); non-news sources never merge; tests/test_story_ui.py (Playwright): the merged story is one Activity row with '2 sources' and a link to each outlet, screenshot R4-activity-sources-desktop.png; clustering now runs once on the server in build-site and the older looser browser rule was removed; on the real data the new rules merge 9 groups, all reviewed by hand and correct; full pytest 161 passed"
+    },
+    {
+      "id": "R5",
+      "area": "Product",
+      "title": "Momentum",
+      "status": "passing",
+      "acceptance": "Each competitor shows rising, steady or falling activity (last 30 days against the prior 30), computed from the data, on Companies and Overview.",
+      "verify": [
+        "unit tests of the math including empty, equal and small-count cases",
+        "a Playwright test that the labels render on both tabs"
+      ],
+      "blocked_by": [],
+      "evidence": "8b6adf2: tests/test_momentum.py (Playwright, 4 tests): the math table of 16 (last 30, prior 30) pairs run through the page's own function (rising needs +3 and 25 percent more, falling needs -3 and 25 percent fewer, 0 and 0 is no activity); from a fixture, Abbott 10 now and 2 before reads rising, Quanterix 2 and 8 falling, Roche 3 and 3 steady, day 29 counts as now and day 31 as before, a future event is not activity; labels and tooltips on Companies and in the Overview ranking at 1440 and 390 px with no overflow; axe color-contrast 0 failures on both tabs; a first look showed the Overview ranking wrapping on a phone, fixed with a four-column grid; screenshots tests/screenshots/R5-*.png; full pytest 165 passed"
+    },
+    {
+      "id": "R6",
+      "area": "AI",
+      "title": "AI ready to switch on",
+      "status": "passing",
+      "acceptance": "python monitor.py ai-smoke triages 3 items, writes one brief and prints the cost when ANTHROPIC_API_KEY exists, and does nothing and says so when it does not. Prompts use COMPANY_CONTEXT when set. Weekly battlecards for direct competitors are cached. Cost caps and publish_strategy are respected. COMPANY_CONTEXT text is never written to the repo.",
+      "verify": [
+        "mocked-API tests of smoke, caching, caps, publish_strategy false storing no strategy, and no key meaning no calls",
+        "a test that COMPANY_CONTEXT is in the prompt but not in any output file"
+      ],
+      "blocked_by": [],
+      "evidence": "ac6a30d: tests/test_ai_smoke.py (10 tests, API mocked): with no key the command says nothing was called and makes 0 requests; with a key it sends 3 items to the triage model in 1 call and writes 1 brief with the brief model, prints per-step and total cost, and writes no file to data/; with publish_strategy off threat levels, reasons and brief text are withheld from the output, --show prints them locally and is refused in GitHub Actions; COMPANY_CONTEXT is in the system prompt of both calls and in no output or file, and absent it the default NanoDx text is used; a tiny per-run cap stops the calls and reports it; battlecards are built for direct competitors only, a card with unchanged inputs costs no call when strategy may be published and an added item rebuilds it, with publish_strategy off the strategy stays out of the public card (and is asked for again each week, see DECISIONS.md), no key builds nothing; test_docs and test_utf8_safe still pass; full pytest 175 passed. Live key check is in BLOCKERS.md"
+    },
+    {
+      "id": "R7",
+      "area": "Product",
+      "title": "Search upgrade",
+      "status": "passing",
+      "acceptance": "Ctrl-K opens a search over items and companies with filters (type, company, date range), keyboard navigation (arrows, Enter, Escape) and highlighted matches.",
+      "verify": [
+        "a Playwright test of open, type, filter, arrow, Enter and Escape",
+        "a test that matches are highlighted and the dialog is axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": "498ff52: tests/test_search.py (Playwright, 5 tests): Ctrl+K opens with focus in the field; typing highlights each match in a mark element; the type filter (All, Companies, Headlines, Pages), the company filter and the date range (7, 30, 90 days) narrow the results (a 40-day-old headline drops out at 30 days; filter-only browsing lists items from the last 7 days); ArrowDown and ArrowUp move the selection and aria-activedescendant, Enter on a company opens its #company/<slug> profile, Escape closes the dialog; a live result count; axe wcag2a/aa/21a/21aa/best-practice 0 violations with the dialog open at 1440 and 390 px and no overflow; screenshots tests/screenshots/R7-search-{desktop,phone}.png; full pytest 180 passed"
+    },
+    {
+      "id": "R8",
+      "area": "Product",
+      "title": "Landscape matrix",
+      "status": "passing",
+      "acceptance": "A technology by care setting by stage grid built from competitors.yaml, filterable, with a presentation-mode panel. Cells come only from fields in competitors.yaml.",
+      "verify": [
+        "a unit test that the grid matches the yaml",
+        "a Playwright test of filtering and presentation mode at 1440 and 390 px",
+        "axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": "aa2cd40: tests/test_matrix.py (Playwright, 5 tests): all 21 tracked competitors are classified from their category and stage text in competitors.yaml (13 hand-checked placements, and every non-'Not stated' value is backed by words in the text), each appears once in the grid in the right cell (Abbott: Biomarker assay x Point of care), topics are excluded; type, stage, technology and care-setting filters and Reset work and the count line updates; a chip opens the #company/<slug> profile; presentation mode has a Landscape matrix panel with no buttons; axe 0 violations and no page overflow at 1440 and 390 px (the table scrolls in its own focusable region); screenshots tests/screenshots/R8-*.png; full pytest 184 passed plus tests/test_present.py (which asserted exactly 4 panels, updated to 5, see DECISIONS.md) rerun green. Cells are derived from yaml text because it has no technology or care-setting fields (DECISIONS.md)"
+    },
+    {
+      "id": "R9",
+      "area": "Product",
+      "title": "Export",
+      "status": "passing",
+      "acceptance": "A CSV of the current Activity filter downloads, and a company profile prints cleanly.",
+      "verify": [
+        "a Playwright test that the downloaded CSV matches the filtered rows",
+        "a print-media screenshot of a profile"
+      ],
+      "blocked_by": [],
+      "evidence": "96dca4b: Full suite 187 passed. tests/test_export.py: CSV rows equal the Activity filter (company, source, range), formula-safe cells, sources column, descriptive filename; print emulation gives a white page, no buttons, links followed by address; screenshot and PDF in tests/screenshots."
+    },
+    {
+      "id": "R10",
+      "area": "Quality",
+      "title": "Visual regression",
+      "status": "passing",
+      "acceptance": "Baseline screenshots of every tab at 1440 and 390 px with a tolerance check, so accidental breakage is caught. Baselines are made from fixed data and reduced motion.",
+      "verify": [
+        "a test that passes against the baselines and fails when a deliberate change is made (shown once in the evidence)"
+      ],
+      "blocked_by": [],
+      "evidence": "e345058: tests/test_visual.py: 14 baselines (7 tabs x 1440/390) under tests/visual/baseline/win32, frozen clock and fixture data; rerun diff 0.0 percent; deliberate CSS change measured 24.2 percent against a 0.5 percent limit (fails); comparison self-test passes noise and fails a change. Skips on platforms without baselines."
+    },
+    {
+      "id": "R11",
+      "area": "Performance",
+      "title": "Speed",
+      "status": "passing",
+      "acceptance": "First meaningful paint under 1 s on a repeat visit; older items load lazily. Numbers are recorded in PROGRESS.md.",
+      "verify": [
+        "a Playwright measurement of a repeat visit (cached) with the numbers recorded",
+        "a test that older items are not in the first data request and load on demand"
+      ],
+      "blocked_by": [],
+      "evidence": "0324d71: Full suite 194 passed plus one search axe test made to wait for the archive (rerun green). Repeat visit on localhost, median of 3: loading screen gone at 492 ms, first contentful paint 324 ms, DOM ready 134 ms. items.json now holds 120 days (254 KB); items-archive.json (29 KB now) is fetched only for All time or search, once. tests/test_speed.py."
+    },
+    {
+      "id": "R12",
+      "area": "Content",
+      "title": "Help for leadership",
+      "status": "passing",
+      "acceptance": "A plain-English 'how to read this dashboard' section and a glossary (GFAP, UCH-L1, 510(k), De Novo and more) with a source link for each term.",
+      "verify": [
+        "a test that every glossary term has an http source link",
+        "a Playwright test that the section and glossary render on Help at 390 px",
+        "axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": "84a9a8d: Full suite 197 passed, 1 failed: test_search axe phone caught the dialog mid fade-in; fixed by waiting for it to settle, test_search.py passed 3 runs in a row afterwards. tests/test_help.py: guide questions, 15 glossary terms (GFAP, UCH-L1, 510(k), De Novo, PMA, CLIA, IVD, point-of-care, trial dates, NCT, plus dashboard terms), each outside term links to a live pubmed/fda/clinicaltrials page (checked with HTTP 200 on 2026-12-08), 390 px no sideways scroll, axe clean. Help baselines refreshed as an intended change."
     }
   ]
 }

@@ -13,6 +13,7 @@ Commands (run in this order by the GitHub Action):
   python monitor.py alerts                  email high-signal items not yet alerted
   python monitor.py digest                  build + email the digest of everything new since the last digest
   python monitor.py weekly                  week-in-review, battlecards, full FDA regulatory record
+  python monitor.py ai-smoke                check the AI key: triage 3 items, write one brief, print the cost
   python monitor.py build-site              assemble _site/ for GitHub Pages
   python monitor.py preview-email           write data/email-preview.html from the latest digest
 
@@ -198,14 +199,14 @@ def post_json(url: str, payload: dict) -> dict:
 
 def load_json(path: Path, default):
     try:
-        return json.loads(path.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return default
 
 
 def save_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False))
+    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def item(competitor, source, title, url, date=None, snippet="", extra=None, uid=None):
@@ -403,6 +404,44 @@ def collect_fda(name, applicant, cfg, ent):
     return [fda_item(name, k, r) for k, r in fda_records(applicant, since)]
 
 
+def milestone_date(struct):
+    """R2: a ClinicalTrials.gov date struct -> (iso date, label) or None. A month-only date ('2031-10') is kept as the
+    LAST day of that month with a month label, never as a made-up day; nothing is guessed for a missing date."""
+    raw = (struct or {}).get("date") or ""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        return raw, ""
+    m = re.fullmatch(r"(\d{4})-(\d{2})", raw)
+    if m and 1 <= int(m.group(2)) <= 12:
+        y, mo = int(m.group(1)), int(m.group(2))
+        last = (dt.date(y + (mo == 12), mo % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
+        return last, dt.date(y, mo, 1).strftime("%b %Y")
+    return None
+
+
+def trial_milestones(name, study, today=None):
+    """R2: future primary and study completion dates of one trial, as dated events with the trial link. Only dates the
+    registry actually states; the label says whether the registry marks them estimated or actual."""
+    today = today or now_utc().date()
+    p = study.get("protocolSection", {})
+    nct = p.get("identificationModule", {}).get("nctId", "")
+    if not nct:
+        return []
+    brief = p.get("identificationModule", {}).get("briefTitle", "")
+    status = p.get("statusModule", {})
+    out = []
+    for key, kind in (("primaryCompletionDateStruct", "Primary completion"), ("completionDateStruct", "Study completion")):
+        got = milestone_date(status.get(key))
+        if not got or got[0] <= today.isoformat():
+            continue
+        iso, label = got
+        basis = (status[key].get("type") or "").title()
+        out.append(item(name, "Clinical trial", f"{kind} due: {brief}", f"https://clinicaltrials.gov/study/{nct}", iso,
+                        f"{nct} · {kind.lower()} date {label or iso} ({basis.lower() or 'basis not stated'}) as stated on ClinicalTrials.gov",
+                        {"event": True, "event_key": f"{nct}:{kind}", **({"date_label": label} if label else {})},
+                        uid=make_id("CTM", nct, kind, iso)))
+    return out
+
+
 def collect_trials(name, sponsor, cfg, ent):
     url = ("https://clinicaltrials.gov/api/v2/studies?query.spons=" + urllib.parse.quote(sponsor)
            + "&sort=LastUpdatePostDate:desc&pageSize=10")
@@ -420,6 +459,7 @@ def collect_trials(name, sponsor, cfg, ent):
         out.append(item(name, "Clinical trial", title, f"https://clinicaltrials.gov/study/{nct}",
                         parse_date(updated), f"{nct} · lead sponsor {sponsor_name} · updated {updated}",
                         uid=make_id("CT", nct, updated or "")))
+        out.extend(trial_milestones(name, s))
     return out
 
 
@@ -558,15 +598,30 @@ def collect_jobs(name, board, cfg, ent):
 
 
 # --- Federal Register (CMS / FDA rules & notices) ----------------------------
+def federal_register_events(name, d, today=None):
+    """R2: dated Federal Register milestones (comments due, takes effect) that lie in the future. Real fields only."""
+    today = (today or now_utc().date()).isoformat()
+    out = []
+    for field, kind in (("comments_close_on", "Comments due"), ("effective_on", "Takes effect")):
+        day = parse_date(d.get(field))
+        if not day or day <= today or not d.get("html_url"):
+            continue
+        out.append(item(name, "Federal Register", f"{kind} {day}: {d.get('title', '')}", d["html_url"], day,
+                        f"{d.get('type', '')} · {kind.lower()} date from the Federal Register notice",
+                        {"event": True, "event_key": f"{d['html_url']}:{kind}"}, uid=make_id("FRE", d["html_url"], kind, day)))
+    return out
+
+
 def collect_federal_register(name, query, cfg, ent):
     params = [("conditions[term]", query), ("order", "newest"), ("per_page", str(cfg["max_items_per_source"]))]
-    params += [("fields[]", f) for f in ("title", "html_url", "publication_date", "abstract", "agencies", "type")]
+    params += [("fields[]", f) for f in ("title", "html_url", "publication_date", "abstract", "agencies", "type", "comments_close_on", "effective_on")]
     out = []
     for d in get("https://www.federalregister.gov/api/v1/documents.json", params=params).json().get("results", []):
         agencies = ", ".join(a.get("name", "") for a in d.get("agencies", []) if a)
         out.append(item(name, "Federal Register", d.get("title", ""), d.get("html_url"),
                         parse_date(d.get("publication_date")), f"{d.get('type', '')} · {agencies}. {d.get('abstract') or ''}",
                         uid=make_id("FR", d.get("html_url", ""))))
+        out.extend(federal_register_events(name, d))
     return out
 
 
@@ -639,7 +694,7 @@ _RESEARCH_TOPICS: set = set()
 
 
 def load_config():
-    cfg = yaml.safe_load(CONFIG.read_text())
+    cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     _CFG_CACHE.clear(); _CFG_CACHE.update(cfg)
     s = {"digest_title": "Competitive Digest", "lookback_days": 14, "send_when_empty": True,
          "max_items_per_source": 15, "signal_keywords": [], "alert_keywords": DEFAULT_ALERT_KEYWORDS,
@@ -897,6 +952,7 @@ def collect(only: str | None = None):
         new += 0 if it.get("stale") else 1
 
     history = dedupe_items(history)   # an article that matched several topics shows once
+    history = current_events(history)   # R2: a changed milestone date replaces the older dated item
     history = apply_triage(history, added, cfg)   # A5: AI relevance check on new items (no key: unchanged)
     history.sort(key=lambda h: (item_date(h), h["first_seen"]), reverse=True)
     save_json(DATA / "items.json", history[:MAX_HISTORY])
@@ -1423,34 +1479,69 @@ def _tokens(title):
     return {w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 2 and w not in _STOP}
 
 
+# R4: one story, many outlets. Conservative on purpose: a wrong merge hides news, a missed merge only repeats it.
+_KIND_WORDS = {"transcript", "summary", "presentation", "slides", "live", "preview", "expect", "estimates", "recap",
+               "highlights", "analysis", "podcast", "webinar", "video", "photos"}   # a transcript, a summary and a slide deck are different pieces about one event
+_COUNTRY_TAIL = re.compile(r"\s+(uk|australia|canada|south africa|india|singapore|ireland|new zealand|nz|us|usa|france|germany|italy|"
+                           r"spain|japan|hong kong|philippines|malaysia|nigeria|kenya)$")
+
+
+def outlet_key(publisher):
+    """'Investing.com UK' and 'Investing.com Canada' are one outlet; 'www.' and 'https://' do not matter."""
+    p = re.sub(r"^https?://(www\.)?|^www\.", "", (publisher or "").lower().strip()).rstrip("/").replace("!", "")
+    return _COUNTRY_TAIL.sub("", p)
+
+
+def _story_tokens(title):
+    t = re.split(r"\s+[-–|]\s+|\s+by\s+investing\.com", (title or "").replace("’", "'"), flags=re.I)[0]
+    return {w for w in re.findall(r"[a-z0-9$%.]+(?:'[a-z]+)?", t.lower()) if len(w.strip(".")) > 2 or any(c.isdigit() for c in w)} - _STOP
+
+
+def same_story(a, b, days=4, min_jaccard=0.8):
+    """True when two items are the same news told by two outlets: same company, dates within `days`, and headlines that
+    match closely. Different figures on both sides (8-K vs 10-Q, Q2 vs Q3, $4 vs $3.50), a different kind of document
+    (transcript, summary, slides) and a single swapped word (Hold vs Add) all keep two headlines apart."""
+    if a["competitor"] != b["competitor"]:
+        return False
+    try:
+        gap = abs((dt.date.fromisoformat(item_date(a)[:10]) - dt.date.fromisoformat(item_date(b)[:10])).days)
+    except ValueError:
+        return False
+    if gap > days:
+        return False
+    ta, tb = _story_tokens(a["title"]), _story_tokens(b["title"])
+    if len(ta) < 3 or len(tb) < 3:
+        return False
+    ua, ub = ta - tb, tb - ta
+    digits = lambda words: {w for w in words if any(c.isdigit() for c in w)}
+    if digits(ua) and digits(ub):
+        return False
+    if (ua | ub) & _KIND_WORDS:
+        return False
+    if not ua or not ub:                 # one headline holds every word of the other (a suffix, a ticker)
+        return len(ta & tb) / max(len(ta), len(tb)) >= 0.6
+    if len(ua) == 1 and len(ub) == 1:    # one word swapped: only a spelling variant of the same word counts
+        return next(iter(ua))[:5] == next(iter(ub))[:5]
+    return len(ta & tb) / len(ta | tb) >= min_jaccard
+
+
 def group_stories(items, days=4):
-    """Collapse near-identical news stories (same company, overlapping headline words, within a few days)
-    into one item with an `also` list of the other outlets."""
+    """Collapse the same story from several outlets into one item. The first item stays; `also` lists the others
+    (publisher, url, title) and `sources` counts the distinct outlets including the first."""
     out, heads = [], []
     for it in items:
         if it["source"] not in ("News", "Website", "RSS"):
             out.append(it)
             continue
-        tk, d = _tokens(it["title"]), item_date(it)
-        hit = None
-        for h, htk in heads:
-            if h["competitor"] != it["competitor"] or not tk or not htk:
-                continue
-            try:
-                gap = abs((dt.date.fromisoformat(item_date(h)[:10]) - dt.date.fromisoformat(d[:10])).days)
-            except ValueError:
-                gap = 0
-            inter = len(tk & htk)
-            if gap <= days and (inter / len(tk | htk) >= .4 or (inter >= 4 and inter / min(len(tk), len(htk)) >= .6)):
-                hit = h
-                break
+        hit = next((h for h in heads if same_story(h, it, days)), None)
         if hit:
-            hit.setdefault("also", []).append({"publisher": it.get("publisher") or "", "url": it.get("url")})
+            hit.setdefault("also", []).append({"publisher": it.get("publisher") or "", "url": it.get("url"), "title": it.get("title")})
+            hit["sources"] = len({outlet_key(hit.get("publisher"))} | {outlet_key(x["publisher"]) for x in hit["also"]})
             if it.get("signal") and not hit.get("signal"):
                 hit["signal"] = it["signal"]
         else:
             it = dict(it)
-            heads.append((it, tk))
+            heads.append(it)
             out.append(it)
     return out
 
@@ -1746,7 +1837,7 @@ def digest(with_weekly=False):
     save_json(ddir / f"{day}.json", {"date": day, "generated": stamp(), "title": s["digest_title"], "items": items,
                                      "brief": brief if pub else None, "brief_html": brief_html if pub else "",
                                      "brief_emailed": bool(brief) and not pub})
-    (ddir / f"{day}.html").write_text(archive_page)
+    (ddir / f"{day}.html").write_text(archive_page, encoding="utf-8")
     items = new_items
     index = sorted({p.stem for p in ddir.glob("20*.json")}, reverse=True)
     save_json(ddir / "index.json", [{"date": d, "count": len(load_json(ddir / f"{d}.json", {}).get("items", []))} for d in index])
@@ -1828,10 +1919,22 @@ def threat_changes(direct, threats, prev):
     return out
 
 
+def current_events(items):
+    """R2: when a registry changes a milestone date, the old dated item is superseded. Keep only the newest item per event_key."""
+    newest = {}
+    for i in items:
+        k = i.get("event_key")
+        if k and (k not in newest or (i.get("first_seen") or "") > (newest[k].get("first_seen") or "")):
+            newest[k] = i
+    return [i for i in items if not i.get("event_key") or newest[i["event_key"]] is i]
+
+
 def upcoming_catalysts(history, today, days=30):
-    """Items that carry a future date inside the window. The collectors store no calendar of events, so this is often empty."""
+    """Items that carry a real future date inside the window (trial and Federal Register milestones, plus any dated item).
+    Events need a source link; a changed registry date supersedes the older one."""
     end = (today + dt.timedelta(days=days)).isoformat()
-    return sorted([i for i in history if today.isoformat() < item_date(i) <= end], key=item_date)
+    return sorted([i for i in current_events(history) if today.isoformat() < item_date(i) <= end
+                   and (i.get("url") or "").startswith("http")], key=item_date)
 
 
 def threat_section_html(changes, strategy_note=""):
@@ -1869,6 +1972,60 @@ a{{color:#175cd3}}.tbl{{border-collapse:collapse;width:100%}}.tbl td,.tbl th{{bo
 </body></html>"""
 
 
+def battlecard_key(name, its, regs, prof):
+    """R6: a short hash of everything a battlecard is built from. Same inputs, same card: no new call."""
+    basis = json.dumps([name, prof, [(r.get("title"), r.get("date")) for r in regs],
+                        [(i["id"], i.get("title")) for i in its[:40]]], sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(basis.encode("utf-8")).hexdigest()[:16]
+
+
+def build_battlecards(cfg, history, reg, end, cards):
+    """Weekly battlecards for the DIRECT competitors only. Returns (public cards, private strategy cards).
+    With publish_strategy on, a card whose inputs have not changed is kept and no call is made (cached).
+    With it off, the strategy part is email only and this public repo may not store it, so it is asked for again each
+    week; the public part keeps an input hash only."""
+    private_cards = {}
+    if not ai_enabled():
+        return cards, private_cards
+    publish = bool(cfg["settings"]["publish_strategy"])
+    direct = set(direct_names(cfg))
+    d90 = (end - dt.timedelta(days=90)).isoformat()
+    for c in cfg["competitors"]:
+        if c["name"] not in direct:
+            continue
+        its = [i for i in history if i["competitor"] == c["name"] and item_date(i) >= d90]
+        its.sort(key=lambda i: (not i.get("signal"), item_date(i)), reverse=False)
+        regs = reg.get(c["name"], {}).get("records", [])[:10]
+        prof = c.get("profile") or {}
+        key = battlecard_key(c["name"], its, regs, prof)
+        if publish and (cards.get(c["name"]) or {}).get("input_key") == key:
+            continue
+        raw = ask_claude(analyst_system(cfg),
+                         f"Build a battlecard for {c['name']}. Return ONLY JSON with keys: "
+                         '"summary" (2-3 sentences), "threat_level" ("high"|"medium"|"low"), '
+                         '"threat_reason" (1 sentence), "recent_moves" (list of up to 5 short strings with [n] cites), '
+                         '"strengths" (up to 3 strings), "weaknesses" (up to 3 strings), '
+                         '"talk_track" (up to 3 strings: how NanoDx sales should position against them). '
+                         "Use only the facts given; say 'insufficient data' where needed.\n\n"
+                         f"Profile notes (from NanoDx team): {json.dumps(prof)}\n"
+                         f"FDA record: {json.dumps([{'t': r['title'], 'd': r.get('date')} for r in regs])}\n"
+                         f"Items (last 90 days):\n{items_block(its, 40)}", cfg, 900)
+        if raw:
+            try:
+                data = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+                data["cites"] = [{"n": n + 1, "url": i.get("url"), "title": i["title"]} for n, i in enumerate(its[:40])]
+                data["updated"] = stamp()
+                data["input_key"] = key
+                if not publish:
+                    private_cards[c["name"]] = {k: data.pop(k, None) for k in STRATEGY_KEYS}
+                    private_cards[c["name"]]["cites"] = data["cites"]
+                    data["strategy_emailed"] = True
+                cards[c["name"]] = data
+            except Exception as ex:  # noqa: BLE001
+                print(f"  ! battlecard JSON for {c['name']}: {ex}", file=sys.stderr)
+    return cards, private_cards
+
+
 def weekly(embed=False):
     """Weekly review. embed=True returns (email_html, text) for the Monday digest instead of sending its own email."""
     cfg = load_config()
@@ -1898,38 +2055,10 @@ def weekly(embed=False):
     items_for_cites = sorted(this_wk, key=lambda i: not i.get("signal"))
     brief_html = md_to_html(brief, items_for_cites) if brief else ""
 
-    # Battlecard summaries (AI) from each competitor's last 90 days + regulatory record
+    # Battlecard summaries (AI) for the direct competitors, from the last 90 days + regulatory record
     cards = load_json(DATA / "battlecards.json", {})
-    private_cards = {}
+    cards, private_cards = build_battlecards(cfg, history, reg, end, cards)
     if ai_enabled():
-        d90 = (end - dt.timedelta(days=90)).isoformat()
-        for c in cfg["competitors"]:
-            its = [i for i in history if i["competitor"] == c["name"] and item_date(i) >= d90]
-            its.sort(key=lambda i: (not i.get("signal"), item_date(i)), reverse=False)
-            regs = reg.get(c["name"], {}).get("records", [])[:10]
-            prof = c.get("profile") or {}
-            raw = ask_claude(analyst_system(cfg),
-                             f"Build a battlecard for {c['name']}. Return ONLY JSON with keys: "
-                             '"summary" (2-3 sentences), "threat_level" ("high"|"medium"|"low"), '
-                             '"threat_reason" (1 sentence), "recent_moves" (list of up to 5 short strings with [n] cites), '
-                             '"strengths" (up to 3 strings), "weaknesses" (up to 3 strings), '
-                             '"talk_track" (up to 3 strings: how NanoDx sales should position against them). '
-                             "Use only the facts given; say 'insufficient data' where needed.\n\n"
-                             f"Profile notes (from NanoDx team): {json.dumps(prof)}\n"
-                             f"FDA record: {json.dumps([{'t': r['title'], 'd': r.get('date')} for r in regs])}\n"
-                             f"Items (last 90 days):\n{items_block(its, 40)}", cfg, 900)
-            if raw:
-                try:
-                    data = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
-                    data["cites"] = [{"n": n + 1, "url": i.get("url"), "title": i["title"]} for n, i in enumerate(its[:40])]
-                    data["updated"] = stamp()
-                    if not cfg["settings"]["publish_strategy"]:
-                        private_cards[c["name"]] = {k: data.pop(k, None) for k in STRATEGY_KEYS}
-                        private_cards[c["name"]]["cites"] = data["cites"]
-                        data["strategy_emailed"] = True
-                    cards[c["name"]] = data
-                except Exception as ex:  # noqa: BLE001
-                    print(f"  ! battlecard JSON for {c['name']}: {ex}", file=sys.stderr)
         save_json(DATA / "battlecards.json", cards)
 
     iso_year, iso_week, _ = end.isocalendar()
@@ -1970,13 +2099,13 @@ def weekly(embed=False):
     email_page = shell(key, title, intro, email_body, "#5b4bd6")
     wdir = DATA / "weekly"
     wdir.mkdir(parents=True, exist_ok=True)
-    (wdir / f"{end.isoformat()}.html").write_text(one_public)
+    (wdir / f"{end.isoformat()}.html").write_text(one_public, encoding="utf-8")
     save_json(wdir / f"{key}.json", {"week": key, "start": start.isoformat(), "end": end.isoformat(), "generated": stamp(),
                                      "onepager": f"{end.isoformat()}.html", "threats": threats if pub_now else None,
                                      "counts": counts, "top": top, "brief": brief if pub else None,
                                      "brief_html": brief_html if pub else "", "brief_emailed": bool(brief) and not pub,
                                      "cites": [{"url": i.get("url"), "title": i["title"]} for i in items_for_cites[:60]]})
-    (wdir / f"{key}.html").write_text(page)
+    (wdir / f"{key}.html").write_text(page, encoding="utf-8")
     save_json(wdir / "index.json", sorted([{"week": p.stem, **{k: v for k, v in load_json(p, {}).items() if k in ("start", "end", "onepager")}}
                                            for p in wdir.glob("20*.json")], key=lambda x: x["week"], reverse=True))
     print(f"Weekly {key}: {len(this_wk)} items, battlecards={len(cards)}")
@@ -2084,35 +2213,96 @@ def health_issue():
     print(f"Health issue: {sync_health_issue(problems, github_api(token), repo, run)} ({len(problems)} problem(s))")
 
 
+ITEMS_WINDOW_DAYS = 120   # items.json holds this many days (and anything dated in the future); older items go to items-archive.json
+
+
+def split_recent(items, today=None, days=ITEMS_WINDOW_DAYS):
+    """R11: (recent, older). The dashboard loads `recent` first and fetches `older` only when someone asks for it."""
+    cutoff = ((today or today_et()) - dt.timedelta(days=days)).isoformat()
+    recent, older = [], []
+    for it in items:
+        d = item_date(it)
+        (older if d and d < cutoff else recent).append(it)
+    return recent, older
+
+
 def build_site():
     out = ROOT / "_site"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir()
-    page = (ROOT / "dashboard.html").read_text()
+    page = (ROOT / "dashboard.html").read_text(encoding="utf-8")
     if not page.lstrip().lower().startswith("<!doctype html>") or 'name="viewport"' not in page:
         sys.exit("dashboard.html must start with <!doctype html> and include a viewport meta tag")
-    (out / "index.html").write_text(page)
+    (out / "index.html").write_text(page, encoding="utf-8")
     if DATA.exists():
         shutil.copytree(DATA, out / "data", ignore=shutil.ignore_patterns("pages", "email-preview.html", "state.json"))
     items_file = out / "data" / "items.json"
     if items_file.exists():  # published items are always de-duplicated, even before the next collect run
-        items_file.write_text(json.dumps(dedupe_items(json.loads(items_file.read_text(encoding="utf-8"))),
-                                         ensure_ascii=False), encoding="utf-8")
+        published = dedupe_items(json.loads(items_file.read_text(encoding="utf-8")))
+        published.sort(key=lambda h: (item_date(h), h.get("first_seen") or ""), reverse=True)
+        grouped = group_stories(published)                                        # R4: one story, N sources
+        recent, older = split_recent(grouped)
+        items_file.write_text(json.dumps(recent, ensure_ascii=False), encoding="utf-8")                      # R11: the first load is small
+        (out / "data" / "items-archive.json").write_text(json.dumps(older, ensure_ascii=False), encoding="utf-8")   # loaded on demand
         # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
     defaults = {"items.json": [], "competitors.json": [], "health.json": {"sources": []}, "battlecards.json": {},
                 "regulatory.json": {}, "jobs.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
-                "digests/index.json": [], "weekly/index.json": [], "status.json": {}}
+                "digests/index.json": [], "weekly/index.json": [], "status.json": {}, "items-archive.json": []}
     for rel, val in defaults.items():
         f = out / "data" / rel
         if not f.exists():
             f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(json.dumps(val))
+            f.write_text(json.dumps(val), encoding="utf-8")
     if (ROOT / "assets").exists():
         shutil.copytree(ROOT / "assets", out / "assets")
     if (ROOT / "preview").exists():  # static design preview, served at /preview/
         shutil.copytree(ROOT / "preview", out / "preview")
-    (out / ".nojekyll").write_text("")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Site built in {out}")
+
+
+def ai_smoke(show=False, items=None, out=print):
+    """R6: prove the AI path works before the first scheduled run. With ANTHROPIC_API_KEY set it triages 3 items, writes
+    one short brief and prints what it cost; without a key it says so and calls nothing. Nothing is written to data/ except
+    the spend numbers saved by main(). Because Actions logs of a public repo are public, with publish_strategy off the
+    threat levels, reasons and brief text are withheld from the output unless `--show` is given on a local run."""
+    cfg = load_config()
+    if not ai_enabled():
+        out("ai-smoke: ANTHROPIC_API_KEY is not set, so nothing was called. Add the secret (see BLOCKERS.md) and run it again.")
+        return 0
+    publish = bool(cfg["settings"].get("publish_strategy"))
+    if show and not publish and os.environ.get("GITHUB_ACTIONS"):
+        out("ai-smoke: --show is refused in GitHub Actions while publish_strategy is off; the log of a public repository is public.")
+        return 2
+    if items is None:
+        items = [i for i in load_json(DATA / "items.json", []) if not i.get("stale")][:3]
+    if not items:
+        out("ai-smoke: there are no collected items to test with. Run collect first.")
+        return 1
+    out(f"ai-smoke: models {cfg['settings']['ai_triage_model']} (triage) and {cfg['settings']['ai_model']} (brief); "
+        f"caps ${float(cfg['settings']['ai_cap_run_usd']):.2f} per run and ${float(cfg['settings']['ai_cap_month_usd']):.2f} per month; "
+        f"company context {'set' if os.environ.get('COMPANY_CONTEXT') else 'not set (default text)'}")
+    BUDGET.reset()
+    _TRIAGE_MEM.clear()
+    spent = BUDGET.run_usd
+    triaged = triage_items(items, cfg, state={})
+    out(f"triage: {len(triaged)} of {len(items)} item(s) answered, ${BUDGET.run_usd - spent:.4f}")
+    spent = BUDGET.run_usd
+    brief = ask_claude(analyst_system(cfg), "Write a brief of at most 3 sentences on what these items mean for NanoDx. "
+                       "Cite items as [n].\n\nItems:\n" + items_block(items, 3), cfg, 400)
+    out(f"brief: {'written, ' + str(len(brief.split())) + ' words' if brief else 'not written (no answer or a cost cap was hit)'}, ${BUDGET.run_usd - spent:.4f}")
+    if BUDGET.capped:
+        out(f"a cost cap stopped a call: {BUDGET.capped}")
+    out(f"ai-smoke cost: ${BUDGET.run_usd:.4f} in {BUDGET.calls} call(s); this month ${BUDGET.month_usd + BUDGET.run_usd:.2f}")
+    if show or publish:
+        for n, i in enumerate(items, 1):
+            r = triaged.get(i["id"])
+            out(f"  {n}. {i['competitor']}: {i['title'][:90]} -> " + (f"relevant={r['relevant']} threat={r['threat']} why={r['why']}" if r else "no answer"))
+        if brief:
+            out("brief text:\n" + brief)
+    else:
+        out("(threat levels, reasons and the brief text are withheld: publish_strategy is off. Use --show on a local run to read them.)")
+    return 0 if triaged and brief else 1
 
 
 def main():
@@ -2120,6 +2310,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
     c.add_argument("--only", help="limit to competitors/topics whose name contains this text")
+    sm = sub.add_parser("ai-smoke", help="triage 3 items and write one brief with the AI key, then print the cost")
+    sm.add_argument("--show", action="store_true", help="print the threat levels, reasons and brief text (local runs only while publish_strategy is off)")
     for name in ("alerts", "digest", "weekly", "build-site", "preview-email", "health-issue"):
         sp = sub.add_parser(name)
         if name == "digest":
@@ -2137,6 +2329,11 @@ def main():
         weekly()
     elif a.cmd == "build-site":
         build_site()
+    elif a.cmd == "ai-smoke":
+        code = ai_smoke(show=a.show)
+        if BUDGET.calls or BUDGET.capped:
+            save_state(load_json(DATA / "state.json", {}))
+        sys.exit(code)
     elif a.cmd == "health-issue":
         health_issue()
     elif a.cmd == "preview-email":

@@ -112,9 +112,9 @@ def test_irrelevant_items_move_to_filtered_list_and_stay_hidden(env, monkeypatch
     history = [item(1, "Quanterix FDA nod"), item(2, "stock chatter"), item(3, "old item", comp="Roche")]
     kept = monitor.apply_triage(history, {"id1", "id2"}, cfg)
     assert [h["id"] for h in kept] == ["id1", "id3"]                      # id3 was not new, so it is never judged
-    audit = json.loads((tmp / "filtered.json").read_text())
+    audit = json.loads((tmp / "filtered.json").read_text(encoding="utf-8"))
     assert [a["id"] for a in audit] == ["id2"] and audit[0]["reason"] == "AI triage: not relevant"
-    assert json.loads((tmp / "state.json").read_text())["triage"]["id2"] == {"r": False}
+    assert json.loads((tmp / "state.json").read_text(encoding="utf-8"))["triage"]["id2"] == {"r": False}
 
 
 def test_fail_open_when_the_ai_does_not_answer_or_there_is_no_key(env, monkeypatch):

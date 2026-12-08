@@ -37,8 +37,8 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(monitor, "regulatory_record", lambda cfg: {})
     monkeypatch.setattr(monitor, "send_email", lambda *a, **k: True)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    (tmp_path / "items.json").write_text(json.dumps(ITEMS))
-    (tmp_path / "state.json").write_text("{}")
+    (tmp_path / "items.json").write_text(json.dumps(ITEMS), encoding="utf-8")
+    (tmp_path / "state.json").write_text("{}", encoding="utf-8")
     return tmp_path
 
 
@@ -60,7 +60,7 @@ def test_weekly_writes_the_dated_one_pager_and_links_it_in_the_index(world):
     moves = html.split("<h2>Top moves</h2>")[1].split("</ol>")[0]
     assert moves.count("<li><a href=") == 5 and "Wondfo" not in moves                      # future-dated item is a catalyst, not a move
     assert "Quanterix wins FDA clearance" in html and "Wondfo schedules a product webinar" in html     # the future-dated item is the catalyst
-    idx = json.loads((world / "weekly" / "index.json").read_text())
+    idx = json.loads((world / "weekly" / "index.json").read_text(encoding="utf-8"))
     assert idx[0]["onepager"] == "2026-12-07.html"
 
 
