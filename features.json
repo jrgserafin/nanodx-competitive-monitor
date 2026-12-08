@@ -130,7 +130,7 @@
         "the workflow step exists, and a run on the branch is green"
       ],
       "blocked_by": [],
-      "evidence": "d6d322e: pytest 48 passed locally; collectors replayed from saved responses with unexpected network calls failing the test; pytest step precedes Collect in monitor.yml; actionlint clean on both workflows. Branch CI run checked after push."
+      "evidence": "d6d322e: pytest 48 passed locally; collectors replayed from saved responses with unexpected network calls failing the test; pytest step precedes Collect in monitor.yml; actionlint clean on both workflows. Branch CI run 47975547865 (Tests workflow, push to claude/work) succeeded."
     },
     {
       "id": "A4",

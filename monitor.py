@@ -643,7 +643,8 @@ def load_config():
     _CFG_CACHE.clear(); _CFG_CACHE.update(cfg)
     s = {"digest_title": "Competitive Digest", "lookback_days": 14, "send_when_empty": True,
          "max_items_per_source": 15, "signal_keywords": [], "alert_keywords": DEFAULT_ALERT_KEYWORDS,
-         "company_context": "", "ai_model": "claude-sonnet-4-5", "publish_strategy": False}
+         "company_context": "", "ai_model": "claude-opus-5-5", "ai_triage_model": "claude-haiku-5-5",
+         "ai_cap_run_usd": 8.0, "ai_cap_month_usd": 150.0, "ai_prices": {}, "publish_strategy": False}
     s.update(cfg.get("settings") or {})
     cfg["settings"] = s
     cfg["competitors"] = [dict(c, kind="competitor") for c in cfg.get("competitors") or []]
@@ -905,7 +906,7 @@ def collect(only: str | None = None):
     save_json(DATA / "health.json", {"checked": ts, "sources": health})
     state = load_json(DATA / "state.json", {})   # A2: remember how long each source has been failing
     update_failure_streaks(state, [h for h in health if "entity" in h and "source" in h], today_et().isoformat())
-    save_json(DATA / "state.json", state)
+    save_state(state)
     save_json(DATA / "competitors.json", [
         {k: e.get(k) for k in ("name", "category", "website", "kind", "watch_pages", "news_queries", "fda_applicant",
                                "trials_sponsor", "pubmed_query", "rss", "sec_ticker", "patent_assignee", "jobs",
@@ -1132,17 +1133,101 @@ def ai_enabled():
     return bool(os.environ.get("ANTHROPIC_API_KEY"))
 
 
-def ask_claude(system: str, prompt: str, cfg, max_tokens=1200) -> str | None:
+# ------------------------------------------------------------------ A4: AI models and cost caps
+# USD per million tokens (input, output) from Anthropic's published prices. Override or extend with settings.ai_prices.
+DEFAULT_AI_PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+
+
+class AIBudget:
+    """Tracks AI spend for this run and this month. Numbers only, kept in data/state.json under `ai_usage`."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.loaded, self.month, self.month_usd = False, "", 0.0
+        self.run_usd, self.calls, self.by_model, self.capped = 0.0, 0, {}, ""
+
+    def _load(self):
+        if self.loaded:
+            return
+        self.loaded = True
+        saved = (load_json(DATA / "state.json", {}) or {}).get("ai_usage") or {}
+        if saved.get("month") == now_utc().strftime("%Y-%m"):
+            self.month, self.month_usd = saved["month"], float(saved.get("month_usd") or 0)
+            self.by_model = dict(saved.get("by_model") or {})
+        else:
+            self.month = now_utc().strftime("%Y-%m")
+
+    def price(self, model, cfg):
+        table = {**DEFAULT_AI_PRICES, **{k: tuple(v) for k, v in (cfg["settings"].get("ai_prices") or {}).items()}}
+        return table.get(model) or max(table.values())   # unknown model: assume the dearest, so caps stay safe
+
+    def check(self, est_usd, cfg):
+        """Return '' when a call of about est_usd may go ahead, else the reason it may not."""
+        self._load()
+        s = cfg["settings"]
+        if self.run_usd + est_usd > float(s["ai_cap_run_usd"]):
+            return f"per-run cap ${float(s['ai_cap_run_usd']):.2f} reached (spent ${self.run_usd:.2f} this run)"
+        if self.month_usd + self.run_usd + est_usd > float(s["ai_cap_month_usd"]):
+            return f"monthly cap ${float(s['ai_cap_month_usd']):.2f} reached (spent ${self.month_usd + self.run_usd:.2f} this month)"
+        return ""
+
+    def record(self, model, usage, cfg):
+        self._load()
+        pin, pout = self.price(model, cfg) or (0.0, 0.0)
+        cost = (usage.get("input_tokens", 0) * pin + usage.get("output_tokens", 0) * pout
+                + usage.get("cache_read_input_tokens", 0) * pin * 0.1
+                + usage.get("cache_creation_input_tokens", 0) * pin * 1.25) / 1e6
+        self.run_usd += cost
+        self.calls += 1
+        m = self.by_model.setdefault(model, {"calls": 0, "input_tokens": 0, "output_tokens": 0, "usd": 0.0})
+        m["calls"] += 1
+        m["input_tokens"] += usage.get("input_tokens", 0)
+        m["output_tokens"] += usage.get("output_tokens", 0)
+        m["usd"] = round(m["usd"] + cost, 6)
+        return cost
+
+    def snapshot(self):
+        self._load()
+        return {"month": self.month, "month_usd": round(self.month_usd + self.run_usd, 4), "run_usd": round(self.run_usd, 4),
+                "calls_this_run": self.calls, "by_model": self.by_model, "capped": self.capped}
+
+
+BUDGET = AIBudget()
+
+
+def save_state(state):
+    """Write data/state.json with the AI usage numbers merged in (state is loaded once and saved later by each command)."""
+    if BUDGET.loaded:
+        state["ai_usage"] = BUDGET.snapshot()
+    save_json(DATA / "state.json", state)
+
+
+def ask_claude(system: str, prompt: str, cfg, max_tokens=1200, model=None) -> str | None:
+    """One Claude call. Returns None (never raises) with no key, over a cost cap, or on an API error, so every
+    caller already copes with "no AI". `model` defaults to settings.ai_model; triage passes settings.ai_triage_model."""
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
+        return None
+    model = model or cfg["settings"]["ai_model"]
+    pin, pout = BUDGET.price(model, cfg) or (0.0, 0.0)
+    est = ((len(system) + len(prompt)) / 3.5 * pin + max_tokens * pout) / 1e6   # worst case: the full max_tokens is used
+    why = BUDGET.check(est, cfg)
+    if why:
+        BUDGET.capped = why
+        print(f"  ! AI call skipped: {why}", file=sys.stderr)
         return None
     try:
         r = requests.post("https://api.anthropic.com/v1/messages", timeout=120, headers={
             "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-            json={"model": cfg["settings"]["ai_model"], "max_tokens": max_tokens, "system": system,
+            json={"model": model, "max_tokens": max_tokens, "system": system,
                   "messages": [{"role": "user", "content": prompt}]})
         r.raise_for_status()
-        return "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text").strip()
+        body = r.json()
+        cost = BUDGET.record(model, body.get("usage") or {}, cfg)
+        print(f"  AI call {model}: ${cost:.4f} (run total ${BUDGET.run_usd:.2f})")
+        return "".join(b.get("text", "") for b in body.get("content", []) if b.get("type") == "text").strip()
     except Exception as ex:  # noqa: BLE001 — AI is optional; never break the run
         print(f"  ! AI analyst unavailable: {ex}", file=sys.stderr)
         return None
@@ -1354,7 +1439,7 @@ def alerts():
         # First run: remember everything already known so we never blast old news.
         state["alerted"] = [i["id"] for i in history][-4000:]
         state["alerts_initialized"] = stamp()
-        save_json(DATA / "state.json", state)
+        save_state(state)
         print("Alerts initialized (baseline recorded, nothing sent).")
         return
     fresh = [i for i in history if i["id"] not in alerted and is_alert(i, s)]
@@ -1381,7 +1466,7 @@ def alerts():
     if sent or os.environ.get("SEND_EMAIL", "").lower() != "true":
         # mark as alerted when delivered, or when email is intentionally off (keeps the log accurate)
         state["alerted"] = (list(alerted) + fresh_ids)[-4000:]
-        save_json(DATA / "state.json", state)
+        save_state(state)
     for i in fresh:
         i["alert"] = True
     ids = set(fresh_ids)
@@ -1496,7 +1581,7 @@ def digest():
     state["digested"] = state["digested"][-(MAX_HISTORY + 500):]
     if done is None:  # first digest: everything older is considered seen
         state["digested"] = [i["id"] for i in history][-(MAX_HISTORY + 500):]
-    save_json(DATA / "state.json", state)
+    save_state(state)
     print(f"Digest {day}: {n} items, brief={'yes' if brief else 'no'}")
 
 
@@ -1792,6 +1877,9 @@ def main():
             sys.exit("No digest yet — run digest first")
         shutil.copy(latest[-1], DATA / "email-preview.html")
         print("Wrote data/email-preview.html")
+    if BUDGET.calls or BUDGET.capped:   # A4: AI spend is saved even when a command never saves state itself
+        save_state(load_json(DATA / "state.json", {}))
+        print(f"AI spend this run: ${BUDGET.run_usd:.2f} in {BUDGET.calls} call(s); this month ${BUDGET.month_usd + BUDGET.run_usd:.2f}")
 
 
 if __name__ == "__main__":

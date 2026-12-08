@@ -42,7 +42,10 @@ settings:
   # false = AI briefs and battlecard strategy (threat level, strengths, weaknesses,
   # talk track) are emailed only and never written to this public repo/site.
   publish_strategy: false
-  ai_model: claude-sonnet-5-5   # any current Claude model id
+  ai_model: claude-opus-5-5          # briefs, battlecards and the weekly review; any current Claude model id
+  ai_triage_model: claude-haiku-5-5  # cheap relevance/threat triage of new items
+  ai_cap_run_usd: 8                  # a call is skipped once this run would exceed this many dollars
+  ai_cap_month_usd: 150              # ...or once the month would exceed this
   # Items mentioning these trigger an instant alert email (FDA decisions and
   # material SEC 8-Ks always alert).
   alert_keywords: [FDA clearance, FDA cleared, clears, 510(k), De Novo, PMA, approval, approved, Breakthrough Device, CE mark, CLIA waiver, waived, acquisition, acquire, acquires, merger, recall, launch, launches, reimbursement, CPT code]
