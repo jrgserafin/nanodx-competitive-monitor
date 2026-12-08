@@ -10,7 +10,7 @@
 ## Resume here
 
 - Branch `claude/work`. Next feature: **T2** (noise filter overhaul). Nothing is half-done.
-- Test setup used here: a venv outside the repo (`C:\Code\pages-workenv-nxapp`) with requirements.txt, pytest and playwright.
+- Test setup used here: a venv outside the repo (`C:/Code/pages-work/venv-nxapp`) with requirements.txt, pytest and playwright.
   On Windows set `PYTHONUTF8=1` before `python monitor.py build-site` (monitor.py reads files without an encoding; Linux CI is fine).
 - Commands: `python -m py_compile monitor.py`, `python -m pytest -q`, `python monitor.py build-site`, then serve `_site`.
 
