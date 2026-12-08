@@ -1602,6 +1602,23 @@ button.mx-chip{cursor:pointer}button.mx-chip:hover{background:rgba(142,242,187,.
 .mx-none{color:var(--ink3)}
 .pr-mx{overflow:auto}.pr-mx .mx-t{min-width:0;font-size:16px}.pr-mx .mx-t th,.pr-mx .mx-t td{font-size:16px}
 :root[data-theme="light"] .mx-t th,:root[data-theme="light"] .mx-t td,:root[data-theme="light"] .mx-chip,:root[data-theme="light"] .mx-f select{border-color:rgba(7,14,33,.2)}
+
+/* R9: a company profile prints as a clean light page: no glass, no buttons, links followed by their address */
+@media print{
+  :root,:root[data-theme="light"]{color-scheme:light}
+  html,body{background:#fff!important;color:#111!important}
+  body *{animation:none!important;transition:none!important}
+  #bgw,#bgfield,.bgwaves,.updbeam,.upd,.qs,.present,.toast,nav.tabs,.ticker{display:none!important}
+  html body div#drawer{background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important;width:auto!important;position:static!important;transform:none!important;visibility:visible!important;overflow:visible!important}
+  html body div#drawer *{color:#111!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:#b8bcc4!important;filter:none!important}
+  html body div#drawer .card,html body div#drawer .sect{border:1px solid #c9ccd3!important;break-inside:avoid;margin:0 0 10px!important}
+  html body div#drawer a{text-decoration:underline}
+  html body div#drawer a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#444!important;word-break:break-all}
+  html body div#drawer button,html body div#drawer .btn,html body div#drawer .no-print,#dClose{display:none!important}
+  html body div#drawer .note,html body div#drawer small,html body div#drawer .mono{color:#444!important}
+  html body div#drawer .av svg{max-width:56px;max-height:56px}
+  html body div#drawer .threat,html body div#drawer .tier,html body div#drawer .pill{border:1px solid #888!important}
+}
 </style>
 </head>
 <body class="gated">
@@ -2668,7 +2685,7 @@ var NxWave = (function(){
     renderData(true);
     ["q","fCo","fSrc","fRange","fSig"].forEach(function(id){ $(id).addEventListener("input", function(){ S.limit = 40; ensureView("activity"); renderFeed(); }); });
     $("more").onclick = function(){ S.limit += 40; renderFeed(); };
-    $("csvBtn").onclick = function(){ var rows = filtered(); downloadCSV(rows, "nanodx-intel-" + daysAgo(0) + ".csv"); toast(rows.length + " rows exported"); };
+    $("csvBtn").onclick = function(){ var rows = filtered(); downloadCSV(rows, "nanodx-activity" + ($("fCo").value ? "-" + slugOf($("fCo").value) : "") + ($("fSrc").value ? "-" + slugOf($("fSrc").value) : "") + "-" + daysAgo(0) + ".csv"); toast(rows.length + " rows exported"); };
     $("tierSeg").onclick = function(e){ var b = e.target.closest("[data-tier]"); if (!b) return; S.tier = b.dataset.tier;
       this.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); renderCompanies(); };
     $("emSeg").onclick = function(e){ var b = e.target.closest("[data-em]"); if (!b) return; S.emf = b.dataset.em; S.emLimit = 24;
@@ -3241,9 +3258,11 @@ var NxWave = (function(){
     if (!$("more").hidden) $("more").textContent = "Show more (" + (rows.length - S.limit) + ")";
   }
   function downloadCSV(rows, filename){
-    var cols = ["date","competitor","source","title","url","publisher","signal","snippet","also_reported_by"];
+    var cols = ["date","competitor","source","title","url","publisher","signal","snippet","sources","also_reported_by"];
     rows = rows.map(function(i){ return Object.assign({}, i, {also_reported_by: (i.also || []).map(function(a){ return (a.publisher ? a.publisher + " " : "") + (a.url || ""); })}); });
-    var q = function(v){ v = Array.isArray(v) ? v.join("; ") : (v == null ? "" : String(v)); return '"' + v.replace(/"/g, '""') + '"'; };
+    var q = function(v){ v = Array.isArray(v) ? v.join("; ") : (v == null ? "" : String(v));
+      if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;   /* a spreadsheet would run a cell that starts with = + - @ as a formula */
+      return '"' + v.replace(/"/g, '""') + '"'; };
     var csv = cols.join(",") + "\n" + rows.map(function(i){ return cols.map(function(c){ return q(c === "date" ? itemDate(i) : i[c]); }).join(","); }).join("\n");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["﻿" + csv], {type:"text/csv;charset=utf-8"}));
