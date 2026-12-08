@@ -44,3 +44,9 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - **Why**: the reason line is built only from the item's own signal tags (for example "flagged for FDA, approval"), not from invented analysis.
 - **Events in the next 30 days**: the collectors store no scheduled-event data (no PDUFA dates, conferences or trial milestones). The section lists only items that carry a future date and otherwise says so plainly. If George wants a real calendar, a dated-events source has to be added first.
 - **New since last visit** uses the existing last-visit timestamp; on a first visit it shows the last two days instead and says so.
+
+## D3 / D4 / D6 art, emblems and states
+- Art source: eight original line SVGs in `assets/art/*.svg`, inlined as `<symbol>`s in dashboard.html (single-file rule). `tests/test_art.py` fails if the two copies drift; regenerate with `python tests/test_art.py --write`.
+- D4 emblems: shape comes from the category, pattern and colour detail from the name (the data has no separate technology field, so category stands in for it). Pure abstract geometry; no letters or marks taken from any real logo. A uniqueness test covers all 32 tracked names.
+- **D4 in emails is not done**: email clients (Gmail, Outlook) do not render inline SVG or data-URI images, and the digest has never shown initials, so there is nothing to replace. A PNG route would need a rasteriser dependency or a hosted image; left for D8 to decide. The site side is complete.
+- D6: one MutationObserver adds an illustration to every `.empty` block (quiet, loading or error picked from its text); Today also shows an error state when `data/items.json` fails to load.

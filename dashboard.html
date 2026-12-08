@@ -1478,12 +1478,26 @@ html.no-bdf #bgw{display:none}
 @media (prefers-reduced-motion: reduce){
   :root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi):hover{background:var(--gl-fill),var(--gl-tint)!important}}
 @media print{#bgw{display:none}}
+/* ===== D3 art · D4 emblems · D6 states ===== */
+.art{width:56px;height:56px;flex:none}
+.td-head{position:relative}
+.art-h{position:absolute;right:20px;top:16px;width:96px;height:96px;opacity:.9;pointer-events:none}
+.ldart{display:block;margin:0 auto 14px;width:64px;height:64px}
+.brk{display:flex;align-items:center;gap:16px;margin:18px 0}
+.brk span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gl-edge,rgba(255,255,255,.2)),transparent)}
+.brk .art{width:40px;height:40px}
+@media (max-width:520px){.art-h{width:64px;height:64px;right:12px;top:12px}.td-greet,.td-status{padding-right:64px}}
+.co-card .av,.dh .av{background:none!important;clip-path:none!important;border-radius:0!important;padding:0;font-size:0;color:transparent!important;overflow:visible}
+.co-card .av{width:40px;height:40px}.dh .av{width:56px;height:56px}
+.av .emb{width:100%;height:100%;display:block}
+.empty .art{display:block;width:52px;height:52px;margin:0 auto 10px}
+td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;margin:0 10px 0 0}
 /* ===== D2 · Today check-in ===== */
 .td-head{margin:28px 0 16px}
 .td-greet{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
 .td-status{margin:0;color:var(--ink2);font-size:16px;line-height:1.5}
 .td-quiet{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;font-size:16px;line-height:1.5}
-.td-quiet .i{width:28px;height:28px;flex:none;color:#a5f2cc}
+.td-quiet .art{width:48px;height:48px}
 .td-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
 .td-list li{display:grid;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
 .td-list li:first-child{border-top:0;padding-top:0}
@@ -1501,6 +1515,19 @@ html.no-bdf #bgw{display:none}
 <body class="gated">
 <script>try{ if(!(window.CSS && (CSS.supports("backdrop-filter","blur(1px)") || CSS.supports("-webkit-backdrop-filter","blur(1px)")))) document.documentElement.classList.add("no-bdf"); }catch(e){ document.documentElement.classList.add("no-bdf"); }</script>
 <canvas id="bgw" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="nxg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop offset="0" stop-color="#8b9be8"/><stop offset=".52" stop-color="#5fc4c8"/><stop offset="1" stop-color="#a5f2cc"/></linearGradient></defs>
+  <!-- D3 original fine-line art. Source copies: assets/art/*.svg (tests/test_art.py keeps them identical to these symbols). -->
+  <symbol id="a-neuron" viewBox="0 0 64 64"><g stroke="url(#nxg)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="4"/><path d="M32 28C30 20 24 16 18 14M18 14l-6-3M18 14l-2 7M30 29C22 28 16 30 10 27M34 28C38 20 44 16 50 15M50 15l6-2M50 15l2 7M36 33C44 34 50 38 56 36M32 36C32 44 36 50 34 58"/><circle cx="12" cy="11" r="1.4"/><circle cx="16" cy="21" r="1.4"/><circle cx="56" cy="13" r="1.4"/><circle cx="52" cy="22" r="1.4"/><circle cx="10" cy="27" r="1.4"/><circle cx="56" cy="36" r="1.4"/><circle cx="34" cy="58" r="1.8"/></g></symbol>
+  <symbol id="a-brain" viewBox="0 0 64 64"><g stroke="url(#nxg)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8c-8 0-14 5-14 12-5 2-8 7-6 12 1 4 4 6 7 7 1 5 6 9 13 9s12-4 13-9c3-1 6-3 7-7 2-5-1-10-6-12 0-7-6-12-14-12z"/><path d="M32 11v38M22 24c4 0 6 3 10 3M42 24c-4 0-6 3-10 3M20 36c4-1 7 1 12 1M44 36c-4-1-7 1-12 1"/></g></symbol>
+  <symbol id="a-droplet" viewBox="0 0 64 64"><g stroke="url(#nxg)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6C32 6 14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6z"/><path d="M24 40a8 8 0 0 0 6 7M20 58h24M26 62h12"/></g></symbol>
+  <symbol id="a-ribbon" viewBox="0 0 64 64"><g stroke="url(#nxg)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6c20 6 24 14 22 26s2 18 22 26M54 6c-20 6-24 14-22 26s-2 18-22 26"/><path d="M19 11h26M27 20h10M30 32h4M27 44h10M19 53h26" stroke-width="1"/></g></symbol>
+  <symbol id="a-finger" viewBox="0 0 64 64"><g stroke="url(#nxg)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58V32c0-6 4-10 10-10s10 4 10 10v26"/><path d="M27 30c1-3 3-4 5-4s4 1 5 4"/><path d="M32 6s-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9z"/><path d="M16 14l4 4M48 14l-4 4M14 24h5"/></g></symbol>
+  <symbol id="a-quiet" viewBox="0 0 48 48"><g stroke="url(#nxg)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8a16 16 0 1 0 12 26A13 13 0 0 1 30 8z"/><path d="M10 12h6M13 9v6M38 40h4M40 38v4"/></g></symbol>
+  <symbol id="a-loading" viewBox="0 0 48 48"><g stroke="url(#nxg)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(-30 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(30 24 24)"/><circle cx="24" cy="24" r="3"/><circle cx="40" cy="15" r="1.6"/></g></symbol>
+  <symbol id="a-error" viewBox="0 0 48 48"><g stroke="url(#nxg)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20a22 22 0 0 1 32 0M14 27a14 14 0 0 1 12-4"/><circle cx="24" cy="36" r="2"/><path d="M32 30l8 8M40 30l-8 8"/></g></symbol>
+</svg>
+
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" id="iconset">
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.5 4.5v15l12-7.5z"/></symbol>
@@ -1549,6 +1576,7 @@ html.no-bdf #bgw{display:none}
   <div class="ld">
     <div class="ldcore">
       <svg class="ldring-stub" hidden aria-hidden="true"><circle id="ldRing"/></svg>
+      <svg class="art ldart" aria-hidden="true" focusable="false"><use href="#a-brain"/></svg>
       <svg class="ldlogo" viewBox="0 0 429.683 59.816" aria-label="NanoDx"><use href="#wm"/></svg>
       <div class="ldpct" aria-hidden="true"><span id="ldn">0</span><small>%</small></div>
     </div>
@@ -1607,15 +1635,17 @@ html.no-bdf #bgw{display:none}
   <!-- ================= TODAY (check-in) ================= -->
   <section class="view" id="v-today">
     <div class="card pad td-head reveal" style="--i:0">
+      <svg class="art art-h" aria-hidden="true" focusable="false"><use href="#a-neuron"/></svg>
       <h1 class="td-greet" id="tdGreet">Good day</h1>
       <p class="td-status" id="tdStatus" role="status"></p>
     </div>
     <div class="card pad td-quiet" id="tdQuiet" hidden>
-      <svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>
-      <div><b>Quiet night.</b> Nothing new has been picked up since your last visit, and nothing is dated in the next 30 days. Check back after the next morning run.</div>
+      <svg class="art" aria-hidden="true" focusable="false"><use href="#a-quiet"/></svg>
+      <div id="tdQuietTxt"><b>Quiet night.</b> Nothing new has been picked up since your last visit, and nothing is dated in the next 30 days. Check back after the next morning run.</div>
     </div>
     <div class="card pad sect" id="tdMatters" hidden><h2 class="h">What matters</h2><ol class="td-list" id="tdMattersList"></ol></div>
     <div class="card pad sect" id="tdNew" hidden><h2 class="h" id="tdNewH">New since your last visit</h2><div id="tdNewBody"></div></div>
+    <div class="brk" aria-hidden="true"><span></span><svg class="art"><use href="#a-ribbon"/></svg><span></span></div>
     <div class="card pad sect" id="tdEvents"><h2 class="h">Next 30 days</h2><div id="tdEventsBody"></div></div>
   </section>
   <!-- ================= OVERVIEW ================= -->
@@ -1922,6 +1952,44 @@ var NxWave = (function(){
     return d <= 0 ? "today" : d === 1 ? "yesterday" : d < 30 ? d + " days ago" : d < 365 ? Math.round(d/30) + " mo ago" : Math.round(d/365) + " yr ago"; }
   function tierOf(c){ if (c.kind === "topic") return "topic"; return /^\s*direct/i.test(c.category || "") ? "direct" : "indirect"; }
   function catOf(c){ return (c.category || (c.kind === "topic" ? "Market topic" : "")).replace(/^\s*(direct|indirect)\s*·\s*/i, ""); }
+  /* ---------- D4: generative competitor emblems. Shape from the category, pattern and colour detail from the name; abstract geometry only. ---------- */
+  var NxEmblem = (function(){
+    function h32(s){ var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+    function rng(seed){ var a = seed || 1; return function(){ a ^= a << 13; a >>>= 0; a ^= a >>> 17; a ^= a << 5; a >>>= 0; return a / 4294967296; }; }
+    function f(n){ return (Math.round(n * 10) / 10).toString(); }
+    function polyPts(n, r, rot){ var p = []; for (var i = 0; i < n; i++) { var a = rot + i * 2 * Math.PI / n; p.push(f(24 + r * Math.cos(a)) + "," + f(24 + r * Math.sin(a))); } return p.join(" "); }
+    var SIDES = [0, 3, 4, 5, 6, 8];
+    function svg(name, cat){
+      name = String(name); cat = String(cat || "");
+      var ch = h32(cat), nh = h32(name), R = rng((nh ^ Math.imul(ch, 2654435761)) >>> 0), id = "em" + nh.toString(36);
+      var sides = SIDES[ch % 6], rot = (sides === 4 ? Math.PI / 4 : -Math.PI / 2) + (R() - .5) * .5;
+      var hue = 150 + (ch % 120) + Math.round((R() - .5) * 50), c1 = "hsl(" + hue + ",72%,66%)", c2 = "hsl(" + (hue + 45) + ",68%,72%)";
+      var shape = sides ? '<polygon points="' + polyPts(sides, 20, rot) + '"' : '<circle cx="24" cy="24" r="20"';
+      var pat = Math.floor(R() * 6), g = "", i, k;
+      if (pat === 0) { k = 2 + Math.floor(R() * 3); for (i = 1; i <= k; i++) g += '<circle cx="24" cy="24" r="' + f(i * 20 / (k + .6)) + '"/>'; }
+      else if (pat === 1) { k = 5 + Math.floor(R() * 5); var off = R() * 6; for (i = 0; i < k; i++) { var a = off + i * 2 * Math.PI / k; g += '<path d="M24 24L' + f(24 + 24 * Math.cos(a)) + " " + f(24 + 24 * Math.sin(a)) + '"/>'; } }
+      else if (pat === 2) { k = 3 + Math.floor(R() * 2); var sp = 40 / (k + 1); for (i = 1; i <= k; i++) for (var j = 1; j <= k; j++) g += '<circle cx="' + f(4 + i * sp + (R() - .5) * 2) + '" cy="' + f(4 + j * sp + (R() - .5) * 2) + '" r="1.4"/>'; }
+      else if (pat === 3) { var ang = Math.floor(R() * 180), gap = 4 + Math.floor(R() * 4); g += '<g transform="rotate(' + ang + ' 24 24)">'; for (i = -24; i <= 24; i += gap) g += '<path d="M-10 ' + (24 + i) + 'H58"/>'; g += "</g>"; }
+      else if (pat === 4) { k = 2 + Math.floor(R() * 3); var a0 = Math.floor(R() * 360); for (i = 1; i <= k; i++) g += '<path d="M24 ' + f(24 - i * 6) + 'a' + i * 6 + " " + i * 6 + ' 0 1 1 -' + f(i * 2.2) + ' ' + f(i * .4) + '" transform="rotate(' + (a0 + i * 40) + ' 24 24)"/>'; }
+      else { var gs = 6 + Math.floor(R() * 4); g += '<g transform="rotate(' + Math.floor(R() * 90) + ' 24 24)">'; for (i = -24; i <= 24; i += gs) g += '<path d="M' + (24 + i) + ' -10V58M-10 ' + (24 + i) + 'H58"/>'; g += "</g>"; }
+      var ma = R() * 6.283, mr = 3 + R() * 7, mark = '<circle cx="' + f(24 + mr * Math.cos(ma)) + '" cy="' + f(24 + mr * Math.sin(ma)) + '" r="' + f(2 + R() * 1.6) + '" fill="url(#' + id + 'g)" stroke="none"/>';
+      return '<svg class="emb" viewBox="0 0 48 48" aria-hidden="true" focusable="false" data-emblem="' + id + '"><defs><linearGradient id="' + id + 'g" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="44" y2="44"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>'
+        + '<clipPath id="' + id + 'c">' + shape + "/></clipPath></defs>"
+        + shape + ' fill="url(#' + id + 'g)" fill-opacity=".14" stroke="url(#' + id + 'g)" stroke-width="1.6" stroke-linejoin="round"/>'
+        + '<g clip-path="url(#' + id + 'c)" stroke="url(#' + id + 'g)" stroke-width="1.1" fill="none">' + g + "</g>" + mark + "</svg>";
+    }
+    return {svg: svg};
+  })();
+  window.NxEmblem = NxEmblem;
+  /* ---------- D6: every empty / error state gets a small line illustration ---------- */
+  function decorateEmpties(){
+    document.querySelectorAll(".empty:not([data-art])").forEach(function(el){
+      var t = el.textContent || "", kind = /couldn.t|could not|failed|error|unavailable/i.test(t) ? "error" : /loading|scan runs|next scheduled|next run|first weekly|first run|Waiting|click .Run a lookup/i.test(t) ? "loading" : "quiet";
+      el.setAttribute("data-art", kind);
+      el.insertAdjacentHTML("afterbegin", '<svg class="art" aria-hidden="true" focusable="false"><use href="#a-' + kind + '"/></svg>');
+    });
+  }
+  try { new MutationObserver(function(){ decorateEmpties(); }).observe(document.body, {childList:true, subtree:true}); decorateEmpties(); } catch(e){}
   function initials(n){ return String(n).replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){ return w[0]; }).join("").toUpperCase() || "?"; }
   function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("on"); }, 2400); }
 
@@ -2074,7 +2142,8 @@ var NxWave = (function(){
   var LNAME = {"data/items.json":"Signal feed synced","data/competitors.json":"Watchlist loaded","data/digests/index.json":"Digest archive indexed","data/health.json":"Source health verified",
     "data/battlecards.json":"Battlecards compiled","data/regulatory.json":"FDA regulatory record linked","data/jobs.json":"Hiring signals parsed","data/alerts.json":"Alert channel armed",
     "data/weekly/index.json":"Weekly reviews indexed","data/emerging.json":"Point-of-care radar scanned","data/status.json":"Feature status checked"};
-  function get(path, fb){ return fetch(path, {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : fb; }).catch(function(){ return fb; }).then(function(v){ lprog(LNAME[path]); return v; }); }
+  var FAILED = {};
+  function get(path, fb){ return fetch(path, {cache:"no-cache"}).then(function(r){ if (!r.ok) FAILED[path] = 1; return r.ok ? r.json() : fb; }).catch(function(){ FAILED[path] = 1; return fb; }).then(function(v){ lprog(LNAME[path]); return v; }); }
   var DATA = [["data/items.json", []], ["data/competitors.json", []], ["data/digests/index.json", []], ["data/health.json", {sources:[]}],
     ["data/battlecards.json", {}], ["data/regulatory.json", {}], ["data/jobs.json", {}], ["data/alerts.json", []], ["data/weekly/index.json", []],
     ["data/emerging.json", {companies:[], news:[]}], ["data/status.json", {}]];
@@ -2340,8 +2409,11 @@ var NxWave = (function(){
     parts.push(fresh.length ? "<b>" + fresh.length + " new item" + (fresh.length > 1 ? "s" : "") + "</b> " + (VISIT ? "since your last visit" : "in the last two days") : "Nothing new " + (VISIT ? "since your last visit" : "in the last two days"));
     parts.push(srcs.length ? (bad ? bad + " source" + (bad > 1 ? "s" : "") + " need attention" : "all " + srcs.length + " sources healthy") : "waiting for the first run");
     $("tdStatus").innerHTML = parts.join(" · ") + ".";
+    var broken = !!FAILED["data/items.json"] && !S.items.length;
     var quiet = !fresh.length && !matters.length && !events.length;
     $("tdQuiet").hidden = !quiet;
+    $("tdQuiet").querySelector("use").setAttribute("href", broken ? "#a-error" : "#a-quiet");
+    $("tdQuietTxt").innerHTML = broken ? "<b>The data could not be loaded.</b> Check the connection and reload the page. If it keeps happening, the latest scheduled run may have failed." : "<b>Quiet night.</b> Nothing new has been picked up since your last visit, and nothing is dated in the next 30 days. Check back after the next morning run.";
     $("tdMatters").hidden = !matters.length;
     $("tdMattersList").innerHTML = matters.map(function(i){
       var card = S.cards && S.cards[i.competitor], lvl = card && card.threat_level;
@@ -2361,6 +2433,7 @@ var NxWave = (function(){
         + '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("") + "</ul>"
       : '<p class="td-none">No dated events in the next 30 days. Only items that carry a future date appear here.</p>';
     $("tdEvents").hidden = quiet;
+    var brk = document.querySelector("#v-today .brk"); if (brk) brk.style.display = quiet ? "none" : "";
   }
   function renderData(first){
     try { renderToday(); } catch(e){ console.error(e); }
@@ -2728,7 +2801,7 @@ var NxWave = (function(){
     $("cos").innerHTML = rows.map(function(r, n){
       var cov = coverage(r.c.name), p = r.c.profile || {}, tc = TIERC[r.t];
       return '<button type="button" class="card co-card reveal" style="--i:' + Math.min(n, 16) + ';--tc:' + tc + '" data-co="' + esc(r.c.name) + '">'
-        + '<div class="hd"><span class="av">' + esc(initials(r.c.name)) + '</span><span class="nm"><b>' + esc(r.c.name) + '</b><span class="cat">' + esc(catOf(r.c)) + '</span></span><span class="tier ' + r.t + '">' + (r.t === "topic" ? (r.c.workstream ? "Research" : "Topic") : r.t === "direct" ? "Direct" : "Indirect") + '</span></div>'
+        + '<div class="hd"><span class="av">' + NxEmblem.svg(r.c.name, catOf(r.c)) + '</span><span class="nm"><b>' + esc(r.c.name) + '</b><span class="cat">' + esc(catOf(r.c)) + '</span></span><span class="tier ' + r.t + '">' + (r.t === "topic" ? (r.c.workstream ? "Research" : "Topic") : r.t === "direct" ? "Direct" : "Indirect") + '</span></div>'
         + (p.hq || p.stage ? '<div class="facts">' + (p.hq ? '<span>' + ic("pin") + esc(p.hq) + '</span>' : '') + (p.stage ? '<span>' + ic("stage") + esc(p.stage) + '</span>' : '') + '</div>' : '')
         + '<div class="row"><div class="num">' + r.n30 + '<small>items · 30 days</small></div>' + spark(r.c.name) + '</div>'
         + '<div class="cov">' + (cov.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join("") || '<span>starts next run</span>') + '</div>'
@@ -2749,7 +2822,7 @@ var NxWave = (function(){
     var lis = function(arr){ return arr && arr.length ? '<ul>' + arr.map(function(x){ return '<li>' + mdToHtml(x, cites).replace(/^<p>|<\/p>$/g, "") + '</li>'; }).join("") + '</ul>' : ''; };
     var t = tierOf(c), cov = coverage(name);
     var facts = [["Headquarters", p.hq], ["Founded", p.founded], ["Stage", p.stage], ["Employees", p.employees], ["Listing", p.ticker], ["Customers", p.customers]].filter(function(f){ return f[1]; });
-    var html = '<div class="dh"><span class="av" style="--tc:' + TIERC[t] + '">' + esc(initials(name)) + '</span><div style="flex:1;min-width:180px"><div class="sub"><span class="tier ' + t + '">' + (t === "topic" ? (c.workstream ? "Research topic" : "Market topic") : t === "direct" ? "Direct competitor" : "Indirect competitor") + '</span> ' + esc(catOf(c)) + '</div>'
+    var html = '<div class="dh"><span class="av" style="--tc:' + TIERC[t] + '">' + NxEmblem.svg(name, catOf(c)) + '</span><div style="flex:1;min-width:180px"><div class="sub"><span class="tier ' + t + '">' + (t === "topic" ? (c.workstream ? "Research topic" : "Market topic") : t === "direct" ? "Direct competitor" : "Indirect competitor") + '</span> ' + esc(catOf(c)) + '</div>'
       + '<h3 id="dTitle">' + esc(name) + '</h3><div class="sub">' + (c.website ? '<a href="' + esc(safeUrl(c.website)) + '" target="_blank" rel="noopener">' + esc(c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + ' ' + ic("ext") + '</a>' : '') + '</div></div>'
       + '<div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="dCsv">' + ic("download") + 'CSV</button><button class="btn" id="dLink">' + ic("link") + 'Copy link</button><button class="btn" id="dPrint">' + ic("print") + 'Print</button><button class="btn icon-btn" id="dClose" aria-label="Close">' + ic("close") + '</button></div></div>'
       + '<div class="db">'
