@@ -142,6 +142,13 @@ jobs:
         with:
           path: _site
 
+      # a plain copy of the site for the optional Cloudflare job below
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 3
+
   deploy:
     needs: monitor
     runs-on: ubuntu-24.04
@@ -151,3 +158,33 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # S1: private hosting on Cloudflare Pages (put behind Cloudflare Access, see docs/ACCESS.md).
+  # Skipped cleanly until BOTH repository secrets exist. GitHub Pages above stays live until the switch is confirmed.
+  cloudflare:
+    needs: monitor
+    runs-on: ubuntu-24.04
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check Cloudflare secrets
+        id: cf
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Cloudflare secrets not set: skipping the Cloudflare Pages deploy."
+          fi
+      - if: steps.cf.outputs.ready == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - if: steps.cf.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=nanodx-competitive-monitor --branch=main
