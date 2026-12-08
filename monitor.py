@@ -1554,7 +1554,22 @@ def alerts():
     if not fresh:
         print("No new alerts.")
         return
-    fresh_ids = [i["id"] for i in fresh]
+    if ai_enabled():
+        # A6: only HIGH-threat items are emailed instantly; the rest wait for the digest and are marked as handled so they
+        # are never emailed later. An item the AI gave no answer for stays an alert (fail-open for FDA and 8-K news).
+        tri = triage_items(fresh, cfg, state)
+        keep = [i for i in fresh if (tri.get(i["id"]) or {}).get("relevant", True)
+                and (tri.get(i["id"]) or {}).get("threat", "high") == "high"]
+        keep_ids = {i["id"] for i in keep}
+        setaside = [i["id"] for i in fresh if i["id"] not in keep_ids]
+        state["alerted"] = (list(alerted) + setaside)[-4000:]
+        alerted |= set(setaside)
+        save_state(state)
+        fresh = keep
+        if not fresh:
+            print(f"No high-threat alerts ({len(setaside)} item(s) left for the digest).")
+            return
+    fresh_ids = [i["id"] for i in fresh] + [x for i in fresh for x in i.get("ids", [])]
     fresh = group_stories(sorted(fresh, key=lambda i: item_date(i), reverse=True))
     fresh.sort(key=lambda i: SOURCE_ORDER.index(i["source"]) if i["source"] in SOURCE_ORDER else 99)
     why = ask_claude(analyst_system(cfg),
@@ -1625,13 +1640,14 @@ def digest_already_sent(state, day, env=None):
     return state.get("digest_emailed_day") == day and str(env.get("FORCE_DIGEST", "")).lower() != "true"
 
 
-def digest():
+def digest(with_weekly=False):
     cfg = load_config()
     s = cfg["settings"]
     state = load_json(DATA / "state.json", {})
     if digest_already_sent(state, today_et().isoformat()):
         print(f"Digest for {today_et().isoformat()} was already emailed today; skipping (set FORCE_DIGEST=true to resend).")
         return
+    weekly_html, weekly_text = weekly(embed=True) if with_weekly else ("", "")   # A6: Monday review rides in the digest
     history = load_json(DATA / "items.json", [])
     health = load_json(DATA / "health.json", {}).get("sources", [])
     done = state.get("digested")  # ids already sent in an earlier digest
@@ -1659,7 +1675,7 @@ def digest():
     comps = len({i["competitor"] for i in items})
     intro = (f"{n} new item{'s' if n != 1 else ''} across {comps} competitor{'s' if comps != 1 else ''}/topic"
              f"{'s' if comps != 1 else ''}; {sig} high-signal.")
-    page = shell(day, s["digest_title"], intro, digest_body(items, cfg, brief_html, health))
+    page = shell(day, s["digest_title"], intro, digest_body(items, cfg, brief_html, health) + weekly_html)
     new_items = items
     prev = load_json(ddir / f"{day}.json", None)
     archive_page = page
@@ -1681,8 +1697,9 @@ def digest():
     index = sorted({p.stem for p in ddir.glob("20*.json")}, reverse=True)
     save_json(ddir / "index.json", [{"date": d, "count": len(load_json(ddir / f"{d}.json", {}).get("items", []))} for d in index])
     if items or s["send_when_empty"]:
-        subject = f"{s['digest_title']} · {day} · {n} new" + (f", {sig} high-signal" if sig else "")
-        if send_email(subject, page, (brief or "") + "\n\n" + (text_list(items) or "No new activity.")):
+        subject = f"{s['digest_title']} · {day} · {n} new" + (f", {sig} high-signal" if sig else "") + (" · weekly review" if with_weekly else "")
+        if send_email(subject, page, (brief or "") + "\n\n" + (text_list(items) or "No new activity.")
+                      + (("\n\n" + weekly_text) if with_weekly else "")):
             state["digest_emailed_day"] = day   # only set when an email really went out
     state["last_digest_at"] = stamp()
     state["digested"] = ([] if done is None else list(done)) + raw_ids
@@ -1733,7 +1750,8 @@ def strategy_email_section(private_cards):
     return "".join(out)
 
 
-def weekly():
+def weekly(embed=False):
+    """Weekly review. embed=True returns (email_html, text) for the Monday digest instead of sending its own email."""
     cfg = load_config()
     history = [i for i in load_json(DATA / "items.json", []) if not i.get("stale")]
     end = today_et()
@@ -1823,9 +1841,11 @@ def weekly():
     (wdir / f"{key}.html").write_text(page)
     save_json(wdir / "index.json", sorted([{"week": p.stem, **{k: v for k, v in load_json(p, {}).items() if k in ("start", "end")}}
                                            for p in wdir.glob("20*.json")], key=lambda x: x["week"], reverse=True))
+    print(f"Weekly {key}: {len(this_wk)} items, battlecards={len(cards)}")
+    if embed:
+        return (h2(title) + email_body, (brief or "") + "\n\n" + text_list(top))
     send_email(f"{title} · {len(this_wk)} items, {len(top)} high-signal", email_page,
                (brief or "") + "\n\n" + text_list(top), "DIGEST_RECIPIENTS")
-    print(f"Weekly {key}: {len(this_wk)} items, battlecards={len(cards)}")
 
 
 # ------------------------------------------------------------------ site
@@ -1963,7 +1983,9 @@ def main():
     c = sub.add_parser("collect")
     c.add_argument("--only", help="limit to competitors/topics whose name contains this text")
     for name in ("alerts", "digest", "weekly", "build-site", "preview-email", "health-issue"):
-        sub.add_parser(name)
+        sp = sub.add_parser(name)
+        if name == "digest":
+            sp.add_argument("--weekly", action="store_true", help="Monday: include the weekly review in the digest email")
     a = ap.parse_args()
     if a.cmd in ("collect", "alerts", "digest", "weekly"):
         write_status(a.cmd)  # before the run, so it is recorded even if a later step fails
@@ -1972,7 +1994,7 @@ def main():
     elif a.cmd == "alerts":
         alerts()
     elif a.cmd == "digest":
-        digest()
+        digest(with_weekly=a.weekly)
     elif a.cmd == "weekly":
         weekly()
     elif a.cmd == "build-site":

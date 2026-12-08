@@ -132,10 +132,12 @@ jobs:
           SEND_EMAIL: ${{ steps.plan.outputs.send }}
           # a manual run may resend; scheduled and dispatched runs never email a second digest on the same ET day
           FORCE_DIGEST: ${{ github.event_name == 'workflow_dispatch' }}
-        run: python monitor.py digest
+        run: |
+          if [ "${{ steps.plan.outputs.weekly }}" = "true" ]; then python monitor.py digest --weekly; else python monitor.py digest; fi
 
-      - name: Weekly review + battlecards
-        if: steps.plan.outputs.weekly == 'true'
+      # On Mondays the weekly review is folded into the digest email above; a manual `weekly` run still sends it alone.
+      - name: Weekly review + battlecards (standalone)
+        if: steps.plan.outputs.weekly == 'true' && steps.plan.outputs.mode != 'digest'
         env:
           SEND_EMAIL: ${{ steps.plan.outputs.send }}
         run: python monitor.py weekly
