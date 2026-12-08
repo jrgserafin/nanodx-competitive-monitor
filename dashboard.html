@@ -2063,10 +2063,16 @@ var NxWave = (function(){
     el._sc = setInterval(function(){ f++; var k = txt.length * f / 12; el.textContent = txt.replace(/\S/g, function(c, i){ return i < k ? c : GL[Math.random() * GL.length | 0]; }); if (f >= 12) clearInterval(el._sc); }, 30); }
   function count(el, to){ var v = +el.textContent || 0; if (v === to) return; el.textContent = Math.round(v + (to - v) * .18 + (to > v ? .5 : -.5)); }
   /* T4: the one place that computes the headline numbers. The intro loader and the Overview both read it. */
+  /* one computation of source health for the header, the intro, Overview and Today (T4) */
+  function sourceStats(){
+    var srcs = (S.health && S.health.sources) || [];
+    var skip = srcs.filter(function(x){ return x.skipped; }).length, ok = srcs.filter(function(x){ return x.ok && !x.skipped; }).length;
+    return {total: srcs.length, ok: ok, skip: skip, bad: srcs.length - ok - skip};
+  }
   function headlineCounts(){
-    var srcs = (S.health && S.health.sources) || [], d30 = daysAgo(30);
+    var d30 = daysAgo(30);
     return {
-      sources: srcs.filter(function(x){ return x.ok && !x.skipped; }).length,
+      sources: sourceStats().ok,
       companies: (S.comps || []).filter(function(c){ return c.kind !== "topic"; }).length,
       signals: (S.items || []).filter(function(i){ return itemDate(i) >= d30 && isSig(i); }).length,
       emerging: ((S.em && S.em.companies) || []).length
@@ -2445,10 +2451,10 @@ var NxWave = (function(){
     var events = S.items.filter(function(i){ var d = itemDate(i); return d > today && d <= d30f; }).sort(function(a,b){ return itemDate(a).localeCompare(itemDate(b)); });
     var matters = S.items.filter(function(i){ return isSig(i) && itemDate(i) >= d7 && itemDate(i) <= today; })
       .sort(function(a,b){ return (b.signal.length - a.signal.length) || itemDate(b).localeCompare(itemDate(a)); }).slice(0, 3);
-    var srcs = S.health.sources || [], bad = srcs.filter(function(s){ return !s.ok && !s.skipped; }).length;
+    var ss = sourceStats(), srcs = {length: ss.total}, bad = ss.bad;
     var parts = [];
     parts.push(fresh.length ? "<b>" + fresh.length + " new item" + (fresh.length > 1 ? "s" : "") + "</b> " + (VISIT ? "since your last visit" : "in the last two days") : "Nothing new " + (VISIT ? "since your last visit" : "in the last two days"));
-    parts.push(srcs.length ? (bad ? bad + " source" + (bad > 1 ? "s" : "") + " need attention" : "all " + srcs.length + " sources healthy") : "waiting for the first run");
+    parts.push(srcs.length ? (bad ? bad + " source" + (bad > 1 ? "s" : "") + " need attention" : "all " + ss.ok + " sources healthy") : "waiting for the first run");
     $("tdStatus").innerHTML = parts.join(" · ") + ".";
     var broken = !!FAILED["data/items.json"] && !S.items.length;
     var quiet = !fresh.length && !matters.length && !events.length;
@@ -2511,7 +2517,7 @@ var NxWave = (function(){
   function renderData(first){
     try { renderToday(); } catch(e){ console.error(e); }
     var srcs = S.health.sources || [];
-    var skip = srcs.filter(function(s){ return s.skipped; }).length, ok = srcs.filter(function(s){ return s.ok && !s.skipped; }).length, bad = srcs.length - ok - skip;
+    var ss = sourceStats(), skip = ss.skip, ok = ss.ok, bad = ss.bad;
     var when = S.health.checked ? new Date(S.health.checked) : null;
     /* weekday runs: data older than ~1.5 days (or ~3.5 days across a weekend) means runs stopped */
     var ageH = when ? (Date.now() - when.getTime()) / 36e5 : 0, dow = new Date().getDay(), stale = when && ageH > (dow === 0 || dow === 1 || dow === 6 ? 84 : 36);
