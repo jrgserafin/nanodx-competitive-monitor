@@ -572,7 +572,8 @@ input,select,textarea{font-size:15px!important}
 h2.h a,h2.h button.lnk{transition:color .2s,transform .25s;font-size:12px}
 .live-b{font-size:12px}
 h2.h a:hover,h2.h button.lnk:hover{transform:translateX(3px);color:var(--ink)}
-.also{display:inline-flex;align-items:center;gap:5px;font:500 12px var(--body);color:var(--cyan);border:1px solid var(--line2);padding:1px 7px;cursor:help}
+.also{display:inline-flex;align-items:center;gap:5px;font:500 12px var(--body);color:var(--cyan);border:1px solid var(--line2);padding:1px 7px;cursor:pointer}
+.also-d{display:inline-block;position:relative}.also-d>summary{list-style:none}.also-d>summary::-webkit-details-marker{display:none}.also-d ul{list-style:none;margin:6px 0 0;padding:8px 10px;border:1px solid var(--line2);background:var(--bg);min-width:200px;position:absolute;z-index:5}.also-d li{margin:0 0 4px;font-size:13px}
 .newtag{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:.12em;color:var(--aqua)}
 .newtag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--aqua);box-shadow:0 0 8px var(--aqua);animation:pulseDot 1.6s ease-in-out infinite}
 @keyframes pulseDot{50%{box-shadow:0 0 0 5px rgba(79,209,197,0),0 0 14px var(--aqua);transform:scale(1.25)}}
@@ -2381,25 +2382,8 @@ var NxWave = (function(){
       fetchFresh("data/health.json", {}).then(function(h){ if (h && h.checked && S.health.checked && h.checked !== S.health.checked) refreshNow(false); }); }, 4 * 60e3);
   }
 
-  /* ---------- collapse the same story reported by several outlets ---------- */
-  var STOP = {}; "a an and the of for to in on with by at from as is are be its it this that new says said after over into inc corp ltd llc co plc nasdaq nyse".split(" ").forEach(function(w){ STOP[w] = 1; });
-  function toks(t){ t = String(t || "").split(/\s+[-–|]\s+|\s+by\s+investing\.com/i)[0].toLowerCase();
-    var o = {}; (t.match(/[a-z0-9]+/g) || []).forEach(function(w){ if (w.length > 2 && !STOP[w]) o[w] = 1; }); return o; }
-  function groupStories(items){
-    var heads = [], out = [];
-    items.slice().sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)); }).forEach(function(it){
-      if (["News","Website","RSS"].indexOf(it.source) < 0) { out.push(it); return; }
-      var tk = toks(it.title), keys = Object.keys(tk), hit = null;
-      for (var k = 0; k < heads.length && keys.length; k++) { var h = heads[k];
-        if (h.it.competitor !== it.competitor) continue;
-        if (Math.abs(new Date(itemDate(h.it)) - new Date(itemDate(it))) > 4 * 864e5) continue;
-        var inter = keys.filter(function(w){ return h.tk[w]; }).length, uni = keys.length + h.n - inter;
-        if (inter / uni >= .4 || (inter >= 4 && inter / Math.min(keys.length, h.n) >= .6)) { hit = h.it; break; } }
-      if (hit) { (hit.also = hit.also || []).push({publisher: it.publisher || "", url: it.url}); if (isSig(it) && !isSig(hit)) hit.signal = it.signal; }
-      else { it = Object.assign({}, it); heads.push({it: it, tk: tk, n: keys.length}); out.push(it); }
-    });
-    return out;
-  }
+  /* ---------- the same story from several outlets is merged on the server (R4: monitor.py group_stories); items carry `also` and `sources` ---------- */
+  function groupStories(items){ return items; }
   function countUp(el, to, suffix){
     to = +to || 0; suffix = suffix || "";
     if (RM) { el.textContent = to + suffix; return; }
@@ -2713,7 +2697,7 @@ var NxWave = (function(){
       + '<div class="meta"><span class="co">' + esc((i.tags && i.tags.length ? i.tags : [i.competitor]).join(" · ")) + '</span><span class="tag" style="--c:' + colorOf(i.source) + '"><i></i>' + esc(i.source) + '</span>'
       + (i.publisher ? '<span>' + esc(i.publisher) + '</span>' : '') + '<span>' + esc(ago(itemDate(i))) + '</span>'
       + (isSig(i) ? '<span class="sig">' + ic("bolt") + esc(i.signal.slice(0,2).join(" · ")) + '</span>' : '')
-      + (i.also && i.also.length ? '<span class="also" title="Also reported by: ' + esc(i.also.map(function(a){ return a.publisher || "another outlet"; }).join(", ")) + '">+' + i.also.length + ' source' + (i.also.length > 1 ? 's' : '') + '</span>' : '')
+      + (i.also && i.also.length && (i.sources || 2) >= 2 ? '<details class="also-d"><summary class="also">' + (i.sources || i.also.length + 1) + ' sources</summary><ul>' + [{publisher: i.publisher, url: i.url, title: i.title}].concat(i.also).map(function(a){ return '<li><a href="' + esc(safeUrl(a.url)) + '" target="_blank" rel="noopener">' + esc(a.publisher || "another outlet") + '</a></li>'; }).join("") + '</ul></details>' : '')
       + (isFresh(i) || itemDate(i) === daysAgo(0) ? '<span class="newtag">New</span>' : '') + '</div>'
       + '<a class="t" href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>'
       + (i.snippet ? '<p>' + esc(i.snippet) + '</p>' : '') + '</div></div>';

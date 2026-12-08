@@ -1478,34 +1478,69 @@ def _tokens(title):
     return {w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 2 and w not in _STOP}
 
 
+# R4: one story, many outlets. Conservative on purpose: a wrong merge hides news, a missed merge only repeats it.
+_KIND_WORDS = {"transcript", "summary", "presentation", "slides", "live", "preview", "expect", "estimates", "recap",
+               "highlights", "analysis", "podcast", "webinar", "video", "photos"}   # a transcript, a summary and a slide deck are different pieces about one event
+_COUNTRY_TAIL = re.compile(r"\s+(uk|australia|canada|south africa|india|singapore|ireland|new zealand|nz|us|usa|france|germany|italy|"
+                           r"spain|japan|hong kong|philippines|malaysia|nigeria|kenya)$")
+
+
+def outlet_key(publisher):
+    """'Investing.com UK' and 'Investing.com Canada' are one outlet; 'www.' and 'https://' do not matter."""
+    p = re.sub(r"^https?://(www\.)?|^www\.", "", (publisher or "").lower().strip()).rstrip("/").replace("!", "")
+    return _COUNTRY_TAIL.sub("", p)
+
+
+def _story_tokens(title):
+    t = re.split(r"\s+[-–|]\s+|\s+by\s+investing\.com", (title or "").replace("’", "'"), flags=re.I)[0]
+    return {w for w in re.findall(r"[a-z0-9$%.]+(?:'[a-z]+)?", t.lower()) if len(w.strip(".")) > 2 or any(c.isdigit() for c in w)} - _STOP
+
+
+def same_story(a, b, days=4, min_jaccard=0.8):
+    """True when two items are the same news told by two outlets: same company, dates within `days`, and headlines that
+    match closely. Different figures on both sides (8-K vs 10-Q, Q2 vs Q3, $4 vs $3.50), a different kind of document
+    (transcript, summary, slides) and a single swapped word (Hold vs Add) all keep two headlines apart."""
+    if a["competitor"] != b["competitor"]:
+        return False
+    try:
+        gap = abs((dt.date.fromisoformat(item_date(a)[:10]) - dt.date.fromisoformat(item_date(b)[:10])).days)
+    except ValueError:
+        return False
+    if gap > days:
+        return False
+    ta, tb = _story_tokens(a["title"]), _story_tokens(b["title"])
+    if len(ta) < 3 or len(tb) < 3:
+        return False
+    ua, ub = ta - tb, tb - ta
+    digits = lambda words: {w for w in words if any(c.isdigit() for c in w)}
+    if digits(ua) and digits(ub):
+        return False
+    if (ua | ub) & _KIND_WORDS:
+        return False
+    if not ua or not ub:                 # one headline holds every word of the other (a suffix, a ticker)
+        return len(ta & tb) / max(len(ta), len(tb)) >= 0.6
+    if len(ua) == 1 and len(ub) == 1:    # one word swapped: only a spelling variant of the same word counts
+        return next(iter(ua))[:5] == next(iter(ub))[:5]
+    return len(ta & tb) / len(ta | tb) >= min_jaccard
+
+
 def group_stories(items, days=4):
-    """Collapse near-identical news stories (same company, overlapping headline words, within a few days)
-    into one item with an `also` list of the other outlets."""
+    """Collapse the same story from several outlets into one item. The first item stays; `also` lists the others
+    (publisher, url, title) and `sources` counts the distinct outlets including the first."""
     out, heads = [], []
     for it in items:
         if it["source"] not in ("News", "Website", "RSS"):
             out.append(it)
             continue
-        tk, d = _tokens(it["title"]), item_date(it)
-        hit = None
-        for h, htk in heads:
-            if h["competitor"] != it["competitor"] or not tk or not htk:
-                continue
-            try:
-                gap = abs((dt.date.fromisoformat(item_date(h)[:10]) - dt.date.fromisoformat(d[:10])).days)
-            except ValueError:
-                gap = 0
-            inter = len(tk & htk)
-            if gap <= days and (inter / len(tk | htk) >= .4 or (inter >= 4 and inter / min(len(tk), len(htk)) >= .6)):
-                hit = h
-                break
+        hit = next((h for h in heads if same_story(h, it, days)), None)
         if hit:
-            hit.setdefault("also", []).append({"publisher": it.get("publisher") or "", "url": it.get("url")})
+            hit.setdefault("also", []).append({"publisher": it.get("publisher") or "", "url": it.get("url"), "title": it.get("title")})
+            hit["sources"] = len({outlet_key(hit.get("publisher"))} | {outlet_key(x["publisher"]) for x in hit["also"]})
             if it.get("signal") and not hit.get("signal"):
                 hit["signal"] = it["signal"]
         else:
             it = dict(it)
-            heads.append((it, tk))
+            heads.append(it)
             out.append(it)
     return out
 
@@ -2163,8 +2198,9 @@ def build_site():
         shutil.copytree(DATA, out / "data", ignore=shutil.ignore_patterns("pages", "email-preview.html", "state.json"))
     items_file = out / "data" / "items.json"
     if items_file.exists():  # published items are always de-duplicated, even before the next collect run
-        items_file.write_text(json.dumps(dedupe_items(json.loads(items_file.read_text(encoding="utf-8"))),
-                                         ensure_ascii=False), encoding="utf-8")
+        published = dedupe_items(json.loads(items_file.read_text(encoding="utf-8")))
+        published.sort(key=lambda h: (item_date(h), h.get("first_seen") or ""), reverse=True)
+        items_file.write_text(json.dumps(group_stories(published), ensure_ascii=False), encoding="utf-8")   # R4: one story, N sources
         # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
     defaults = {"items.json": [], "competitors.json": [], "health.json": {"sources": []}, "battlecards.json": {},
                 "regulatory.json": {}, "jobs.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
