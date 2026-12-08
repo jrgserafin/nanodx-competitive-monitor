@@ -136,14 +136,14 @@
       "id": "A4",
       "area": "AI",
       "title": "AI models and cost caps",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "settings.ai_model (default claude-opus-5-5) and settings.ai_triage_model (default claude-haiku-5-5) are configurable. Per-run ($8) and per-month ($150) caps are enforced, and usage is stored as numbers in data/state.json. With no API key everything still works.",
       "verify": [
         "pytest with a mocked API proves the caps stop calls",
         "a dry run without a key succeeds"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "e7ec339: pytest with a mocked API proves both caps stop calls; usage numbers land in state.json; no-key paths pass (ask_claude returns None without calling the API, digest tests run keyless, build-site keyless)."
     },
     {
       "id": "A5",
