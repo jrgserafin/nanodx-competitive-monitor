@@ -54,3 +54,6 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 ## D5 data as art
 - Only styling changed: glow (drop-shadow) on bars, bubbles and donut segments, a soft radial wash behind each chart, and three decorative flowing contour lines behind the landscape map (aria-hidden, no values). The computations are untouched.
 - Each shown value is now also exposed as a data attribute (`data-total`, `data-n`, `data-day`) so `tests/test_charts.py` can feed known items and check bars, donut and bubbles against counts computed in Python.
+
+## D7 presentation mode
+- Panels: Today (greeting, status, top 3), Competitive landscape (copy of the live map), Top moves (flagged items, 30 days), Next 30 days (dated items only, same data limit as D2). Auto-advances every 12 s; arrow keys move, P or Esc exits, and the browser goes full screen when it allows it. The key is ignored while typing in a field and before the intro has finished.

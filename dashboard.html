@@ -1478,6 +1478,27 @@ html.no-bdf #bgw{display:none}
 @media (prefers-reduced-motion: reduce){
   :root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi):hover{background:var(--gl-fill),var(--gl-tint)!important}}
 @media print{#bgw{display:none}}
+/* ===== D7 presentation mode ===== */
+.present{position:fixed;inset:0;z-index:100000;background:#000;color:#fff;display:flex;flex-direction:column;padding:3.5vh 5vw;gap:2vh}
+.present[hidden]{display:none}
+.pr-top,.pr-foot{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.pr-title{font-size:clamp(14px,1.3vw,24px);letter-spacing:.2em;text-transform:uppercase;color:#a5f2cc;font-weight:600}
+.pr-stage{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2vh}
+.pr-stage h2{font-size:clamp(30px,4.6vw,88px);line-height:1.08;margin:0;font-weight:600}
+.pr-stage .pr-sub{font-size:clamp(18px,2vw,38px);color:var(--ink2,#c3d1de);margin:0}
+.pr-list{list-style:none;margin:0;padding:0;display:grid;gap:2.4vh}
+.pr-list li{font-size:clamp(18px,2.3vw,44px);line-height:1.25;padding-left:1.2em;position:relative}
+.pr-list li::before{content:"";position:absolute;left:0;top:.5em;width:.5em;height:.5em;border-radius:50%;background:linear-gradient(135deg,#8b9be8,#a5f2cc)}
+.pr-list small{display:block;font-size:.55em;color:var(--ink2,#c3d1de);margin-top:.2em}
+.pr-land svg{width:100%;height:68vh}
+.pr-land .tip,.pr-land .flow{display:none}
+.pr-land text{font-size:15px}
+.pr-land .lbl{fill:#f4f8fc;font-weight:600;paint-order:stroke;stroke:#000;stroke-width:3px}
+.pr-hint{color:var(--ink3,#a3b6c6);font-size:clamp(12px,1vw,18px)}
+#prDots i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px;border:1px solid #a5f2cc}
+#prDots i.on{background:#a5f2cc}
+body.presenting{overflow:hidden}
+@media print{.present{display:none!important}}
 /* ===== D5 data as art: glow and flow only; every value still comes from the same computation and is exposed as data-* ===== */
 #chart .bar-g rect,#chart .bar-g path{filter:drop-shadow(0 0 5px rgba(95,196,200,.55))}
 #land .bub circle:first-child{filter:drop-shadow(0 0 9px var(--hc,#5fc4c8));fill-opacity:.38}
@@ -1612,6 +1633,7 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
     <span class="status" title="Source status"><span class="dot" id="dot"></span><span id="statusTxt">Loading…</span></span>
     <a class="btn primary" id="runLink" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Run a lookup</a>
     <button class="btn qs-btn" id="qsBtn" type="button" aria-label="Search everything (Ctrl+K)" title="Search everything · Ctrl+K"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="qs-lbl">Search</span><kbd>Ctrl K</kbd></button>
+    <button class="btn icon-btn" id="presentBtn" type="button" aria-label="Presentation mode (P)" title="Presentation mode · P"><svg class="i" aria-hidden="true"><use href="#i-landscape"/></svg></button>
     <button class="btn icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Intro music" title="Intro music on / off"><svg class="i s-on" aria-hidden="true"><use href="#i-sound"/></svg><svg class="i s-off" aria-hidden="true"><use href="#i-mute"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <audio id="intro" src="assets/intro.mp3" preload="none"></audio>
     <button class="btn icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Light / dark">
@@ -1636,6 +1658,11 @@ td.empty .art{display:inline-block;vertical-align:middle;width:36px;height:36px;
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b9be8"/><stop offset="1" stop-color="#a5f2cc"/></linearGradient></defs></svg>
 
+<div class="present" id="present" role="dialog" aria-modal="true" aria-label="Presentation mode" hidden>
+  <div class="pr-top"><span class="pr-title" id="prTitle"></span><button type="button" class="btn" id="prExit">Exit · Esc</button></div>
+  <div class="pr-stage" id="prStage" aria-live="polite"></div>
+  <div class="pr-foot"><span id="prDots" aria-hidden="true"></span><span class="pr-hint">Left and right arrows to move · Esc to exit</span></div>
+</div>
 <div class="stale-banner no-print" id="staleBanner" role="status" hidden><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="staleTxt"></span></div>
 <div class="wrap" id="main" role="main" tabindex="-1">
   <!-- ================= TODAY (check-in) ================= -->
@@ -2441,6 +2468,38 @@ var NxWave = (function(){
     $("tdEvents").hidden = quiet;
     var brk = document.querySelector("#v-today .brk"); if (brk) brk.style.display = quiet ? "none" : "";
   }
+  /* ---------- D7: presentation mode (P to open, Esc to leave) ---------- */
+  var PR = {on:false, i:0, timer:null, back:null}, PR_MS = 12000;
+  function prPanels(){
+    var today = daysAgo(0), d30 = daysAgo(30), d30f = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+    var moves = S.items.filter(function(i){ return isSig(i) && itemDate(i) >= d30 && itemDate(i) <= today; })
+      .sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)); }).slice(0, 6);
+    var events = S.items.filter(function(i){ var d = itemDate(i); return d > today && d <= d30f; }).sort(function(a,b){ return itemDate(a).localeCompare(itemDate(b)); }).slice(0, 6);
+    var li = function(i, extra){ return "<li>" + esc(i.title) + "<small>" + esc(i.competitor) + " · " + esc(i.source) + " · " + esc(extra || ago(itemDate(i))) + "</small></li>"; };
+    return [
+      {t:"Today", h:function(){ return "<h2>" + esc($("tdGreet").textContent) + "</h2><p class=\"pr-sub\">" + $("tdStatus").innerHTML + "</p>"
+        + "<ul class=\"pr-list\">" + (Array.prototype.map.call($("tdMattersList").querySelectorAll("li"), function(l){ return "<li>" + esc(l.querySelector("a").textContent) + "<small>" + esc(l.querySelector(".td-meta").textContent) + "</small></li>"; }).join("") || "<li>Quiet night. Nothing new to report.</li>") + "</ul>"; }},
+      {t:"Competitive landscape", h:function(){ return "<h2>Competitive landscape</h2><div class=\"pr-land\">" + ($("land").innerHTML || "").replace(/ id=\"[^\"]*\"/g, "") + "</div>"; }},
+      {t:"Top moves · 30 days", h:function(){ return "<h2>Top moves in the last 30 days</h2><ul class=\"pr-list\">" + (moves.map(function(i){ return li(i); }).join("") || "<li>No flagged moves in the last 30 days.</li>") + "</ul>"; }},
+      {t:"Next 30 days", h:function(){ return "<h2>Coming up in the next 30 days</h2><ul class=\"pr-list\">" + (events.map(function(i){ return li(i, new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})); }).join("") || "<li>No dated events in the next 30 days.</li>") + "</ul>"; }}
+    ];
+  }
+  function prShow(n){
+    var ps = prPanels(); PR.i = (n + ps.length) % ps.length;
+    $("prTitle").textContent = ps[PR.i].t; $("prStage").innerHTML = ps[PR.i].h();
+    $("prDots").innerHTML = ps.map(function(p, k){ return '<i class="' + (k === PR.i ? "on" : "") + '"></i>'; }).join("");
+    clearInterval(PR.timer); PR.timer = setInterval(function(){ prShow(PR.i + 1); }, PR_MS);
+  }
+  function prOpen(){ if (PR.on) return; PR.on = true; PR.back = document.activeElement; $("present").hidden = false; document.body.classList.add("presenting"); prShow(0); $("prExit").focus();
+    try { var el = document.documentElement; if (el.requestFullscreen) el.requestFullscreen().catch(function(){}); } catch(e){} }
+  function prClose(){ if (!PR.on) return; PR.on = false; clearInterval(PR.timer); $("present").hidden = true; document.body.classList.remove("presenting");
+    try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){}
+    try { if (PR.back && PR.back.focus) PR.back.focus(); } catch(e){} }
+  $("presentBtn").onclick = prOpen; $("prExit").onclick = prClose;
+  document.addEventListener("keydown", function(e){
+    if (PR.on) { if (e.key === "Escape") { e.preventDefault(); prClose(); } else if (e.key === "ArrowRight") { e.preventDefault(); prShow(PR.i + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); prShow(PR.i - 1); } else if (e.key === "p" || e.key === "P") { e.preventDefault(); prClose(); } return; }
+    if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) && !e.target.isContentEditable && $("loader").classList.contains("done")) { e.preventDefault(); prOpen(); }
+  });
   function renderData(first){
     try { renderToday(); } catch(e){ console.error(e); }
     var srcs = S.health.sources || [];
