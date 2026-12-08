@@ -29,6 +29,7 @@ def _read(viewport):
             pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/")
             pg.locator("#ldGo").click()
             pg.locator("#loader.done").wait_for(state="attached", timeout=30000)
+            pg.locator('[data-tab="overview"]').first.click()   # Today is the landing tab (D2)
             pg.wait_for_timeout(2500)  # let the Overview count-up finish
             t = lambda i: pg.locator(f"#{i}").inner_text().strip()
             loader = [t("lsA"), t("lsB"), t("lsC"), t("lsD")]

@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "_site"
 SHOTS = ROOT / "tests" / "screenshots"
-TABS = ["overview", "companies", "emerging", "activity", "reports", "help"]
+TABS = ["today", "overview", "companies", "emerging", "activity", "reports", "help"]
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900}, "phone": {"width": 390, "height": 844}}
 
 
@@ -82,7 +82,7 @@ def main():
                 print(vp_name, "console/page errors:", errs)
                 b.close()
             b, pg, errs = open_dashboard(pw, url, VIEWPORTS["desktop"], reduced_motion=True)
-            pg.screenshot(path=str(SHOTS / "D1-overview-desktop-reduced-motion.png"))
+            pg.screenshot(path=str(SHOTS / "D1-today-desktop-reduced-motion.png"))
             print("reduced-motion console/page errors:", errs)
             b.close()
     finally:

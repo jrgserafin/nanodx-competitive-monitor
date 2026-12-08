@@ -1478,6 +1478,24 @@ html.no-bdf #bgw{display:none}
 @media (prefers-reduced-motion: reduce){
   :root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi):hover{background:var(--gl-fill),var(--gl-tint)!important}}
 @media print{#bgw{display:none}}
+/* ===== D2 · Today check-in ===== */
+.td-head{margin:28px 0 16px}
+.td-greet{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
+.td-status{margin:0;color:var(--ink2);font-size:16px;line-height:1.5}
+.td-quiet{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;font-size:16px;line-height:1.5}
+.td-quiet .i{width:28px;height:28px;flex:none;color:#a5f2cc}
+.td-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.td-list li{display:grid;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.td-list li:first-child{border-top:0;padding-top:0}
+.td-list a,.td-grp a{color:var(--ink);font-weight:600;text-decoration:none}
+.td-list a:hover,.td-grp a:hover{text-decoration:underline}
+.td-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--ink2);font-size:13.5px}
+.td-why{color:var(--ink2);font-size:14px;line-height:1.45;margin:0}
+.td-grp{margin-top:14px}.td-grp h3{font-size:15px;margin:0 0 6px;font-weight:600}
+.td-grp ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.td-grp li{font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.td-none{color:var(--ink2);font-size:14.5px;margin:10px 0 0}
+@media (max-width:520px){.td-head{margin-top:16px}}
 </style>
 </head>
 <body class="gated">
@@ -1552,7 +1570,7 @@ html.no-bdf #bgw{display:none}
 
 <header class="top">
   <div class="bar">
-    <a class="brand" href="#overview" data-go="overview" aria-label="NanoDx Competitive Intelligence home">
+    <a class="brand" href="#today" data-go="today" aria-label="NanoDx Competitive Intelligence home">
       <svg class="wm" viewBox="0 0 429.683 59.816" aria-hidden="true"><use href="#wm"/></svg>
       <span class="bsub">Competitive<br>Intelligence</span>
     </a>
@@ -1568,7 +1586,8 @@ html.no-bdf #bgw{display:none}
   </div>
   <nav class="tabs" role="tablist" aria-label="Sections">
     <div class="wrapper">
-      <button role="tab" data-tab="overview" aria-selected="true"><svg class="i tab-i" aria-hidden="true"><use href="#i-grid"/></svg>Overview</button>
+      <button role="tab" data-tab="today" aria-selected="true"><svg class="i tab-i" aria-hidden="true"><use href="#i-sun"/></svg>Today</button>
+      <button role="tab" data-tab="overview" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-grid"/></svg>Overview</button>
       <button role="tab" data-tab="companies" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-building"/></svg>Companies</button>
       <button role="tab" data-tab="emerging" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-radar"/></svg><span>Emerging<span class="tabx"> competitors</span></span> <span class="new" id="emBadge" hidden>0</span></button>
       <button role="tab" data-tab="activity" aria-selected="false"><svg class="i tab-i" aria-hidden="true"><use href="#i-pulse"/></svg>Activity</button>
@@ -1585,8 +1604,22 @@ html.no-bdf #bgw{display:none}
 
 <div class="stale-banner no-print" id="staleBanner" role="status" hidden><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="staleTxt"></span></div>
 <div class="wrap" id="main" role="main" tabindex="-1">
+  <!-- ================= TODAY (check-in) ================= -->
+  <section class="view" id="v-today">
+    <div class="card pad td-head reveal" style="--i:0">
+      <h1 class="td-greet" id="tdGreet">Good day</h1>
+      <p class="td-status" id="tdStatus" role="status"></p>
+    </div>
+    <div class="card pad td-quiet" id="tdQuiet" hidden>
+      <svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>
+      <div><b>Quiet night.</b> Nothing new has been picked up since your last visit, and nothing is dated in the next 30 days. Check back after the next morning run.</div>
+    </div>
+    <div class="card pad sect" id="tdMatters" hidden><h2 class="h">What matters</h2><ol class="td-list" id="tdMattersList"></ol></div>
+    <div class="card pad sect" id="tdNew" hidden><h2 class="h" id="tdNewH">New since your last visit</h2><div id="tdNewBody"></div></div>
+    <div class="card pad sect" id="tdEvents"><h2 class="h">Next 30 days</h2><div id="tdEventsBody"></div></div>
+  </section>
   <!-- ================= OVERVIEW ================= -->
-  <section class="view" id="v-overview">
+  <section class="view" id="v-overview" hidden>
     <div class="hero reveal" style="--i:0">
       <canvas id="hw" aria-hidden="true"></canvas><canvas id="net" aria-hidden="true"></canvas><span class="sweep" aria-hidden="true"></span>
       <div class="in">
@@ -1986,12 +2019,12 @@ var NxWave = (function(){
   $("topLink").onclick = function(e){ e.preventDefault(); window.scrollTo({top:0, behavior:"smooth"}); };
 
   /* ---------- tabs ---------- */
-  var VIEWS = ["overview","companies","emerging","activity","reports","help"];
+  var VIEWS = ["today","overview","companies","emerging","activity","reports","help"];
   function moveInk(){ var b = document.querySelector('nav.tabs button[aria-selected="true"]'); if (!b) return; $("ink").style.left = b.offsetLeft + 10 + "px"; $("ink").style.width = (b.offsetWidth - 20) + "px"; }
-  var VNAME = {overview:"Overview", companies:"Companies", emerging:"Emerging competitors", activity:"Activity", reports:"Reports", help:"Help"}, curView = "overview", xbusy = false;
+  var VNAME = {today:"Today", overview:"Overview", companies:"Companies", emerging:"Emerging competitors", activity:"Activity", reports:"Reports", help:"Help"}, curView = "today", xbusy = false;
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
   function show(name, push){
-    if (VIEWS.indexOf(name) < 0) name = "overview";
+    if (VIEWS.indexOf(name) < 0) name = "today";
     swapView(name, push);
   }
   /* views other than the one on screen are built the first time they are opened */
@@ -2293,7 +2326,44 @@ var NxWave = (function(){
     if (wd === "Mon" && (+p.hour % 24) < 8) return 0;
     return h;
   }
+  /* ---------- Today: the morning check-in (D2). Only facts already in the data; nothing is estimated. ---------- */
+  function renderToday(){
+    var h = new Date().getHours(), part = h < 5 ? "Good evening" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    $("tdGreet").textContent = part;
+    var today = daysAgo(0), d7 = daysAgo(7), d30f = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+    var fresh = VISIT ? S.items.filter(isFresh) : S.items.filter(function(i){ return itemDate(i) >= daysAgo(2) && itemDate(i) <= today; });
+    var events = S.items.filter(function(i){ var d = itemDate(i); return d > today && d <= d30f; }).sort(function(a,b){ return itemDate(a).localeCompare(itemDate(b)); });
+    var matters = S.items.filter(function(i){ return isSig(i) && itemDate(i) >= d7 && itemDate(i) <= today; })
+      .sort(function(a,b){ return (b.signal.length - a.signal.length) || itemDate(b).localeCompare(itemDate(a)); }).slice(0, 3);
+    var srcs = S.health.sources || [], bad = srcs.filter(function(s){ return !s.ok && !s.skipped; }).length;
+    var parts = [];
+    parts.push(fresh.length ? "<b>" + fresh.length + " new item" + (fresh.length > 1 ? "s" : "") + "</b> " + (VISIT ? "since your last visit" : "in the last two days") : "Nothing new " + (VISIT ? "since your last visit" : "in the last two days"));
+    parts.push(srcs.length ? (bad ? bad + " source" + (bad > 1 ? "s" : "") + " need attention" : "all " + srcs.length + " sources healthy") : "waiting for the first run");
+    $("tdStatus").innerHTML = parts.join(" · ") + ".";
+    var quiet = !fresh.length && !matters.length && !events.length;
+    $("tdQuiet").hidden = !quiet;
+    $("tdMatters").hidden = !matters.length;
+    $("tdMattersList").innerHTML = matters.map(function(i){
+      var card = S.cards && S.cards[i.competitor], lvl = card && card.threat_level;
+      return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>'
+        + '<div class="td-meta"><span>' + esc(i.competitor) + "</span><span>" + esc(i.source) + " · " + esc(ago(itemDate(i))) + "</span>"
+        + (lvl ? '<span class="threat ' + esc(lvl) + '">' + esc(lvl) + " threat</span>" : '<span class="chip">Threat not rated</span>') + "</div>"
+        + '<p class="td-why">Why it matters: flagged for ' + esc(i.signal.slice(0, 4).join(", ")) + ".</p></li>"; }).join("");
+    $("tdNew").hidden = !fresh.length;
+    $("tdNewH").textContent = VISIT ? "New since your last visit" : "New in the last two days";
+    var by = {}; fresh.forEach(function(i){ (by[i.competitor] = by[i.competitor] || []).push(i); });
+    $("tdNewBody").innerHTML = Object.keys(by).sort(function(a,b){ return by[b].length - by[a].length || a.localeCompare(b); }).map(function(c){
+      return '<div class="td-grp"><h3>' + esc(c) + " · " + by[c].length + "</h3><ul>" + by[c].slice(0, 5).map(function(i){
+        return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("")
+        + (by[c].length > 5 ? "<li>and " + (by[c].length - 5) + " more in Activity</li>" : "") + "</ul></div>"; }).join("");
+    $("tdEventsBody").innerHTML = events.length ? '<ul class="td-grp" style="list-style:none;padding:0;display:grid;gap:8px">' + events.map(function(i){
+      return "<li><b>" + esc(new Date(itemDate(i) + "T12:00:00").toLocaleDateString([], {month:"short", day:"numeric"})) + "</b> · " + esc(i.competitor) + " · "
+        + '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("") + "</ul>"
+      : '<p class="td-none">No dated events in the next 30 days. Only items that carry a future date appear here.</p>';
+    $("tdEvents").hidden = quiet;
+  }
   function renderData(first){
+    try { renderToday(); } catch(e){ console.error(e); }
     var srcs = S.health.sources || [];
     var skip = srcs.filter(function(s){ return s.skipped; }).length, ok = srcs.filter(function(s){ return s.ok && !s.skipped; }).length, bad = srcs.length - ok - skip;
     var when = S.health.checked ? new Date(S.health.checked) : null;
@@ -2390,12 +2460,12 @@ var NxWave = (function(){
 
     var h = location.hash.slice(1);
     if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 900); }
-    else show(h || "overview", false);
+    else show(h || "today", false);
     requestAnimationFrame(moveInk);
     addEventListener("hashchange", function(){
       var h = location.hash.slice(1);
       if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 300); }
-      else { closeCompany(); show(h || "overview", false); }
+      else { closeCompany(); show(h || "today", false); }
     });
   }
 
