@@ -7,6 +7,9 @@ on:
     - cron: "17 11 * * 1-5"
     # Daytime alert sweeps, Mon–Fri ~11:00, 15:00 and 19:00 ET (summer)
     - cron: "43 14,18,22 * * 1-5"
+  # An external scheduler (docs/SCHEDULER.md) calls this at exact times; the cron lines above stay as a backup.
+  repository_dispatch:
+    types: [digest, alerts]
   workflow_dispatch:
     inputs:
       mode:
@@ -69,6 +72,7 @@ jobs:
         id: plan
         env:
           EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
           SCHEDULE: ${{ github.event.schedule }}
           IN_MODE: ${{ inputs.mode }}
           IN_SEND: ${{ inputs.send_email }}
@@ -77,6 +81,14 @@ jobs:
           if [ "$EVENT" = "schedule" ]; then
             SEND=true
             if [ "$SCHEDULE" = "17 11 * * 1-5" ]; then
+              MODE=digest
+              if [ "$(date -u +%u)" = "1" ]; then WEEKLY=true; fi
+            else
+              MODE=alerts
+            fi
+          elif [ "$EVENT" = "repository_dispatch" ]; then
+            SEND=true
+            if [ "$ACTION" = "digest" ]; then
               MODE=digest
               if [ "$(date -u +%u)" = "1" ]; then WEEKLY=true; fi
             else
@@ -113,6 +125,8 @@ jobs:
         if: steps.plan.outputs.mode == 'digest'
         env:
           SEND_EMAIL: ${{ steps.plan.outputs.send }}
+          # a manual run may resend; scheduled and dispatched runs never email a second digest on the same ET day
+          FORCE_DIGEST: ${{ github.event_name == 'workflow_dispatch' }}
         run: python monitor.py digest
 
       - name: Weekly review + battlecards

@@ -43,3 +43,10 @@ def test_secret_check_output(env, expected):
         assert Path(path).read_text().strip() == expected
     finally:
         os.unlink(path)
+
+
+def test_repository_dispatch_and_cron_backup():
+    wf = load()
+    on = wf.get("on", wf.get(True))        # PyYAML reads the bare key `on` as True
+    assert on["repository_dispatch"]["types"] == ["digest", "alerts"]
+    assert on["schedule"], "cron stays as a backup"

@@ -1423,10 +1423,19 @@ def digest_body(items, cfg, brief_html, health):
     return "".join(parts)
 
 
+def digest_already_sent(state, day, env=None):
+    """A1: at most one digest email per ET day. FORCE_DIGEST=true (manual runs) overrides it."""
+    env = os.environ if env is None else env
+    return state.get("digest_emailed_day") == day and str(env.get("FORCE_DIGEST", "")).lower() != "true"
+
+
 def digest():
     cfg = load_config()
     s = cfg["settings"]
     state = load_json(DATA / "state.json", {})
+    if digest_already_sent(state, today_et().isoformat()):
+        print(f"Digest for {today_et().isoformat()} was already emailed today; skipping (set FORCE_DIGEST=true to resend).")
+        return
     history = load_json(DATA / "items.json", [])
     health = load_json(DATA / "health.json", {}).get("sources", [])
     done = state.get("digested")  # ids already sent in an earlier digest
@@ -1477,7 +1486,8 @@ def digest():
     save_json(ddir / "index.json", [{"date": d, "count": len(load_json(ddir / f"{d}.json", {}).get("items", []))} for d in index])
     if items or s["send_when_empty"]:
         subject = f"{s['digest_title']} · {day} · {n} new" + (f", {sig} high-signal" if sig else "")
-        send_email(subject, page, (brief or "") + "\n\n" + (text_list(items) or "No new activity."))
+        if send_email(subject, page, (brief or "") + "\n\n" + (text_list(items) or "No new activity.")):
+            state["digest_emailed_day"] = day   # only set when an email really went out
     state["last_digest_at"] = stamp()
     state["digested"] = ([] if done is None else list(done)) + raw_ids
     state["digested"] = state["digested"][-(MAX_HISTORY + 500):]
