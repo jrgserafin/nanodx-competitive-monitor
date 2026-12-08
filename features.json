@@ -57,14 +57,14 @@
       "id": "T3",
       "area": "Trust",
       "title": "No cross-topic duplicates",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The same article that matches several topics shows once in Activity, with all its tags. There are 0 duplicate titles in the last-30-days Activity view.",
       "verify": [
         "pytest dedupe test",
         "a script that counts duplicate titles in the built site data reports 0"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "8867877: pytest 15 passed incl. dedupe tests; tests/count_duplicate_titles.py on built site reports 0 duplicate titles in last 30 days (8 before); Playwright Activity feed 0 duplicates, 0 console errors."
     },
     {
       "id": "T4",
