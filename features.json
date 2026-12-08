@@ -51,7 +51,7 @@
         "the before/after counts for the last 30 days are written in PROGRESS.md"
       ],
       "blocked_by": [],
-      "evidence": "06fbf55: pytest tests/test_filters.py passes (12 tests total); labeled fixture 127 items, 49/53 junk dropped, 0/74 real dropped; 30-day before/after counts (201 to 153) recorded in PROGRESS.md."
+      "evidence": "087f0aa: pytest tests/test_filters.py passes (12 tests total); labeled fixture 127 items, 49/53 junk dropped, 0/74 real dropped; 30-day before/after counts (201 to 153) recorded in PROGRESS.md."
     },
     {
       "id": "T3",
