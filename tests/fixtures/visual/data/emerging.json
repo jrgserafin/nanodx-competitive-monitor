@@ -1,0 +1,484 @@
+{
+"version": 2,
+"checked": "2026-12-08T16:34:38+00:00",
+"companies": [
+{
+"key": "karl storz se co kg",
+"name": "Karl Storz SE & CO. KG",
+"first_seen": "2026-10-26",
+"signals": [
+{
+"type": "FDA clearance",
+"title": "K260581: KARL STORZ Flexible Video Neuro-Endoscope",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260581",
+"date": "2026-10-14",
+"detail": "Substantially Equivalent · product code GWG"
+}
+],
+"last_seen": "2026-10-26",
+"tbi": true,
+"score": 11,
+"latest": "2026-10-14"
+},
+{
+"key": "b b",
+"name": "B&B",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "Clinical trial",
+"title": "TES HT100 Clinical Validation for Brain Injury Screening in Patients With Mild Head Trauma or Neurological Symptoms",
+"url": "https://clinicaltrials.gov/study/NCT07490418",
+"date": "2026-09-24",
+"detail": "NCT07490418 · Recruiting"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": true,
+"score": 11,
+"latest": "2026-09-24"
+},
+{
+"key": "rebiscan",
+"name": "Rebiscan",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "Clinical trial",
+"title": "HITT for the Identification of Mild Traumatic Brain Injury",
+"url": "https://clinicaltrials.gov/study/NCT05092282",
+"date": "2026-08-12",
+"detail": "NCT05092282 · Completed"
+},
+{
+"type": "Clinical trial",
+"title": "Head and Intraocular Trauma Tool for the Identification of Mild Traumatic Brain Injury",
+"url": "https://clinicaltrials.gov/study/NCT05092295",
+"date": "2026-08-12",
+"detail": "NCT05092295 · Active Not Recruiting"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": true,
+"score": 11,
+"latest": "2026-08-12"
+},
+{
+"key": "ceribell",
+"name": "Ceribell",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "FDA clearance",
+"title": "K260363: Ceribell Brain Monitor Headband",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260363",
+"date": "2026-04-03",
+"detail": "Substantially Equivalent · product code GXY"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": true,
+"score": 10,
+"latest": "2026-04-03"
+},
+{
+"key": "crainio ltda",
+"name": "Crainio Ltda",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "Clinical trial",
+"title": "Crainio Non-invasive ICP Monitor for TBI",
+"url": "https://clinicaltrials.gov/study/NCT06453733",
+"date": "2026-03-18",
+"detail": "NCT06453733 · Recruiting"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": true,
+"score": 10,
+"latest": "2026-03-18"
+},
+{
+"key": "biodirection",
+"name": "BioDirection",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "Clinical trial",
+"title": "Tbit System Precision and Correlation of Different Blood Samples",
+"url": "https://clinicaltrials.gov/study/NCT04478812",
+"date": "2024-04-05",
+"detail": "NCT04478812 · Unknown"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": true,
+"score": 10,
+"latest": "2024-04-05"
+},
+{
+"key": "impact applications",
+"name": "ImPACT Applications",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "Clinical trial",
+"title": "Development of a Neurocognitive Screening Test",
+"url": "https://clinicaltrials.gov/study/NCT02597504",
+"date": "2023-09-29",
+"detail": "NCT02597504 · Terminated"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": true,
+"score": 10,
+"latest": "2023-09-29"
+},
+{
+"key": "cyban",
+"name": "Cyban",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "Clinical trial",
+"title": "Brain Oximeter Calibration and Validation Study",
+"url": "https://clinicaltrials.gov/study/NCT05397704",
+"date": "2023-08-02",
+"detail": "NCT05397704 · Completed"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": true,
+"score": 10,
+"latest": "2023-08-02"
+},
+{
+"key": "neurolytixs",
+"name": "Neurolytixs",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "Clinical trial",
+"title": "Blood Biomarker Study to Diagnose Adolescent Sport Concussion",
+"url": "https://clinicaltrials.gov/study/NCT05287997",
+"date": "2023-04-04",
+"detail": "NCT05287997 · Unknown"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": true,
+"score": 10,
+"latest": "2023-04-04"
+},
+{
+"key": "hangzhou alltest biotech",
+"name": "Hangzhou AllTest Biotech",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "FDA clearance",
+"title": "K262942: AllTest RSV Rapid Test",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262942",
+"date": "2026-11-20",
+"detail": "Substantially Equivalent · product code GQG"
+},
+{
+"type": "FDA clearance",
+"title": "K260342: AllTest Strep A Rapid Test",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260342",
+"date": "2026-04-30",
+"detail": "Substantially Equivalent · product code GTY"
+}
+],
+"last_seen": "2026-12-01",
+"tbi": false,
+"score": 6,
+"latest": "2026-11-20"
+},
+{
+"key": "cordx",
+"name": "CorDx",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "FDA clearance",
+"title": "K262432: CorDx Tyfast Flu A/B & COVID-19 At Home Multiplex Rapid Test; CorDx Tyfast Flu A/B & COVID-19 Multiplex Rapid Test",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262432",
+"date": "2026-10-14",
+"detail": "Substantially Equivalent · product code SCA"
+},
+{
+"type": "FDA clearance",
+"title": "K253882: CorDx Tyfast COVID-19 Ag Rapid Test Rx",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253882",
+"date": "2026-06-01",
+"detail": "Substantially Equivalent · product code QVF"
+}
+],
+"last_seen": "2026-10-26",
+"tbi": false,
+"score": 6,
+"latest": "2026-10-14"
+},
+{
+"key": "ihealth labs",
+"name": "Ihealth Labs",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "FDA clearance",
+"title": "K251092: iHealth Flu A&B/COVID-19 Rapid Test; iHealth Flu A&B/COVID-19 Rapid Test Pro",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251092",
+"date": "2025-12-12",
+"detail": "Substantially Equivalent · product code SCA"
+},
+{
+"type": "FDA clearance",
+"title": "K251085: iHealth Flu A&B/COVID-19/RSV Rapid Test; iHealth Flu A&B/COVID-19/RSV Rapid Test Pro",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251085",
+"date": "2025-12-12",
+"detail": "Substantially Equivalent · product code SCA"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": false,
+"score": 5,
+"latest": "2025-12-12"
+},
+{
+"key": "healgen scientific",
+"name": "Healgen Scientific",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "FDA clearance",
+"title": "K260095: Heal-Check Rapid COVID-19 Antigen Self-Test",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260095",
+"date": "2026-04-13",
+"detail": "Substantially Equivalent · product code QYT"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": false,
+"score": 4,
+"latest": "2026-04-13"
+},
+{
+"key": "hangzhou clongene biotech",
+"name": "Hangzhou Clongene Biotech",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "FDA clearance",
+"title": "K253318: Clungene RSV Antigen Rapid Test",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253318",
+"date": "2026-01-30",
+"detail": "Substantially Equivalent · product code GQG"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": false,
+"score": 4,
+"latest": "2026-01-30"
+},
+{
+"key": "inbios international",
+"name": "InBios International",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "FDA clearance",
+"title": "K251595: COVID-19 Detect Rapid Self -Test",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251595",
+"date": "2025-10-12",
+"detail": "Substantially Equivalent · product code QYT"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": false,
+"score": 4,
+"latest": "2025-10-12"
+},
+{
+"key": "gold standard diagnostics",
+"name": "Gold Standard Diagnostics",
+"first_seen": "2026-10-08",
+"signals": [
+{
+"type": "FDA clearance",
+"title": "K250249: Gold Standard Diagnostics (GSD) AIX1000 Rapid Plasma Reagin (RPR) Automated Test System",
+"url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K250249",
+"date": "2025-10-10",
+"detail": "Substantially Equivalent · product code GMQ"
+}
+],
+"last_seen": "2026-10-08",
+"tbi": false,
+"score": 4,
+"latest": "2025-10-10"
+}
+],
+"news": [
+{
+"id": "0ac7a6192fb75d0b",
+"competitor": "Emerging (POC)",
+"source": "News",
+"title": "Cancer Diagnostics Startup PathnSitu Raises ₹105 Cr To Expand Globally",
+"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQdmphOXdMbXJNUkRCNTJKVDhSeXd3b0RmVkZLanlLTVB3cWNjc3U0NlZiQlV4SWRXNnBXTEwxSF92THZFVnZVT2pIbEwxMGZ5eWRrcElFSW9meGtqSnpaMWJMT1Y2SXBWbUNLQUxxRWJiNE00V2d2azY2RkEzZndzZUpsTjM0WnpuQnVNR1pYV0Z4THFDTzk4MWZBTXNOWnFrOHQ4Zg?oc=5",
+"date": "2026-12-07",
+"snippet": "",
+"publisher": "Inc42",
+"query": "\"point-of-care\" diagnostics startup funding",
+"tbi": false,
+"first_seen": "2026-12-07T20:09:38+00:00"
+},
+{
+"id": "1cf4f023fcd591f4",
+"competitor": "Emerging (POC)",
+"source": "News",
+"title": "In-Vitro Clinical Test Equipment Market to Reach US$148.6",
+"url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSFZENlZmQklKdWt1TDJmVTkyRFNpWEcxRmt2QnVTY0dXMGE4NEJZQXZYWjhTV2J6Q1FXYTR1VG1MdFluSnBINmhUV2lwMEVxZDNqLXl6M2hRRzl2QWFPbXlBMVZ6eXB0cEJ5dWlTMHRGYVozY0ZHdUh6ZFh2VVZpMGpVUXo3UFhOZk9TSk9jNU1DMGpheVloUw?oc=5",
+"date": "2026-12-07",
+"snippet": "",
+"publisher": "openPR.com",
+"query": "\"point-of-care\" test \"FDA clearance\"",
+"tbi": false,
+"first_seen": "2026-12-07T20:09:38+00:00"
+},
+{
+"id": "0b23008415bd4978",
+"competitor": "Emerging (POC)",
+"source": "News",
+"title": "Conexeu Sciences (Nasdaq:CNXU) - Stock Analysis",
+"url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQRGdHMm1rb2RJb0RET0NJT09NUUIzWXRySUhzalNWM2I0V0JLLTdyMktQZUM2R1Job2NSVTExMkZpV1h6V3llSGl3SzdYNm1CVHRlYXZQX0JrbV9HMEw0SkRMbjlZalZORUZUemhLT2VzaG1oX1lJWDBqalBGT0FUY2p3SlhTWm1NUkZDOA?oc=5",
+"date": "2026-12-06",
+"snippet": "",
+"publisher": "Simply Wall St",
+"query": "\"point-of-care\" test \"FDA clearance\"",
+"tbi": false,
+"first_seen": "2026-12-08T16:34:38+00:00"
+},
+{
+"id": "6514b6720c71a97f",
+"competitor": "Emerging (POC)",
+"source": "News",
+"title": "New point-of-care test can detect syphilis, herpes and monkeypox in 15 minutes",
+"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOcmd2TTZZMDMzUFNXSGhiOHhCM3dHRjRVWi1SWXM3OGM4aG9pUDNqLXVXemx1TVZfVHY2NUR1UEU3MUxuNDlPTlZIbUtIUnNzSTRIaWk3Q0NfRjdsUDZOanBZMnVvWDRhbTNzQXY0ZmlsaEFYTHBmUndRVXczRkI2N2pnVG1veElnQmpDTUQtajdYNlRMTzFsUFRIVm1Pc2gwN2lub29oRnF2ZFA4WXY2dkdPWGdGeGZUTWN5R2REcw?oc=5",
+"date": "2026-12-04",
+"snippet": "",
+"publisher": "Gulf Coast Media",
+"query": "\"point-of-care\" test \"FDA clearance\"",
+"tbi": false,
+"first_seen": "2026-12-04T19:45:21+00:00"
+},
+{
+"id": "3f8c80b51f04e708",
+"competitor": "Emerging (POC)",
+"source": "News",
+"title": "Revealed: Prolific North’s 2026 Tech Start-ups to Watch list",
+"url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMXF3OEF6WFZvVHZuMmMyemFjUlpUa3dRampzaEFqOTNUUVpLa3V4WDBDcFFpVkFENGpBam4wZjNfUDdwZHkxR0JNLUF1Zkh2TnF1VW1WSUlnN2J6ck9xNVY2TUNIY3JqWTYzZmYzM3JGTEd4Z3liNjRPWk5vUGY3cFdXNmItZ1pvbUstWHFqZHIxM09aSmh4bGVIeWM?oc=5",
+"date": "2026-12-03",
+"snippet": "",
+"publisher": "Prolific North",
+"query": "\"point-of-care\" diagnostics startup funding",
+"tbi": false,
+"first_seen": "2026-12-03T13:23:38+00:00"
+},
+{
+"id": "1ab35b78c78d879e",
+"competitor": "Emerging (POC)",
+"source": "News",
+"title": "Concussion Market: How Rapid Biomarker-Based Diagnostics Are Transforming Industry Progress",
+"url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNenF1dFRua3hYalRreHJseExnRGtYY2Z5UHNDd3FaRHI3SHpCQVpsSFRVWGZDcEFhWVphanNFTG1EVU9KQjZkNXRyTW1RV1hKNW1ybEVSTG0tZGxfUVppM3lpeUNyaHhKX2Foak9OX1RTSm5OelZ2OU55Y19tZ05ybE1Rd2NNMzZjc1ptNXNkeDNHekpDMEE?oc=5",
+"date": "2026-12-03",
+"snippet": "",
+"publisher": "openPR.com",
+"query": "\"rapid test\" \"brain injury\"",
+"tbi": true,
+"first_seen": "2026-12-03T13:23:38+00:00"
+},
+{
+"id": "6abb7c409bbc9219",
+"competitor": "Emerging (POC)",
+"source": "News",
+"title": "DCA Vantage Analyzer: HbA1c, FDA Record, Ranges",
+"url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9CbzJEVElZRjVqOGh3dHNuTmk4d2k5UW1oMXJpc3BRZllmM0pkSTEydExwaWtwdzQ3eUM0VFhOaFljaG52RGVhY0NRQ25NQQ?oc=5",
+"date": "2026-12-03",
+"snippet": "",
+"publisher": "CASRAI",
+"query": "\"point-of-care\" test \"FDA clearance\"",
+"tbi": false,
+"first_seen": "2026-12-04T09:52:07+00:00"
+},
+{
+"id": "20e2c137f31128cf",
+"competitor": "Emerging (POC)",
+"source": "News",
+"title": "What Does Roche Holding (SWX:ROP) FDA Lesion Panel Authorization Mean?",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQURUMFNyM21Mb0tyN1Z5czFRODZiemRtSHdqRzJhWWxlQ3NwRXFSRWlUVllHWVVZS0dtWTBEUGFsbDNWLWtySmJYMzVidjZiNnVKY0lNTTVISXVWWHRadU5sS2tVMkRleW1yOUx1b3dCQU5QUWZDODRSb0JGWFhxRFBiaEozT1hsdWZKTG1HY1E?oc=5",
+"date": "2026-12-02",
+"snippet": "",
+"publisher": "Yahoo Finance",
+"query": "\"point-of-care\" test \"FDA clearance\"",
+"tbi": false,
+"first_seen": "2026-12-02T12:42:26+00:00"
+},
+{
+"id": "e6ebd848861090e6",
+"competitor": "Emerging (POC)",
+"source": "News",
+"title": "UNILAG showcases 20 innovations developed by Nigerian universities",
+"url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGVQRlVkN0NjbEg0U2NyT3A2NGtZTTVkbWx2VFd0LXdhTHhPd3ZyQnNDU0RUYTVsbHpaRGJmUlQ2XzBsRnJienMtZ0ZCZTlKUzlDOTRVUWFHSXV4Rl9BeF94YTJyT1YxdWc4OEl6Mmc3MTFzdk5XTFBlbXpvaEZ2eGk4eDlnUDlkNzlSY1JqMk00Q0JNQkdSU05iM25tQ2lET0poZEZTYXVTekQtaW81Z24yeUpvV1dGancxdE01V3R2QQ?oc=5",
+"date": "2026-12-02",
+"snippet": "",
+"publisher": "Premium Times Nigeria",
+"query": "\"point-of-care\" diagnostics startup funding",
+"tbi": false,
+"first_seen": "2026-12-03T13:23:38+00:00"
+},
+{
+"id": "d5d9e1dfc75928ee",
+"competitor": "Emerging (POC)",
+"source": "News",
+"title": "Shepherd Ventures III Portfolio Company AmplifiDx Announces Launch of STI NG Plus™ Research-Use-Only Molecular Assay",
+"url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQRmpDNDRFaWNfVWw5T1ktMV8taTNBbXhzRU01UVVZT20xa0pKX0s3c2psckJUZ0FBOEZFa2ZENmVJaDcxNFVMZ2lDbVIwdkJEakpvSXNURVRKQlI1M1BIQ3Bhci0tOE9SemZqWERvTS1yM2lXMWlFRkRVZUJ4Mk83QUpMY0F1NWlEbDc1d3kwMk0wOWdsYklma3pMS0NZYWJxcHIxcTNYRWJ3b2dkSUZVMGNkSE1lSU50bVdfQVBPQWJHaFV2bDFkc19aTVRUM3BUQmVSS0hNTTFGbkpuZnVsb3lQOW9kNFdtQlFPUmhPNldtVm1CRVVlaVc5UjdLS1NnbklWVXJVY2o?oc=5",
+"date": "2026-12-02",
+"snippet": "",
+"publisher": "The Des Moines Register",
+"query": "\"point-of-care\" test \"FDA clearance\"",
+"tbi": false,
+"first_seen": "2026-12-03T13:23:38+00:00"
+}
+],
+"scope": {
+"fda_keywords": [
+"point of care",
+"point-of-care",
+"rapid",
+"whole blood",
+"fingerstick",
+"capillary",
+"handheld",
+"brain",
+"concussion",
+"traumatic",
+"GFAP",
+"UCH-L1",
+"neuro"
+],
+"trial_conditions": [
+"traumatic brain injury",
+"concussion",
+"mild traumatic brain injury"
+],
+"news_queries": [
+"\"point-of-care\" diagnostics startup funding",
+"\"point-of-care\" test \"FDA clearance\"",
+"concussion blood test startup",
+"\"traumatic brain injury\" diagnostic startup",
+"\"point-of-care\" biosensor raises",
+"\"rapid test\" \"brain injury\""
+]
+}
+}
