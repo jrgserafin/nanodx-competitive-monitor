@@ -1,0 +1,83 @@
+{
+ "entity": "Abbott",
+ "arg": "Abbott Laboratories",
+ "kind": "competitor",
+ "calls": [
+  {
+   "method": "POST",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+   "status": 200,
+   "payload": {
+    "filters": {
+     "recipient_search_text": [
+      "Abbott Laboratories"
+     ],
+     "award_type_codes": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "time_period": [
+      {
+       "start_date": "2026-08-10",
+       "end_date": "2026-12-08"
+      }
+     ]
+    },
+    "fields": [
+     "Award ID",
+     "Recipient Name",
+     "Award Amount",
+     "Description",
+     "Awarding Agency",
+     "Awarding Sub Agency",
+     "Start Date",
+     "generated_internal_id"
+    ],
+    "limit": 4,
+    "sort": "Start Date",
+    "order": "desc"
+   },
+   "body_b64": "eyJzcGVuZGluZ19sZXZlbCI6ImF3YXJkcyIsImxpbWl0Ijo0LCJyZXN1bHRzIjpbeyJpbnRlcm5hbF9pZCI6MTEyNDUzMjczLCJBd2FyZCBJRCI6IjM2QzI1NzI3TjAwNzciLCJSZWNpcGllbnQgTmFtZSI6IkFCQk9UVCBMQUJPUkFUT1JJRVMgSU5DLiIsIkF3YXJkIEFtb3VudCI6NjYwNzUuMCwiRGVzY3JpcHRpb24iOiJOLiBUWCBWQSBJU1RBVCBCUEEgT1JERVIiLCJBd2FyZGluZyBBZ2VuY3kiOiJEZXBhcnRtZW50IG9mIFZldGVyYW5zIEFmZmFpcnMiLCJBd2FyZGluZyBTdWIgQWdlbmN5IjoiRGVwYXJ0bWVudCBvZiBWZXRlcmFucyBBZmZhaXJzIiwiU3RhcnQgRGF0ZSI6IjIwMjctMDItMjAiLCJnZW5lcmF0ZWRfaW50ZXJuYWxfaWQiOiJDT05UX0FXRF8zNkMyNTcyN04wMDc3XzM2MDBfMzZDMjU3MjVBMDAwOV8zNjAwIiwiYXdhcmRpbmdfYWdlbmN5X2lkIjo1NjEsImFnZW5jeV9zbHVnIjoiZGVwYXJ0bWVudC1vZi12ZXRlcmFucy1hZmZhaXJzIn0seyJpbnRlcm5hbF9pZCI6MTEyNDUzMjYzLCJBd2FyZCBJRCI6IjM2QzI1NzI3TjAwNjUiLCJSZWNpcGllbnQgTmFtZSI6IkFCQk9UVCBMQUJPUkFUT1JJRVMgSU5DLiIsIkF3YXJkIEFtb3VudCI6NDY1NTAwLjc5LCJEZXNjcmlwdGlvbiI6IldUWCBDSEVNSVNUUlkgSU1NVU5PQVNTQVkgQ1BUIEJQQSBPUkRFUiIsIkF3YXJkaW5nIEFnZW5jeSI6IkRlcGFydG1lbnQgb2YgVmV0ZXJhbnMgQWZmYWlycyIsIkF3YXJkaW5nIFN1YiBBZ2VuY3kiOiJEZXBhcnRtZW50IG9mIFZldGVyYW5zIEFmZmFpcnMiLCJTdGFydCBEYXRlIjoiMjAyNy0wMS0wMSIsImdlbmVyYXRlZF9pbnRlcm5hbF9pZCI6IkNPTlRfQVdEXzM2QzI1NzI3TjAwNjVfMzYwMF8zNkMyNTcyN0EwMDA0XzM2MDAiLCJhd2FyZGluZ19hZ2VuY3lfaWQiOjU2MSwiYWdlbmN5X3NsdWciOiJkZXBhcnRtZW50LW9mLXZldGVyYW5zLWFmZmFpcnMifSx7ImludGVybmFsX2lkIjoxMTI1NzQyODYsIkF3YXJkIElEIjoiMzZDMjYyMjdGMDA4NSIsIlJlY2lwaWVudCBOYW1lIjoiQUJCT1RUIExBQk9SQVRPUklFUyBJTkMuIiwiQXdhcmQgQW1vdW50Ijo1MjM4MC4wLCJEZXNjcmlwdGlvbiI6IklNTVVOT0FTU0FZIFJFQUdFTlRTLCBTVVBQTElFUywgQU5EIENPTlNVTUFCTEVTIiwiQXdhcmRpbmcgQWdlbmN5IjoiRGVwYXJ0bWVudCBvZiBWZXRlcmFucyBBZmZhaXJzIiwiQXdhcmRpbmcgU3ViIEFnZW5jeSI6IkRlcGFydG1lbnQgb2YgVmV0ZXJhbnMgQWZmYWlycyIsIlN0YXJ0IERhdGUiOiIyMDI2LTEyLTEyIiwiZ2VuZXJhdGVkX2ludGVybmFsX2lkIjoiQ09OVF9BV0RfMzZDMjYyMjdGMDA4NV8zNjAwXzM2Rjc5NzE5RDAwMjRfMzYwMCIsImF3YXJkaW5nX2FnZW5jeV9pZCI6NTYxLCJhZ2VuY3lfc2x1ZyI6ImRlcGFydG1lbnQtb2YtdmV0ZXJhbnMtYWZmYWlycyJ9LHsiaW50ZXJuYWxfaWQiOjExMjUzMzkwOCwiQXdhcmQgSUQiOiIzNkMyNjEyN1AwMTQyIiwiUmVjaXBpZW50IE5hbWUiOiJBQkJPVFQgTEFCT1JBVE9SSUVTIElOQy4iLCJBd2FyZCBBbW91bnQiOjM4NDAwLjAsIkRlc2NyaXB0aW9uIjoiUFJPVEhFU0lTIC0gSU1QTEFOVCBHRU5FUkFUT1IiLCJBd2FyZGluZyBBZ2VuY3kiOiJEZXBhcnRtZW50IG9mIFZldGVyYW5zIEFmZmFpcnMiLCJBd2FyZGluZyBTdWIgQWdlbmN5IjoiRGVwYXJ0bWVudCBvZiBWZXRlcmFucyBBZmZhaXJzIiwiU3RhcnQgRGF0ZSI6IjIwMjYtMTEtMTYiLCJnZW5lcmF0ZWRfaW50ZXJuYWxfaWQiOiJDT05UX0FXRF8zNkMyNjEyN1AwMTQyXzM2MDBfLU5PTkUtXy1OT05FLSIsImF3YXJkaW5nX2FnZW5jeV9pZCI6NTYxLCJhZ2VuY3lfc2x1ZyI6ImRlcGFydG1lbnQtb2YtdmV0ZXJhbnMtYWZmYWlycyJ9XSwicGFnZV9tZXRhZGF0YSI6eyJwYWdlIjoxLCJoYXNOZXh0Ijp0cnVlLCJsYXN0X3JlY29yZF91bmlxdWVfaWQiOjExMjUzMzkwOCwibGFzdF9yZWNvcmRfc29ydF92YWx1ZSI6IjE3OTQ3ODcyMDAwMDAifSwibWVzc2FnZXMiOlsiRm9yIHNlYXJjaGVzLCB0aW1lIHBlcmlvZCBzdGFydCBhbmQgZW5kIGRhdGVzIGFyZSBjdXJyZW50bHkgbGltaXRlZCB0byBhbiBlYXJsaWVzdCBkYXRlIG9mIDIwMDctMTAtMDEuICBGb3IgZGF0YSBnb2luZyBiYWNrIHRvIDIwMDAtMTAtMDEsIHVzZSBlaXRoZXIgdGhlIEN1c3RvbSBBd2FyZCBEb3dubG9hZCBmZWF0dXJlIG9uIHRoZSB3ZWJzaXRlIG9yIG9uZSBvZiBvdXIgZG93bmxvYWQgb3IgYnVsa19kb3dubG9hZCBBUEkgZW5kcG9pbnRzIGFzIGxpc3RlZCBvbiBodHRwczovL2FwaS51c2FzcGVuZGluZy5nb3YvZG9jcy9lbmRwb2ludHMuICJdfQ=="
+  },
+  {
+   "method": "POST",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+   "status": 200,
+   "payload": {
+    "filters": {
+     "recipient_search_text": [
+      "Abbott Laboratories"
+     ],
+     "award_type_codes": [
+      "02",
+      "03",
+      "04",
+      "05"
+     ],
+     "time_period": [
+      {
+       "start_date": "2026-08-10",
+       "end_date": "2026-12-08"
+      }
+     ]
+    },
+    "fields": [
+     "Award ID",
+     "Recipient Name",
+     "Award Amount",
+     "Description",
+     "Awarding Agency",
+     "Awarding Sub Agency",
+     "Start Date",
+     "generated_internal_id"
+    ],
+    "limit": 4,
+    "sort": "Start Date",
+    "order": "desc"
+   },
+   "body_b64": "eyJzcGVuZGluZ19sZXZlbCI6ImF3YXJkcyIsImxpbWl0Ijo0LCJyZXN1bHRzIjpbXSwicGFnZV9tZXRhZGF0YSI6eyJwYWdlIjoxLCJoYXNOZXh0IjpmYWxzZSwibGFzdF9yZWNvcmRfdW5pcXVlX2lkIjpudWxsLCJsYXN0X3JlY29yZF9zb3J0X3ZhbHVlIjoiTm9uZSJ9LCJtZXNzYWdlcyI6WyJGb3Igc2VhcmNoZXMsIHRpbWUgcGVyaW9kIHN0YXJ0IGFuZCBlbmQgZGF0ZXMgYXJlIGN1cnJlbnRseSBsaW1pdGVkIHRvIGFuIGVhcmxpZXN0IGRhdGUgb2YgMjAwNy0xMC0wMS4gIEZvciBkYXRhIGdvaW5nIGJhY2sgdG8gMjAwMC0xMC0wMSwgdXNlIGVpdGhlciB0aGUgQ3VzdG9tIEF3YXJkIERvd25sb2FkIGZlYXR1cmUgb24gdGhlIHdlYnNpdGUgb3Igb25lIG9mIG91ciBkb3dubG9hZCBvciBidWxrX2Rvd25sb2FkIEFQSSBlbmRwb2ludHMgYXMgbGlzdGVkIG9uIGh0dHBzOi8vYXBpLnVzYXNwZW5kaW5nLmdvdi9kb2NzL2VuZHBvaW50cy4gIl19"
+  }
+ ]
+}
