@@ -193,14 +193,14 @@
       "id": "D2",
       "area": "Design",
       "title": "Today check-in screen",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Today is the first tab. It shows a greeting and status line, 'What matters' (the top 3 items with why and threat level), new since last visit grouped by competitor, and events in the next 30 days. It shows a plain 'quiet night' message when there's nothing. It works well at 390 px.",
       "verify": [
         "390 px and 1440 px screenshots",
         "a Playwright test of the quiet-night state with empty data"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "aa2f019: Tests: tests/test_today.py 4 passed (landing tab, quiet night with empty data at 390 px, top-3 + grouping + events from fixture, no horizontal overflow at 390); screenshots tests/screenshots/D1-today-{desktop,phone}.png at 1440x900 and 390x844; axe contrast 0 failures on 7 tabs x 2 viewports; 0 console errors; threat level and events limits in DECISIONS.md"
     },
     {
       "id": "D3",
