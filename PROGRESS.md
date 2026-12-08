@@ -2,18 +2,11 @@
 
 ## Manager summary
 
-- 9 of 23 features passing (T1 to T4, S1, A1 to A4) on branch `claude/work`; the overnight run is still going.
-- Done this run: the noise filter now drops 92% of labeled junk and 0 real items; one article shows once with all its tags; loader and Overview numbers match; the Cloudflare login deploy and its guide are ready; scheduler guide, once-a-day digest guard, health issue plus stale banner, tests in CI, and AI cost caps are in.
-- Blocked on George (see BLOCKERS.md): email, AI and data secrets, Cloudflare account steps, cron-job.org setup, protecting main.
-- Next: A5 (AI triage and threat level), then A6, then the design features D1 to D8 and P1 to P4.
+Done and passing: S1, T1-T4, A1-A5, D1 to D8, P1 (all with commit hash and test evidence in features.json). Blocked: A6 (needs email secrets for a live test send). Remaining: P2 weekly one-pager, P3 accessibility and mobile pass, P4 docs and runbook. Still waiting on George: protect main, add email/AI/data secrets, company login steps, external scheduler (see BLOCKERS.md). Decisions and data limits (no per-item threat or future events in the public data, emails glyph emblems, intro.mp3 re-encoded to 588 KB) are in DECISIONS.md. Test suite: 97 passed offline, UI tests need a built site.
 
 ## Resume here
 
-- Branch `claude/work`. Next feature: **A5**. Nothing is half-done.
-- Test setup: venv outside the repo at `C:/Code/pages-work/venv-nxapp` (requirements.txt, pytest, playwright, actionlint-py). On Windows set `PYTHONUTF8=1`.
-- Commands: `python -m py_compile monitor.py`, `python -m pytest -q` (the Playwright tests need `python monitor.py build-site` first and a free `_site`: stop any server on port 8765), `actionlint .github/workflows/*.yml`.
-- Use the Edit tool for source changes; shell heredocs with backslashes proved unreliable. New state helpers: `save_state(state)` (merges AI usage), `ask_claude(..., model=None)` with caps in `BUDGET`, `dedupe_items`, `junk_reason`.
-- To record a finished feature: commit code, then add the Run log line and set status and evidence in features.json (a helper script lives in the session scratchpad only).
+Branch claude/work, pushed after every feature. Next: P2 (monitor.py weekly one-pager data/weekly/<date>.html, linked from Reports; threat change and catalysts only if publish_strategy allows and data exists), then P3, then P4. Use finish.sh pattern: commit, run-log line, evidence in features.json, push. Test venv: C:/Code/pages-work/venv-nxapp (python, PYTHONUTF8=1). Run python monitor.py build-site before UI tests.
 
 ## Run log
 _(One line per finished or attempted feature: date · id · result · commit · notes.)_
