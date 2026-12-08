@@ -117,3 +117,65 @@ def test_p6_tab_bar_scrolls_with_fade_and_keeps_active_tab_in_view_at_390px(site
             assert errs == [], errs
         finally:
             b.close()
+
+
+def test_p7_today_glass_is_stronger_and_axe_clean(site):
+    from playwright.sync_api import sync_playwright
+    from axe_playwright_python.sync_playwright import Axe
+    with sync_playwright() as p:
+        for vn in ("desktop", "phone"):
+            b, pg, errs = ua.open_dashboard(p, site, ua.VIEWPORTS[vn])
+            try:
+                css = pg.evaluate("""() => { const s = getComputedStyle(document.querySelector('#v-today .card'));
+                    return {bf: s.backdropFilter, top: s.borderTopColor, bg: s.backgroundImage}; }""")
+                assert "blur(28px)" in css["bf"], css                                   # frosted: at or above DESIGN.md's 24 px
+                assert css["top"] in ("rgba(255, 255, 255, 0.6)",), css                 # brighter top edge than the 0.34 of the base glass
+                assert pg.evaluate("getComputedStyle(document.querySelector('#bgw')).opacity") == "0.5"
+                res = Axe().run(pg, options={"runOnly": {"type": "tag", "values": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]}})
+                assert res.response.get("violations", []) == [], [v["id"] for v in res.response["violations"]]
+                assert ua.contrast_failures(pg) == []
+                pg.screenshot(path=str(ua.SHOTS / f"P7-today-after-{vn}.png"))
+                assert errs == [], errs
+            finally:
+                b.close()
+
+
+def test_p7_solid_fallback_without_backdrop_filter(site):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b, pg, _ = ua.open_dashboard(p, site, ua.VIEWPORTS["desktop"], block_backdrop=True)
+        try:
+            s = pg.evaluate("(() => { const s = getComputedStyle(document.querySelector('#v-today .card')); return [s.backgroundColor, s.backdropFilter]; })()")
+            assert s[0] == "rgb(13, 17, 23)" and s[1] in ("none", "")
+        finally:
+            b.close()
+
+
+def _lum(c):
+    f = lambda v: (v / 255 / 12.92) if v / 255 <= .03928 else ((v / 255 + .055) / 1.055) ** 2.4
+    return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2])
+
+
+@pytest.mark.parametrize("vp", ["desktop", "phone"])
+def test_p7_text_contrast_on_the_brightest_glass_pixel_is_at_least_aa(site, vp):
+    """axe cannot see through blur and glow, so measure real pixels: hide the text, find the brightest panel pixel, compare with the secondary text colours."""
+    import io
+    PIL = pytest.importorskip("PIL.Image")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b, pg, _ = ua.open_dashboard(p, site, ua.VIEWPORTS[vp])
+        try:
+            pg.mouse.move(2, 2)
+            pg.add_style_tag(content="#v-today *{color:transparent!important;text-shadow:none!important}#v-today svg{visibility:hidden}")
+            pg.wait_for_timeout(400)
+            boxes = pg.evaluate("[...document.querySelectorAll('#v-today .card')].filter(e => e.offsetHeight).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; })")
+            img = PIL.open(io.BytesIO(pg.screenshot())).convert("RGB")
+            worst = 0
+            for l, t, r, bm in boxes:
+                for x in range(int(l) + 22, int(r) - 22, 8):
+                    for y in range(int(max(t, 0)) + 22, int(min(bm, img.height)) - 22, 8):
+                        worst = max(worst, _lum(img.getpixel((x, y))))
+            for name, col in (("ink", (244, 248, 252)), ("ink2", (195, 209, 222)), ("ink3", (163, 182, 198))):
+                assert (_lum(col) + .05) / (worst + .05) >= 4.5, f"{vp} {name} below AA on the brightest glass pixel"
+        finally:
+            b.close()
