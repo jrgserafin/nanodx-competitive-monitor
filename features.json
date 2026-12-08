@@ -398,14 +398,14 @@
       "id": "R1",
       "area": "Platform",
       "title": "Windows-safe file handling",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Every file read and write in monitor.py and the tests uses explicit utf-8, so build-site and the test suite work on Windows without PYTHONUTF8.",
       "verify": [
         "a test that runs build-site in a subprocess with PYTHONUTF8=0, PYTHONUTF8 unset and a cp1252 locale and gets exit code 0 and a built index.html",
         "a grep test that fails on any read_text, write_text or open() in monitor.py without an encoding"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "570cc2e: tests/test_utf8_safe.py: build-site exits 0 with UTF-8 mode off and with PYTHONUTF8 unset under a cp1252 console; an AST check fails on any text read_text, write_text or open() without an encoding in monitor.py and tests (it caught two broken edits of mine); full pytest run without PYTHONUTF8: 124 passed"
     },
     {
       "id": "R2",
