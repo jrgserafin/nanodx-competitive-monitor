@@ -80,3 +80,40 @@ def test_p5_rated_levels_are_distinct_glass_chips(site):
             assert errs == [], errs
         finally:
             b.close()
+
+
+def tab_state(pg):
+    return pg.evaluate("""() => { const n = document.querySelector('nav.tabs'), b = document.querySelector('nav.tabs button[aria-selected="true"]');
+      const nr = n.getBoundingClientRect(), br = b.getBoundingClientRect(), cs = getComputedStyle(n);
+      return {scrollable: n.scrollWidth > n.clientWidth + 1, left: n.scrollLeft, inView: br.left >= nr.left - 1 && br.right <= nr.right + 1,
+              fl: cs.getPropertyValue('--fl').trim(), fr: cs.getPropertyValue('--fr').trim(), mask: cs.maskImage || cs.webkitMaskImage}; }""")
+
+
+def test_p6_tab_bar_scrolls_with_fade_and_keeps_active_tab_in_view_at_390px(site):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b, pg, errs = ua.open_dashboard(p, site, ua.VIEWPORTS["phone"])
+        try:
+            st = tab_state(pg)
+            assert st["scrollable"] and "gradient" in st["mask"]
+            assert st["fr"] == "28px" and st["fl"] == "0px"                       # more tabs to the right on first paint
+            pg.screenshot(path=str(ua.SHOTS / "P6-tabs-390-start.png"), clip={"x": 0, "y": 0, "width": 390, "height": 120})
+            for tab in ("emerging", "reports", "help"):
+                pg.locator(f'[data-tab="{tab}"]').first.click()
+                pg.wait_for_timeout(900)
+                s2 = tab_state(pg)
+                assert s2["inView"], f"{tab} not fully visible: {s2}"
+            s3 = tab_state(pg)
+            assert s3["fl"] == "28px" and s3["fr"] == "0px", s3                  # at the far end: fade on the left only
+            pg.screenshot(path=str(ua.SHOTS / "P6-tabs-390-end.png"), clip={"x": 0, "y": 0, "width": 390, "height": 120})
+            pg.locator('[data-tab="today"]').first.click()
+            pg.wait_for_timeout(900)
+            assert tab_state(pg)["inView"] and tab_state(pg)["left"] < 5
+            # keyboard: arrow keys move through tabs and keep the new one in view
+            pg.locator('nav.tabs button[data-tab="companies"]').focus()
+            pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(900)
+            assert tab_state(pg)["inView"]
+            assert pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+            assert errs == [], errs
+        finally:
+            b.close()
