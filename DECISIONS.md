@@ -77,3 +77,8 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - **Threat change**: threat levels are strategy, so with `publish_strategy: false` the public page says they are sent by email only, and the Monday email carries the table. Week-over-week change needs last week's levels, which are only stored (in the weekly JSON) when `publish_strategy` is on. With it off, the email shows each current level as "new rating" every week. Persisting them privately would need a private store (a secret or a separate private repo); not built.
 - **Catalysts**: same data limit as D2/D7. Only future-dated items appear; otherwise the page says none.
 - Verified: generated sample page screenshot and a print-preview PDF (exactly one page). Real battlecard ratings were not exercised because no Anthropic key is set.
+
+## P4 docs and runbook
+- README brought up to date (Today tab, presentation mode, first-visit intro, one-pager, high-threat alerts, new secrets, tests). New `docs/OPERATIONS.md` covers adding a competitor, rotating each token, handling the health issue and changing recipients.
+- "Reviewed against the current code" is enforced by `tests/test_docs.py`: every secret, command, setting and file the docs name must exist, and every workflow secret must be documented. A manual read also corrected where source status lives (Help tab, not Reports).
+- Not verified: the rotation steps for third-party sites (Google, Anthropic, Cloudflare, cron-job.org) describe their screens from memory of those products and may have moved; the repository-secret steps match GitHub's current layout as far as known.
