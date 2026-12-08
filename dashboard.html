@@ -1487,7 +1487,7 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
     <div class="ldprog" aria-live="polite">
       <div class="ldtrack"><i id="ldb"></i></div>
       <div class="ldrow"><span id="ldm">Calibrating sensor</span><b id="ldt">00.0s</b></div>
-      <div class="ldstats"><div><b id="lsA">0</b><span>Sources</span></div><div><b id="lsB">0</b><span>Companies</span></div><div><b id="lsC">0</b><span>Signals</span></div><div><b id="lsD">0</b><span>Emerging</span></div></div>
+      <div class="ldstats"><div><b id="lsA">0</b><span>Sources</span></div><div><b id="lsB">0</b><span>Companies</span></div><div><b id="lsC">0</b><span>Key moves</span></div><div><b id="lsD">0</b><span>Emerging</span></div></div>
       <button type="button" class="ldskip" id="ldSkip">Skip intro <span aria-hidden="true">&rarr;</span></button>
       <ol class="ldsteps" id="ldSteps"><li>Sensor calibration</li><li>Live source uplink</li><li>FDA · trials · filings</li><li>Competitor mapping</li><li>Emerging radar</li></ol>
     </div>
@@ -1866,6 +1866,16 @@ var NxWave = (function(){
   function scramble(el, txt){ if (RM) { el.textContent = txt; return; } var f = 0; clearInterval(el._sc);
     el._sc = setInterval(function(){ f++; var k = txt.length * f / 12; el.textContent = txt.replace(/\S/g, function(c, i){ return i < k ? c : GL[Math.random() * GL.length | 0]; }); if (f >= 12) clearInterval(el._sc); }, 30); }
   function count(el, to){ var v = +el.textContent || 0; if (v === to) return; el.textContent = Math.round(v + (to - v) * .18 + (to > v ? .5 : -.5)); }
+  /* T4: the one place that computes the headline numbers. The intro loader and the Overview both read it. */
+  function headlineCounts(){
+    var srcs = (S.health && S.health.sources) || [], d30 = daysAgo(30);
+    return {
+      sources: srcs.filter(function(x){ return x.ok && !x.skipped; }).length,
+      companies: (S.comps || []).filter(function(c){ return c.kind !== "topic"; }).length,
+      signals: (S.items || []).filter(function(i){ return itemDate(i) >= d30 && isSig(i); }).length,
+      emerging: ((S.em && S.em.companies) || []).length
+    };
+  }
   var STEPS = [["Calibrating sensor", 0], ["Uplinking live sources", .2], ["Scanning FDA, trials & filings", .4], ["Mapping the competitive landscape", .6], ["Sweeping the point-of-care radar", .8]];
   function boot(withMusic){
     if (booting) return; booting = true;
@@ -1881,9 +1891,8 @@ var NxWave = (function(){
       $("ldn").textContent = pc; $("ldb").style.width = pc + "%"; $("ldRing").style.strokeDashoffset = 100 - pc; $("ldt").textContent = (el / 1000).toFixed(1).padStart(4, "0") + "s";
       for (var k = STEPS.length - 1; k >= 0; k--) if (p >= STEPS[k][1]) { if (k !== step) { step = k; scramble($("ldm"), STEPS[k][0]);
         for (var j = 0; j < lis.length; j++) lis[j].className = j < k ? "ok" : j === k ? "on" : ""; } break; }
-      if (dataReady) { var src = (S.health && S.health.sources || []).filter(function(x){ return x.ok && !x.skipped; }).length, cos = (S.comps || []).filter(function(c){ return c.kind !== "topic"; }).length,
-        sig = (S.items || []).length, em = (S.em && S.em.companies || []).length, f = Math.min(1, p * 1.25);
-        count($("lsA"), Math.round(src * f)); count($("lsB"), Math.round(cos * f)); count($("lsC"), Math.round(sig * f)); count($("lsD"), Math.round(em * f)); }
+      if (dataReady) { var hc = headlineCounts(), f = Math.min(1, p * 1.25);
+        count($("lsA"), Math.round(hc.sources * f)); count($("lsB"), Math.round(hc.companies * f)); count($("lsC"), Math.round(hc.signals * f)); count($("lsD"), Math.round(hc.emerging * f)); }
       if (p >= 1 && dataReady) return finish();
       requestAnimationFrame(tick);
     })();
@@ -1891,6 +1900,7 @@ var NxWave = (function(){
   function finish(){
     for (var j = 0; j < $("ldSteps").children.length; j++) $("ldSteps").children[j].className = "ok";
     scramble($("ldm"), "Ready"); $("ldn").textContent = 100; $("ldRing").style.strokeDashoffset = 0;
+    var hc = headlineCounts(); $("lsA").textContent = hc.sources; $("lsB").textContent = hc.companies; $("lsC").textContent = hc.signals; $("lsD").textContent = hc.emerging;
     setTimeout(function(){ LD.classList.add("out"); }, RM ? 0 : 350);
     setTimeout(function(){ document.body.classList.remove("gated"); }, RM ? 0 : 300);
     setTimeout(function(){ bootDone = true; LD.classList.add("done"); startAnimations(); setTimeout(function(){ LD.style.display = "none"; }, 950); }, RM ? 50 : 1150);
@@ -2238,12 +2248,12 @@ var NxWave = (function(){
     var emN = (S.em.companies || []).length;
     (first ? function(f){ pending.push(f); } : function(f){ requestAnimationFrame(function(){ requestAnimationFrame(f); }); })(function(){
       countUp($("kNew"), latest ? latest.count : 0);
-      countUp($("kSig"), last30.filter(isSig).length);
+      countUp($("kSig"), headlineCounts().signals);
       countUp($("kAlerts"), alerts7);
       /* only claim emails were sent when the status file says email is on */
       $("kAlertsS").textContent = S.status.email_enabled === true ? "sent as instant emails" : S.status.email_enabled === false ? "detected (email not set up)" : "detected";
       $("kCos").textContent = (srcs.length ? watched : cos.length) + "/" + cos.length;
-      countUp($("hcTracked"), cos.length); countUp($("hcEmerging"), emN); countUp($("hcSources"), ok);
+      var hc = headlineCounts(); countUp($("hcTracked"), hc.companies); countUp($("hcEmerging"), hc.emerging); countUp($("hcSources"), hc.sources);
       document.querySelectorAll("#rank .fill").forEach(function(f){ f.style.width = f.dataset.w + "%"; });
       document.querySelectorAll("#donut .seg").forEach(function(s){ s.style.strokeDashoffset = s.dataset.off; });
     });
