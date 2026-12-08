@@ -63,3 +63,10 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - Visitors who already have the old `ndx-intro-at` flag count as returning, so nobody sees the intro again just because of this change. The old 12-hour rule is gone.
 - Returning visitors get a 250 ms boot and a short outro, so Today shows in well under a second locally. Footer link "replay intro" clears the flags and reloads.
 - Tooling: the re-encode used `imageio-ffmpeg` installed in the test venv only (not in requirements.txt, not in the repo).
+
+## D8 email design
+- Digest and alert emails are now dark email-safe cards (600 px, fluid on phones) with a per-item emblem tile and a "Why it matters" line.
+- **Emblem in email** is a glyph tile, not the SVG (mail clients do not render SVG): shape glyph from the category hash, colour family from the same hash the site uses. It echoes the site emblem but is not identical. This resolves the email half of D4.
+- "Why it matters": the item's own signal tags everywhere. The AI reason and threat level are added only in the sent email (`strategy=True`) or when `publish_strategy` is on, so the committed public digest archive never carries them. Tested.
+- Source label colours were lightened (axe contrast on the rendered email caught the old dark ones).
+- Not verified: real mail clients (Gmail, Outlook, Apple Mail). Verified in Chromium at 600 and 390 px only; a live test send needs the email secrets (BLOCKERS.md).

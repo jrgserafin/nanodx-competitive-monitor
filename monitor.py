@@ -1397,9 +1397,9 @@ def apply_triage(history, new_ids, cfg):
 
 SOURCE_ORDER = ["FDA", "SEC filing", "News", "Federal Register", "Website", "RSS", "Clinical trial",
                 "Publication", "Patent", "Hiring"]
-COLORS = {"FDA": "#b42318", "SEC filing": "#b42318", "Federal Register": "#b42318", "News": "#175cd3",
-          "Website": "#6941c6", "RSS": "#6941c6", "Patent": "#6941c6", "Hiring": "#6941c6",
-          "Clinical trial": "#067647", "Publication": "#93370d", "Federal award": "#b54708", "NIH grant": "#067647"}
+COLORS = {"FDA": "#ff8a80", "SEC filing": "#ff8a80", "Federal Register": "#ff8a80", "News": "#7cb7ff",
+          "Website": "#b9a6ff", "RSS": "#b9a6ff", "Patent": "#b9a6ff", "Hiring": "#b9a6ff",
+          "Clinical trial": "#7ee2b0", "Publication": "#ffcf70", "Federal award": "#ffb86b", "NIH grant": "#7ee2b0"}   # light tints: emails are dark (D8)
 
 
 def dashboard_url():
@@ -1455,20 +1455,72 @@ def group_stories(items, days=4):
     return out
 
 
-def row(i):
-    color = COLORS.get(i["source"], "#475467")
-    sig = (" <span style='background:#fef0c7;color:#93370d;border-radius:4px;padding:1px 6px;font-size:11px'>"
+EMBLEM_GLYPHS = ["\u25cf", "\u25b2", "\u25c6", "\u25a0", "\u25d0", "\u2726"]   # circle, triangle, diamond, square, half circle, star
+EMBLEM_CATS: dict = {}   # competitor name -> category, filled by set_emblem_cats(cfg)
+
+
+def set_emblem_cats(cfg):
+    EMBLEM_CATS.clear()
+    for ent in entities(cfg):
+        EMBLEM_CATS[ent["name"]] = re.sub(r"^\s*(direct|indirect)\s*\u00b7\s*", "", ent.get("category") or "", flags=re.I)
+
+
+def _h32(text):
+    h = 2166136261
+    for ch in text:
+        h = ((h ^ ord(ch)) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def emblem_color(name):
+    """Same colour family as the site emblem: hue from the category hash (150-270), then a name-based nudge."""
+    import colorsys
+    ch = _h32(EMBLEM_CATS.get(name, ""))
+    hue = (150 + ch % 120 + (_h32(name) % 50 - 25)) % 360
+    r, g, b = colorsys.hls_to_rgb(hue / 360, .68, .72)
+    return "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
+
+
+def emblem_cell(name):
+    """Email-safe emblem: clients do not render inline SVG, so this is a bordered tile with a shape glyph (shape from the category, colour from category and name)."""
+    glyph = EMBLEM_GLYPHS[_h32(EMBLEM_CATS.get(name, "")) % 6]
+    c = emblem_color(name)
+    return (f"<td width='40' valign='top' style='padding:10px 10px 10px 0;border-bottom:1px solid #232b36'>"
+            f"<table role='presentation' cellpadding='0' cellspacing='0'><tr><td width='30' height='30' align='center' valign='middle' "
+            f"style='width:30px;height:30px;border:1px solid {c};border-radius:8px;background:#0a1417;color:{c};font-size:15px;line-height:30px'>{glyph}</td></tr></table></td>")
+
+
+def why_line(i, strategy=False):
+    """'Why it matters' from the item's own signal tags; the AI reason and threat level only when strategy=True (email, never the public archive)."""
+    tri = _TRIAGE_MEM.get(i.get("id")) or {}
+    if strategy and tri.get("why"):
+        return tri["why"], tri.get("threat")
+    if i.get("signal"):
+        return "flagged for " + ", ".join(i["signal"][:4]), (tri.get("threat") if strategy else None)
+    return "", None
+
+
+THREAT_COLORS = {"high": "#ff8a80", "medium": "#ffcf70", "low": "#8fe3b0"}
+
+
+def row(i, strategy=False):
+    color = COLORS.get(i["source"], "#98a2b3")
+    sig = (" <span style='background:#2a2208;color:#ffd666;border-radius:4px;padding:1px 6px;font-size:11px'>"
            + e(", ".join(i["signal"][:3])) + "</span>") if i.get("signal") else ""
-    meta = " · ".join(x for x in [i["competitor"], i.get("publisher"), item_date(i)] if x)
-    snip = f"<div style='color:#475467;font-size:13px;margin-top:2px'>{e(i['snippet'])}</div>" if i.get("snippet") else ""
+    meta = " \u00b7 ".join(x for x in [i["competitor"], i.get("publisher"), item_date(i)] if x)
+    snip = f"<div style='color:#c3d1de;font-size:13px;margin-top:2px'>{e(i['snippet'])}</div>" if i.get("snippet") else ""
     if i.get("also"):
         pubs = ", ".join(e(a["publisher"]) for a in i["also"][:4] if a.get("publisher"))
-        snip += (f"<div style='color:#667085;font-size:12px;margin-top:2px'>Also reported by {len(i['also'])} more"
+        snip += (f"<div style='color:#a3b6c6;font-size:12px;margin-top:2px'>Also reported by {len(i['also'])} more"
                  + (f": {pubs}" if pubs else "") + "</div>")
-    return (f"<tr><td style='padding:8px 0;border-bottom:1px solid #eaecf0'>"
+    why, threat = why_line(i, strategy)
+    why_html = (f"<div style='color:#a5f2cc;font-size:12px;margin-top:4px'>Why it matters: {e(why)}"
+                + (f" <span style='color:{THREAT_COLORS.get(threat, '#c3d1de')};font-weight:600'>\u00b7 {e(threat)} threat</span>" if threat in THREAT_COLORS else "")
+                + "</div>") if why else ""
+    return (f"<tr>{emblem_cell(i['competitor'])}<td style='padding:10px 0;border-bottom:1px solid #232b36'>"
             f"<span style='color:{color};font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em'>{e(i['source'])}</span>{sig}<br>"
-            f"<a href='{e(i.get('url') or '#')}' style='color:#101828;font-weight:600;text-decoration:none;font-size:14px'>{e(i['title'])}</a>"
-            f"<div style='color:#667085;font-size:12px'>{e(meta)}</div>{snip}</td></tr>")
+            f"<a href='{e(i.get('url') or '#')}' style='color:#f4f8fc;font-weight:600;text-decoration:none;font-size:15px;line-height:1.35'>{e(i['title'])}</a>"
+            f"<div style='color:#a3b6c6;font-size:12px'>{e(meta)}</div>{snip}{why_html}</td></tr>")
 
 
 def table(rows_html):
@@ -1476,30 +1528,30 @@ def table(rows_html):
 
 
 def h2(text, extra=""):
-    return f"<h2 style='font-size:16px;margin:22px 0 4px'>{e(text)}{extra}</h2>"
+    return f"<h2 style='font-size:17px;margin:24px 0 4px;color:#f4f8fc'>{e(text)}{extra}</h2>"
 
 
 def brief_box(brief_html):
     if not brief_html:
         return ""
-    return ("<div style='background:#f0f6ff;border:1px solid #c7dcff;border-radius:8px;padding:12px 14px;margin:6px 0 10px;"
-            "font-size:14px;color:#101828'><div style='font-size:11px;font-weight:700;letter-spacing:.08em;color:#175cd3;"
+    return ("<div style='background:#10202a;border:1px solid #2b4756;border-radius:10px;padding:12px 14px;margin:6px 0 10px;"
+            "font-size:14px;color:#f4f8fc'><div style='font-size:11px;font-weight:700;letter-spacing:.08em;color:#a5f2cc;"
             f"text-transform:uppercase'>AI analyst brief</div>{brief_html}"
-            "<div style='font-size:11px;color:#667085;margin-top:6px'>Generated from the items below; verify before acting.</div></div>")
+            "<div style='font-size:11px;color:#a3b6c6;margin-top:6px'>Generated from the items below; verify before acting.</div></div>")
 
 
 def shell(date_label, title, intro, body, accent="#101828"):
     dash = dashboard_url()
-    btn = (f"<p style='margin:0 0 16px'><a href='{dash}' style='background:{accent};color:#fff;padding:8px 14px;"
-           "border-radius:6px;text-decoration:none;font-size:13px'>Open dashboard</a></p>") if dash else ""
-    return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} — {e(date_label)}</title></head>
-<body style="margin:0;background:#f2f4f7;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#101828">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#fff;border-radius:10px;padding:24px;border-top:4px solid {accent}">
-<tr><td><div style="font-size:12px;color:#667085;text-transform:uppercase;letter-spacing:.06em">{e(date_label)}</div>
-<h1 style="margin:4px 0 6px;font-size:22px">{e(title)}</h1>
-<p style="margin:0 0 14px;color:#475467;font-size:14px">{intro}</p>{btn}{body}
-<p style='margin-top:22px;color:#98a2b3;font-size:11px'>Automated monitoring of public sources (news, company sites, FDA, SEC, ClinicalTrials.gov, PubMed, patents, job boards, Federal Register). Headlines and short snippets only; follow links for full content.</p>
+    btn = (f"<p style='margin:0 0 16px'><a href='{dash}' style='background:#a5f2cc;color:#03111a;padding:9px 16px;"
+           "border-radius:999px;font-weight:600;text-decoration:none;font-size:13px'>Open dashboard</a></p>") if dash else ""
+    return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>{e(title)} — {e(date_label)}</title></head>
+<body style="margin:0;background:#000;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#f4f8fc">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#0d1117;border:1px solid #232b36;border-radius:14px;padding:22px;border-top:3px solid {accent}">
+<tr><td><div style="font-size:12px;color:#a5f2cc;text-transform:uppercase;letter-spacing:.12em">{e(date_label)}</div>
+<h1 style="margin:6px 0 8px;font-size:24px;line-height:1.2;color:#f4f8fc">{e(title)}</h1>
+<p style="margin:0 0 14px;color:#c3d1de;font-size:14px">{intro}</p>{btn}{body}
+<p style='margin-top:22px;color:#a3b6c6;font-size:11px'>Automated monitoring of public sources (news, company sites, FDA, SEC, ClinicalTrials.gov, PubMed, patents, job boards, Federal Register). Headlines and short snippets only; follow links for full content.</p>
 </td></tr></table></td></tr></table></body></html>"""
 
 
@@ -1579,7 +1631,8 @@ def alerts():
     subject = f"ALERT · {', '.join(comps[:3])}{'…' if len(comps) > 3 else ''}: {fresh[0]['title'][:80]}"
     if len(fresh) > 1:
         subject += f" (+{len(fresh) - 1} more)"
-    body = brief_box(md_to_html(why, fresh) if why else "") + table(row(i) for i in fresh)
+    set_emblem_cats(cfg)
+    body = brief_box(md_to_html(why, fresh) if why else "") + table(row(i, True) for i in fresh)
     page = shell(today_et().isoformat(), "Competitive alert",
                  f"{len(fresh)} high-signal item{'s' if len(fresh) != 1 else ''} just detected.", body, "#b42318")
     sent = send_email(subject, page, text_list(fresh), "ALERT_RECIPIENTS")
@@ -1605,7 +1658,8 @@ def order_index(cfg):
     return [x["name"] for x in entities(cfg)]
 
 
-def digest_body(items, cfg, brief_html, health):
+def digest_body(items, cfg, brief_html, health, strategy=False):
+    set_emblem_cats(cfg)
     signal = [i for i in items if i.get("signal")]
     order = order_index(cfg)
     by_comp: dict[str, list] = {}
@@ -1613,23 +1667,23 @@ def digest_body(items, cfg, brief_html, health):
         by_comp.setdefault(i["competitor"], []).append(i)
     parts = [brief_box(brief_html)]
     if not items:
-        parts.append("<p style='color:#475467'>No new competitor activity found since the last digest.</p>")
+        parts.append("<p style='color:#c3d1de'>No new competitor activity found since the last digest.</p>")
     shown = {i["id"] for i in signal[:12]}
     if signal:
-        parts.append(h2("High signal") + table(row(i) for i in signal[:12]))
+        parts.append(h2("High signal") + table(row(i, strategy) for i in signal[:12]))
     for c in sorted(by_comp, key=lambda c: order.index(c) if c in order else 999):
         rest = [i for i in by_comp[c] if i["id"] not in shown]
         if not rest:
             continue
         its = sorted(rest, key=lambda i: (SOURCE_ORDER.index(i["source"]) if i["source"] in SOURCE_ORDER else 99, item_date(i)))
         more = " — more" if len(rest) < len(by_comp[c]) else ""
-        parts.append(h2(c + more, f" <span style='color:#667085;font-weight:400;font-size:13px'>({len(its)})</span>"))
-        parts.append(table([row(i) for i in its[:25]] + (
-            [f"<tr><td style='padding:6px 0;color:#667085;font-size:12px'>+{len(its) - 25} more on the dashboard</td></tr>"]
+        parts.append(h2(c + more, f" <span style='color:#a3b6c6;font-weight:400;font-size:13px'>({len(its)})</span>"))
+        parts.append(table([row(i, strategy) for i in its[:25]] + (
+            [f"<tr><td colspan='2' style='padding:6px 0;color:#a3b6c6;font-size:12px'>+{len(its) - 25} more on the dashboard</td></tr>"]
             if len(its) > 25 else [])))
     failed = [h for h in health if not h["ok"]]
     if failed:
-        parts.append(f"<p style='margin-top:22px;color:#b42318;font-size:12px'>{len(failed)} source(s) failed in the last run: "
+        parts.append(f"<p style='margin-top:22px;color:#ff8a80;font-size:12px'>{len(failed)} source(s) failed in the last run: "
                      + e("; ".join(f"{h['entity']} – {h['source']}" for h in failed[:8])) + "</p>")
     return "".join(parts)
 
@@ -1675,7 +1729,7 @@ def digest(with_weekly=False):
     comps = len({i["competitor"] for i in items})
     intro = (f"{n} new item{'s' if n != 1 else ''} across {comps} competitor{'s' if comps != 1 else ''}/topic"
              f"{'s' if comps != 1 else ''}; {sig} high-signal.")
-    page = shell(day, s["digest_title"], intro, digest_body(items, cfg, brief_html, health) + weekly_html)
+    page = shell(day, s["digest_title"], intro, digest_body(items, cfg, brief_html, health, strategy=True) + weekly_html)
     new_items = items
     prev = load_json(ddir / f"{day}.json", None)
     archive_page = page
@@ -1685,7 +1739,7 @@ def digest(with_weekly=False):
         brief = brief or prev.get("brief")
         brief_html = brief_html or prev.get("brief_html", "")
         archive_page = shell(day, s["digest_title"], f"{len(items)} new items today (all runs).",
-                             digest_body(items, cfg, brief_html, health))
+                             digest_body(items, cfg, brief_html, health, strategy=s["publish_strategy"]))
     pub = s["publish_strategy"]
     if not pub:  # public repo: AI analysis goes out by email only
         archive_page = shell(day, s["digest_title"], f"{len(items)} new items.", digest_body(items, cfg, "", health))
@@ -1753,6 +1807,7 @@ def strategy_email_section(private_cards):
 def weekly(embed=False):
     """Weekly review. embed=True returns (email_html, text) for the Monday digest instead of sending its own email."""
     cfg = load_config()
+    set_emblem_cats(cfg)
     history = [i for i in load_json(DATA / "items.json", []) if not i.get("stale")]
     end = today_et()
     start, prev_start = end - dt.timedelta(days=7), end - dt.timedelta(days=14)
