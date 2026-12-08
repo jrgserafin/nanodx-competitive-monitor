@@ -270,13 +270,13 @@
       "id": "D8",
       "area": "Email",
       "title": "Email design matches the site",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The digest and alert emails use email-safe dark cards, emblems and 'why it matters' lines, and render cleanly at 600 px and on mobile.",
       "verify": [
         "rendered HTML screenshots at 600 px and 390 px"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "8b4ace3: tests/test_email_design.py 5 passed: dark shell, emblem tile per item, why lines, public archive carries no AI reason or threat, no horizontal scroll and axe contrast 0 failures at 600 and 390 px; screenshots tests/screenshots/D8-email-{600,390}.png; full pytest 97 passed; real mail clients not tested"
     },
     {
       "id": "P1",

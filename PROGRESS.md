@@ -38,3 +38,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-07 · D5 · passing · 8ab2977 · D5: glowing landscape/bars/donut, values exposed as data-*, tests/test_charts.py
 - 2026-12-07 · D7 · passing · 2130159 · D7: full-screen presentation mode with 4 panels, P/Esc/arrows, header button
 - 2026-12-07 · P1 · passing · 8c1e057 · P1: intro.mp3 5.9 MB to 588 KB, first-visit-only intro, fast returning load, footer replay link
+- 2026-12-07 · D8 · passing · 8b4ace3 · D8: dark emails at 600/390 px, emblem tiles, why-it-matters lines; strategy fields email-only
