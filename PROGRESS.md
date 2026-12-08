@@ -49,3 +49,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-08 · R7 · passing · 498ff52 · R7: search filters by type, company and date, highlights matches, keyboard navigation, result count
 - 2026-12-08 · R8 · passing · aa2cd40 · R8: technology by care setting grid with stage on each company, filters, presentation panel; derived only from competitors.yaml text
 - 2026-12-08 · R9 · passing · 96dca4b · R9 export: CSV of current Activity filter, print-friendly profile. Suite 187 passed. Known limit: emblem blank in print.
+- 2026-12-08 · R10 · passing · e345058 · R10 visual regression: 14 baselines, tolerance 0.5 percent, deliberate change caught at 24 percent.

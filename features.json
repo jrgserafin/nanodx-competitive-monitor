@@ -518,13 +518,13 @@
       "id": "R10",
       "area": "Quality",
       "title": "Visual regression",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Baseline screenshots of every tab at 1440 and 390 px with a tolerance check, so accidental breakage is caught. Baselines are made from fixed data and reduced motion.",
       "verify": [
         "a test that passes against the baselines and fails when a deliberate change is made (shown once in the evidence)"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "e345058: tests/test_visual.py: 14 baselines (7 tabs x 1440/390) under tests/visual/baseline/win32, frozen clock and fixture data; rerun diff 0.0 percent; deliberate CSS change measured 24.2 percent against a 0.5 percent limit (fails); comparison self-test passes noise and fails a change. Skips on platforms without baselines."
     },
     {
       "id": "R11",
