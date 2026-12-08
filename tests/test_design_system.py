@@ -10,7 +10,7 @@ import ui_audit as ua  # noqa: E402
 
 pytestmark = pytest.mark.skipif(not ua.SITE.exists(), reason="run python monitor.py build-site first")
 
-COMPONENTS = {"panel": ".card", "tile": ".kpi", "chip": ".chip", "button": ".btn", "drawer": "aside.drawer"}
+COMPONENTS = {"panel": ".card", "tile": ".kpi", "chip": ".chip", "button": ".btn", "drawer": "div.drawer"}
 
 JS_BLUR = """sel => { const e = document.querySelector(sel); if (!e) return null;
   const cs = getComputedStyle(e); return {bf: cs.backdropFilter || cs.webkitBackdropFilter, bg: cs.backgroundColor + '|' + cs.backgroundImage}; }"""

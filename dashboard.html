@@ -254,8 +254,8 @@ select{padding:9px 11px;border:1px solid var(--line);border-radius:11px;backgrou
 /* ================= DRAWER ================= */
 .scrim{position:fixed;inset:0;background:rgba(3,8,18,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
-aside.drawer{position:fixed;top:0;right:0;bottom:0;width:min(780px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.4);visibility:hidden}
-aside.drawer.on{transform:none;visibility:visible}
+div.drawer{position:fixed;top:0;right:0;bottom:0;width:min(780px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.4);visibility:hidden}
+div.drawer.on{transform:none;visibility:visible}
 .dh{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .dh .av{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:var(--tc);flex:none}
 .dh h3{margin:0;font-size:22px;letter-spacing:-.01em}
@@ -314,7 +314,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--ink3)}
 }
 @media print{
   header.top,.scrim,section.view,footer,.no-print,.toast,#loader,.fx,.ticker{display:none!important}
-  aside.drawer{position:static;transform:none;width:auto;box-shadow:none;border:0;visibility:visible;overflow:visible}
+  div.drawer{position:static;transform:none;width:auto;box-shadow:none;border:0;visibility:visible;overflow:visible}
   .db > *{opacity:1;transform:none;animation:none}
   body{background:#fff}
 }
@@ -487,7 +487,7 @@ section.view{animation:none}
 
 /* ---------- misc ---------- */
 .scrim{background:rgba(3,17,27,.72)}
-aside.drawer{background:var(--bg)}
+div.drawer{background:var(--bg)}
 .toast{clip-path:var(--cut-s);background:var(--ink);color:var(--bg);border:0;font-weight:600}
 footer{font:400 12px var(--mono);letter-spacing:.06em;color:var(--ink3);border-top:1px solid var(--line)}
 @media (max-width:640px){.ticker{display:none!important}.brand .bsub{display:none}.pc{display:none}.hero{padding:26px 18px}.chips{width:100%;grid-auto-columns:minmax(0,1fr)}.chip{padding:10px}.chip b{font-size:1.2rem}.bar{flex-wrap:nowrap}.status{min-width:0}#statusTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;display:inline-block}}
@@ -732,8 +732,8 @@ th{color:var(--ink2)}
 .ldtrack i{background:var(--grad-acc)}
 #xfer{background:var(--hero)}
 .scrim{background:rgba(2,10,28,.72)}
-aside.drawer{background:linear-gradient(180deg,#05193a,#03112a)}
-:root[data-theme="light"] aside.drawer{background:linear-gradient(180deg,#f7fbff,#eaf3ff)}
+div.drawer{background:linear-gradient(180deg,#05193a,#03112a)}
+:root[data-theme="light"] div.drawer{background:linear-gradient(180deg,#f7fbff,#eaf3ff)}
 .dh{background:color-mix(in srgb,var(--bg) 92%,transparent)}
 .mini div{background:linear-gradient(180deg,var(--panel-top),var(--panel-bot));border:1px solid var(--line)}
 .mini b{color:var(--ink)}
@@ -791,8 +791,8 @@ header.top{background:rgba(3,12,30,.92);border-bottom:1px solid rgba(120,180,255
 .hero::after{background:linear-gradient(90deg,rgba(6,18,41,.95) 0%,rgba(8,26,58,.72) 55%,rgba(12,36,80,.12) 100%)}
 :root[data-theme="light"] .hero::after{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(247,249,253,.75) 55%,rgba(238,243,251,.15) 100%)}
 .mini div{background:var(--surf);border-color:var(--surf-line)}
-aside.drawer{background:linear-gradient(180deg,#081a38,#040d20)!important}
-:root[data-theme="light"] aside.drawer{background:linear-gradient(180deg,#ffffff,#f3f6fb)!important}
+div.drawer{background:linear-gradient(180deg,#081a38,#040d20)!important}
+:root[data-theme="light"] div.drawer{background:linear-gradient(180deg,#ffffff,#f3f6fb)!important}
 .dh{background:rgba(5,16,36,.95)}
 :root[data-theme="light"] .dh{background:rgba(255,255,255,.95)}
 
@@ -1097,7 +1097,7 @@ body.updating .card{animation:cardScan2 3.2s ease-in-out infinite!important}
 .reveal.wait{animation:none!important;opacity:0;transform:none;filter:none}
 /* while the profile drawer is open, freeze what is behind the blurred backdrop */
 body.drawer-open .tkr{animation-play-state:paused!important}
-aside.drawer{will-change:transform;contain:layout paint}
+div.drawer{will-change:transform;contain:layout paint}
 
 /* page gradient on its own fixed layer (background-attachment:fixed repaints the whole viewport on every scroll step) */
 html{background:var(--bg)}
@@ -1324,8 +1324,8 @@ th{letter-spacing:.14em}
 .vhead h2{margin:12px 0 0;font:500 clamp(36px,4.6vw,64px)/1.02 var(--font);letter-spacing:-.02em;color:var(--ink)}
 .vhead p{margin:14px 0 0;max-width:68ch;font-size:17px;color:var(--ink2)}
 section.view > .vhead + *{margin-top:0}
-aside.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255,.12)}
-:root[data-theme="light"] aside.drawer{background:#fff!important;border-left-color:rgba(7,14,33,.14)}
+div.drawer{background:#05070c!important;border-left:1px solid rgba(255,255,255,.12)}
+:root[data-theme="light"] div.drawer{background:#fff!important;border-left-color:rgba(7,14,33,.14)}
 .dh{background:rgba(5,7,12,.96)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:20px 24px}
 :root[data-theme="light"] .dh{background:rgba(255,255,255,.97)!important}
 #dTitle{font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-.01em}
@@ -1434,7 +1434,7 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
    tile   .kpi                                  (a panel that holds one big number)
    chip   .chip .tag .pill                      (small glass, 12px blur)
    button .btn                                  (glass with a visible focus ring)
-   drawer aside.drawer                          (the most opaque glass: reading surface)
+   drawer div.drawer                          (the most opaque glass: reading surface)
    Text stays above AA contrast because every glass layer sits on a dark tint, never on bare waves.
    Without backdrop-filter (old browsers, or html.no-bdf) all five fall back to solid #0d1117. */
 :root:not([data-theme="light"]){
@@ -1464,14 +1464,14 @@ footer{font-size:13px!important;letter-spacing:0!important;text-transform:none!i
   -webkit-backdrop-filter:var(--gl-blur-s);backdrop-filter:var(--gl-blur-s)}
 :root:not([data-theme="light"]) .btn:hover{background:rgba(255,255,255,.16)!important}
 :root:not([data-theme="light"]) :is(.btn,button,a,input,select,summary):focus-visible{outline:2px solid #a5f2cc;outline-offset:2px}
-:root:not([data-theme="light"]) aside.drawer{
+:root:not([data-theme="light"]) div.drawer{
   background:var(--gl-fill),rgba(5,8,13,.84)!important;border-left:1px solid var(--gl-top)!important;
   -webkit-backdrop-filter:blur(32px) saturate(160%);backdrop-filter:blur(32px) saturate(160%)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  :root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi,aside.drawer){background:var(--gl-solid)!important}
+  :root:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi,div.drawer){background:var(--gl-solid)!important}
   :root:not([data-theme="light"]) :is(.chip,.tag,.pill,.btn){background:#161b22!important}
   #bgw{display:none}}
-html.no-bdf:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi,aside.drawer){
+html.no-bdf:not([data-theme="light"]) :is(.card,.em-hero,.em-card,.co-card,.kpi,div.drawer){
   background:var(--gl-solid)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.no-bdf:not([data-theme="light"]) :is(.chip,.tag,.pill,.btn){background:#161b22!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.no-bdf #bgw{display:none}
@@ -1904,7 +1904,7 @@ nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 
 <footer>NanoDx Competitive Intelligence · public sources only · <a href="#" id="topLink">back to top</a> · <a href="#today" id="replayIntro">replay intro</a></footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="dTitle"></aside>
+<div class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="dTitle"></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="qs" id="qs" hidden><div class="qs-box" role="dialog" aria-modal="true" aria-label="Search everything">
   <label class="qs-in"><span class="sr">Search</span><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="qsIn" type="text" placeholder="Search companies, emerging companies, headlines or pages…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="qsRes"><kbd>Esc</kbd></label>
@@ -2645,12 +2645,14 @@ var NxWave = (function(){
     watchUI();
 
     var h = location.hash.slice(1);
-    if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 900); }
+    if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 900); }
+    else if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 900); }
     else show(h || "today", false);
     requestAnimationFrame(moveInk);
     addEventListener("hashchange", function(){
       var h = location.hash.slice(1);
-      if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 300); }
+      if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 300); }
+      else if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 300); }
       else { closeCompany(); show(h || "today", false); }
     });
   }
@@ -2928,6 +2930,46 @@ var NxWave = (function(){
   function listOf(items, n){
     return items.length ? '<ul>' + items.slice(0, n).map(function(i){ return '<li><a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a> <span class="note">' + esc(itemDate(i)) + '</span></li>'; }).join("") + '</ul>' : '<div class="note">Nothing recorded yet.</div>';
   }
+  /* ---------- R3: company profile pieces ---------- */
+  function slugOf(n){ return String(n).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  function compBySlug(sl){ return S.comps.filter(function(c){ return slugOf(c.name) === sl; })[0]; }
+  function nctOf(i){ var m = String(i.url || "").match(/\/study\/(NCT\d+)/); return m ? m[1] : ""; }
+  function profileExtras(name, mine, isTopic){
+    var d90 = daysAgo(90), today = daysAgo(0);
+    var tl = mine.filter(function(i){ return !i.event && itemDate(i) >= d90 && itemDate(i) <= today; });
+    var tlHtml = tl.length ? '<ul class="tl" id="pfTimeline">' + tl.slice(0, 40).map(function(i){
+        return '<li><b>' + esc(itemDate(i)) + '</b> ' + esc(i.source) + ' · <a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a></li>'; }).join("")
+      + (tl.length > 40 ? '<li>and ' + (tl.length - 40) + ' more in Activity</li>' : '') + '</ul>'
+      : '<div class="note" id="pfTimeline">Nothing collected for ' + esc(name) + ' in the last 90 days.</div>';
+    var trials = {}, miles = {};
+    mine.forEach(function(i){ var n = nctOf(i); if (!n || i.source !== "Clinical trial") return;
+      if (i.event) { (miles[n] = miles[n] || []).push(i); } else if (!trials[n] || itemDate(i) > itemDate(trials[n])) trials[n] = i; });
+    var tr = Object.keys(trials).map(function(n){ return trials[n]; }).sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)); });
+    var trHtml = tr.length ? '<div class="tw"><table id="pfTrials"><thead><tr><th>Trial</th><th>Status</th><th>Updated</th><th>Dates on the registry</th></tr></thead><tbody>' + tr.slice(0, 10).map(function(i){
+        var n = nctOf(i), st = (String(i.title).match(/\(([^()]+)\)\s*$/) || [])[1] || "not stated", ev = (miles[n] || []).sort(function(a,b){ return itemDate(a).localeCompare(itemDate(b)); });
+        return '<tr><td><a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(String(i.title).replace(/\s*\([^()]+\)\s*$/, "")) + '</a> <span class="note">' + esc(n) + '</span></td><td>' + esc(st) + '</td><td class="mono" style="white-space:nowrap">' + esc(itemDate(i)) + '</td><td>'
+          + (ev.length ? ev.map(function(e){ return esc(e.title.split(" due")[0]) + ' ' + esc(e.date_label || itemDate(e)); }).join("<br>") : '<span class="note">none upcoming</span>') + '</td></tr>'; }).join("")
+      + '</tbody></table></div>' : '<div class="note" id="pfTrials">No clinical trials collected for ' + esc(name) + '.</div>';
+    var pubs = mine.filter(function(i){ return i.source === "Publication"; }), web = mine.filter(function(i){ return i.source === "Website" || i.source === "RSS"; });
+    var jobs = S.jobs[name], jobItems = mine.filter(function(i){ return i.source === "Hiring"; });
+    var srcs = sourcesFor(name);
+    return '<div class="card pad sect" id="pfTimelineCard"><h4>Timeline · last 90 days</h4>' + tlHtml + '</div>'
+      + '<div class="card pad sect"><h4>Clinical trials</h4>' + trHtml + '</div>'
+      + '<div class="grid g2c" style="gap:12px">'
+      + '<div class="card pad sect"><h4>Publications</h4>' + listOf(pubs, 6) + '</div>'
+      + '<div class="card pad sect"><h4>Website changes</h4>' + listOf(web, 6) + '</div>'
+      + (isTopic ? '' : '<div class="card pad sect"><h4>Jobs</h4>' + (jobs ? '<p style="margin:0 0 6px"><b>' + esc(jobs.open_roles) + '</b> open roles <span class="note">checked ' + esc(String(jobs.checked || "").slice(0, 10)) + '</span></p>' : '<div class="note">No job board is tracked for this company.</div>') + listOf(jobItems, 4) + '</div>')
+      + '<div class="card pad sect"><h4>Sources watched</h4><div class="watch" id="pfSources">' + (srcs.map(function(x){ return '<span class="pill' + (x.ok ? '' : ' bad') + '">' + esc(x.source.replace(/^([^:]+):\s*/, "$1 · ")) + '</span>'; }).join("") || '<span class="note">Sources start on the next run.</span>') + '</div></div>'
+      + '</div>';
+  }
+  function openProfileSlug(sl){
+    var c = compBySlug(sl);
+    if (c) { openCompany(c.name); return; }
+    var dr = $("drawer"); if (!dr.classList.contains("on")) lastFocus = document.activeElement;
+    dr.innerHTML = '<div class="dh"><div style="flex:1"><h3 id="dTitle">Company not found</h3><p class="note" id="pfMissing">No tracked company matches "' + esc(sl) + '". Open Companies to pick one from the list.</p></div><button class="btn" id="dClose" aria-label="Close">Close</button></div>';
+    dr.classList.add("on"); $("scrim").classList.add("on"); document.body.style.overflow = "hidden"; document.body.classList.add("drawer-open");
+    $("dClose").onclick = closeCompany; setTimeout(function(){ $("dClose").focus({preventScroll:true}); }, 60);
+  }
   function openCompany(name){
     var c = S.comps.filter(function(x){ return x.name === name; })[0]; if (!c) return;
     var card = S.cards[name] || {}, p = c.profile || {}, reg = (S.reg[name] || {}).records || [], jobs = S.jobs[name];
@@ -2972,24 +3014,25 @@ var NxWave = (function(){
         + '<div class="card pad sect"><h4>Funding & awards</h4>' + listOf(by(["Federal award","NIH grant"]), 5) + '</div>'
         + '<div class="card pad sect"><h4>Patents & hiring</h4>' + listOf(by(["Patent","Hiring"]), 5) + '</div>')
       + '</div>'
+      + profileExtras(name, mine, isTopic)
       + '<div class="note">Watching: ' + esc(cov.join(" · ") || "sources start on the next run") + '</div>'
       + '</div>';
     var dr = $("drawer"); if (!dr.classList.contains("on")) lastFocus = document.activeElement; dr.innerHTML = html; dr.scrollTop = 0;
     dr.querySelectorAll(".mini b").forEach(function(b){ var v = +b.textContent; if (!isNaN(v)) countUp(b, v); });
     dr.classList.add("on"); $("scrim").classList.add("on"); document.body.style.overflow = "hidden"; document.body.classList.add("drawer-open");
     $("dClose").onclick = closeCompany; $("dPrint").onclick = function(){ window.print(); };
-    $("dLink").onclick = function(){ var u = location.origin + location.pathname + "#c=" + encodeURIComponent(name);
+    $("dLink").onclick = function(){ var u = location.origin + location.pathname + "#company/" + slugOf(name);
       (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ toast("Link copied: share it to open " + name + " directly"); }, function(){ window.prompt("Copy this link", u); }); };
     $("dCsv").onclick = function(){ downloadCSV(mine, "nanodx-" + name.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".csv"); toast(mine.length + " rows exported"); };
     setTimeout(function(){ $("dClose").focus({preventScroll:true}); }, 60);
-    try { history.replaceState(null, "", "#c=" + encodeURIComponent(name)); } catch(e){}
+    try { history.replaceState(null, "", "#company/" + slugOf(name)); } catch(e){}
   }
   var lastFocus = null;
   function closeCompany(){
     if (!$("drawer").classList.contains("on")) return;
     $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); document.body.style.overflow = ""; document.body.classList.remove("drawer-open");
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({preventScroll:true}); } catch(e){} }
-    if (location.hash.indexOf("#c=") === 0) { try { history.replaceState(null, "", "#companies"); } catch(e){} }
+    if (/^#(c=|company\/)/.test(location.hash)) { try { history.replaceState(null, "", "#companies"); } catch(e){} }
   }
 
   /* ---------- emerging ---------- */
