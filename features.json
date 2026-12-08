@@ -361,14 +361,14 @@
       "id": "P7",
       "area": "Design",
       "title": "Stronger glass on Today",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Today panels show a clearly frosted look with a stronger edge highlight per DESIGN.md, and stay WCAG AA (axe clean).",
       "verify": [
         "before and after screenshots",
         "axe color-contrast and full-rule run with 0 violations"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "3f9c7eb: tests/test_polish.py P7 (4 tests): blur 28 px and 0.6 top edge, axe all rules 0 violations on Today at both sizes, solid fallback without backdrop-filter, brightest glass pixel keeps ink, ink2 and ink3 at 4.5:1 or better (lowest 5.09 on phone); first attempt failed at 3.76:1 and was toned down; before and after screenshots tests/screenshots/P7-today-{before,after}-{desktop,phone}.png"
     },
     {
       "id": "P8",
