@@ -123,14 +123,14 @@
       "id": "A3",
       "area": "Autonomy",
       "title": "Tests run in CI",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The workflow runs pytest before collect and fails fast. Every collector has a parser test using saved sample responses (no live network in tests).",
       "verify": [
         "pytest passes locally",
         "the workflow step exists, and a run on the branch is green"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "d6d322e: pytest 48 passed locally; collectors replayed from saved responses with unexpected network calls failing the test; pytest step precedes Collect in monitor.yml; actionlint clean on both workflows. Branch CI run checked after push."
     },
     {
       "id": "A4",
