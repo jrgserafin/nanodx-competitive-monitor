@@ -337,13 +337,13 @@
       "id": "P5",
       "area": "Design",
       "title": "Unrated threat is plain text",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "On Today, an unrated threat shows as plain muted text, not a pill that looks like a button. Rated levels (high, medium, low) get distinct glass chips.",
       "verify": [
         "a screenshot test of rated and unrated items"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "cfd944f: tests/test_polish.py 2 tests: unrated has no fill, border or padding and no chip class; high, medium and low chips have distinct fill, border and colour and a blur; screenshots tests/screenshots/P5-today-threat-chips.png and P5-today-unrated.png"
     },
     {
       "id": "P6",
