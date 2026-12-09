@@ -2119,6 +2119,7 @@ var NxWave = (function(){
   function tierOf(c){ if (c.kind === "topic") return "topic"; return /^\s*direct/i.test(c.category || "") ? "direct" : "indirect"; }
   function catOf(c){ return (c.category || (c.kind === "topic" ? "Market topic" : "")).replace(/^\s*(direct|indirect)\s*·\s*/i, ""); }
   /* ---------- D4: generative competitor emblems. Shape from the category, pattern and colour detail from the name; abstract geometry only. ---------- */
+  var EMB_N = 0;
   var NxEmblem = (function(){
     function h32(s){ var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
     function rng(seed){ var a = seed || 1; return function(){ a ^= a << 13; a >>>= 0; a ^= a >>> 17; a ^= a << 5; a >>>= 0; return a / 4294967296; }; }
@@ -2127,7 +2128,7 @@ var NxWave = (function(){
     var SIDES = [0, 3, 4, 5, 6, 8];
     function svg(name, cat){
       name = String(name); cat = String(cat || "");
-      var ch = h32(cat), nh = h32(name), R = rng((nh ^ Math.imul(ch, 2654435761)) >>> 0), id = "em" + nh.toString(36);
+      var ch = h32(cat), nh = h32(name), R = rng((nh ^ Math.imul(ch, 2654435761)) >>> 0), id = "em" + nh.toString(36) + "x" + (++EMB_N);   /* unique per drawing: a repeated id points a gradient at a copy in a hidden page, which paints nothing (and prints blank) */
       var sides = SIDES[ch % 6], rot = (sides === 4 ? Math.PI / 4 : -Math.PI / 2) + (R() - .5) * .5;
       var hue = 150 + (ch % 120) + Math.round((R() - .5) * 50), c1 = "hsl(" + hue + ",72%,66%)", c2 = "hsl(" + (hue + 45) + ",68%,72%)";
       var shape = sides ? '<polygon points="' + polyPts(sides, 20, rot) + '"' : '<circle cx="24" cy="24" r="20"';
