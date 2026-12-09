@@ -39,7 +39,11 @@
     "R9",
     "R10",
     "R11",
-    "R12"
+    "R12",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
   ],
   "features": [
     {
@@ -552,6 +556,61 @@
       ],
       "blocked_by": [],
       "evidence": "84a9a8d: Full suite 197 passed, 1 failed: test_search axe phone caught the dialog mid fade-in; fixed by waiting for it to settle, test_search.py passed 3 runs in a row afterwards. tests/test_help.py: guide questions, 15 glossary terms (GFAP, UCH-L1, 510(k), De Novo, PMA, CLIA, IVD, point-of-care, trial dates, NCT, plus dashboard terms), each outside term links to a live pubmed/fda/clinicaltrials page (checked with HTTP 200 on 2026-12-08), 390 px no sideways scroll, axe clean. Help baselines refreshed as an intended change."
+    },
+    {
+      "id": "Q1",
+      "area": "Testing",
+      "title": "Linux visual baselines",
+      "status": "todo",
+      "acceptance": "Baseline screenshots for the ubuntu CI runner sit beside the win32 ones, and the visual regression test runs (not skips) in GitHub Actions.",
+      "verify": [
+        "tests/visual/baseline/linux/ holds every tab at 1440 and 390 px",
+        "the Tests workflow installs Playwright and Chromium and the visual test runs there",
+        "a green Tests run on the PR shows the visual test passed, not skipped"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "Q2",
+      "area": "Operations",
+      "title": "Post-deploy smoke test",
+      "status": "todo",
+      "acceptance": "After each Pages deploy a Playwright check loads https://nanodx.app, clicks every tab, and fails on console errors, an empty Today, or a stale data timestamp; on failure it opens or updates the monitor-health issue.",
+      "verify": [
+        "unit tests of the check functions with saved pages and data: pass case, console error, empty Today, stale timestamp",
+        "a test that the failure path writes to the monitor-health issue (GitHub call mocked)",
+        "the workflow step exists and runs after deploy"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "Q3",
+      "area": "Data quality",
+      "title": "Weekly data-quality report",
+      "status": "todo",
+      "acceptance": "Each Monday data/status.json records how many items the rules filtered, how many were clustered, and per-source error counts; Help shows a small Data quality panel.",
+      "verify": [
+        "fixture tests of the counting",
+        "a test that it is only written on Mondays and kept otherwise",
+        "a Playwright test that the panel renders on Help at 390 px with fixture data, axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "Q4",
+      "area": "Design",
+      "title": "Blank emblem in a printed profile",
+      "status": "todo",
+      "acceptance": "The company emblem prints in a company profile.",
+      "verify": [
+        "a Playwright test: in print emulation the emblem is visible and has size",
+        "screenshot of the printed profile"
+      ],
+      "blocked_by": [],
+      "evidence": ""
     }
   ]
 }
