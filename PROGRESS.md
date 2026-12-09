@@ -53,3 +53,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-08 · R11 · passing · 0324d71 · R11 speed: repeat visit median 492 ms to ready (localhost), older items lazy-loaded. items.json 254 KB, archive 29 KB. Network latency on the live site is not included.
 - 2026-12-08 · R12 · passing · 84a9a8d · R12 help: how to read this dashboard plus sourced glossary. All of R1-R12 passing.
 - 2026-12-09 · Q4 · passing · 3220dd9 · Q4 print emblem: duplicate SVG ids fixed; emblem prints. Suite 199 passed.
+- 2026-12-09 · Q3 · passing · 162072c · Q3 data quality: Monday report in data/status.json plus Help panel. Suite 208 passed.

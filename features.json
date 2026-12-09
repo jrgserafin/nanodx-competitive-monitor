@@ -589,7 +589,7 @@
       "id": "Q3",
       "area": "Data quality",
       "title": "Weekly data-quality report",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Each Monday data/status.json records how many items the rules filtered, how many were clustered, and per-source error counts; Help shows a small Data quality panel.",
       "verify": [
         "fixture tests of the counting",
@@ -597,7 +597,7 @@
         "a Playwright test that the panel renders on Help at 390 px with fixture data, axe clean"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "162072c: Full suite 208 passed. Every collect run adds to a week counter in data/state.json (rule-filtered ids counted once, source errors by kind); the Monday weekly or weekly digest run writes data_quality (filtered_by_rules, set_aside_by_ai, stories_clustered, reports_merged, errors_by_source, source_checks) into data/status.json and restarts the week; write_status keeps it. tests/test_data_quality.py: 9 tests with fixtures (counting, Monday-only, survives status rewrite, end-to-end collect with a spam headline and a failing source, Help panel at 1440 and 390 px, axe clean, empty state). Screenshots tests/screenshots/Q3-data-quality-*.png."
     },
     {
       "id": "Q4",
