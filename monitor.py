@@ -2287,6 +2287,115 @@ def health_issue():
     print(f"Health issue: {sync_health_issue(problems, github_api(token), repo, run)} ({len(problems)} problem(s))")
 
 
+# ------------------------------------------------------------------ Q2: smoke test of the live site after each deploy
+SMOKE_TABS = ["today", "overview", "companies", "emerging", "activity", "reports", "help"]
+SMOKE_QUIET_OK = ("quiet night",)
+
+
+def stale_limit_hours(now_utc_dt):
+    """Same rule as the dashboard's own banner: 84 hours over a weekend (Sat, Sun, Mon), 36 hours on other days."""
+    return 84 if now_utc_dt.weekday() in (5, 6, 0) else 36
+
+
+def smoke_problems(obs, now=None):
+    """Plain-language problems from one look at the live site. `obs` is what observe_site() saw:
+    console_errors [str], tabs {tab: bool opened}, today {status: str, broken: bool}, items_count int, checked iso-or-None."""
+    now = now or now_utc()
+    out = []
+    for e in (obs.get("console_errors") or [])[:5]:
+        out.append(f"Browser console error on the live site: {e[:200]}")
+    for tab in SMOKE_TABS:
+        if not (obs.get("tabs") or {}).get(tab):
+            out.append(f"The {tab} tab did not open.")
+    today = obs.get("today") or {}
+    status = (today.get("status") or "").strip()
+    if today.get("broken"):
+        out.append("Today shows that the data could not be loaded.")
+    elif not status or "waiting for the first run" in status.lower():
+        out.append("Today is empty: its status line is missing or still waiting for the first run.")
+    elif not obs.get("items_count"):
+        out.append("Today is empty: data/items.json has no items.")
+    checked = obs.get("checked")
+    if not checked:
+        out.append("The data timestamp (data/health.json) is missing.")
+    else:
+        try:
+            when = dt.datetime.fromisoformat(str(checked).replace("Z", "+00:00"))
+            age = (now - when).total_seconds() / 3600
+            lim = stale_limit_hours(now)
+            if age > lim:
+                out.append(f"The data is stale: the last update was {age:.0f} hours ago (limit {lim} hours).")
+        except ValueError:
+            out.append(f"The data timestamp is not a date: {str(checked)[:40]}.")
+    return out
+
+
+def observe_site(url, setup=None, timeout_ms=45000):
+    """Open `url` in headless Chromium, click through every tab and report what happened (needs playwright)."""
+    from playwright.sync_api import sync_playwright
+    obs = {"console_errors": [], "tabs": {}, "today": {}, "items_count": 0, "checked": None}
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        try:
+            ctx = b.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: obs["console_errors"].append(str(e)))
+            pg.on("console", lambda m: obs["console_errors"].append(m.text) if m.type == "error" else None)
+            if setup:
+                setup(pg)
+            pg.goto(url, timeout=timeout_ms)
+            pg.locator("#loader").wait_for(state="hidden", timeout=timeout_ms)
+            pg.wait_for_timeout(800)
+            obs["today"] = {"status": pg.locator("#tdStatus").inner_text() if pg.locator("#tdStatus").count() else "",
+                            "broken": "could not be loaded" in (pg.locator("#tdQuietTxt").inner_text() if pg.locator("#tdQuiet").is_visible() else "")}
+            for tab in SMOKE_TABS:
+                try:
+                    pg.locator(f'nav [data-tab="{tab}"], [data-tab="{tab}"]').first.click(timeout=8000)
+                    pg.wait_for_timeout(300)
+                    obs["tabs"][tab] = pg.locator(f"#v-{tab}").is_visible()
+                except Exception:  # noqa: BLE001 — a tab that cannot be clicked is a finding, not a crash
+                    obs["tabs"][tab] = False
+            data = pg.evaluate("""async () => { const j = async p => { try { const r = await fetch(p + '?smoke=' + Date.now(), {cache: 'no-store'}); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+                const items = await j('data/items.json'), health = await j('data/health.json'); return {n: Array.isArray(items) ? items.length : 0, checked: health && health.checked}; }""")
+            obs["items_count"], obs["checked"] = data["n"], data["checked"]
+        finally:
+            b.close()
+    return obs
+
+
+def smoke(url, observe=observe_site, api=None, now=None, attempts=3, wait=30, sleep=time.sleep, out=print):
+    """Look at the live site; on a problem open or update the one monitor-health issue (together with any source problems the
+    monitor already knows about) and return 1. A pass changes nothing: closing the issue stays with the monitor's own run.
+    A fresh deploy can take a moment to reach every visitor, so a failed look is repeated before it counts."""
+    problems = []
+    for n in range(attempts):
+        try:
+            problems = smoke_problems(observe(url), now)
+        except Exception as ex:  # noqa: BLE001
+            problems = [f"The live site could not be checked: {str(ex)[:200]}"]
+        if not problems:
+            break
+        if n + 1 < attempts:
+            out(f"Smoke test attempt {n + 1} found {len(problems)} problem(s); looking again in {wait}s.")
+            sleep(wait)
+    if not problems:
+        out(f"Smoke test passed: {url} opened, all {len(SMOKE_TABS)} tabs work, Today has content, the data is fresh.")
+        return 0
+    for p in problems:
+        out(f"SMOKE PROBLEM: {p}")
+    token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if api is None and token and repo:
+        api = github_api(token)
+    if api and repo:
+        state = load_json(DATA / "state.json", {})
+        known = health_problems(state, False, today_et().isoformat())
+        run = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+        out(f"Health issue: {sync_health_issue(known + ['Live site check after deploy: ' + p for p in problems], api, repo, run)}")
+    else:
+        out("Health issue skipped: GITHUB_TOKEN or GITHUB_REPOSITORY not set.")
+    return 1
+
+
 ITEMS_WINDOW_DAYS = 120   # items.json holds this many days (and anything dated in the future); older items go to items-archive.json
 
 
@@ -2386,6 +2495,8 @@ def main():
     c.add_argument("--only", help="limit to competitors/topics whose name contains this text")
     sm = sub.add_parser("ai-smoke", help="triage 3 items and write one brief with the AI key, then print the cost")
     sm.add_argument("--show", action="store_true", help="print the threat levels, reasons and brief text (local runs only while publish_strategy is off)")
+    sk = sub.add_parser("smoke", help="after a deploy: open the live site, click every tab, fail on console errors, an empty Today or stale data")
+    sk.add_argument("--url", default="https://nanodx.app")
     for name in ("alerts", "digest", "weekly", "build-site", "preview-email", "health-issue"):
         sp = sub.add_parser(name)
         if name == "digest":
@@ -2413,6 +2524,8 @@ def main():
         sys.exit(code)
     elif a.cmd == "health-issue":
         health_issue()
+    elif a.cmd == "smoke":
+        sys.exit(smoke(a.url))
     elif a.cmd == "preview-email":
         latest = sorted((DATA / "digests").glob("20*.html"))
         if not latest:

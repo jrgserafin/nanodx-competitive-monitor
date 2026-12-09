@@ -188,6 +188,25 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
+  # Q2: after each Pages deploy, open the live site in a real browser, click every tab and fail on console errors,
+  # an empty Today or stale data. A failure opens or updates the monitor-health issue.
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Smoke test the live site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python monitor.py smoke --url https://nanodx.app
+
   # S1: private hosting on Cloudflare Pages (put behind Cloudflare Access, see docs/ACCESS.md).
   # Skipped cleanly until BOTH repository secrets exist. GitHub Pages above stays live until the switch is confirmed.
   cloudflare:
