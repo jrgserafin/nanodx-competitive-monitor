@@ -112,3 +112,8 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 
 ## Q4 (run 4)
 - Emblem SVG ids are now unique per drawing (suffix counter). tests/test_art.py compared the raw SVG text of two calls for determinism; it now compares the drawing with ids removed and separately asserts that no two emblems share an id. The property it protects (same company, same drawing) is unchanged.
+
+## Q1-Q3 (run 4)
+- Q1: the Linux baselines were taken from a CI run on ubuntu-24.04 rather than made locally, because the runner's fonts are the reference. If GitHub changes the runner image and fonts move, the visual job fails; refresh by copying visual-actual/linux/*.png from that run's "visual" artifact into tests/visual/baseline/linux/ after looking at them. The pytest job stays without a browser so it stays fast; the browser tests run locally and the visual ones also in the visual job.
+- Q2: "empty Today" means the status line is missing or still waiting for the first run, the page says the data could not be loaded, or items.json has no items. A quiet day with data is not a failure. "Stale" reuses the dashboard's own limits (84 hours on Sat/Sun/Mon, 36 hours otherwise). A failed look is repeated up to three times because a fresh deploy can take a moment to reach everyone. A pass does not close the monitor-health issue; the monitor's own run does that, and the next smoke test reopens it if the site is still broken.
+- Q3: the week's counters live in data/state.json (key dq). "Filtered by rules" counts distinct headlines the relevance rules rejected (each counted once per week); "set aside by AI" is the triage audit list and stays 0 until an API key exists. The report is written by the Monday weekly or weekly-digest run.

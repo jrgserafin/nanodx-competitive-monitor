@@ -561,7 +561,7 @@
       "id": "Q1",
       "area": "Testing",
       "title": "Linux visual baselines",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Baseline screenshots for the ubuntu CI runner sit beside the win32 ones, and the visual regression test runs (not skips) in GitHub Actions.",
       "verify": [
         "tests/visual/baseline/linux/ holds every tab at 1440 and 390 px",
@@ -569,13 +569,13 @@
         "a green Tests run on the PR shows the visual test passed, not skipped"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "1a53598: Tests workflow has a new 'visual' job (ubuntu-24.04, Playwright, Chromium, Pillow) that runs tests/test_visual.py with REQUIRE_VISUAL=1, so missing baselines fail instead of skipping. The 14 Linux baselines were taken from the first CI run's visual-actual artifact and checked by eye. Next CI run (run 48379433933): visual job success, '3 passed' (not skipped) against them; pytest job 115 passed, 26 skipped. Every run uploads its screenshots as the 'visual' artifact."
     },
     {
       "id": "Q2",
       "area": "Operations",
       "title": "Post-deploy smoke test",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "After each Pages deploy a Playwright check loads https://nanodx.app, clicks every tab, and fails on console errors, an empty Today, or a stale data timestamp; on failure it opens or updates the monitor-health issue.",
       "verify": [
         "unit tests of the check functions with saved pages and data: pass case, console error, empty Today, stale timestamp",
@@ -583,7 +583,7 @@
         "the workflow step exists and runs after deploy"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "8524b64: Full suite 225 passed. New 'smoke' job in monitor.yml runs after the Pages deploy: python monitor.py smoke --url https://nanodx.app (Playwright + Chromium) opens the site, clicks all 7 tabs and fails on console errors, an empty Today (status line missing, no items, or the data-could-not-load message) or stale data (same 36 h / 84 h weekend limits as the dashboard banner). A failure repeats up to 3 looks 30 s apart, then opens or updates the monitor-health issue together with the monitor's own source problems; a pass never closes it. tests/test_smoke.py: 17 tests (rules, fake GitHub API, retry, workflow shape, and the browser check against the local build with a planted console error, an empty items.json and old data each caught). Run once read-only against the live site: passed."
     },
     {
       "id": "Q3",
