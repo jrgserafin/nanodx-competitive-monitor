@@ -109,3 +109,6 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - R10: baselines are per platform; only win32 exists. Other platforms skip the visual test until UPDATE_VISUAL=1 creates theirs. Tolerance is 0.5 percent of pixels at a channel step of 12.
 - R11: items.json keeps 120 days (ITEMS_WINDOW_DAYS) plus anything dated in the future; older items go to items-archive.json and load only for the All time range or the search box. The Help baselines and the search test were adjusted for this and for R12, not loosened.
 - R12: glossary definitions are written in plain English from the cited pages; every outside term links to a page confirmed reachable on 2026-12-08. Terms the dashboard defines itself (Signal, Momentum, N sources, TBI) are marked "Defined by this dashboard" instead of citing a source.
+
+## Q4 (run 4)
+- Emblem SVG ids are now unique per drawing (suffix counter). tests/test_art.py compared the raw SVG text of two calls for determinism; it now compares the drawing with ids removed and separately asserts that no two emblems share an id. The property it protects (same company, same drawing) is unchanged.

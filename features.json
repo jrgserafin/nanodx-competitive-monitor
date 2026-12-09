@@ -603,14 +603,14 @@
       "id": "Q4",
       "area": "Design",
       "title": "Blank emblem in a printed profile",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The company emblem prints in a company profile.",
       "verify": [
         "a Playwright test: in print emulation the emblem is visible and has size",
         "screenshot of the printed profile"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "3220dd9: Full suite 199 passed. Cause: every emblem of a company used the same SVG ids, so the profile emblem pointed at the gradient of a copy in a hidden page and drew nothing. Ids are now unique per drawing. tests/test_print_emblem.py: no duplicate ids on the page, and in print emulation the emblem is 56 px with visible ink (failed before the fix on duplicate ids); screenshot tests/screenshots/Q4-emblem-print.png. test_art determinism check now compares the drawing, not the ids (DECISIONS)."
     }
   ]
 }
