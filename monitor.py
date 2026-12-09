@@ -903,6 +903,7 @@ def collect(only: str | None = None):
     rules = {e["name"]: (e.get("relevance_keywords"), e in cfg["topics"] or bool(e.get("relevance_all_sources")))
              for e in entities(cfg)}
     history = load_json(DATA / "items.json", [])
+    rule_dropped = [h["id"] for h in history if not relevant(h, rules)]       # Q3
     history = [h for h in history if relevant(h, rules)]  # re-apply if keywords were added later
     history = dedupe_items(history)
     known = {i for h in history for i in [h["id"]] + list(h.get("ids") or [])}
@@ -942,6 +943,7 @@ def collect(only: str | None = None):
             continue
         known.add(it["id"])
         if not relevant(it, rules):
+            rule_dropped.append(it["id"])
             continue
         if it.get("date") and it["date"] < (award_cutoff if it["source"] in AWARD_SOURCES else cutoff):
             it["stale"] = True  # remember it so it never shows as new
@@ -965,6 +967,7 @@ def collect(only: str | None = None):
     save_json(DATA / "health.json", {"checked": ts, "sources": health})
     state = load_json(DATA / "state.json", {})   # A2: remember how long each source has been failing
     update_failure_streaks(state, [h for h in health if "entity" in h and "source" in h], today_et().isoformat())
+    dq_note_collect(state, rule_dropped, [h for h in health if "entity" in h and "source" in h], today_et().isoformat())
     save_state(state)
     save_json(DATA / "competitors.json", [
         {k: e.get(k) for k in ("name", "category", "website", "kind", "watch_pages", "news_queries", "fda_applicant",
@@ -2133,8 +2136,79 @@ def build_status(mode: str, env=None) -> dict:
 
 def write_status(mode: str, dest: Path | None = None) -> dict:
     status = build_status(mode)
+    kept = load_json((dest or DATA) / "status.json", {}).get("data_quality")   # Q3: the Monday report survives the other runs
+    if kept:
+        status["data_quality"] = kept
     save_json((dest or DATA) / "status.json", status)
     return status
+
+
+# ------------------------------------------------------------------ Q3: weekly data-quality report
+def source_kind(label) -> str:
+    """'News: "Abbott" "TBI" test' -> 'News': errors are counted per kind of source, not per query."""
+    return str(label).split(":")[0].strip() or "Other"
+
+
+def dq_note_collect(state, filtered_ids, health, today_iso):
+    """Add one collect run to the week's counters kept in data/state.json. Rejected items are remembered by id so the
+    same headline, collected again by every run, is counted once."""
+    dq = state.setdefault("dq", {})
+    dq.setdefault("since", today_iso)
+    ids = dq.setdefault("filtered_ids", [])
+    seen = set(ids)
+    for i in filtered_ids:
+        if i and i not in seen:
+            seen.add(i)
+            ids.append(i)
+    checks = [h for h in health if "source" in h and not h.get("skipped")]
+    dq["checks"] = dq.get("checks", 0) + len(checks)
+    dq["collect_runs"] = dq.get("collect_runs", 0) + 1
+    errs = dq.setdefault("errors", {})
+    for h in checks:
+        if not h.get("ok"):
+            k = source_kind(h["source"])
+            errs[k] = errs.get(k, 0) + 1
+    return dq
+
+
+def quality_report(state, items, set_aside, today_iso):
+    """The numbers for the week that ends today. `items` are the published items, `set_aside` the AI-triage audit list."""
+    dq = state.get("dq") or {}
+    since = dq.get("since") or (dt.date.fromisoformat(today_iso) - dt.timedelta(days=7)).isoformat()
+    recent = [i for i in items if not i.get("stale") and item_date(i) >= since]
+    stories = group_stories(list(recent))
+    merged = [g for g in stories if (g.get("sources") or 1) >= 2]
+    return {
+        "week_ending": today_iso, "since": since,
+        "collect_runs": dq.get("collect_runs", 0),
+        "filtered_by_rules": len(dq.get("filtered_ids") or []),
+        "set_aside_by_ai": sum(1 for f in set_aside if (f.get("filtered_at") or "")[:10] >= since),
+        "items_checked": len(recent),
+        "stories_clustered": len(merged),
+        "reports_merged": sum((g.get("sources") or 1) - 1 for g in merged),
+        "source_checks": dq.get("checks", 0),
+        "errors_by_source": dict(sorted((dq.get("errors") or {}).items())),
+        "generated": stamp(),
+    }
+
+
+def record_quality(today=None, force=False, dest=None):
+    """Monday only: write the report into data/status.json and start a fresh week. Returns the report, or None on other days."""
+    today = today or today_et()
+    if today.weekday() != 0 and not force:
+        return None
+    state = load_json(DATA / "state.json", {})
+    items = load_json(DATA / "items.json", [])
+    report = quality_report(state, items, load_json(DATA / "filtered.json", []), today.isoformat())
+    f = (dest or DATA) / "status.json"
+    status = load_json(f, {})
+    status["data_quality"] = report
+    save_json(f, status)
+    state["dq"] = {"since": today.isoformat()}
+    save_state(state)
+    print(f"Data quality {report['week_ending']}: {report['filtered_by_rules']} filtered by rules, {report['stories_clustered']} stories clustered, "
+          f"{sum(report['errors_by_source'].values())} source error(s) in {report['source_checks']} checks")
+    return report
 
 
 # ------------------------------------------------------------------ A2: self-monitoring (one GitHub issue)
@@ -2325,8 +2399,11 @@ def main():
         alerts()
     elif a.cmd == "digest":
         digest(with_weekly=a.weekly)
+        if a.weekly:
+            record_quality()      # Q3: Mondays only
     elif a.cmd == "weekly":
         weekly()
+        record_quality()
     elif a.cmd == "build-site":
         build_site()
     elif a.cmd == "ai-smoke":

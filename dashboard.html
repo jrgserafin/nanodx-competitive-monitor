@@ -1627,6 +1627,14 @@ button.mx-chip{cursor:pointer}button.mx-chip:hover{background:rgba(142,242,187,.
 table.gloss th[scope=row]{white-space:nowrap;text-align:left;font-weight:600;vertical-align:top}
 table.gloss td{vertical-align:top}
 @media(max-width:700px){table.gloss thead{position:absolute;left:-9999px}table.gloss,table.gloss tbody,table.gloss tr,table.gloss th,table.gloss td{display:block;width:100%}table.gloss tr{padding:10px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.25))}table.gloss th[scope=row],table.gloss td{padding:2px 0;border:0;white-space:normal}}
+
+/* Q3: data quality panel */
+.dq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dq-grid div{display:grid;gap:2px;align-content:start}
+.dq-grid b{font-size:26px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dq-grid span{font-size:13px;color:var(--ink2)}
+.dq-t{margin-top:10px}
+@media(max-width:700px){.dq-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="gated">
@@ -1965,6 +1973,10 @@ table.gloss td{vertical-align:top}
     <div class="card pad mt" id="glossary">
       <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>Glossary</span><span class="note">plain English, with sources</span></h2>
       <div class="tw"><table class="gloss"><thead><tr><th>Term</th><th>What it means</th><th>Source</th></tr></thead><tbody><tr data-term="TBI (traumatic brain injury)" data-own="1"><th scope="row">TBI (traumatic brain injury)</th><td>Damage to the brain from a blow, jolt or penetrating injury. A concussion is a mild TBI. This dashboard follows companies that build tests to help assess it.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="GFAP"><th scope="row">GFAP</th><td>Glial fibrillary acidic protein, a protein found in support cells of the brain. It can be measured in blood after a head injury and is studied as a way to judge whether a CT scan is needed.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/42931255/" target="_blank" rel="noopener">PubMed: GFAP use in emergency medicine, a narrative review</a></td></tr><tr data-term="UCH-L1"><th scope="row">UCH-L1</th><td>Ubiquitin C-terminal hydrolase L1, a protein found mainly in nerve cells. It is measured in blood, often together with GFAP, after a head injury.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/42822098/" target="_blank" rel="noopener">PubMed: structural blood biomarkers in pediatric TBI (GFAP and UCH-L1)</a></td></tr><tr data-term="Point-of-care"><th scope="row">Point-of-care</th><td>A test run at the patient's side, such as in an emergency department or clinic, instead of being sent to a central laboratory.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/overview-ivd-regulation" target="_blank" rel="noopener">FDA: overview of IVD regulation</a></td></tr><tr data-term="IVD (in vitro diagnostic)"><th scope="row">IVD (in vitro diagnostic)</th><td>A test run on a sample taken from the body, such as blood, rather than on the patient directly. Most products tracked here are IVDs.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/overview-ivd-regulation" target="_blank" rel="noopener">FDA: overview of IVD regulation</a></td></tr><tr data-term="510(k)"><th scope="row">510(k)</th><td>An FDA submission showing that a device is substantially equivalent to a legally marketed device. FDA “clears” a 510(k); it does not “approve” it.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/premarket-notification-510k" target="_blank" rel="noopener">FDA: Premarket Notification 510(k)</a></td></tr><tr data-term="De Novo"><th scope="row">De Novo</th><td>An FDA route for a new kind of device that has no similar device to compare with. A granted De Novo creates a new device type that later products can use as their comparison.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/de-novo-classification-request" target="_blank" rel="noopener">FDA: De Novo Classification Request</a></td></tr><tr data-term="PMA (premarket approval)"><th scope="row">PMA (premarket approval)</th><td>The FDA route for the highest-risk devices. FDA “approves” a PMA after reviewing clinical evidence.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/premarket-approval-pma" target="_blank" rel="noopener">FDA: Premarket Approval (PMA)</a></td></tr><tr data-term="CLIA and CLIA waiver"><th scope="row">CLIA and CLIA waiver</th><td>The U.S. rules that set quality standards for laboratory testing. A CLIA waiver lets a simple test be run outside a full laboratory, for example in a clinic.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/clinical-laboratory-improvement-amendments-clia" target="_blank" rel="noopener">FDA: Clinical Laboratory Improvement Amendments (CLIA)</a></td></tr><tr data-term="Primary completion date"><th scope="row">Primary completion date</th><td>The date the last participant in a clinical trial is examined or treated for the main outcome. The Upcoming list uses it for trials that have not finished.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="Study completion date"><th scope="row">Study completion date</th><td>The date the last participant is examined or treated for all outcomes of a clinical trial. It is the same as or later than the primary completion date.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="NCT number"><th scope="row">NCT number</th><td>The unique identifier of a study on ClinicalTrials.gov, such as NCT01234567. Company profiles show it next to each trial.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="Signal" data-own="1"><th scope="row">Signal</th><td>A headline or record that this dashboard flags as worth a look, such as a launch, an FDA clearance, a deal, a recall or a reimbursement decision.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="Momentum" data-own="1"><th scope="row">Momentum</th><td>Whether a company has more, about the same or less activity than before: the last 30 days compared with the 30 days before that. Rising needs at least 3 more items and 25% more; falling needs at least 3 fewer and 25% fewer.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="N sources" data-own="1"><th scope="row">N sources</th><td>One story that several outlets reported. The dashboard shows it once and lists every outlet, so a widely covered story does not look like many separate events.</td><td><span class="note">Defined by this dashboard</span></td></tr></tbody></table></div>
+    </div>
+    <div class="card pad mt" id="dqCard">
+      <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg></span>Data quality</span><span class="note" id="dqMeta"></span></h2>
+      <div id="dqBody"></div>
     </div>
     <div class="card pad mt" id="featCard">
       <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-hexcheck"/></svg></span>What is on and off</span><span class="note" id="featMeta"></span></h2>
@@ -2700,7 +2712,23 @@ var NxWave = (function(){
       if (LAZY.reports === null) { renderReports(); renderHealth(); }
     }
   }
+  function renderQuality(){
+    var q = (S.status || {}).data_quality, box = $("dqBody");
+    if (!q || typeof q !== "object") { $("dqMeta").textContent = "Reported every Monday"; box.innerHTML = '<p class="note" style="margin:0">The first report appears after the next Monday run.</p>'; return; }
+    var n = function(v){ return (+v || 0).toLocaleString(); }, errs = q.errors_by_source || {}, kinds = Object.keys(errs).sort();
+    var total = kinds.reduce(function(a, k){ return a + (+errs[k] || 0); }, 0);
+    $("dqMeta").textContent = "Week of " + (q.since || "") + " to " + (q.week_ending || "");
+    box.innerHTML = '<div class="dq-grid">'
+      + '<div><b>' + n(q.filtered_by_rules) + '</b><span>headlines removed by the relevance rules</span></div>'
+      + '<div><b>' + n(q.stories_clustered) + '</b><span>stories reported by several outlets (' + n(q.reports_merged) + ' repeat reports merged)</span></div>'
+      + '<div><b>' + n(total) + '</b><span>source errors in ' + n(q.source_checks) + ' source checks</span></div></div>'
+      + (kinds.length ? '<div class="tw"><table class="dq-t"><thead><tr><th>Source</th><th>Errors this week</th></tr></thead><tbody>'
+          + kinds.map(function(k){ return "<tr><td>" + esc(k) + "</td><td>" + n(errs[k]) + "</td></tr>"; }).join("") + "</tbody></table></div>"
+        : '<p class="note" style="margin:8px 0 0">No source errors this week.</p>')
+      + (+q.set_aside_by_ai ? '<p class="note" style="margin:8px 0 0">' + n(q.set_aside_by_ai) + ' more were set aside by the AI relevance check.</p>' : "");
+  }
   function renderFeatures(){
+    renderQuality();
     var st = S.status || {}, known = typeof st.email_enabled === "boolean";
     var rows = [
       ["Email digest and alerts", st.email_enabled, "Gmail secrets, recipients and sending switched on"],
