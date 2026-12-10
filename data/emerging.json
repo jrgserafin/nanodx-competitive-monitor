@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-10T05:19:08+00:00",
+ "checked": "2026-12-10T18:52:25+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -423,6 +423,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-04T19:45:21+00:00"
+  },
+  {
+   "id": "afbfd47912417e72",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Tempus AI (NasdaqGS:TEM) Stock Forecast & Analyst Predictions",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcDNHblVNWGV2N2dZYVdCNndYS001QVh4emRGRFNQeml6X3NoN3d0cEVWZkZMUXNSMlFnUnBfTlhjVlpoU0t4aEROT1Nackk2aGZ4UlJUM2YtcGZuak9TbUxSbThUMEFLYkhhQjNLY3dWeGdLZHE2OXkzUXhBRkRVLTRKZ2RVWUo5cEpB?oc=5",
+   "date": "2026-12-04",
+   "snippet": "",
+   "publisher": "Simply Wall St",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-10T18:52:25+00:00"
   },
   {
    "id": "3f8c80b51f04e708",
@@ -2906,19 +2919,6 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-10-14T11:22:14+00:00"
-  },
-  {
-   "id": "cbfc618454004af7",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Top stocks to buy: Stock recommendations for October 12, 2026 week - check list",
-   "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQTlZ2cldXQkRoMTRFVTNsdWprY2l6RGdlOUpndVhrd3VGRGpxV3RvdmUzeFZQd2Ewa3pfSF9rUU9QR0lOVDVWa2ZMTWRackdLT0pUZUVZREZqRnEtUkY3OHA4RHIzcXZiMi1mZ0VKMHJkRm8zV3V3WFZOQUVjbndnVkM1TUh3VlJEdFVLTjY0dXFUVFBKWlFocnk5empXT3Q4MEpFd3RjbHVNOG1NalVJRENjN2VwcTdWeWdRS2s1RDZVUTd0ZEJiZmgtZEM0eGlfbmtsQkRYZGNrb3RUVGNxOXVjS3Z2c282YUJXMmVUYkxaSWZfQUw0TVdhclBvNktkV05XYjBOajQ5bnRkVnZCTEJQQ1h5YVZJ0gGeAkFVX3lxTE9ITl8wRndMb3ZaUXRPT0tsTEFkb0pmZ2ZhaWs0c2dwRVhXc2hNVTRuSTVRa1Z3RVhGR1dTY1FsV1hua2JUaDFHZjBqTklJZDVLRE5hTk56amJVQkpubGc2Vm9mMWppUHVoMjdFaEFmbFE5X1NtaXo5Uy1XMlpIa044TkVnRVNmaVZJU3dlZG5lQmFaWU5PMHJlU3ZaRUVXUDJVeHJudzI2WHo4Qnpncm51UFY3R0hIRERQSDhuUzhQdW9RclhCYnRueUlQWEdqbTRTU0kzdmM4RVBCMEJLcU1ZYm5WUzFTd0ZPV2ZINExPVDI4U1JoUzBDNmhPd3FmQ3gzMFUza1RKazNWM1I0aDNiV3FPbUY1SjB5U01wUGc?oc=5",
-   "date": "2026-10-12",
-   "snippet": "",
-   "publisher": "The Times of India",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-12T11:12:10+00:00"
   }
  ],
  "scope": {
