@@ -78,6 +78,93 @@
   "signal": []
  },
  {
+  "id": "d2f652fc8cdd55b5",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix (QTRX) director Flynn buys 43,323 shares at a $2.70 average and 55,098 at a $2.83 average.",
+  "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNN1VCdHpfX0ZwT0ZOV01YblE3bjg4VXNTN0dXMjZ4UjlZOWk2NlE0N3pIRDRvcGQxOVZXNzBCZUxmQWJYSHFhOU1YbmRwNExZaWEybkNMaUdmbm9mZFQ1VjVveEhEeXVSNm9QaDFGanBIUDk5Q0xScDBXNlFIZjRGSm1xZXZZRjRJQklTc2RCTVZpQ3Z0akFLU0xqRDNDd2NvbWNuWjkxd1B6VHZS?oc=5",
+  "date": "2026-12-10",
+  "snippet": "",
+  "publisher": "StockTitan",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-10T01:29:21+00:00",
+  "signal": []
+ },
+ {
+  "id": "4e811c4a1060ab7b",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix (QTRX) director Flynn bought 98,421 shares for $273K at an average $2.77",
+  "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPa2dJT2hYeFlnWE5QYldROVFSNFR0QnBZM09vZjlKa1VTSFhpX1Q4Vkc0YkZRTlZmbHYzNmZhRE1RZzdITjM2SHNGT3FjNnpuZGs1WXJlcDdtNjdOMDBLWlUyM0Z2aHhIbmVZY0gzVFZrY3ZQU1N4UURnZ25Jb3Y4OWg4MnRXYWtQanQ1TUl6MGNqSHNCZzYtb1pjeUZlclBlb1BvSzBmWHc?oc=5",
+  "date": "2026-12-10",
+  "snippet": "",
+  "publisher": "Quantisnow",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-10T01:29:21+00:00",
+  "signal": []
+ },
+ {
+  "id": "cac37a6c4d867079",
+  "competitor": "Medicortex",
+  "source": "Website",
+  "title": "Tilannepäivitys osakevaihdosta",
+  "url": "https://medicortex.fi/2026/12/09/tilannepaivitys-osakevaihdosta/",
+  "date": "2026-12-10",
+  "snippet": "New on https://www.medicortex.fi",
+  "page": "https://www.medicortex.fi",
+  "first_seen": "2026-12-10T01:29:21+00:00",
+  "signal": []
+ },
+ {
+  "id": "09516c865f0f4b82",
+  "competitor": "Medicortex",
+  "source": "Website",
+  "title": "Status update on the share exchange",
+  "url": "https://medicortex.fi/2026/12/09/status-update-on-the-share-exchange/",
+  "date": "2026-12-10",
+  "snippet": "New on https://www.medicortex.fi",
+  "page": "https://www.medicortex.fi",
+  "first_seen": "2026-12-10T01:29:21+00:00",
+  "signal": []
+ },
+ {
+  "id": "36c506d2d3678df4",
+  "competitor": "Quanterix",
+  "source": "Publication",
+  "title": "Longitudinal Changes in Dried Plasma Spot Biomarkers and SCAT5 Outcomes Across a Competitive Season in Elite Ice Hockey Players.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43158951/",
+  "date": "2026-12-09",
+  "snippet": "Sports medicine - open. Swarén M, Vávra J, Huber H et al.",
+  "first_seen": "2026-12-10T01:29:21+00:00",
+  "signal": []
+ },
+ {
+  "id": "49725618ca78a975",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Trading the Move, Not the Narrative: (QDEL) Edition",
+  "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNemdicldqWU5QaExQYmRuVWd3eUtIaXc0MWxxaElhdE5PSlhDVFBhOUR4dk9MU0puUU1fODNHZ0N6ZXpMSVpIM2VLRXhnY0U5d3lodC1oSE5lMUJxX2RTNWRBaHdQSGFGaTZ0N2d5bzZldkFLcUlSUFl0ZkZKcHlNM1JKWFgyTmJaYU1OTUs0UEhIR2xiNlRBdVVNQzRUSWtlNngtMkNqYmVXWDVnQktQU3hnb1BqNU5uT3hkclZYQlVnYUhNRjRyYQ?oc=5",
+  "date": "2026-12-09",
+  "snippet": "",
+  "publisher": "Stock Traders Daily",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-10T01:29:21+00:00",
+  "signal": []
+ },
+ {
+  "id": "1520a3b85979c39a",
+  "competitor": "TBI diagnostics market",
+  "source": "News",
+  "title": "Bevacizumab shows acute neuroprotection in rat spinal cord injury model",
+  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNM1pTUE5xSjhoRXFHZ0R4YUVfNmw1SUxxNF9yMGpIdDZ5dXZYZkpCaUhLRmZjUUozcWI2Z0NEV1VRRW5nZlVhVVdFZ2VGZ0gzQVhXRlZTa1JUMWg3SmFTeUxQVTVNNk1MY3d1czRzMjZJU3plcy1hUUlRYksyTUIwYl9rM2Y3ZzBkcTlVbTRzWVVYZ1hLWnp2ZWdxYXY?oc=5",
+  "date": "2026-12-09",
+  "snippet": "",
+  "publisher": "Bioengineer.org",
+  "query": "\"traumatic brain injury\" blood test",
+  "first_seen": "2026-12-10T01:29:21+00:00",
+  "signal": []
+ },
+ {
   "id": "2b9e05d0bee540b6",
   "competitor": "Quanterix",
   "source": "News",
@@ -688,6 +775,18 @@
   "snippet": "New on https://www.brainscope.com",
   "page": "https://www.brainscope.com",
   "first_seen": "2026-11-25T20:19:30+00:00",
+  "signal": []
+ },
+ {
+  "id": "62722c0d032e3ff6",
+  "competitor": "TBI biomarker evidence",
+  "source": "Publication",
+  "title": "Pathogenesis, biomarkers, imaging, and pharmacological intervention of repeated low-level blast-induced traumatic brain injury.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43157080/",
+  "date": "2026-11-24",
+  "snippet": "Frontiers in neurology. Xiao-Lin F, Jin-Xuan M, Hong W et al.",
+  "stale": true,
+  "first_seen": "2026-12-10T01:29:21+00:00",
   "signal": []
  },
  {
