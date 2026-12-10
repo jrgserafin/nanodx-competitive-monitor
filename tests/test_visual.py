@@ -6,7 +6,9 @@
   of the pixels differ (TOLERANCE). Anti-aliasing noise passes, a moved panel or a changed colour does not.
 * Baselines are per platform (fonts differ): tests/visual/baseline/<sys.platform>/<tab>-<size>.png. With none for this platform
   the test skips. Make or refresh them after an intended design change with:  UPDATE_VISUAL=1 python -m pytest tests/test_visual.py
-  On a failure the new image and a diff image are written to tests/screenshots/ (gitignored).
+  On a failure the new image and a diff image are written to tests/screenshots/ (gitignored); every run also keeps its screenshots
+  in tests/screenshots/visual-actual/<platform>/. In CI (REQUIRE_VISUAL=1) a platform without baselines fails instead of skipping;
+  the Linux ones were taken from the visual-actual artifact of a CI run, because the runner's fonts are the reference.
 Needs playwright and Pillow; run `python monitor.py build-site` first."""
 import io
 import json
@@ -30,6 +32,7 @@ BASE = Path(__file__).parent / "visual" / "baseline" / sys.platform
 CHANNEL_STEP, TOLERANCE = 12, 0.005
 FROZEN = "2026-12-08T10:00:00-05:00"
 UPDATE = bool(os.environ.get("UPDATE_VISUAL"))
+REQUIRE = bool(os.environ.get("REQUIRE_VISUAL"))   # set by CI: missing baselines fail the run instead of skipping it
 
 
 def diff_ratio(a_bytes, b_bytes):
@@ -87,12 +90,18 @@ def test_every_tab_matches_its_baseline(site, vp_name):
     with sync_playwright() as pw:
         shots, errs = shoot(pw, site, vp_name, ua.TABS)
     assert errs == [], errs
+    actual = ua.SHOTS / "visual-actual" / sys.platform            # every run keeps what it saw (CI uploads it as an artifact)
+    actual.mkdir(parents=True, exist_ok=True)
+    for tab, png in shots.items():
+        (actual / f"{tab}-{vp_name}.png").write_bytes(png)
     if UPDATE:
         BASE.mkdir(parents=True, exist_ok=True)
         for tab, png in shots.items():
             (BASE / f"{tab}-{vp_name}.png").write_bytes(png)
         pytest.skip("baselines updated")
     if not BASE.exists():
+        if REQUIRE:
+            pytest.fail(f"no baselines for {sys.platform} in {BASE}; take them from the visual-actual artifact of this run")
         pytest.skip(f"no baselines for {sys.platform}; run with UPDATE_VISUAL=1 once")
     failures = []
     for tab, png in shots.items():

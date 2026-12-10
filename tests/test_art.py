@@ -71,7 +71,9 @@ def test_every_competitor_has_a_unique_emblem_and_a_grid_screenshot(site):
             svgs = pg.evaluate("cs => cs.map(c => NxEmblem.svg(c[0], c[1]))", cs)
             strip = lambda s: re.sub(r'data-emblem="[^"]*"|id="[^"]*"|url\(#[^)]*\)|#em\w+', "", s)   # compare the drawing, not the ids
             assert len({strip(s) for s in svgs}) == len(cs), "two emblems are identical"
-            assert svgs == pg.evaluate("cs => cs.map(c => NxEmblem.svg(c[0], c[1]))", cs)          # deterministic
+            again = pg.evaluate("cs => cs.map(c => NxEmblem.svg(c[0], c[1]))", cs)
+            assert [strip(s) for s in svgs] == [strip(s) for s in again]                           # the drawing is deterministic (Q4: ids are unique per call)
+            assert len({re.search(r'id="(em\w+)"', s).group(1) for s in svgs + again}) == len(svgs) * 2   # and no two emblems share an id
             pg.evaluate("""cs => { const d = document.createElement('div'); d.id = 'emgrid';
               d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;display:grid;grid-template-columns:repeat(8,1fr);gap:14px;padding:24px;align-content:start;color:#fff;font:12px sans-serif';
               d.innerHTML = cs.map(c => '<div style="text-align:center"><div style="width:84px;height:84px;margin:0 auto 6px">' + NxEmblem.svg(c[0], c[1]) + '</div>' + c[0] + '</div>').join('');

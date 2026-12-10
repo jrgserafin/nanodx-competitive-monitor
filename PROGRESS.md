@@ -2,11 +2,11 @@
 
 ## Manager summary
 
-Run 3 (branch claude/run-3, PR 5): R1-R12 are all passing with evidence in features.json. R1 Windows-safe UTF-8; R2 real upcoming dates from ClinicalTrials.gov and the Federal Register; R3 company profile pages (#company/<slug>); R4 story clustering ("N sources"); R5 momentum badges; R6 `python monitor.py ai-smoke` and weekly battlecards, all mocked; R7 search with filters; R8 landscape matrix; R9 CSV export and print-friendly profile; R10 visual baselines (Windows only, regenerate with UPDATE_VISUAL=1 on another platform); R11 older items load on demand, repeat visit about 0.5 s on localhost; R12 how-to-read guide and glossary with source links. Still waiting on George: review and merge PR 5, and the secrets in BLOCKERS.md (the live `ai-smoke --show` check needs ANTHROPIC_API_KEY). Known limits: the emblem is blank when a profile is printed; the speed numbers exclude real network time; the matrix cells are keyword-derived from competitors.yaml text (DECISIONS.md).
+Run 4 (branch claude/run-4, PR 6): Q1-Q4 are all passing with evidence in features.json. Q4 the printed emblem was blank because every emblem reused the same SVG ids; fixed. Q3 each Monday run now records filtered headlines, clustered stories and per-source error counts in data/status.json, shown as a Data quality panel on Help. Q1 the visual regression check now runs in GitHub Actions on Linux with 14 baselines taken from the CI runner. Q2 a smoke job after each Pages deploy opens nanodx.app, clicks every tab and opens or updates the monitor-health issue on console errors, an empty Today or stale data; it has run once by hand against the live site (passed) and runs by itself after the next deploy. Waiting on George: review and merge PR 6 and the secrets in BLOCKERS.md. Known limits: the Data quality panel shows nothing until the first Monday run after merge; the Linux baselines depend on the runner image's fonts (DECISIONS.md).
 
 ## Resume here
 
-Nothing unblocked is left. Next human steps: review and merge PR 5, then add the secrets in BLOCKERS.md. Test venv: C:/Code/pages-work/venv-nxapp; run `python monitor.py build-site` before browser tests; run the suite without PYTHONUTF8 (R1 made that work).
+Nothing unblocked is left. Next human steps: review and merge PR 6, then add the secrets in BLOCKERS.md. After the merge, watch the first deploy: the new smoke job should pass. Test venv: C:/Code/pages-work/venv-nxapp; run `python monitor.py build-site` before browser tests; run the suite without PYTHONUTF8.
 
 ## Run log
 _(One line per finished or attempted feature: date · id · result · commit · notes.)_
@@ -52,3 +52,7 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-08 · R10 · passing · e345058 · R10 visual regression: 14 baselines, tolerance 0.5 percent, deliberate change caught at 24 percent.
 - 2026-12-08 · R11 · passing · 0324d71 · R11 speed: repeat visit median 492 ms to ready (localhost), older items lazy-loaded. items.json 254 KB, archive 29 KB. Network latency on the live site is not included.
 - 2026-12-08 · R12 · passing · 84a9a8d · R12 help: how to read this dashboard plus sourced glossary. All of R1-R12 passing.
+- 2026-12-09 · Q4 · passing · 3220dd9 · Q4 print emblem: duplicate SVG ids fixed; emblem prints. Suite 199 passed.
+- 2026-12-09 · Q3 · passing · 162072c · Q3 data quality: Monday report in data/status.json plus Help panel. Suite 208 passed.
+- 2026-12-09 · Q2 · passing · 8524b64 · Q2 smoke test: post-deploy job, fails on console errors, empty Today, stale data; opens/updates monitor-health issue. Suite 225 passed. First live run happens on the next deploy after merge.
+- 2026-12-09 · Q1 · passing · 1a53598 · Q1 Linux visual baselines: 14 baselines in tests/visual/baseline/linux; CI visual job passes on ubuntu-24.04 (3 passed, not skipped).

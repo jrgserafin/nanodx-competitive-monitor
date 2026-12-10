@@ -23,3 +23,31 @@ jobs:
       - run: python -m py_compile monitor.py
       # tests never use the network; browser tests skip themselves when playwright is not installed
       - run: python -m pytest -q
+
+  # Q1: the visual regression check, in a real browser on the same runner image the Linux baselines were taken on.
+  # It fails (never skips) when baselines are missing. Every run uploads the screenshots it took, so new baselines can be
+  # taken from a run: copy visual-actual/linux/*.png into tests/visual/baseline/linux/ after checking them by eye.
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: python monitor.py build-site
+      - name: Visual regression
+        env:
+          REQUIRE_VISUAL: "1"
+        run: python -m pytest -q tests/test_visual.py -rs
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual
+          path: tests/screenshots
+          retention-days: 7
+          if-no-files-found: ignore
