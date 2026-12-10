@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-10T01:37:05+00:00",
+ "checked": "2026-12-10T05:19:08+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -332,6 +332,32 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-10T01:37:05+00:00"
+  },
+  {
+   "id": "99edc5b74f8fae2e",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Co-Diagnostics (CODX) Prepares Phased India Launch After TB Test Receives CDSCO Clearance; Stock Up",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTHpBOUJQN0hOUE9pc0hsaXlxdERUY3A4RVZvTWxDMGxVc0pZX0JIZU5rSFFFQVNpNG1RQlZVM1ppTjhRSThBdG9xY1RUa3YyVUZKR3BuazI5THZhUExIWXZYeHhreHhHRkRsa3A1SzZGblhnQ05rRElES0lyV3JLdFBOUzdHdlJmVWh2MzJLN3BiT1pYdnk2ZmNxRVA2YVR4RHRTbkkwOXJFWlpFNWUza3BlTEtUbm1LTmdJ?oc=5",
+   "date": "2026-12-09",
+   "snippet": "",
+   "publisher": "Nasdaq",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-10T05:19:08+00:00"
+  },
+  {
+   "id": "d8c937ee32340c09",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "What Does a StrepSure Delay Mean for Nexsen (ASX:NXN)?",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOWU90d25ydmRfOWFCRy1jZWJycFVPQlM3dmlXLVZpTDY5cUQ3NHdRRUQzS0RUOEROYjB1V1R3WlBjNUJZU0YzRFJzcFQ1c3l6Rm9oU0VHbEloNjJQS3FWN196dmdPWllZM3FEZ0JGT0ltbHNiX1VnMVEzSFdLYzdOX3RQbi1BdldmTGNKRTNfM01zQlk?oc=5",
+   "date": "2026-12-09",
+   "snippet": "",
+   "publisher": "Kalkine",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-10T05:19:08+00:00"
   },
   {
    "id": "ee2830fa95617b1a",
@@ -2893,32 +2919,6 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-10-12T11:12:10+00:00"
-  },
-  {
-   "id": "876c9c7215b4de56",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Paper-Based Sensor Detects Alzheimer’s and Parkinson’s Biomarkers in One Test",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYkx0MERZaVlLUXpmZFNEaEE4cmNjdmRyX2JiSk9uOWJVejJDSXBIc0Q4RVJ6dlBpcmYwdTNQcGUwc2VqVk5HaUtvcFFobUZQdkVtdTQ0ZTZ5cHlXZ0xRaWFDbkpjdGpuNEswY2o1OVJiY0JIcks4NlFjSmZIQ0pyRERoNUZiZUV5Q2NOWDN4THNDc2xFdnZUYjZiLWtzVmhmWFE?oc=5",
-   "date": "2026-10-12",
-   "snippet": "",
-   "publisher": "Bioengineer.org",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-10-12T19:13:42+00:00"
-  },
-  {
-   "id": "dca35b6318280b77",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Weekly Buzz: RHHBY, NVS, PFE Win FDA Nod; CRBU Scales Back; PCVX, ABBV Report Positive Trial Data",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPRnlYRzVyTS1uU0t3ZmRISXU2dExuLUVkWFN1RTFLVmxpZXhBV3BJc1lxU3pCaWIxbk1aUE8xVC1UbzJyeUVUdlhGU1lWa1ZkTHhTQnQ3a3lQNTA2SzJidmVyTUtZNkNyZzBFUnFLWkhid3BUMTJiX1dHX3FzX0duZDN1dEhZQS1rVWxIRHBqZEsxb0dMei1Ea2xCeHotVnZPWC02d1FtMTJ1SzZPbkIydE9uQWs2Y3FhUHVsWWd2XzlwekhXMk1r?oc=5",
-   "date": "2026-10-09",
-   "snippet": "",
-   "publisher": "RTTNews",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-09T19:02:39+00:00"
   }
  ],
  "scope": {

@@ -78,6 +78,19 @@
   "signal": []
  },
  {
+  "id": "bc5cce864b73709a",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix director Karen Flynn buys $272,899 in stock",
+  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUGJNR09WUnpVZmpZc1ZjSWR1QXJwcVFidnVnZTVOYXZPRVpHWXhUZlg2WUlDeFZxYW52bF81b2t2X1kxdTkxOFE5SUs3ZG5vVTdsZVlvWEgxV0lXdmp4MDRrUmVEYmluRG5ycjNtWnlDX0pyWFFXNnhLUkhIdTRtdW4yZ2FPSF8zRnJ1NjNHY3VKalROeGFUNjR4eEdhZVFRRllsMG9renNiS2dza0hLWDgtRHc1b2M?oc=5",
+  "date": "2026-12-10",
+  "snippet": "",
+  "publisher": "Investing.com",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-10T05:14:50+00:00",
+  "signal": []
+ },
+ {
   "id": "d2f652fc8cdd55b5",
   "competitor": "Quanterix",
   "source": "News",
@@ -424,6 +437,19 @@
   "signal": [
    "partnership"
   ]
+ },
+ {
+  "id": "27e2d7c4a04c9611",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Paradigm Micro-Cap Fund's QuidelOrtho Corp(LTS:0A55) Holding History",
+  "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNR1JsZWtwT3dpcXZGQkF2S2xlT3FFY3E1WHdXT1VDSTYzX0ZuRHdGY1Bwc3BsLWRJSk95X09nbjI1cjdKV0VMU0Z5eExEMHU5YW5xM2xjY2g0RGZUdHRoMDkyLWxNZlJVMGFrWGJNSURRU1dQNXk3bWFXUzRaUGtVSHphTQ?oc=5",
+  "date": "2026-12-03",
+  "snippet": "",
+  "publisher": "GuruFocus",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-10T05:14:50+00:00",
+  "signal": []
  },
  {
   "id": "38883c3076b6d42c",
