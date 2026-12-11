@@ -788,14 +788,14 @@
       "id": "B7",
       "area": "Intelligence",
       "title": "Conference and event calendar",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A calendar of events from collected data only (real dates with links), shown in Today Upcoming.",
       "verify": [
         "parser test with saved data",
         "Playwright test"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "ce7a6f4: Full suite 290 passed (Companies win32 baselines refreshed on purpose). New top-level events list in competitors.yaml (name, date, link; optional end, location, company); monitor.config_events validates it (missing date or link, bad date, end before start are skipped and reported on Help as a source problem, never guessed), keeps only events not yet ended, and turns each into a dated Event item with event_key so a changed date supersedes. #events page: future-dated items with a link (conferences, trial dates, Federal Register dates) grouped by month, type and company filters, registry month labels and end dates kept; Today Next 30 days already lists any future-dated item, tested to show the conference. No conference entries are shipped: no dates were invented and none could be verified from collected data, so the page says how to add them. 1 collector test, tests/test_events.py 6 tests; axe clean at 1440 and 390 px."
     },
     {
       "id": "B8",
