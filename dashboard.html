@@ -1663,6 +1663,21 @@ h2.h a,h2.h button.lnk{font:600 14px var(--body,inherit);letter-spacing:0;text-t
 
 /* S6: a table that scrolls sideways fades its cut edge, like the tab bar does */
 .tw{--tl:0px;--tr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--tl),#000 calc(100% - var(--tr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--tl),#000 calc(100% - var(--tr)),transparent 100%)}
+
+/* B1: head to head */
+.cmp-pick{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end;margin-bottom:20px}
+.cmp-pick label{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+.cmp-pick select{min-height:44px}
+.cmp-row{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:16px 0;border-top:1px solid var(--line)}
+.cmp-row.cmp-top{border-top:0;padding-top:0}
+.cmp-row>h4{grid-column:1/-1;margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink2)}
+.cmp-head{display:flex;gap:12px;align-items:center}.cmp-head h3{margin:0;font-size:20px}
+.cmp-head .av{width:48px;height:48px;flex:none}
+.cmp-cell ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px}
+.cmp-cell p{margin:0 0 6px}
+.cmp-who{display:none;font-weight:600;color:var(--ink)}
+.cmp-share{margin:12px 0 0;word-break:break-all}
+@media(max-width:700px){.cmp-pick{grid-template-columns:1fr}.cmp-row{grid-template-columns:1fr;gap:14px}.cmp-who{display:block;margin-bottom:4px}.cmp-row.cmp-top .cmp-cell+.cmp-cell{border-top:1px solid var(--line);padding-top:14px}}
 </style>
 </head>
 <body class="gated">
@@ -1874,7 +1889,7 @@ h2.h a,h2.h button.lnk{font:600 14px var(--body,inherit);letter-spacing:0;text-t
   <!-- ================= COMPANIES ================= -->
   <section class="view" id="v-companies" hidden>
     <h1 class="sr">Companies</h1>
-    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched.</p></header>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched. <a href="#compare" id="cmpOpen">Compare two companies</a></p></header>
     <section class="card pad mx" id="matrix" aria-labelledby="mxH">
       <h3 id="mxH">Landscape matrix</h3>
       <p class="note">Technology by care setting, with the stage on each company. Every cell is read from the category and stage text in competitors.yaml; &ldquo;Not stated&rdquo; means that text does not say.</p>
@@ -1977,6 +1992,17 @@ h2.h a,h2.h button.lnk{font:600 14px var(--body,inherit);letter-spacing:0;text-t
   </section>
 
   <!-- ================= HELP ================= -->
+  <section class="view" id="v-compare" hidden>
+    <h1 class="sr">Compare two companies</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Head to head</h2><p>Two companies side by side: activity, momentum, latest moves, trials, FDA records and hiring. The address of this page can be shared.</p></header>
+    <div class="card pad cmp-pick" id="cmpPick">
+      <label>Company A <select id="cmpA" aria-label="First company"></select></label>
+      <button type="button" class="btn" id="cmpSwap" aria-label="Swap the two companies">Swap</button>
+      <label>Company B <select id="cmpB" aria-label="Second company"></select></label>
+    </div>
+    <div id="cmpBody"></div>
+  </section>
+
   <section class="view" id="v-help" hidden>
     <h1 class="sr">Help</h1>
     <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>How it works</h2><p>What the monitor watches, how often it runs and how to read each page.</p></header>
@@ -2319,6 +2345,7 @@ var NxWave = (function(){
 
   /* ---------- tabs ---------- */
   var VIEWS = ["today","overview","companies","emerging","activity","reports","help"];
+  var EXTRA = ["compare"];   /* routed views without a tab: #compare/<company>/<company> */
   function tabFade(){ var n = document.querySelector("nav.tabs"); if (!n) return;
     n.style.setProperty("--fl", n.scrollLeft > 2 ? "28px" : "0px"); n.style.setProperty("--fr", n.scrollLeft + n.clientWidth < n.scrollWidth - 2 ? "28px" : "0px"); }
   function keepTabInView(){ var n = document.querySelector("nav.tabs"), b = document.querySelector('nav.tabs button[aria-selected="true"]'); if (!n || !b) return;
@@ -2328,7 +2355,7 @@ var NxWave = (function(){
   var VNAME = {today:"Today", overview:"Overview", companies:"Companies", emerging:"Emerging competitors", activity:"Activity", reports:"Reports", help:"Help"}, curView = "today", xbusy = false;
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
   function show(name, push){
-    if (VIEWS.indexOf(name) < 0) name = "today";
+    if (VIEWS.indexOf(name) < 0 && EXTRA.indexOf(name) < 0) name = "today";
     swapView(name, push);
   }
   /* views other than the one on screen are built the first time they are opened */
@@ -2337,9 +2364,9 @@ var NxWave = (function(){
   function swapView(name, push){
     ensureView(name);
     curView = name; window.scrollTo(0, 0);
-    if ($("pc")) $("pc").innerHTML = "<b>" + pad2(VIEWS.indexOf(name) + 1) + "</b> / " + pad2(VIEWS.length);
+    if ($("pc") && VIEWS.indexOf(name) >= 0) $("pc").innerHTML = "<b>" + pad2(VIEWS.indexOf(name) + 1) + "</b> / " + pad2(VIEWS.length);
     document.querySelectorAll("nav.tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === name); });
-    VIEWS.forEach(function(v){ var el = $("v-" + v); if (v === name) { el.hidden = false; el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; } else el.hidden = true; });
+    VIEWS.concat(EXTRA).forEach(function(v){ var el = $("v-" + v); if (v === name) { el.hidden = false; el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; } else el.hidden = true; });
     moveInk(); keepTabInView();
     if (name === "emerging") animateScores();
     if ($("loader").classList.contains("done")) decodeView(name);
@@ -2834,18 +2861,74 @@ var NxWave = (function(){
     watchUI();
 
     var h = location.hash.slice(1);
-    if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 900); }
+    if (h.indexOf("compare") === 0) openCompare(h);
+    else if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 900); }
     else if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 900); }
     else show(h || "today", false);
     requestAnimationFrame(moveInk);
     addEventListener("hashchange", function(){
       var h = location.hash.slice(1);
-      if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 300); }
+      if (h.indexOf("compare") === 0) { closeCompany(); openCompare(h); }
+      else if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 300); }
       else if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 300); }
       else { closeCompany(); show(h || "today", false); }
     });
   }
 
+  /* ---------- B1: head to head ---------- */
+  function cmpHash(a, b){ return "#compare/" + encodeURIComponent(slugOf(a)) + "/" + encodeURIComponent(slugOf(b)); }
+  function topTwo(){ return S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return [c.name, momentumCounts(c.name)[0]]; })
+    .sort(function(x, y){ return y[1] - x[1] || x[0].localeCompare(y[0]); }).slice(0, 2).map(function(x){ return x[0]; }); }
+  function openCompare(h){
+    var parts = h.split("/").slice(1).map(function(x){ return decodeURIComponent(x); });
+    var a = compBySlug(parts[0] || ""), b = compBySlug(parts[1] || "");
+    if (!parts[0] && !parts[1]) { var t2 = topTwo(); a = compBySlug(slugOf(t2[0] || "")); b = compBySlug(slugOf(t2[1] || "")); }
+    show("compare", false);
+    renderCompare(a, b, parts);
+  }
+  function cmpTrials(name){
+    var by = {};
+    S.items.forEach(function(i){ var n = nctOf(i); if (!n || !hasTag(i, name)) return;
+      var r = by[n] = by[n] || {nct: n, title: "", status: "", date: "", url: i.url};
+      if (!i.event && itemDate(i) >= r.date) { r.date = itemDate(i); var m = String(i.title).match(/^(.*) \(([^()]+)\)$/); r.title = m ? m[1] : i.title; r.status = m ? m[2] : ""; }
+      else if (!r.title) r.title = String(i.title).replace(/^(Primary|Study) completion due: /, ""); });
+    return Object.keys(by).map(function(k){ return by[k]; }).sort(function(x, y){ return (y.date || "").localeCompare(x.date || ""); });
+  }
+  function cmpCell(name){
+    var c = compBySlug(slugOf(name)), cat = (c && c.category) || "", mine = S.items.filter(function(i){ return hasTag(i, name) && !i.event; }).sort(function(x, y){ return itemDate(y).localeCompare(itemDate(x)); });
+    var mc = momentumCounts(name), trials = cmpTrials(name), reg = (S.reg[name] || {}).records || [], jobs = S.jobs[name];
+    var src = ((S.health && S.health.sources) || []).filter(function(x){ return x.entity === name; }).length;
+    var li = function(i){ return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a><span class="note"> ' + esc(i.source) + " · " + esc(itemDate(i)) + "</span></li>"; };
+    return {
+      head: '<div class="cmp-head"><span class="av">' + NxEmblem.svg(name, cat) + '</span><div><h3>' + esc(name) + '</h3><span class="note">' + esc(cat) + "</span></div></div>",
+      momentum: momentumBadge(name) + '<span class="note"> ' + mc[0] + " items in the last 30 days, " + mc[1] + " in the 30 days before</span>",
+      spark: spark(name),
+      moves: mine.length ? "<ul>" + mine.slice(0, 6).map(li).join("") + "</ul>" : '<p class="note">No items collected yet.</p>',
+      trials: trials.length ? "<p><b>" + trials.length + "</b> tracked trial" + (trials.length > 1 ? "s" : "") + "</p><ul>" + trials.slice(0, 5).map(function(r){
+        return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title || r.nct) + '</a><span class="note"> ' + esc(r.nct) + (r.status ? " · " + esc(r.status) : "") + "</span></li>"; }).join("") + "</ul>" : '<p class="note">No clinical trials found.</p>',
+      fda: reg.length ? "<p><b>" + reg.length + "</b> FDA record" + (reg.length > 1 ? "s" : "") + "</p><ul>" + reg.slice(0, 5).map(li).join("") + "</ul>" : '<p class="note">No FDA records found.</p>',
+      hiring: jobs && typeof jobs.open_roles === "number" ? "<p><b>" + jobs.open_roles + "</b> open roles</p>" : '<p class="note">No hiring data collected.</p>',
+      sources: "<p><b>" + src + "</b> sources watched</p>"
+    };
+  }
+  function renderCompare(a, b, parts){
+    var names = S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return c.name; }).sort(function(x, y){ return x.localeCompare(y); });
+    ["cmpA", "cmpB"].forEach(function(id, k){ var sel = $(id), cur = (k ? b : a); sel.innerHTML = names.map(function(n){ return '<option value="' + esc(slugOf(n)) + '"' + (cur && cur.name === n ? " selected" : "") + ">" + esc(n) + "</option>"; }).join(""); });
+    var go = function(){ location.hash = "#compare/" + $("cmpA").value + "/" + $("cmpB").value; };
+    $("cmpA").onchange = go; $("cmpB").onchange = go;
+    $("cmpSwap").onclick = function(){ var x = $("cmpA").value; $("cmpA").value = $("cmpB").value; $("cmpB").value = x; go(); };
+    var box = $("cmpBody");
+    if (!a || !b) {
+      var bad = [!a ? parts[0] : "", !b ? parts[1] : ""].filter(Boolean);
+      box.innerHTML = '<div class="card pad" id="cmpMissing"><p>' + (bad.length ? "No tracked company matches " + bad.map(function(x){ return '"' + esc(x) + '"'; }).join(" or ") + ". Pick two companies above." : "Pick two companies above.") + "</p></div>"; return; }
+    if (a.name === b.name) { box.innerHTML = '<div class="card pad" id="cmpMissing"><p>Pick two different companies to compare.</p></div>'; return; }
+    var A = cmpCell(a.name), B = cmpCell(b.name);
+    var row = function(key, label){ return '<section class="cmp-row" data-row="' + key + '"><h4>' + label + '</h4><div class="cmp-cell" data-co="' + esc(a.name) + '"><span class="cmp-who">' + esc(a.name) + "</span>" + A[key] + '</div><div class="cmp-cell" data-co="' + esc(b.name) + '"><span class="cmp-who">' + esc(b.name) + "</span>" + B[key] + "</div></section>"; };
+    box.innerHTML = '<div class="card pad cmp" id="cmpGrid"><div class="cmp-row cmp-top"><div class="cmp-cell">' + A.head + '</div><div class="cmp-cell">' + B.head + "</div></div>"
+      + row("momentum", "Momentum") + row("spark", "Activity, last 30 days") + row("moves", "Latest moves") + row("trials", "Clinical trials") + row("fda", "FDA records") + row("hiring", "Hiring") + row("sources", "Sources watched") + "</div>"
+      + '<p class="note cmp-share">Share this comparison: <a href="' + cmpHash(a.name, b.name) + '" id="cmpLink">' + esc(location.origin + location.pathname) + cmpHash(a.name, b.name) + "</a></p>";
+  }
+  window.nxCompare = function(a, b){ location.hash = cmpHash(a, b); };
   /* ---------- quick search ---------- */
   var qsSel = 0, qsRows = [], qsLast = null;
   function openQS(){ if (!$("qs").hidden) return; loadArchive(function(){ if (!$("qs").hidden) renderQS(); }); qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; QSF = {type: "all", co: "", days: ""}; $("qsCo").value = ""; $("qsDate").value = ""; setQSFilter(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }
