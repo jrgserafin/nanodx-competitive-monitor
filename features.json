@@ -43,7 +43,32 @@
     "Q1",
     "Q2",
     "Q3",
-    "Q4"
+    "Q4",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "D9",
+    "D10",
+    "D11",
+    "D12"
   ],
   "features": [
     {
@@ -611,6 +636,328 @@
       ],
       "blocked_by": [],
       "evidence": "3220dd9: Full suite 199 passed. Cause: every emblem of a company used the same SVG ids, so the profile emblem pointed at the gradient of a copy in a hidden page and drew nothing. Ids are now unique per drawing. tests/test_print_emblem.py: no duplicate ids on the page, and in print emulation the emblem is 56 px with visible ink (failed before the fix on duplicate ids); screenshot tests/screenshots/Q4-emblem-print.png. test_art determinism check now compares the drawing, not the ids (DECISIONS)."
+    },
+    {
+      "id": "S2",
+      "area": "Testing",
+      "title": "test_source_counts independent of data age",
+      "status": "todo",
+      "acceptance": "test_source_counts reads a dedicated element for the source count, not the first number in #statusTxt, and passes when the data timestamp is 3 days old.",
+      "verify": [
+        "a Playwright test with a faked 3-day-old health.json that passes",
+        "the old test fails against the old markup (shown before the fix)"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "S3",
+      "area": "Testing",
+      "title": "Visual test fails only where baselines match",
+      "status": "todo",
+      "acceptance": "The visual test fails only on platforms that have baselines; elsewhere it skips with a clear message naming the platform and how to create baselines.",
+      "verify": [
+        "a test of the skip message on a platform without baselines",
+        "CI (REQUIRE_VISUAL) still fails when linux baselines are missing"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "S4",
+      "area": "Design",
+      "title": "Design audit against DESIGN.md",
+      "status": "todo",
+      "acceptance": "Every tab at 1440 and 390 px compared with DESIGN.md; the 5 biggest gaps listed in DECISIONS.md; the top 3 fixed (glass depth, type hierarchy, spacing) with before and after screenshots, axe clean.",
+      "verify": [
+        "DECISIONS.md lists 5 gaps",
+        "before and after screenshots in tests/screenshots",
+        "axe clean on all tabs at both sizes",
+        "visual baselines refreshed on purpose"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "S5",
+      "area": "Operations",
+      "title": "Source reliability on Help",
+      "status": "todo",
+      "acceptance": "Help shows each source kind's 30-day success rate, its last good fetch, and flags sources failing 3 or more days in a row.",
+      "verify": [
+        "fixture tests of the rate and last-good math",
+        "a Playwright test of the Help table at 390 px, axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "S6",
+      "area": "Docs",
+      "title": "Fix every fixable known limit",
+      "status": "todo",
+      "acceptance": "Every Known limit or Known issue in DECISIONS.md and PROGRESS.md that can be fixed without secrets is fixed; the rest are listed as blocked with the reason.",
+      "verify": [
+        "a list in DECISIONS.md of each limit and its fix or blocker",
+        "tests for each fix"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "B1",
+      "area": "Intelligence",
+      "title": "Competitor head-to-head",
+      "status": "todo",
+      "acceptance": "Pick two companies and compare timeline, trials, FDA, hiring and momentum side by side; the comparison is deep-linkable (#compare/<a>/<b>).",
+      "verify": [
+        "a Playwright test of the page, deep link and phone layout",
+        "axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "B2",
+      "area": "Intelligence",
+      "title": "Weekly what-changed per company",
+      "status": "todo",
+      "acceptance": "The profile shows what changed in the last 7 days: new trials, trial status changes, new FDA records, new jobs, website changes.",
+      "verify": [
+        "fixture tests of the diff",
+        "a Playwright test on the profile"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "B3",
+      "area": "Intelligence",
+      "title": "Trial tracker",
+      "status": "todo",
+      "acceptance": "A Trials view lists every tracked trial with phase, status, enrollment, dates and sponsor, sortable and filterable, with changes since the last visit highlighted.",
+      "verify": [
+        "parser test for phase and enrollment",
+        "Playwright tests for sort, filter and highlight",
+        "axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "B4",
+      "area": "Intelligence",
+      "title": "FDA tracker",
+      "status": "todo",
+      "acceptance": "A view of 510(k), De Novo and PMA records by company and product code with a timeline and a source link on each.",
+      "verify": [
+        "fixture tests of grouping",
+        "Playwright tests",
+        "axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "B5",
+      "area": "Intelligence",
+      "title": "Hiring signals",
+      "status": "todo",
+      "acceptance": "Roles opened and closed per company grouped by function (R&D, regulatory, commercial) with a 90-day trend.",
+      "verify": [
+        "fixture tests of the open/close tracking and function grouping",
+        "Playwright test"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "B6",
+      "area": "Intelligence",
+      "title": "Publications tracker",
+      "status": "todo",
+      "acceptance": "PubMed items per company and biomarker, new since last visit, and an evidence table (GFAP, UCH-L1, S100B) built only from collected titles and metadata.",
+      "verify": [
+        "fixture tests of the biomarker table",
+        "Playwright test"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "B7",
+      "area": "Intelligence",
+      "title": "Conference and event calendar",
+      "status": "todo",
+      "acceptance": "A calendar of events from collected data only (real dates with links), shown in Today Upcoming.",
+      "verify": [
+        "parser test with saved data",
+        "Playwright test"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "B8",
+      "area": "Alerts",
+      "title": "Alert rules in competitors.yaml",
+      "status": "todo",
+      "acceptance": "Rules (company, keyword, source, severity) in competitors.yaml drive instant alerts; the High threat definition comes from DESIGN.md.",
+      "verify": [
+        "tests of rule matching and severity",
+        "tests that alerts use the rules"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "B9",
+      "area": "Personal",
+      "title": "Saved views and watchlists",
+      "status": "todo",
+      "acceptance": "Pin companies and save filters per browser (localStorage in try/catch); My watchlist on Today.",
+      "verify": [
+        "Playwright tests including storage blocked"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "B10",
+      "area": "Personal",
+      "title": "Local-only notes",
+      "status": "todo",
+      "acceptance": "A per-company notes box kept only in the browser, never uploaded or committed, included in print.",
+      "verify": [
+        "Playwright test that no request carries the note",
+        "print test"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "C1",
+      "area": "Presentation",
+      "title": "Board mode",
+      "status": "todo",
+      "acceptance": "One click opens a 5-slide board summary (top moves, landscape, trials, FDA, momentum) in presentation mode with PDF export through print CSS.",
+      "verify": [
+        "Playwright test of 5 slides",
+        "a PDF made from the print styles"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "C2",
+      "area": "Presentation",
+      "title": "Executive one-pager v2",
+      "status": "todo",
+      "acceptance": "A single-page print/PDF per week with emblems and sparklines.",
+      "verify": [
+        "print layout test: one page"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "C3",
+      "area": "Email",
+      "title": "Email digest v2",
+      "status": "todo",
+      "acceptance": "Top 3 moves, a quiet-night message and per-company momentum arrows; rendered at 600 and 390 px.",
+      "verify": [
+        "render tests at both widths"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "C4",
+      "area": "Delivery",
+      "title": "Calendar feed",
+      "status": "todo",
+      "acceptance": "An .ics of upcoming catalysts at a random-token path kept out of search, documented.",
+      "verify": [
+        "ics parse test",
+        "robots and path tests"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "C5",
+      "area": "Delivery",
+      "title": "RSS/JSON feed and webhook",
+      "status": "todo",
+      "acceptance": "A feed of high-signal items and an optional webhook sender that only runs when SLACK_WEBHOOK_URL exists.",
+      "verify": [
+        "feed tests",
+        "a sender test with the network mocked and a no-op test without the secret"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "C6",
+      "area": "Presentation",
+      "title": "Print styles for every tab",
+      "status": "todo",
+      "acceptance": "Every tab prints cleanly.",
+      "verify": [
+        "a Playwright print check on every tab"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "D9",
+      "area": "Operations",
+      "title": "Backup and restore",
+      "status": "todo",
+      "acceptance": "A weekly snapshot of the data as a workflow artifact, a restore document, and a test that a snapshot restores.",
+      "verify": [
+        "a snapshot and restore round-trip test"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "D10",
+      "area": "Operations",
+      "title": "Performance budget",
+      "status": "todo",
+      "acceptance": "CI fails when repeat-visit load exceeds 1.5 s on the runner or the page weight grows more than 15 percent without a note.",
+      "verify": [
+        "a budget test and the recorded baseline"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "D11",
+      "area": "Security",
+      "title": "Security pass",
+      "status": "todo",
+      "acceptance": "No secrets in the repo or built site, CSP-friendly output, dependency audit, docs/SECURITY.md.",
+      "verify": [
+        "a secret-scan test over the repo and _site",
+        "pip audit result recorded"
+      ],
+      "blocked_by": [],
+      "evidence": ""
+    },
+    {
+      "id": "D12",
+      "area": "Docs",
+      "title": "Docs update",
+      "status": "todo",
+      "acceptance": "README and OPERATIONS.md updated and a one-page George's morning checklist in docs/.",
+      "verify": [
+        "a test that the checklist fits one printed page"
+      ],
+      "blocked_by": [],
+      "evidence": ""
     }
   ]
 }
