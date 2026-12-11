@@ -1945,26 +1945,59 @@ def order_index(cfg):
     return [x["name"] for x in entities(cfg)]
 
 
-def digest_body(items, cfg, brief_html, health, strategy=False):
+QUIET_NIGHT = "Quiet night. Nothing that changes the picture."
+MOM_COLORS = {"rising": "#8fe3b0", "falling": "#ff8a80", "steady": "#a3b6c6", "none": "#a3b6c6"}
+
+
+def company_momentum(history, today=None):
+    """C3: per-company week-over-week counts from collected items (last 7 days against the 7 before), as {name: (key, arrow, label, this, last)}.
+    Items that are future-dated events or marked stale are not activity."""
+    today = (today or today_et()).isoformat()
+    d7 = ((dt.date.fromisoformat(today)) - dt.timedelta(days=7)).isoformat()
+    d14 = ((dt.date.fromisoformat(today)) - dt.timedelta(days=14)).isoformat()
+    cur, prior = {}, {}
+    for i in history:
+        if i.get("stale") or i.get("event"):
+            continue
+        d = item_date(i)
+        if d7 < d <= today:
+            cur[i["competitor"]] = cur.get(i["competitor"], 0) + 1
+        elif d14 < d <= d7:
+            prior[i["competitor"]] = prior.get(i["competitor"], 0) + 1
+    return {n: (*week_momentum(cur.get(n, 0), prior.get(n, 0)), cur.get(n, 0), prior.get(n, 0)) for n in set(cur) | set(prior)}
+
+
+def digest_body(items, cfg, brief_html, health, strategy=False, momentum=None):
     set_emblem_cats(cfg)
+    momentum = momentum or {}
     signal = [i for i in items if i.get("signal")]
     order = order_index(cfg)
     by_comp: dict[str, list] = {}
     for i in items:
         by_comp.setdefault(i["competitor"], []).append(i)
     parts = [brief_box(brief_html)]
-    if not items:
-        parts.append("<p style='color:#c3d1de'>No new competitor activity found since the last digest.</p>")
+    top = signal[:3]
+    if top:
+        parts.append(h2("Top moves") + table(row(i, strategy) for i in top))
+    else:
+        parts.append(f"<p id='quiet' style='margin:10px 0;padding:12px 14px;border:1px solid #2b4756;border-radius:10px;background:#10202a;color:#f4f8fc;font-size:15px'><b>{QUIET_NIGHT}</b></p>")
+        if not items:
+            parts.append("<p style='color:#c3d1de'>No new competitor activity found since the last digest.</p>")
+        else:
+            parts.append(f"<p style='color:#c3d1de'>{len(items)} lower-priority item{'s' if len(items) != 1 else ''} below, for the record.</p>")
     shown = {i["id"] for i in signal[:12]}
-    if signal:
-        parts.append(h2("High signal") + table(row(i, strategy) for i in signal[:12]))
+    if signal[3:12]:
+        parts.append(h2("More high signal") + table(row(i, strategy) for i in signal[3:12]))
     for c in sorted(by_comp, key=lambda c: order.index(c) if c in order else 999):
         rest = [i for i in by_comp[c] if i["id"] not in shown]
         if not rest:
             continue
         its = sorted(rest, key=lambda i: (SOURCE_ORDER.index(i["source"]) if i["source"] in SOURCE_ORDER else 99, item_date(i)))
         more = " — more" if len(rest) < len(by_comp[c]) else ""
-        parts.append(h2(c + more, f" <span style='color:#a3b6c6;font-weight:400;font-size:13px'>({len(its)})</span>"))
+        mm = momentum.get(c)
+        chip = (f" <span style='color:{MOM_COLORS[mm[0]]};font-weight:700;font-size:13px;white-space:nowrap'>{mm[1]} {e(mm[2])}</span>"
+                f"<span style='color:#a3b6c6;font-weight:400;font-size:12px'> {mm[3]} this week, {mm[4]} before</span>") if mm else ""
+        parts.append(h2(c + more, f" <span style='color:#a3b6c6;font-weight:400;font-size:13px'>({len(its)})</span>" + chip))
         parts.append(table([row(i, strategy) for i in its[:25]] + (
             [f"<tr><td colspan='2' style='padding:6px 0;color:#a3b6c6;font-size:12px'>+{len(its) - 25} more on the dashboard</td></tr>"]
             if len(its) > 25 else [])))
@@ -2016,7 +2049,8 @@ def digest(with_weekly=False):
     comps = len({i["competitor"] for i in items})
     intro = (f"{n} new item{'s' if n != 1 else ''} across {comps} competitor{'s' if comps != 1 else ''}/topic"
              f"{'s' if comps != 1 else ''}; {sig} high-signal.")
-    page = shell(day, s["digest_title"], intro, digest_body(items, cfg, brief_html, health, strategy=True) + weekly_html)
+    mom = company_momentum(history)
+    page = shell(day, s["digest_title"], intro, digest_body(items, cfg, brief_html, health, strategy=True, momentum=mom) + weekly_html)
     new_items = items
     prev = load_json(ddir / f"{day}.json", None)
     archive_page = page
@@ -2026,10 +2060,10 @@ def digest(with_weekly=False):
         brief = brief or prev.get("brief")
         brief_html = brief_html or prev.get("brief_html", "")
         archive_page = shell(day, s["digest_title"], f"{len(items)} new items today (all runs).",
-                             digest_body(items, cfg, brief_html, health, strategy=s["publish_strategy"]))
+                             digest_body(items, cfg, brief_html, health, strategy=s["publish_strategy"], momentum=mom))
     pub = s["publish_strategy"]
     if not pub:  # public repo: AI analysis goes out by email only
-        archive_page = shell(day, s["digest_title"], f"{len(items)} new items.", digest_body(items, cfg, "", health))
+        archive_page = shell(day, s["digest_title"], f"{len(items)} new items.", digest_body(items, cfg, "", health, momentum=mom))
     save_json(ddir / f"{day}.json", {"date": day, "generated": stamp(), "title": s["digest_title"], "items": items,
                                      "brief": brief if pub else None, "brief_html": brief_html if pub else "",
                                      "brief_emailed": bool(brief) and not pub})
