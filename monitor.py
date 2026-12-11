@@ -963,7 +963,68 @@ def keyword_hits(it, keywords):
     return out
 
 
+SEVERITIES = ("high", "medium", "low")
+
+
+def high_threat_definition(path=None):
+    """B8: the numbered high-threat areas, read from DESIGN.md ("What counts as high threat") so the written definition
+    and what the monitor reports cannot drift apart. Returns [(title, detail)]."""
+    text = (path or ROOT / "DESIGN.md").read_text(encoding="utf-8")
+    m = re.search(r'## What counts as "high threat".*?\n(.*?)(?=\n## )', text, re.S)
+    out = []
+    for line in (m.group(1) if m else "").splitlines():
+        mm = re.match(r"\d+\.\s+\*\*(.+?)\*\*:?\s*(.*)$", line.strip())
+        if mm:
+            out.append((mm.group(1).rstrip(":"), mm.group(2).strip()))
+    return out
+
+
+def load_alert_rules(cfg):
+    """B8: `alert_rules:` from competitors.yaml. Each rule: keyword (text or list) and/or company and/or source, plus
+    severity high | medium | low. A rule needs severity and at least one of keyword, company, source; others are skipped and reported."""
+    rules, bad = [], []
+    for n, r in enumerate(cfg.get("alert_rules") or [], 1):
+        r = r if isinstance(r, dict) else {}
+        kws = r.get("keyword") if isinstance(r.get("keyword"), list) else ([r["keyword"]] if r.get("keyword") else [])
+        kws = [str(k).strip() for k in kws if str(k).strip()]
+        sev = str(r.get("severity") or "").strip().lower()
+        co, src = str(r.get("company") or "").strip(), str(r.get("source") or "").strip()
+        label = str(r.get("name") or f"rule {n}")
+        if sev not in SEVERITIES or not (kws or co or src):
+            bad.append(f"alert_rules entry {n} ({label}): needs severity high, medium or low, and a keyword, company or source")
+            continue
+        rules.append({"name": label, "keywords": kws, "company": co, "source": src, "severity": sev})
+    return rules, bad
+
+
+def rule_matches(it, rule):
+    if rule["company"] and it.get("competitor") != rule["company"]:
+        return False
+    if rule["source"] and it.get("source") != rule["source"]:
+        return False
+    return not rule["keywords"] or bool(keyword_hits(it, rule["keywords"]))
+
+
+def alert_verdict(it, s, rules=()):
+    """(alert?, reason). A matching high rule alerts; otherwise a matching medium or low rule keeps the item in the digest;
+    otherwise the default high-threat definition decides."""
+    hits = [r for r in rules if rule_matches(it, r)]
+    if it.get("stale"):
+        return False, "old item"
+    high = [r for r in hits if r["severity"] == "high"]
+    if high:
+        return True, "rule: " + high[0]["name"]
+    if hits:
+        return False, "rule: " + hits[0]["name"] + f" ({hits[0]['severity']})"
+    ok = _default_alert(it, s)
+    return ok, "high-threat definition" if ok else ""
+
+
 def is_alert(it, s):
+    return alert_verdict(it, s, s.get("_alert_rules") or ())[0]
+
+
+def _default_alert(it, s):
     if it.get("stale"):
         return False
     if it["source"] == "FDA":
@@ -1048,6 +1109,11 @@ def collect(only: str | None = None):
             time.sleep(0.5)
 
     if not only:
+        _r, bad_rules = load_alert_rules(cfg)
+        save_json(DATA / "alert_rules.json", {"definition": [{"title": a, "detail": b} for a, b in high_threat_definition()],
+                                              "rules": _r, "problems": bad_rules})
+        if bad_rules:
+            health.append({"entity": "Alerts", "source": "competitors.yaml alert_rules", "ok": False, "count": len(_r), "secs": 0, "error": "; ".join(bad_rules)[:300]})
         evs, bad = config_events(cfg)
         collected.extend(evs)
         if evs or bad:
@@ -1799,13 +1865,14 @@ def send_email(subject, html_body, text_body, recipients_env="DIGEST_RECIPIENTS"
 
 
 def text_list(items):
-    return "\n".join(f"[{i['competitor']} · {i['source']}] {i['title']}\n  {i.get('url', '')}" for i in items)
+    return "\n".join(f"[{i['competitor']} · {i['source']}] {i['title']}\n  {i.get('url', '')}" + (f"\n  Why: {i['alert_reason']}" if i.get("alert_reason") else "") for i in items)
 
 
 # ------------------------------------------------------------------ alerts
 def alerts():
     cfg = load_config()
     s = cfg["settings"]
+    s["_alert_rules"], _bad_rules = load_alert_rules(cfg)
     state = load_json(DATA / "state.json", {})
     history = load_json(DATA / "items.json", [])
     alerted = set(state.get("alerted", []))
@@ -1816,7 +1883,13 @@ def alerts():
         save_state(state)
         print("Alerts initialized (baseline recorded, nothing sent).")
         return
-    fresh = [i for i in history if i["id"] not in alerted and is_alert(i, s)]
+    fresh = []
+    for i in history:
+        if i["id"] in alerted:
+            continue
+        ok, why_rule = alert_verdict(i, s, s["_alert_rules"])
+        if ok:
+            fresh.append(dict(i, alert_reason=why_rule))
     if not fresh:
         print("No new alerts.")
         return
@@ -2598,8 +2671,15 @@ def build_site():
         (out / "data" / "items-archive.json").write_text(json.dumps(older, ensure_ascii=False), encoding="utf-8")   # loaded on demand
         # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
     defaults = {"items.json": [], "competitors.json": [], "health.json": {"sources": []}, "battlecards.json": {},
-                "regulatory.json": {}, "jobs.json": {}, "trials.json": {}, "hiring.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
+                "regulatory.json": {}, "jobs.json": {}, "trials.json": {}, "hiring.json": {}, "alert_rules.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
                 "digests/index.json": [], "weekly/index.json": [], "status.json": {}, "items-archive.json": [], "reliability.json": {}}
+    try:   # B8: Help shows the live definition and rules, so a change to competitors.yaml shows without waiting for a run
+        _cfg = load_config()
+        _rules, _bad = load_alert_rules(_cfg)
+        (out / "data").mkdir(parents=True, exist_ok=True)
+        (out / "data" / "alert_rules.json").write_text(json.dumps({"definition": [{"title": a, "detail": b} for a, b in high_threat_definition()], "rules": _rules, "problems": _bad}), encoding="utf-8")
+    except Exception as ex:  # noqa: BLE001 — a config problem must not stop the site build
+        print(f"  ! alert rules not written: {ex}", file=sys.stderr)
     for rel, val in defaults.items():
         f = out / "data" / rel
         if not f.exists():

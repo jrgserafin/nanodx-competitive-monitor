@@ -35,6 +35,14 @@
 #                     events:
 #                       - {name: "Example Neurotrauma Symposium", date: "2027-06-14", end: "2027-06-16",
 #                          location: "Denver, CO", url: "https://example.org/symposium"}
+#   alert_rules     (top level) Rules for instant alerts. Each: severity (high | medium | low) plus at least
+#                   one of keyword (text or a list), company (exact name from this file), source (for
+#                   example News, FDA, Publication). A matching high rule sends an instant alert; a matching
+#                   medium or low rule keeps the item in the daily digest; items no rule matches follow the
+#                   high-threat definition in DESIGN.md. Shown on Help. Example (remove the # signs):
+#                     alert_rules:
+#                       - {name: "Any CPT code news", keyword: ["CPT code", "0570U"], severity: high}
+#                       - {name: "Mute Abbott launches", company: "Abbott", keyword: launch, severity: low}
 #   profile         Battlecard notes your team maintains: hq, ticker, products,
 #                   pricing, positioning, notes. The AI battlecard reads these.
 #
