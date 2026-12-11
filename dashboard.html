@@ -1728,7 +1728,7 @@ table.gloss td{vertical-align:top}
       <span class="bsub">Competitive<br>Intelligence</span>
     </a>
     <div class="pc" id="pc"><b>01</b> / 06</div>
-    <span class="status" title="Source status"><span class="dot" id="dot"></span><span id="statusTxt">Loading…</span></span>
+    <span class="status" title="Source status"><span class="dot" id="dot"></span><span id="statusTxt">Loading…</span><span id="srcCount" hidden data-note="working sources; read by tests and scripts">0</span></span>
     <a class="btn primary" id="runLink" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Run a lookup</a>
     <button class="btn qs-btn" id="qsBtn" type="button" title="Search everything · Ctrl+K"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="qs-lbl">Search</span><kbd>Ctrl K</kbd></button>
     <button class="btn icon-btn" id="presentBtn" type="button" aria-label="Presentation mode (P)" title="Presentation mode · P"><svg class="i" aria-hidden="true"><use href="#i-landscape"/></svg></button>
@@ -2671,6 +2671,7 @@ var NxWave = (function(){
     var ageH = when ? (Date.now() - when.getTime()) / 36e5 : 0, dow = new Date().getDay(), stale = when && ageH > (dow === 0 || dow === 1 || dow === 6 ? 84 : 36);
     $("statusTxt").innerHTML = !srcs.length ? "Waiting for first run" : stale ? "Data is " + Math.round(ageH / 24) + " days old" + (bad ? " · " + bad + " sources failing" : "")
       : (bad ? bad + " source" + (bad > 1 ? "s" : "") + " need attention" : "All " + ok + " sources healthy") + (when ? '<span class="long"> · updated ' + esc(when.toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})) + "</span>" : "");
+    $("srcCount").textContent = ok;   /* S2: the one place the working-source count lives, whatever the status sentence says */
     $("statusTxt").parentNode.title = stale ? "No update since " + when.toLocaleString() + ". The scheduled collection may have stopped." : "Source status";
     $("dot").classList.toggle("bad", !!bad || !!stale);
     var lateH = runLateHours(S.status, new Date());

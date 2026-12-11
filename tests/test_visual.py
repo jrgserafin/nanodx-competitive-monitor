@@ -35,6 +35,18 @@ UPDATE = bool(os.environ.get("UPDATE_VISUAL"))
 REQUIRE = bool(os.environ.get("REQUIRE_VISUAL"))   # set by CI: missing baselines fail the run instead of skipping it
 
 
+ROOT_BASE = Path(__file__).parent / "visual" / "baseline"
+
+
+def skip_reason(platform, root=ROOT_BASE):
+    """None when this platform has a full set of baselines; otherwise the one-line reason the visual check does not run here (S3)."""
+    have = sorted(d.name for d in root.iterdir() if d.is_dir() and any(d.glob("*.png"))) if root.exists() else []
+    if (root / platform).is_dir() and any((root / platform).glob("*.png")):
+        return None
+    return (f"visual regression skipped: no baselines for platform '{platform}' (baselines exist for: {', '.join(have) or 'none'}). "
+            f"Create them with UPDATE_VISUAL=1 python -m pytest tests/test_visual.py")
+
+
 def diff_ratio(a_bytes, b_bytes):
     """Share of pixels whose colour differs by more than CHANNEL_STEP in any channel (images of different size: 1.0)."""
     a, b = Image.open(io.BytesIO(a_bytes)).convert("RGB"), Image.open(io.BytesIO(b_bytes)).convert("RGB")
@@ -87,6 +99,11 @@ def site():
 @pytest.mark.parametrize("vp_name", ["desktop", "phone"])
 def test_every_tab_matches_its_baseline(site, vp_name):
     from playwright.sync_api import sync_playwright
+    why = skip_reason(sys.platform)
+    if why and not UPDATE:
+        if REQUIRE:
+            pytest.fail(why.replace("skipped", "failed in CI") + "; take them from the visual-actual artifact of a CI run")
+        pytest.skip(why)                                            # S3: no browser is started on a platform without baselines
     with sync_playwright() as pw:
         shots, errs = shoot(pw, site, vp_name, ua.TABS)
     assert errs == [], errs
@@ -99,10 +116,6 @@ def test_every_tab_matches_its_baseline(site, vp_name):
         for tab, png in shots.items():
             (BASE / f"{tab}-{vp_name}.png").write_bytes(png)
         pytest.skip("baselines updated")
-    if not BASE.exists():
-        if REQUIRE:
-            pytest.fail(f"no baselines for {sys.platform} in {BASE}; take them from the visual-actual artifact of this run")
-        pytest.skip(f"no baselines for {sys.platform}; run with UPDATE_VISUAL=1 once")
     failures = []
     for tab, png in shots.items():
         base = BASE / f"{tab}-{vp_name}.png"
@@ -137,3 +150,15 @@ def test_comparison_passes_noise_and_fails_a_deliberate_change():
     assert diff_ratio(enc(base), enc(noisy))[0] == 0
     assert diff_ratio(enc(base), enc(shifted))[0] == pytest.approx(0.05) and diff_ratio(enc(base), enc(shifted))[0] > TOLERANCE
     assert diff_ratio(solid((0, 0, 0), (10, 10)), solid((0, 0, 0), (10, 11)))[0] == 1.0     # a different size always fails
+
+
+def test_a_platform_without_baselines_gets_a_clear_skip_message(tmp_path):
+    (tmp_path / "linux").mkdir()
+    (tmp_path / "linux" / "today-desktop.png").write_bytes(b"x")
+    (tmp_path / "empty").mkdir()
+    assert skip_reason("linux", tmp_path) is None
+    msg = skip_reason("darwin", tmp_path)
+    assert "'darwin'" in msg and "baselines exist for: linux" in msg and "UPDATE_VISUAL=1" in msg
+    assert "none" in skip_reason("win32", tmp_path / "missing")
+    assert "empty" not in skip_reason("empty", tmp_path).split("exist for:")[1]          # a folder with no images is not a baseline set
+    assert skip_reason(sys.platform) is None or "no baselines for platform" in skip_reason(sys.platform)
