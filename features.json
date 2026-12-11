@@ -682,14 +682,14 @@
       "id": "S5",
       "area": "Operations",
       "title": "Source reliability on Help",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Help shows each source kind's 30-day success rate, its last good fetch, and flags sources failing 3 or more days in a row.",
       "verify": [
         "fixture tests of the rate and last-good math",
         "a Playwright test of the Help table at 390 px, axe clean"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "37482b8: Full suite 238 passed. collect now keeps each source's checks and successes per day in data/state.json (30 days, skipped sources not counted) and writes data/reliability.json: success rate, last good fetch, failing days from the existing fail_since record, flag at 3 or more days in a row. Help has a Source reliability card (flagged first, worst rate next, first 8 rows then Show all). tests/test_reliability.py: 7 tests (counting, 30-day pruning, ordering and flags, collect end to end, table at 1440 and 390 px with axe, empty state). Counting starts at the first run after merge and the card says so."
     },
     {
       "id": "S6",
