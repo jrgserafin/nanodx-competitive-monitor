@@ -876,14 +876,14 @@
       "id": "C4",
       "area": "Delivery",
       "title": "Calendar feed",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "An .ics of upcoming catalysts at a random-token path kept out of search, documented.",
       "verify": [
         "ics parse test",
         "robots and path tests"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "f05cdeb: Full suite run: 339 passed, 1 failed (test_every_secret_the_workflow_uses_is_documented, because ICS_TOKEN was not yet in the README secrets table). Fixed by documenting ICS_TOKEN in README.md; tests/test_docs.py re-run 5 passed; the next feature's full suite re-runs everything. monitor.build_ics writes an iCalendar feed (RFC 5545 escaping, 75-octet folding, whole-day events with exclusive end, stable UIDs, only dated events with a link that have not ended). write_calendar puts it at _site/cal/<ICS_TOKEN>.ics only when the ICS_TOKEN secret is set and strong (24 to 128 chars); the token is never printed, committed, in the page or in data; robots.txt disallows /cal/; the Cloudflare artifact excludes /cal. docs/CALENDAR.md covers setup, rotation and the privacy limits; BLOCKERS.md lists creating the secret. tests/test_calendar.py 6 tests."
     },
     {
       "id": "C5",
