@@ -814,13 +814,13 @@
       "id": "B9",
       "area": "Personal",
       "title": "Saved views and watchlists",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Pin companies and save filters per browser (localStorage in try/catch); My watchlist on Today.",
       "verify": [
         "Playwright tests including storage blocked"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "eaaadee: Full suite 307 passed (Today and Activity win32 baselines refreshed on purpose). My watchlist card on Today: pick a company or press Watch on any profile; each watched company shows momentum, new items in 7 days, its three latest items, and Stop watching. Saved views on Activity: name the current search, company, source, range and key-moves filters, apply from a list, delete; up to 20. Everything is stored in localStorage inside try/catch, with an in-memory fallback and a message when storage is blocked; unknown companies and corrupt values in storage are ignored. tests/test_watchlist_views.py 7 tests incl. reload persistence, blocked storage, axe clean on Today and Activity at 1440 and 390 px."
     },
     {
       "id": "B10",
