@@ -2751,6 +2751,73 @@ def split_recent(items, today=None, days=ITEMS_WINDOW_DAYS):
     return recent, older
 
 
+ICS_TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{24,128}")
+
+
+def ics_text(value):
+    """RFC 5545 TEXT escaping: backslash, semicolon, comma and line breaks."""
+    return str(value).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\r\n", "\\n").replace("\n", "\\n").replace("\r", "\\n")
+
+
+def ics_fold(line):
+    """Fold a content line at 75 octets (continuation lines start with one space), never inside a multi-byte character."""
+    raw, out, cur = line, [], ""
+    for ch in raw:
+        if len((cur + ch).encode("utf-8")) > (75 if not out else 74):
+            out.append(cur)
+            cur = ch
+        else:
+            cur += ch
+    out.append(cur)
+    return "\r\n ".join(out)
+
+
+def build_ics(items, now=None, today=None):
+    """C4: an iCalendar feed of the dated events already collected (trial and Federal Register dates, listed conferences). Whole-day events;
+    UID is stable so a changed date updates the same entry in the calendar app. Only events that have a link and have not ended."""
+    now = now or now_utc()
+    today = (today or now.date()).isoformat()
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NanoDx//Competitive monitor//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+             "X-WR-CALNAME:NanoDx competitive events", "X-WR-CALDESC:Dated events from public sources. Each entry links to the page that states the date."]
+    n = 0
+    for i in sorted(items, key=lambda x: (item_date(x), x.get("id", ""))):
+        if not (i.get("event") or i.get("source") == "Event") or not (i.get("url") or "").startswith(("http://", "https://")):
+            continue
+        start = item_date(i)
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start or ""):
+            continue
+        end = i.get("end_date") or start
+        if end < today:
+            continue
+        last = dt.date.fromisoformat(end) + dt.timedelta(days=1)     # DTEND is exclusive for whole-day events
+        label = i.get("date_label") or start
+        lines += ["BEGIN:VEVENT", f"UID:{i['id']}@nanodx-competitive-monitor", f"DTSTAMP:{now:%Y%m%dT%H%M%SZ}",
+                  f"DTSTART;VALUE=DATE:{start.replace('-', '')}", f"DTEND;VALUE=DATE:{last:%Y%m%d}",
+                  f"SUMMARY:{ics_text(i['competitor'] + ': ' + i['title'])}", f"URL:{i['url']}",
+                  f"DESCRIPTION:{ics_text(i['source'] + ' · date as stated by the source: ' + label + '. ' + i['url'])}", "TRANSP:TRANSPARENT", "END:VEVENT"]
+        n += 1
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(ics_fold(x) for x in lines) + "\r\n", n
+
+
+def write_calendar(out, items, env=None):
+    """C4: write _site/cal/<ICS_TOKEN>.ics when the ICS_TOKEN secret is set. The token is the only protection (anyone with the
+    address can read it), so it is never printed, never committed, and a weak one is refused."""
+    env = os.environ if env is None else env
+    token = (env.get("ICS_TOKEN") or "").strip()
+    if not token:
+        return None
+    if not ICS_TOKEN_RE.fullmatch(token):
+        print("  ! ICS_TOKEN is set but not usable (24 to 128 letters, digits, - or _). No calendar feed written.", file=sys.stderr)
+        return None
+    text, n = build_ics(items)
+    (out / "cal").mkdir(parents=True, exist_ok=True)
+    (out / "cal" / f"{token}.ics").write_text(text, encoding="utf-8", newline="")
+    (out / "robots.txt").write_text("User-agent: *\nDisallow: /cal/\n", encoding="utf-8")
+    print(f"Calendar feed written with {n} event(s) (address withheld).")
+    return n
+
+
 def build_site():
     out = ROOT / "_site"
     shutil.rmtree(out, ignore_errors=True)
@@ -2785,6 +2852,10 @@ def build_site():
         if not f.exists():
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(json.dumps(val), encoding="utf-8")
+    try:
+        write_calendar(out, json.loads((DATA / "items.json").read_text(encoding="utf-8")) if (DATA / "items.json").exists() else [])
+    except Exception as ex:  # noqa: BLE001 — never stop the site build, and never echo the token
+        print(f"  ! calendar feed not written: {type(ex).__name__}", file=sys.stderr)
     if (ROOT / "assets").exists():
         shutil.copytree(ROOT / "assets", out / "assets")
     if (ROOT / "preview").exists():  # static design preview, served at /preview/

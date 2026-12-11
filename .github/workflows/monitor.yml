@@ -157,6 +157,8 @@ jobs:
           exit 1
 
       - name: Build dashboard
+        env:
+          ICS_TOKEN: ${{ secrets.ICS_TOKEN }}   # C4: names the private calendar file; unset means no calendar feed
         run: python monitor.py build-site
 
       - uses: actions/upload-pages-artifact@v5
@@ -167,7 +169,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: site
-          path: _site
+          path: |
+            _site
+            !_site/cal
           retention-days: 3
 
       # A2: open/update one "monitor-health" issue on a failed run or a source failing 3+ days; close it on recovery.
