@@ -1660,6 +1660,9 @@ h2.h a,h2.h button.lnk{font:600 14px var(--body,inherit);letter-spacing:0;text-t
 .rel-t td:first-child{max-width:420px}
 .rel-bad td{background:rgba(255,99,85,.08)}
 .rel-more{margin-top:10px}.rel-more summary{cursor:pointer;color:var(--brand,#74d0ff);font-weight:600}
+
+/* S6: a table that scrolls sideways fades its cut edge, like the tab bar does */
+.tw{--tl:0px;--tr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--tl),#000 calc(100% - var(--tr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--tl),#000 calc(100% - var(--tr)),transparent 100%)}
 </style>
 </head>
 <body class="gated">
@@ -2189,6 +2192,17 @@ var NxWave = (function(){
     return {svg: svg};
   })();
   window.NxEmblem = NxEmblem;
+  /* S6: set the edge fade on every scrollable table (.tw) and expose which edges are cut, for tests and styling */
+  function twHint(el){
+    var l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+    el.style.setProperty("--tl", l ? "28px" : "0px"); el.style.setProperty("--tr", r ? "28px" : "0px");
+    el.setAttribute("data-more", ((l ? "left " : "") + (r ? "right" : "")).trim()); if (!l && !r) el.removeAttribute("data-more");
+  }
+  function twHintAll(){ document.querySelectorAll(".tw").forEach(twHint); }
+  document.addEventListener("scroll", function(e){ if (e.target && e.target.classList && e.target.classList.contains("tw")) twHint(e.target); }, true);
+  window.addEventListener("resize", twHintAll);
+  try { new MutationObserver(function(){ clearTimeout(twHintAll._t); twHintAll._t = setTimeout(twHintAll, 120); }).observe(document.body, {childList:true, subtree:true}); } catch(e){}
+  setTimeout(twHintAll, 400);
   /* ---------- D6: every empty / error state gets a small line illustration ---------- */
   function decorateEmpties(){
     document.querySelectorAll(".empty:not([data-art])").forEach(function(el){

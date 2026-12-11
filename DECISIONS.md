@@ -126,3 +126,22 @@ The five biggest gaps, found by comparing the screens (tests/visual/audit/S4-bef
 4. **"Why it matters to NanoDx" line and threat level on Today (not fixed, blocked).** DESIGN.md asks for a one-sentence reason and a threat level on each item; both need the AI key and strategy publishing (BLOCKERS.md), so Today says "Threat not rated" and shows the matched keywords only.
 5. **Phone tab bar and landscape matrix (not fixed).** The tab bar scrolls sideways and clips "Emerging" and "Help"; the matrix table scrolls sideways inside its card. Both work, but neither hints that there is more. A scroll hint is a small follow-up; it was left out to keep the three requested fixes reviewable.
 Visual baselines (win32 and linux) were refreshed on purpose for this change.
+
+## S6 known limits and issues (run 5): what was fixed, what cannot be
+Every "Known limit", "Known issue" and "Not verified" note found in DECISIONS.md, PROGRESS.md and the Manager summaries, with its outcome:
+
+| Limit | Outcome |
+|---|---|
+| Company emblem blank when a profile is printed (R9) | **Fixed in Q4** (duplicate SVG ids). |
+| Only future-dated items appear in Upcoming; otherwise the page says none (D2, D7, D-run catalysts note) | **Fixed in R2**: dated trial milestones and Federal Register dates, each with a source link. The older notes above refer to the situation before R2. |
+| No per-item threat level or future events in public data (earlier Manager summary) | Future events: fixed in R2. Threat level: **by design while `publish_strategy` is off**, because the repository is public; needs the AI key and George's decision to publish (BLOCKERS.md). |
+| Data quality panel empty until the first Monday after merge (Q3) | **Fixed**: the first report is written by the first run that finds none; later reports are written on Mondays. |
+| Wide tables (the landscape matrix on a phone) scroll sideways with no hint (S4 gap 5) | **Fixed**: every scrollable table fades its cut edge, as the tab bar already did. The S4 note said the tab bar had no hint; that was wrong, it already fades its cut edge (checked in the code). |
+| Emblem in email is a glyph tile, not the SVG | **Left as is, with the reason**: mail clients do not render SVG, and a picture would need an image renderer added to the monitor workflow. The tile uses the same colour family as the site emblem. |
+| Real mail clients (Gmail, Outlook, Apple Mail) not checked; a live test send needs the email secrets | **Blocked** on GMAIL_USER, GMAIL_APP_PASSWORD, DIGEST_RECIPIENTS (BLOCKERS.md). Chromium renders at 600 and 390 px are tested. |
+| Rotation steps for Google, Anthropic, Cloudflare and cron-job.org written from memory | **Cannot be verified from here**; those sites need George's logins. Stays listed in docs/OPERATIONS.md. |
+| Live `ai-smoke --show` check (R6) | **Blocked** on ANTHROPIC_API_KEY (BLOCKERS.md). |
+| Speed numbers measured on localhost, not over a real network (R11) | **Partly fixed in D10**: the repeat-visit time is also measured on the CI runner and has a budget. A real-network number needs a test from outside the runner. |
+| Landscape matrix cells are read from the category and stage text in competitors.yaml (R8) | **By design**: no technology or care-setting fields exist, and inventing them would be inventing facts. |
+| Linux visual baselines depend on the runner image's fonts (Q1) | **Mitigated**: the refresh steps are in DECISIONS.md Q1-Q3 and the CI run uploads its screenshots. |
+| "Why it matters" line on Today (S4 gap 4) | **Blocked** on the AI key and strategy publishing. |

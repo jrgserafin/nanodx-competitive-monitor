@@ -63,11 +63,13 @@ def data(tmp_path, monkeypatch):
 
 
 def test_only_mondays_write_the_report_and_the_week_restarts(data):
-    assert monitor.record_quality(today=TUESDAY) is None
-    assert "data_quality" not in json.loads((data / "status.json").read_text(encoding="utf-8"))
+    first = monitor.record_quality(today=TUESDAY)                             # S6: with no report yet, the first one is written at once
+    assert first and json.loads((data / "status.json").read_text(encoding="utf-8"))["data_quality"]["week_ending"] == "2026-12-08"
+    assert monitor.record_quality(today=TUESDAY) is None                      # with a report in place, only Mondays write one
+    assert json.loads((data / "status.json").read_text(encoding="utf-8"))["data_quality"] == first
     r = monitor.record_quality(today=MONDAY)
     st = json.loads((data / "status.json").read_text(encoding="utf-8"))
-    assert st["data_quality"] == r and st["email_enabled"] is False and r["filtered_by_rules"] == 2 and r["stories_clustered"] == 1
+    assert st["data_quality"] == r and st["email_enabled"] is False and r["filtered_by_rules"] == 0 and r["since"] == "2026-12-08"   # the week restarted after the first report
     assert json.loads((data / "state.json").read_text(encoding="utf-8"))["dq"] == {"since": "2026-12-07"}
     r2 = monitor.record_quality(today=MONDAY)                                 # a second Monday run starts from the empty week
     assert r2["filtered_by_rules"] == 0 and r2["since"] == "2026-12-07"

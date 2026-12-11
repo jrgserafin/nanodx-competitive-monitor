@@ -2245,7 +2245,8 @@ def quality_report(state, items, set_aside, today_iso):
 def record_quality(today=None, force=False, dest=None):
     """Monday only: write the report into data/status.json and start a fresh week. Returns the report, or None on other days."""
     today = today or today_et()
-    if today.weekday() != 0 and not force:
+    first = not (load_json((dest or DATA) / "status.json", {}).get("data_quality"))   # S6: the first report does not wait for a Monday
+    if today.weekday() != 0 and not force and not first:
         return None
     state = load_json(DATA / "state.json", {})
     items = load_json(DATA / "items.json", [])
@@ -2560,8 +2561,7 @@ def main():
         alerts()
     elif a.cmd == "digest":
         digest(with_weekly=a.weekly)
-        if a.weekly:
-            record_quality()      # Q3: Mondays only
+        record_quality()          # Q3: Mondays only, plus once at the start if there is no report yet (S6)
     elif a.cmd == "weekly":
         weekly()
         record_quality()
