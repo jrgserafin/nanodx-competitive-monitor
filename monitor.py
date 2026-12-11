@@ -968,7 +968,9 @@ def collect(only: str | None = None):
     state = load_json(DATA / "state.json", {})   # A2: remember how long each source has been failing
     update_failure_streaks(state, [h for h in health if "entity" in h and "source" in h], today_et().isoformat())
     dq_note_collect(state, rule_dropped, [h for h in health if "entity" in h and "source" in h], today_et().isoformat())
+    update_reliability(state, [h for h in health if "entity" in h and "source" in h], ts)
     save_state(state)
+    save_json(DATA / "reliability.json", reliability_report(state, today_et().isoformat()))
     save_json(DATA / "competitors.json", [
         {k: e.get(k) for k in ("name", "category", "website", "kind", "watch_pages", "news_queries", "fda_applicant",
                                "trials_sponsor", "pubmed_query", "rss", "sec_ticker", "patent_assignee", "jobs",
@@ -2143,6 +2145,54 @@ def write_status(mode: str, dest: Path | None = None) -> dict:
     return status
 
 
+# ------------------------------------------------------------------ S5: per-source reliability over 30 days
+RELIABILITY_DAYS = 30
+
+
+def update_reliability(state, health, now_iso):
+    """Add one collect run to each source's day-by-day record (checks and successes per day) in data/state.json.
+    Skipped sources (no key or setup yet) are not counted. Days older than RELIABILITY_DAYS are dropped."""
+    rel = state.setdefault("reliability", {})
+    day = now_iso[:10]
+    cutoff = (dt.date.fromisoformat(day) - dt.timedelta(days=RELIABILITY_DAYS - 1)).isoformat()
+    for h in health:
+        if h.get("skipped") or "source" not in h or "entity" not in h:
+            continue
+        r = rel.setdefault(f"{h['entity']} | {h['source']}", {"days": {}, "last_good": None})
+        d = r["days"].setdefault(day, [0, 0])
+        d[1] += 1
+        if h.get("ok"):
+            d[0] += 1
+            r["last_good"] = now_iso
+    for key in list(rel):
+        rel[key]["days"] = {k: v for k, v in rel[key]["days"].items() if k >= cutoff}
+        if not rel[key]["days"]:
+            del rel[key]
+    return rel
+
+
+def reliability_report(state, today_iso, flag_days=3):
+    """Rows for Help, worst first: success rate over the days on record, last good fetch, and a flag for a source that has
+    failed `flag_days` or more days in a row (from state.fail_since, the same record the monitor-health issue uses)."""
+    today = dt.date.fromisoformat(today_iso)
+    cutoff = (today - dt.timedelta(days=RELIABILITY_DAYS - 1)).isoformat()
+    since_fail = state.get("fail_since") or {}
+    rows, first = [], None
+    for key, r in (state.get("reliability") or {}).items():
+        days = {k: v for k, v in r["days"].items() if k >= cutoff}
+        checks, ok = sum(v[1] for v in days.values()), sum(v[0] for v in days.values())
+        if not checks:
+            continue
+        first = min(first, min(days)) if first else min(days)
+        entity, _, source = key.partition(" | ")
+        failing = ((today - dt.date.fromisoformat(since_fail[key])).days + 1) if key in since_fail else 0
+        rows.append({"entity": entity, "source": source, "kind": source_kind(source), "checks": checks, "ok": ok,
+                     "rate": round(100 * ok / checks), "last_good": r.get("last_good"), "failing_days": failing,
+                     "flagged": failing >= flag_days})
+    rows.sort(key=lambda x: (not x["flagged"], x["rate"], x["entity"], x["source"]))
+    return {"generated": stamp(), "window_days": RELIABILITY_DAYS, "counting_since": first, "sources": rows}
+
+
 # ------------------------------------------------------------------ Q3: weekly data-quality report
 def source_kind(label) -> str:
     """'News: "Abbott" "TBI" test' -> 'News': errors are counted per kind of source, not per query."""
@@ -2430,7 +2480,7 @@ def build_site():
         # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
     defaults = {"items.json": [], "competitors.json": [], "health.json": {"sources": []}, "battlecards.json": {},
                 "regulatory.json": {}, "jobs.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
-                "digests/index.json": [], "weekly/index.json": [], "status.json": {}, "items-archive.json": []}
+                "digests/index.json": [], "weekly/index.json": [], "status.json": {}, "items-archive.json": [], "reliability.json": {}}
     for rel, val in defaults.items():
         f = out / "data" / rel
         if not f.exists():

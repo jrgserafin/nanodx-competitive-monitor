@@ -1653,6 +1653,13 @@ h2.h a,h2.h button.lnk{font:600 14px var(--body,inherit);letter-spacing:0;text-t
   .td-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
   .td-list li,.td-list li:first-child{border-top:0;padding:0}
   .td-list li+li{border-left:1px solid var(--line);padding-left:32px}}
+
+/* S5: source reliability */
+.rel-sum{margin:0 0 10px;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.rel-flag{color:#ffb3a8}
+.rel-t td:first-child{max-width:420px}
+.rel-bad td{background:rgba(255,99,85,.08)}
+.rel-more{margin-top:10px}.rel-more summary{cursor:pointer;color:var(--brand,#74d0ff);font-weight:600}
 </style>
 </head>
 <body class="gated">
@@ -1991,6 +1998,10 @@ h2.h a,h2.h button.lnk{font:600 14px var(--body,inherit);letter-spacing:0;text-t
     <div class="card pad mt" id="glossary">
       <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>Glossary</span><span class="note">plain English, with sources</span></h2>
       <div class="tw"><table class="gloss"><thead><tr><th>Term</th><th>What it means</th><th>Source</th></tr></thead><tbody><tr data-term="TBI (traumatic brain injury)" data-own="1"><th scope="row">TBI (traumatic brain injury)</th><td>Damage to the brain from a blow, jolt or penetrating injury. A concussion is a mild TBI. This dashboard follows companies that build tests to help assess it.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="GFAP"><th scope="row">GFAP</th><td>Glial fibrillary acidic protein, a protein found in support cells of the brain. It can be measured in blood after a head injury and is studied as a way to judge whether a CT scan is needed.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/42931255/" target="_blank" rel="noopener">PubMed: GFAP use in emergency medicine, a narrative review</a></td></tr><tr data-term="UCH-L1"><th scope="row">UCH-L1</th><td>Ubiquitin C-terminal hydrolase L1, a protein found mainly in nerve cells. It is measured in blood, often together with GFAP, after a head injury.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/42822098/" target="_blank" rel="noopener">PubMed: structural blood biomarkers in pediatric TBI (GFAP and UCH-L1)</a></td></tr><tr data-term="Point-of-care"><th scope="row">Point-of-care</th><td>A test run at the patient's side, such as in an emergency department or clinic, instead of being sent to a central laboratory.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/overview-ivd-regulation" target="_blank" rel="noopener">FDA: overview of IVD regulation</a></td></tr><tr data-term="IVD (in vitro diagnostic)"><th scope="row">IVD (in vitro diagnostic)</th><td>A test run on a sample taken from the body, such as blood, rather than on the patient directly. Most products tracked here are IVDs.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/overview-ivd-regulation" target="_blank" rel="noopener">FDA: overview of IVD regulation</a></td></tr><tr data-term="510(k)"><th scope="row">510(k)</th><td>An FDA submission showing that a device is substantially equivalent to a legally marketed device. FDA “clears” a 510(k); it does not “approve” it.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/premarket-notification-510k" target="_blank" rel="noopener">FDA: Premarket Notification 510(k)</a></td></tr><tr data-term="De Novo"><th scope="row">De Novo</th><td>An FDA route for a new kind of device that has no similar device to compare with. A granted De Novo creates a new device type that later products can use as their comparison.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/de-novo-classification-request" target="_blank" rel="noopener">FDA: De Novo Classification Request</a></td></tr><tr data-term="PMA (premarket approval)"><th scope="row">PMA (premarket approval)</th><td>The FDA route for the highest-risk devices. FDA “approves” a PMA after reviewing clinical evidence.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/premarket-approval-pma" target="_blank" rel="noopener">FDA: Premarket Approval (PMA)</a></td></tr><tr data-term="CLIA and CLIA waiver"><th scope="row">CLIA and CLIA waiver</th><td>The U.S. rules that set quality standards for laboratory testing. A CLIA waiver lets a simple test be run outside a full laboratory, for example in a clinic.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/clinical-laboratory-improvement-amendments-clia" target="_blank" rel="noopener">FDA: Clinical Laboratory Improvement Amendments (CLIA)</a></td></tr><tr data-term="Primary completion date"><th scope="row">Primary completion date</th><td>The date the last participant in a clinical trial is examined or treated for the main outcome. The Upcoming list uses it for trials that have not finished.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="Study completion date"><th scope="row">Study completion date</th><td>The date the last participant is examined or treated for all outcomes of a clinical trial. It is the same as or later than the primary completion date.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="NCT number"><th scope="row">NCT number</th><td>The unique identifier of a study on ClinicalTrials.gov, such as NCT01234567. Company profiles show it next to each trial.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="Signal" data-own="1"><th scope="row">Signal</th><td>A headline or record that this dashboard flags as worth a look, such as a launch, an FDA clearance, a deal, a recall or a reimbursement decision.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="Momentum" data-own="1"><th scope="row">Momentum</th><td>Whether a company has more, about the same or less activity than before: the last 30 days compared with the 30 days before that. Rising needs at least 3 more items and 25% more; falling needs at least 3 fewer and 25% fewer.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="N sources" data-own="1"><th scope="row">N sources</th><td>One story that several outlets reported. The dashboard shows it once and lists every outlet, so a widely covered story does not look like many separate events.</td><td><span class="note">Defined by this dashboard</span></td></tr></tbody></table></div>
+    </div>
+    <div class="card pad mt" id="relCard">
+      <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg></span>Source reliability</span><span class="note" id="relMeta"></span></h2>
+      <div id="relBody"></div>
     </div>
     <div class="card pad mt" id="dqCard">
       <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg></span>Data quality</span><span class="note" id="dqMeta"></span></h2>
@@ -2352,17 +2363,18 @@ var NxWave = (function(){
   function isFresh(i){ return !!VISIT && (i.first_seen || "") > VISIT; }
   var LNAME = {"data/items.json":"Signal feed synced","data/competitors.json":"Watchlist loaded","data/digests/index.json":"Digest archive indexed","data/health.json":"Source health verified",
     "data/battlecards.json":"Battlecards compiled","data/regulatory.json":"FDA regulatory record linked","data/jobs.json":"Hiring signals parsed","data/alerts.json":"Alert channel armed",
-    "data/weekly/index.json":"Weekly reviews indexed","data/emerging.json":"Point-of-care radar scanned","data/status.json":"Feature status checked"};
+    "data/weekly/index.json":"Weekly reviews indexed","data/emerging.json":"Point-of-care radar scanned","data/status.json":"Feature status checked","data/reliability.json":"Source reliability measured"};
   var FAILED = {};
   function get(path, fb){ return fetch(path, {cache:"no-cache"}).then(function(r){ if (!r.ok) FAILED[path] = 1; return r.ok ? r.json() : fb; }).catch(function(){ FAILED[path] = 1; return fb; }).then(function(v){ lprog(LNAME[path]); return v; }); }
   var DATA = [["data/items.json", []], ["data/competitors.json", []], ["data/digests/index.json", []], ["data/health.json", {sources:[]}],
     ["data/battlecards.json", {}], ["data/regulatory.json", {}], ["data/jobs.json", {}], ["data/alerts.json", []], ["data/weekly/index.json", []],
-    ["data/emerging.json", {companies:[], news:[]}], ["data/status.json", {}]];
+    ["data/emerging.json", {companies:[], news:[]}], ["data/status.json", {}], ["data/reliability.json", {}]];
   function applyData(r){
     S.items = groupStories((Array.isArray(r[0]) ? r[0] : []).filter(function(i){ return !i.stale; }));
     S.comps = Array.isArray(r[1]) ? r[1] : []; S.digests = Array.isArray(r[2]) ? r[2] : []; S.health = r[3] || {sources:[]};
     S.cards = r[4] || {}; S.reg = r[5] || {}; S.jobs = r[6] || {}; S.alerts = Array.isArray(r[7]) ? r[7] : []; S.weeks = Array.isArray(r[8]) ? r[8] : [];
     S.em = (r[9] && r[9].companies) ? r[9] : {companies:[], news:[]}; S.status = (r[10] && typeof r[10] === "object" && !Array.isArray(r[10])) ? r[10] : {};
+    S.rel = (r[11] && Array.isArray(r[11].sources)) ? r[11] : {sources: []};
   }
   /* R11: items older than the recent window are in data/items-archive.json and are fetched only when asked for
      (the "All time" range or the search box), so the first load stays small */
@@ -2731,6 +2743,20 @@ var NxWave = (function(){
       if (LAZY.reports === null) { renderReports(); renderHealth(); }
     }
   }
+  function renderReliability(){
+    var rel = S.rel || {sources: []}, rows = rel.sources || [], box = $("relBody");
+    if (!rows.length) { $("relMeta").textContent = "Counted from each daily run"; box.innerHTML = '<p class="note" style="margin:0">No history yet. The first numbers appear after the next collection run.</p>'; return; }
+    var flagged = rows.filter(function(r){ return r.flagged; }), checks = rows.reduce(function(a, r){ return a + r.checks; }, 0), oks = rows.reduce(function(a, r){ return a + r.ok; }, 0);
+    $("relMeta").textContent = "Last " + (rel.window_days || 30) + " days" + (rel.counting_since ? " · counting since " + rel.counting_since : "");
+    var when = function(iso){ if (!iso) return "never"; var d = new Date(iso); return isNaN(d) ? "unknown" : d.toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); };
+    var tr = function(r){ return '<tr' + (r.flagged ? ' class="rel-bad"' : "") + '><td>' + esc(r.entity) + '<span class="note"> · ' + esc(r.source) + '</span></td><td>' + r.rate + '%</td><td>' + esc(when(r.last_good)) + '</td><td>'
+      + (r.flagged ? '<b class="rel-flag">Failing ' + r.failing_days + ' days</b>' : r.failing_days ? "Failing " + r.failing_days + (r.failing_days > 1 ? " days" : " day") : "Working") + "</td></tr>"; };
+    var head = '<div class="tw"><table class="rel-t"><thead><tr><th>Source</th><th>Success rate</th><th>Last good fetch</th><th>Status</th></tr></thead><tbody>';
+    box.innerHTML = '<p class="rel-sum"><b>' + Math.round(100 * oks / Math.max(1, checks)) + '%</b> of ' + checks.toLocaleString() + ' source checks worked across ' + rows.length + ' sources. '
+      + (flagged.length ? '<b class="rel-flag">' + flagged.length + ' source' + (flagged.length > 1 ? "s have" : " has") + ' failed 3 or more days in a row.</b>' : "No source has failed 3 days in a row.") + "</p>"
+      + head + rows.slice(0, 8).map(tr).join("") + "</tbody></table></div>"
+      + (rows.length > 8 ? '<details class="rel-more"><summary>Show all ' + rows.length + ' sources</summary>' + head + rows.slice(8).map(tr).join("") + "</tbody></table></div></details>" : "");
+  }
   function renderQuality(){
     var q = (S.status || {}).data_quality, box = $("dqBody");
     if (!q || typeof q !== "object") { $("dqMeta").textContent = "Reported every Monday"; box.innerHTML = '<p class="note" style="margin:0">The first report appears after the next Monday run.</p>'; return; }
@@ -2747,7 +2773,7 @@ var NxWave = (function(){
       + (+q.set_aside_by_ai ? '<p class="note" style="margin:8px 0 0">' + n(q.set_aside_by_ai) + ' more were set aside by the AI relevance check.</p>' : "");
   }
   function renderFeatures(){
-    renderQuality();
+    renderQuality(); renderReliability();
     var st = S.status || {}, known = typeof st.email_enabled === "boolean";
     var rows = [
       ["Email digest and alerts", st.email_enabled, "Gmail secrets, recipients and sending switched on"],
