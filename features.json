@@ -695,14 +695,14 @@
       "id": "S6",
       "area": "Docs",
       "title": "Fix every fixable known limit",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Every Known limit or Known issue in DECISIONS.md and PROGRESS.md that can be fixed without secrets is fixed; the rest are listed as blocked with the reason.",
       "verify": [
         "a list in DECISIONS.md of each limit and its fix or blocker",
         "tests for each fix"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "597525c: Full suite 241 passed. DECISIONS.md S6 table gives every known limit an outcome (fixed, blocked with the reason, or by design). Fixed: first data-quality report written by the first run instead of the first Monday; every scrollable table fades its cut edge (matrix on a phone). Corrected an earlier note: the tab bar already had its edge fade. tests/test_known_limits.py checks the table and the hint behaviour; test_data_quality updated for the first-report rule."
     },
     {
       "id": "B1",
