@@ -748,7 +748,7 @@
       "id": "B4",
       "area": "Intelligence",
       "title": "FDA tracker",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A view of 510(k), De Novo and PMA records by company and product code with a timeline and a source link on each.",
       "verify": [
         "fixture tests of grouping",
@@ -756,7 +756,7 @@
         "axe clean"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "5cb6d20: Full suite 267 passed plus the Companies visual baselines refreshed on purpose (intro gained links; visual test re-run green). #fda page: records from regulatory.json and collected items merged, columns date/company/type/number/device/product code/decision, filters by company, type and product code, SVG timeline with one lane per type and a table equivalent, source link on every row. De Novo now told apart by DEN number with the denovo.cfm link (pmn.cfm answers 400 for DEN numbers, checked); product_code now stored on new records, shown as Not stated where missing. tests/test_fda_tracker.py 6 tests, 1 collector test; axe clean at 1440 and 390 px."
     },
     {
       "id": "B5",
