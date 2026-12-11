@@ -708,14 +708,14 @@
       "id": "B1",
       "area": "Intelligence",
       "title": "Competitor head-to-head",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Pick two companies and compare timeline, trials, FDA, hiring and momentum side by side; the comparison is deep-linkable (#compare/<a>/<b>).",
       "verify": [
         "a Playwright test of the page, deep link and phone layout",
         "axe clean"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "08bec28: Full suite 245 passed plus 2 visual baselines refreshed on purpose (Companies intro gained a Compare link; visual tests re-run green). #compare/<a>/<b> deep link, two selectors with Swap, rows for momentum, 30-day activity, latest moves, trials, FDA records, hiring, sources; stacks on a phone; unknown or identical companies explained; axe clean at 1440 and 390 px. tests/test_compare.py: 6 tests."
     },
     {
       "id": "B2",
