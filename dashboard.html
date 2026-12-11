@@ -1698,6 +1698,11 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
 /* B4: FDA tracker */
 .fda-svg{width:100%;height:auto;color:var(--ink2);display:block}
 #fdaTable{min-width:900px}#fdaTable th,#fdaTable td{vertical-align:top;font-size:14px}#fdaTable th[scope=row]{font-weight:600;text-align:left}
+
+/* B5: hiring signals */
+.hir-svg{width:220px;max-width:100%;height:auto;color:var(--ink2);display:block}
+#hirTable{min-width:980px}#hirTable th,#hirTable td{vertical-align:top;font-size:14px}#hirTable th[scope=row]{font-weight:600;text-align:left}
+.hir-det summary{cursor:pointer;font-weight:600}.hir-det ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px}
 </style>
 </head>
 <body class="gated">
@@ -1909,7 +1914,7 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
   <!-- ================= COMPANIES ================= -->
   <section class="view" id="v-companies" hidden>
     <h1 class="sr">Companies</h1>
-    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched. <a href="#compare" id="cmpOpen">Compare two companies</a> &middot; <a href="#trials" id="trkOpen">Trial tracker</a> &middot; <a href="#fda" id="fdaOpen">FDA tracker</a></p></header>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched. <a href="#compare" id="cmpOpen">Compare two companies</a> &middot; <a href="#trials" id="trkOpen">Trial tracker</a> &middot; <a href="#fda" id="fdaOpen">FDA tracker</a> &middot; <a href="#hiring" id="hirOpen">Hiring signals</a></p></header>
     <section class="card pad mx" id="matrix" aria-labelledby="mxH">
       <h3 id="mxH">Landscape matrix</h3>
       <p class="note">Technology by care setting, with the stage on each company. Every cell is read from the category and stage text in competitors.yaml; &ldquo;Not stated&rdquo; means that text does not say.</p>
@@ -2047,6 +2052,12 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
     </div>
     <div class="card pad" id="fdaTimeCard"><h3 class="h">Timeline</h3><div id="fdaTime"></div></div>
     <div class="card pad mt"><div class="tw" tabindex="0" role="region" aria-label="FDA records table"><table id="fdaTable"><thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Type</th><th scope="col">Number</th><th scope="col">Device</th><th scope="col">Product code</th><th scope="col">Decision</th></tr></thead><tbody id="fdaBody"></tbody></table></div><p class="note" id="fdaCount"></p></div>
+  </section>
+
+  <section class="view" id="v-hiring" hidden>
+    <h1 class="sr">Hiring signals</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Hiring signals</h2><p>Roles opened and closed on each company&rsquo;s public job board, by function, over the last 90 days. The function is read from the job title (keywords), so treat it as a guide. The first time a board is read its roles count as open but not as &ldquo;opened&rdquo;, because the real opening date is unknown. <a href="#companies">Back to Companies</a></p></header>
+    <div id="hirBody"></div>
   </section>
 
   <section class="view" id="v-help" hidden>
@@ -2391,7 +2402,7 @@ var NxWave = (function(){
 
   /* ---------- tabs ---------- */
   var VIEWS = ["today","overview","companies","emerging","activity","reports","help"];
-  var EXTRA = ["compare", "trials", "fda"];   /* routed views without a tab: #compare/<company>/<company> */
+  var EXTRA = ["compare", "trials", "fda", "hiring"];   /* routed views without a tab: #compare/<company>/<company> */
   function tabFade(){ var n = document.querySelector("nav.tabs"); if (!n) return;
     n.style.setProperty("--fl", n.scrollLeft > 2 ? "28px" : "0px"); n.style.setProperty("--fr", n.scrollLeft + n.clientWidth < n.scrollWidth - 2 ? "28px" : "0px"); }
   function keepTabInView(){ var n = document.querySelector("nav.tabs"), b = document.querySelector('nav.tabs button[aria-selected="true"]'); if (!n || !b) return;
@@ -2405,7 +2416,7 @@ var NxWave = (function(){
     swapView(name, push);
   }
   /* views other than the one on screen are built the first time they are opened */
-  var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }], trials:[function(){ renderTrials(); }], fda:[function(){ renderFda(); }]};
+  var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }], trials:[function(){ renderTrials(); }], fda:[function(){ renderFda(); }], hiring:[function(){ renderHiring(); }]};
   function ensureView(name){ var l = LAZY[name]; if (!l) return; LAZY[name] = null; l.forEach(function(f){ try { f(); } catch(e){ console.error(e); } }); }
   function swapView(name, push){
     ensureView(name);
@@ -2450,16 +2461,16 @@ var NxWave = (function(){
   function isFresh(i){ return !!VISIT && (i.first_seen || "") > VISIT; }
   var LNAME = {"data/items.json":"Signal feed synced","data/competitors.json":"Watchlist loaded","data/digests/index.json":"Digest archive indexed","data/health.json":"Source health verified",
     "data/battlecards.json":"Battlecards compiled","data/regulatory.json":"FDA regulatory record linked","data/jobs.json":"Hiring signals parsed","data/alerts.json":"Alert channel armed",
-    "data/weekly/index.json":"Weekly reviews indexed","data/emerging.json":"Point-of-care radar scanned","data/status.json":"Feature status checked","data/reliability.json":"Source reliability measured","data/trials.json":"Trial registry records read"};
+    "data/weekly/index.json":"Weekly reviews indexed","data/emerging.json":"Point-of-care radar scanned","data/status.json":"Feature status checked","data/reliability.json":"Source reliability measured","data/trials.json":"Trial registry records read","data/hiring.json":"Hiring history read"};
   var FAILED = {};
   function get(path, fb){ return fetch(path, {cache:"no-cache"}).then(function(r){ if (!r.ok) FAILED[path] = 1; return r.ok ? r.json() : fb; }).catch(function(){ FAILED[path] = 1; return fb; }).then(function(v){ lprog(LNAME[path]); return v; }); }
   var DATA = [["data/items.json", []], ["data/competitors.json", []], ["data/digests/index.json", []], ["data/health.json", {sources:[]}],
     ["data/battlecards.json", {}], ["data/regulatory.json", {}], ["data/jobs.json", {}], ["data/alerts.json", []], ["data/weekly/index.json", []],
-    ["data/emerging.json", {companies:[], news:[]}], ["data/status.json", {}], ["data/reliability.json", {}], ["data/trials.json", {}]];
+    ["data/emerging.json", {companies:[], news:[]}], ["data/status.json", {}], ["data/reliability.json", {}], ["data/trials.json", {}], ["data/hiring.json", {}]];
   function applyData(r){
     S.items = groupStories((Array.isArray(r[0]) ? r[0] : []).filter(function(i){ return !i.stale; }));
     S.comps = Array.isArray(r[1]) ? r[1] : []; S.digests = Array.isArray(r[2]) ? r[2] : []; S.health = r[3] || {sources:[]};
-    S.trials = r[12] || {};
+    S.trials = r[12] || {}; S.hiring = r[13] || {};
     S.cards = r[4] || {}; S.reg = r[5] || {}; S.jobs = r[6] || {}; S.alerts = Array.isArray(r[7]) ? r[7] : []; S.weeks = Array.isArray(r[8]) ? r[8] : [];
     S.em = (r[9] && r[9].companies) ? r[9] : {companies:[], news:[]}; S.status = (r[10] && typeof r[10] === "object" && !Array.isArray(r[10])) ? r[10] : {};
     S.rel = (r[11] && Array.isArray(r[11].sources)) ? r[11] : {sources: []};
@@ -3073,6 +3084,48 @@ var NxWave = (function(){
       dated.filter(function(r){ return r.kind === k; }).forEach(function(r){ svg += '<circle cx="' + x(r.date).toFixed(1) + '" cy="' + yy + '" r="6" fill="' + FDAK[k] + '" stroke="#000" stroke-opacity=".3"><title>' + esc(r.date + " · " + r.company + " · " + r.number) + "</title></circle>"; }); });
     yrs.forEach(function(y){ var xx = x(y + "-01-01"); if (xx < L - 1 || xx > W - R) return; svg += '<text x="' + xx.toFixed(1) + '" y="' + (H - 6) + '" fill="currentColor" opacity=".7" font-size="12" text-anchor="middle">' + y + "</text>"; });
     $("fdaTime").innerHTML = svg + "</svg>";
+  }
+  /* ---------- B5: hiring signals ---------- */
+  var HFN = ["R&D", "Regulatory", "Commercial", "Other"];
+  function hiringSummary(store, todayIso){
+    var T = Date.parse(todayIso), day = 864e5, since = T - 90 * day;
+    return Object.keys(store || {}).sort().map(function(co){
+      var c = store[co], jobs = Object.keys(c.jobs || {}).map(function(k){ return c.jobs[k]; });
+      var open = jobs.filter(function(j){ return !j.closed; }), by = {}; HFN.forEach(function(f){ by[f] = {open: 0, opened: 0, closed: 0}; });
+      open.forEach(function(j){ (by[j.function] || by.Other).open++; });
+      var weeks = []; for (var w = 0; w < 13; w++) weeks.push({opened: 0, closed: 0});
+      var wk = function(iso){ return Math.floor((T - Date.parse(iso)) / (7 * day)); }, inWin = function(iso){ var x = Date.parse(iso); return x >= since && x <= T + day - 1; };
+      var opened = [], closed = [];
+      jobs.forEach(function(j){ var f = by[j.function] || by.Other;
+        if (j.opened && inWin(j.opened)) { f.opened++; opened.push(j); var a = wk(j.opened); if (a >= 0 && a < 13) weeks[a].opened++; }
+        if (j.closed && inWin(j.closed)) { f.closed++; closed.push(j); var b = wk(j.closed); if (b >= 0 && b < 13) weeks[b].closed++; } });
+      var daily = Object.keys(c.daily || {}).sort().filter(function(d){ return Date.parse(d) >= since; }).map(function(d){ return [d, c.daily[d]]; });
+      return {company: co, since: c.since, open: open.length, by: by, opened: opened, closed: closed, weeks: weeks.reverse(), daily: daily};
+    });
+  }
+  window.nxHiring = hiringSummary;
+  function hirTrend(r){
+    var W = 220, H = 52, bw = W / 13, max = Math.max(1, Math.max.apply(null, r.weeks.map(function(w){ return Math.max(w.opened, w.closed); })));
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="hir-svg" role="img" aria-label="' + esc(r.company + ": " + r.opened.length + " roles opened and " + r.closed.length + " closed in the last 90 days, by week") + '">';
+    svg += '<line x1="0" x2="' + W + '" y1="26" y2="26" stroke="currentColor" opacity=".25"/>';
+    r.weeks.forEach(function(w, i){ var ho = w.opened / max * 22, hc = w.closed / max * 22;
+      if (ho) svg += '<rect x="' + (i * bw + 2).toFixed(1) + '" y="' + (26 - ho).toFixed(1) + '" width="' + (bw - 4).toFixed(1) + '" height="' + ho.toFixed(1) + '" fill="#6ee7b7"><title>' + w.opened + " opened</title></rect>";
+      if (hc) svg += '<rect x="' + (i * bw + 2).toFixed(1) + '" y="26" width="' + (bw - 4).toFixed(1) + '" height="' + hc.toFixed(1) + '" fill="#fb7185"><title>' + w.closed + " closed</title></rect>"; });
+    return svg + "</svg>";
+  }
+  function renderHiring(){
+    var box = $("hirBody"), rows = hiringSummary(S.hiring, daysAgo(0));
+    if (!rows.length) { box.innerHTML = '<div class="card pad" id="hirEmpty"><p><b>No hiring history yet.</b></p><p class="note">No tracked company has a public job board set up. Add a <code>jobs</code> line (Greenhouse, Lever or Ashby) to a company in competitors.yaml; the first collection after that starts the history.</p></div>'; return; }
+    var li = function(j, k){ return '<li><a href="' + esc(safeUrl(j.url || "#")) + '" target="_blank" rel="noopener">' + esc(j.title) + '</a> <span class="note">' + esc(j.function) + " · " + k + " " + esc(j[k]) + "</span></li>"; };
+    box.innerHTML = '<div class="card pad"><div class="tw" tabindex="0" role="region" aria-label="Hiring signals table"><table id="hirTable"><thead><tr><th scope="col">Company</th><th scope="col">Open now</th>'
+      + HFN.map(function(f){ return '<th scope="col">' + esc(f) + " (open / opened / closed)</th>"; }).join("") + '<th scope="col">90-day trend</th></tr></thead><tbody>'
+      + rows.map(function(r){ return '<tr data-co="' + esc(r.company) + '"><th scope="row">' + esc(r.company) + '<div class="note">tracked since ' + esc(r.since) + "</div></th><td><b>" + r.open + "</b></td>"
+          + HFN.map(function(f){ var b = r.by[f]; return '<td data-fn="' + esc(f) + '">' + b.open + " / " + b.opened + " / " + b.closed + "</td>"; }).join("")
+          + "<td>" + hirTrend(r) + '<div class="note">green opened, red closed, per week</div></td></tr>'; }).join("")
+      + "</tbody></table></div></div>"
+      + rows.map(function(r){ return (r.opened.length || r.closed.length) ? '<details class="card pad mt hir-det"><summary>' + esc(r.company) + ": " + r.opened.length + " opened, " + r.closed.length + " closed</summary><ul>"
+          + r.opened.map(function(j){ return li(j, "opened"); }).join("") + r.closed.map(function(j){ return li(j, "closed"); }).join("") + "</ul></details>" : ""; }).join("");
+    if (typeof twHintAll === "function") setTimeout(twHintAll, 50);
   }
   /* ---------- quick search ---------- */
   var qsSel = 0, qsRows = [], qsLast = null;

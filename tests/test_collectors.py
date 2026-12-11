@@ -338,3 +338,27 @@ def test_fda_item_classifies_de_novo_and_keeps_product_code():
     assert den["fda_kind"] == "De Novo" and den["title"].startswith("FDA De Novo DEN200012") and "denovo.cfm?id=DEN200012" in den["url"] and "product_code" not in den
     pma = monitor.fda_item("Acme", "PMA", {"pma_number": "P200001", "supplement_number": "", "trade_name": "Valve", "applicant": "Acme", "decision_date": "20260102", "product_code": "NIQ"})
     assert pma["fda_kind"] == "PMA" and pma["product_code"] == "NIQ"
+
+
+def test_hiring_function_is_read_from_the_title():
+    f = monitor.hiring_function
+    assert f("Senior Regulatory Affairs Manager") == "Regulatory" and f("Quality Assurance Specialist") == "Regulatory"
+    assert f("Assay Development Scientist") == "R&D" and f("Software Engineer") == "R&D"
+    assert f("Regional Sales Director") == "Commercial" and f("Marketing Manager") == "Commercial"
+    assert f("Office Coordinator") == "Other"
+
+
+def test_update_hiring_baseline_then_opened_and_closed():
+    job = lambda i, t: (i, t, "", None, f"https://x.example/{i}")
+    store = monitor.update_hiring({}, "Acme", [job("1", "Assay Scientist"), job("2", "Sales Manager")], "2026-12-01")
+    jobs = store["Acme"]["jobs"]
+    assert jobs["1"]["opened"] is None and jobs["2"]["opened"] is None and store["Acme"]["daily"] == {"2026-12-01": 2}     # baseline: not called opened
+    monitor.update_hiring(store, "Acme", [job("1", "Assay Scientist"), job("3", "Regulatory Affairs Lead")], "2026-12-05")
+    assert jobs["3"]["opened"] == "2026-12-05" and jobs["3"]["function"] == "Regulatory"
+    assert jobs["2"]["closed"] == "2026-12-05" and jobs["1"]["closed"] is None
+    monitor.update_hiring(store, "Acme", [job("1", "Assay Scientist"), job("2", "Sales Manager"), job("3", "Regulatory Affairs Lead")], "2026-12-06")
+    assert jobs["2"]["closed"] is None and store["Acme"]["daily"]["2026-12-06"] == 3          # a role that comes back is open again
+    monitor.update_hiring(store, "Acme", [job("1", "Assay Scientist")], "2026-12-10")
+    assert jobs["2"]["closed"] == "2026-12-10" and jobs["3"]["closed"] == "2026-12-10"
+    monitor.update_hiring(store, "Acme", [job("1", "Assay Scientist")], "2027-06-01")
+    assert "2026-12-01" not in store["Acme"]["daily"] and "2" not in store["Acme"]["jobs"] and "3" not in store["Acme"]["jobs"]   # old closed roles and old days are pruned

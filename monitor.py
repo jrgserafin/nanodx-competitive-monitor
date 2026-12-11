@@ -615,6 +615,47 @@ def collect_patents(name, assignee, cfg, ent):
 
 
 # --- Job boards (hiring signals) ---------------------------------------------
+HIRING_FUNCTIONS = (   # B5: first match wins; read from the job title only, so it is a keyword guess and the page says so
+    ("Regulatory", ("regulatory", "quality assurance", "quality engineer", "quality manager", "clinical affairs", "compliance", "qa/ra", " qa ", "ra/qa", "clinical operations", "clinical research", "clinical trial", "medical affairs")),
+    ("R&D", ("research", "scientist", "engineer", "r&d", "development", "assay", "biomarker", "software", "data science", "bioinformatics", "chemist", "biologist", "laboratory", "lab ", "technician", "manufacturing", "operations")),
+    ("Commercial", ("sales", "account", "marketing", "commercial", "business development", "customer", "field", "territory", "market access", "product manager", "partnership")),
+)
+
+
+def hiring_function(title):
+    t = f" {title.lower()} "
+    for fn, words in HIRING_FUNCTIONS:
+        if any(w in t for w in words):
+            return fn
+    return "Other"
+
+
+HIRING_KEEP_DAYS = 120
+
+
+def update_hiring(store, name, jobs, today):
+    """B5: record which roles opened and closed. The first run for a company is a baseline: its roles count as open but are
+    not called 'opened', because the true opening date is unknown. After that a new id is opened today and a missing id is closed today."""
+    c = store.setdefault(name, {"since": today, "jobs": {}, "daily": {}})
+    seen = {str(jid): (title, url) for jid, title, _loc, _d, url in jobs}
+    first = not c["jobs"]
+    for jid, (title, url) in seen.items():
+        j = c["jobs"].get(jid)
+        if j is None:
+            c["jobs"][jid] = {"title": title, "function": hiring_function(title), "url": url, "opened": None if first else today, "closed": None}
+        else:
+            j["closed"] = None
+            j["title"], j["url"] = title, url or j.get("url")
+    for jid, j in c["jobs"].items():
+        if jid not in seen and not j.get("closed"):
+            j["closed"] = today
+    c["daily"][today] = len(seen)
+    cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=HIRING_KEEP_DAYS)).isoformat()
+    c["daily"] = {d: n for d, n in c["daily"].items() if d >= cutoff}
+    c["jobs"] = {k: j for k, j in c["jobs"].items() if not (j.get("closed") and j["closed"] < cutoff)}
+    return store
+
+
 def collect_jobs(name, board, cfg, ent):
     kind, slug = next(iter(board.items()))
     jobs = []
@@ -635,6 +676,7 @@ def collect_jobs(name, board, cfg, ent):
     counts = load_json(DATA / "jobs.json", {})
     counts[name] = {"open_roles": len(jobs), "checked": stamp(), "board": f"{kind}:{slug}"}
     save_json(DATA / "jobs.json", counts)
+    save_json(DATA / "hiring.json", update_hiring(load_json(DATA / "hiring.json", {}), name, jobs, now_utc().date().isoformat()))
     return [item(name, "Hiring", f"Hiring: {t}" + (f" ({loc})" if loc else ""), url, parse_date(d), "",
                  uid=make_id("JOB", name, str(jid))) for jid, t, loc, d, url in jobs]
 
@@ -2522,7 +2564,7 @@ def build_site():
         (out / "data" / "items-archive.json").write_text(json.dumps(older, ensure_ascii=False), encoding="utf-8")   # loaded on demand
         # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
     defaults = {"items.json": [], "competitors.json": [], "health.json": {"sources": []}, "battlecards.json": {},
-                "regulatory.json": {}, "jobs.json": {}, "trials.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
+                "regulatory.json": {}, "jobs.json": {}, "trials.json": {}, "hiring.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
                 "digests/index.json": [], "weekly/index.json": [], "status.json": {}, "items-archive.json": [], "reliability.json": {}}
     for rel, val in defaults.items():
         f = out / "data" / rel
