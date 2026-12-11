@@ -43,6 +43,7 @@ In **Settings → Secrets and variables → Actions → New repository secret**,
 | `SEC_CONTACT` | Optional: a contact email SEC asks automated clients to send |
 | `OPENFDA_API_KEY`, `NCBI_API_KEY` | Optional: higher rate limits for the FDA and PubMed sources |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Optional: only for the private Cloudflare hosting in `docs/ACCESS.md` |
+| `SLACK_WEBHOOK_URL` | Optional: a Slack incoming-webhook address; instant alerts are also posted there (`docs/FEEDS.md`) |
 | `ICS_TOKEN` | Optional: names the private calendar feed file (`docs/CALENDAR.md`); no secret, no calendar |
 | `COMPANY_CONTEXT` | Optional but recommended with the AI key: a private description of NanoDx (product, stage, customers, differentiators) so the analysis is relevant |
 

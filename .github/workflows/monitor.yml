@@ -54,6 +54,7 @@ jobs:
       OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
       NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
       COMPANY_CONTEXT: ${{ secrets.COMPANY_CONTEXT }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}   # C5: optional; no secret, no Slack message
     steps:
       - uses: actions/checkout@v5
         with:

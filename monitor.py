@@ -1923,10 +1923,11 @@ def alerts():
     page = shell(today_et().isoformat(), "Competitive alert",
                  f"{len(fresh)} high-signal item{'s' if len(fresh) != 1 else ''} just detected.", body, "#b42318")
     sent = send_email(subject, page, text_list(fresh), "ALERT_RECIPIENTS")
+    hooked = send_slack(fresh)
     log = load_json(DATA / "alerts.json", [])
     log.insert(0, {"at": stamp(), "sent": sent, "items": fresh_ids, "titles": [i["title"] for i in fresh]})
     save_json(DATA / "alerts.json", log[:200])
-    if sent or os.environ.get("SEND_EMAIL", "").lower() != "true":
+    if sent or hooked or os.environ.get("SEND_EMAIL", "").lower() != "true":
         # mark as alerted when delivered, or when email is intentionally off (keeps the log accurate)
         state["alerted"] = (list(alerted) + fresh_ids)[-4000:]
         save_state(state)
@@ -2751,6 +2752,77 @@ def split_recent(items, today=None, days=ITEMS_WINDOW_DAYS):
     return recent, older
 
 
+SITE_URL = "https://nanodx.app/"
+FEED_DAYS, FEED_MAX = 60, 50
+
+
+def feed_items(items, today=None):
+    """C5: the flagged (high-signal) items, newest first: the same public data the dashboard shows. No threat levels or AI text."""
+    today = today or today_et()
+    cutoff = (today - dt.timedelta(days=FEED_DAYS)).isoformat()
+    rows = [i for i in items if i.get("signal") and not i.get("stale") and not i.get("event")
+            and (i.get("url") or "").startswith(("http://", "https://")) and cutoff <= item_date(i) <= today.isoformat()]
+    rows.sort(key=lambda i: (item_date(i), i.get("first_seen") or ""), reverse=True)
+    return rows[:FEED_MAX]
+
+
+def _feed_summary(i):
+    tags = ", ".join(i["signal"][:4])
+    return f"{i['competitor']} · {i['source']} · {item_date(i)}. Flagged for {tags}." + (f" {i['snippet']}" if i.get("snippet") else "")
+
+
+def build_rss(rows, now=None):
+    now = now or now_utc()
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>', "<title>NanoDx competitive monitor: high-signal items</title>",
+           f"<link>{e(SITE_URL)}</link>", "<description>Items flagged by keyword from public sources. Each links to the original reporting.</description>",
+           "<language>en-us</language>", f"<lastBuildDate>{email.utils.format_datetime(now)}</lastBuildDate>"]
+    for i in rows:
+        d = dt.datetime.fromisoformat(item_date(i)).replace(hour=12, tzinfo=dt.timezone.utc)
+        out.append(f"<item><title>{e(i['competitor'] + ': ' + i['title'])}</title><link>{e(i['url'])}</link><guid isPermaLink=\"false\">{e(i['id'])}</guid>"
+                   f"<pubDate>{email.utils.format_datetime(d)}</pubDate><category>{e(i['source'])}</category><description>{e(_feed_summary(i))}</description></item>")
+    out.append("</channel></rss>")
+    return "\n".join(out) + "\n"
+
+
+def build_json_feed(rows):
+    return json.dumps({"version": "https://jsonfeed.org/version/1.1", "title": "NanoDx competitive monitor: high-signal items", "home_page_url": SITE_URL,
+                       "feed_url": SITE_URL + "feed.json", "language": "en-US",
+                       "items": [{"id": i["id"], "url": i["url"], "title": f"{i['competitor']}: {i['title']}", "content_text": _feed_summary(i),
+                                  "date_published": item_date(i) + "T12:00:00Z", "tags": [i["competitor"], i["source"]] + list(i["signal"][:4])} for i in rows]},
+                      ensure_ascii=False, indent=1)
+
+
+def write_feeds(out, items, today=None, now=None):
+    rows = feed_items(items, today)
+    (out / "feed.xml").write_text(build_rss(rows, now), encoding="utf-8")
+    (out / "feed.json").write_text(build_json_feed(rows), encoding="utf-8")
+    return len(rows)
+
+
+def send_slack(items, env=None, post=None):
+    """C5: optional. Posts one message for a batch of new alerts to the Slack incoming webhook in SLACK_WEBHOOK_URL. Does nothing when the
+    secret is missing; refuses an address that is not a Slack webhook; never prints the address; only public item data goes out."""
+    env = os.environ if env is None else env
+    url = (env.get("SLACK_WEBHOOK_URL") or "").strip()
+    if not url or not items:
+        return False
+    if not url.startswith("https://hooks.slack.com/"):
+        print("  ! SLACK_WEBHOOK_URL is set but is not a Slack incoming webhook address; nothing sent.", file=sys.stderr)
+        return False
+    lines = [f"*{len(items)} competitive alert{'s' if len(items) != 1 else ''}*"] + [
+        f"• <{i['url']}|{i['title'][:140]}> ({i['competitor']} · {i['source']}" + (f" · {', '.join(i['signal'][:3])}" if i.get("signal") else "") + ")" for i in items[:10]]
+    if len(items) > 10:
+        lines.append(f"and {len(items) - 10} more on the dashboard")
+    try:
+        r = (post or session.post)(url, json={"text": "\n".join(lines)}, timeout=TIMEOUT)
+        ok = 200 <= r.status_code < 300
+    except Exception as ex:  # noqa: BLE001 — a chat hiccup must not break alerts
+        print(f"  ! Slack webhook failed: {type(ex).__name__}", file=sys.stderr)
+        return False
+    print("Slack webhook: sent" if ok else f"  ! Slack webhook answered {r.status_code}")
+    return ok
+
+
 ICS_TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{24,128}")
 
 
@@ -2852,6 +2924,11 @@ def build_site():
         if not f.exists():
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(json.dumps(val), encoding="utf-8")
+    try:
+        n_feed = write_feeds(out, json.loads((DATA / "items.json").read_text(encoding="utf-8")) if (DATA / "items.json").exists() else [])
+        print(f"Feeds written: {n_feed} high-signal item(s) in feed.xml and feed.json")
+    except Exception as ex:  # noqa: BLE001
+        print(f"  ! feeds not written: {type(ex).__name__}", file=sys.stderr)
     try:
         write_calendar(out, json.loads((DATA / "items.json").read_text(encoding="utf-8")) if (DATA / "items.json").exists() else [])
     except Exception as ex:  # noqa: BLE001 — never stop the site build, and never echo the token
