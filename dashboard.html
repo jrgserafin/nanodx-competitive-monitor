@@ -1718,6 +1718,11 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
 .wl-add{display:flex;gap:8px;align-items:center;margin-top:12px}.wl-add select{min-height:44px;min-width:200px}
 .wl-co h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wl-co ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 .sv{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.sv input{min-height:44px;min-width:150px}.sv select{min-height:44px}
+
+/* B10: private notes */
+#pfNotes textarea{width:100%;box-sizing:border-box;min-height:110px;resize:vertical;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+.note-print{display:none;white-space:pre-wrap;font-size:14px}
+@media print{#pfNotes:not(.has-note){display:none}#pfNotes textarea{display:none!important}#pfNotes .note-print{display:block!important;color:#000}}
 </style>
 </head>
 <body class="gated">
@@ -3308,6 +3313,25 @@ var NxWave = (function(){
       ensureView("activity"); $("q").value = v.q; $("fCo").value = v.co; $("fSrc").value = v.src; $("fRange").value = v.range; $("fSig").checked = !!v.sig; S.limit = 40; S.fresh = false; S.day = null; renderFeed(); $("svMsg").textContent = 'Applied "' + v.name + '".'; };
     $("svDel").onclick = function(){ if (sel.value === "") return; var l = views(), v = l[+sel.value]; l.splice(+sel.value, 1); lsSet("ndx-views", l); fill(); $("svMsg").textContent = 'Deleted "' + (v ? v.name : "") + '".'; };
   }
+  /* ---------- B10: private notes per company. Kept in this browser only (localStorage); nothing here is ever sent anywhere or written to the repo ---------- */
+  function notesAll(){ var n = lsGet("ndx-notes", {}); return n && typeof n === "object" && !Array.isArray(n) ? n : {}; }
+  function notesCard(name){
+    var txt = notesAll()[name] || "";
+    return '<div class="card pad sect" id="pfNotes"><h4>My notes</h4>'
+      + '<p class="note no-print" id="noteHint">Private to this browser. Never uploaded and never stored in the repository. Printed with the profile.</p>'
+      + '<label class="sr" for="noteBox">Notes about ' + esc(name) + '</label><textarea id="noteBox" class="no-print-text" rows="5" maxlength="5000" placeholder="Your own notes about ' + esc(name) + '">' + esc(txt) + "</textarea>"
+      + '<div class="note-print" id="notePrint">' + (txt ? esc(txt) : "") + '</div><p class="note no-print" id="noteState" role="status"></p></div>';
+  }
+  function bindNotes(name){
+    var box = $("noteBox"); if (!box) return; var timer = null;
+    var paint = function(){ $("notePrint").textContent = box.value; $("pfNotes").classList.toggle("has-note", !!box.value.trim()); };
+    var save = function(){ var all = notesAll(); if (box.value.trim()) all[name] = box.value; else delete all[name];
+      var ok = lsSet("ndx-notes", all); $("noteState").textContent = ok ? "Saved in this browser." : "Kept for this tab only: the browser does not allow storage."; };
+    paint();
+    box.addEventListener("input", function(){ paint(); $("noteState").textContent = "Saving…"; clearTimeout(timer); timer = setTimeout(save, 400); });
+    box.addEventListener("blur", function(){ clearTimeout(timer); save(); });
+    window.addEventListener("pagehide", function(){ clearTimeout(timer); try { save(); } catch(e){} });
+  }
   /* ---------- quick search ---------- */
   var qsSel = 0, qsRows = [], qsLast = null;
   function openQS(){ if (!$("qs").hidden) return; loadArchive(function(){ if (!$("qs").hidden) renderQS(); }); qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; QSF = {type: "all", co: "", days: ""}; $("qsCo").value = ""; $("qsDate").value = ""; setQSFilter(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }
@@ -3723,7 +3747,7 @@ var NxWave = (function(){
     var pubs = mine.filter(function(i){ return i.source === "Publication"; }), web = mine.filter(function(i){ return i.source === "Website" || i.source === "RSS"; });
     var jobs = S.jobs[name], jobItems = mine.filter(function(i){ return i.source === "Hiring"; });
     var srcs = sourcesFor(name);
-    return (isTopic ? "" : changesCard(name, mine)) + '<div class="card pad sect" id="pfTimelineCard"><h4>Timeline · last 90 days</h4>' + tlHtml + '</div>'
+    return notesCard(name) + (isTopic ? "" : changesCard(name, mine)) + '<div class="card pad sect" id="pfTimelineCard"><h4>Timeline · last 90 days</h4>' + tlHtml + '</div>'
       + '<div class="card pad sect"><h4>Clinical trials</h4>' + trHtml + '</div>'
       + '<div class="grid g2c" style="gap:12px">'
       + '<div class="card pad sect"><h4>Publications</h4>' + listOf(pubs, 6) + '</div>'
@@ -3793,7 +3817,7 @@ var NxWave = (function(){
     $("dClose").onclick = closeCompany; $("dPrint").onclick = function(){ window.print(); };
     $("dLink").onclick = function(){ var u = location.origin + location.pathname + "#company/" + slugOf(name);
       (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ toast("Link copied: share it to open " + name + " directly"); }, function(){ window.prompt("Copy this link", u); }); };
-    wlButton($("dWatch"), name);
+    wlButton($("dWatch"), name); bindNotes(name);
     $("dCsv").onclick = function(){ downloadCSV(mine, "nanodx-" + name.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".csv"); toast(mine.length + " rows exported"); };
     setTimeout(function(){ $("dClose").focus({preventScroll:true}); }, 60);
     try { history.replaceState(null, "", "#company/" + slugOf(name)); } catch(e){}
