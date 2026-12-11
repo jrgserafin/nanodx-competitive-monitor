@@ -362,3 +362,22 @@ def test_update_hiring_baseline_then_opened_and_closed():
     assert jobs["2"]["closed"] == "2026-12-10" and jobs["3"]["closed"] == "2026-12-10"
     monitor.update_hiring(store, "Acme", [job("1", "Assay Scientist")], "2027-06-01")
     assert "2026-12-01" not in store["Acme"]["daily"] and "2" not in store["Acme"]["jobs"] and "3" not in store["Acme"]["jobs"]   # old closed roles and old days are pruned
+
+
+def test_config_events_become_dated_items_and_bad_entries_are_reported():
+    import datetime as dt
+    cfg = {"competitors": [{"name": "Abbott"}], "topics": [], "events": [
+        {"name": "Neurotrauma Symposium", "date": "2027-06-14", "end": "2027-06-16", "location": "Denver, CO", "url": "https://example.org/sym", "company": "Abbott"},
+        {"name": "Industry Day", "date": "2027-03-01", "url": "https://example.org/day"},
+        {"name": "Already over", "date": "2020-01-01", "url": "https://example.org/old"},
+        {"name": "Multi-day still on", "date": "2026-12-09", "end": "2026-12-12", "url": "https://example.org/on"},
+        {"name": "No link", "date": "2027-05-01"},
+        {"name": "Bad date", "date": "June 2027", "url": "https://example.org/x"},
+        {"name": "Ends first", "date": "2027-05-05", "end": "2027-05-01", "url": "https://example.org/y"},
+        "not a mapping"]}
+    items, bad = monitor.config_events(cfg, today=dt.date(2026, 12, 11))
+    assert [(i["title"], i["competitor"], i["date"]) for i in items] == [("Neurotrauma Symposium (Denver, CO)", "Abbott", "2027-06-14"), ("Industry Day", "Industry events", "2027-03-01"),
+                                                                           ("Multi-day still on", "Industry events", "2026-12-09")]
+    assert all(i["event"] and i["source"] == "Event" and i["url"].startswith("https://") for i in items) and items[0]["end_date"] == "2027-06-16"
+    assert len(bad) == 4 and any("No link" in b for b in bad) and any("Bad date" in b for b in bad) and any("Ends first" in b for b in bad)
+    assert monitor.config_events({"competitors": [], "topics": []}, today=dt.date(2026, 12, 11)) == ([], [])

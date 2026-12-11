@@ -975,6 +975,33 @@ def is_alert(it, s):
     return bool(keyword_hits(it, s["alert_keywords"]))
 
 
+def config_events(cfg, today=None):
+    """B7: conferences and other dated events the team lists under `events:` in competitors.yaml, each with the page that states
+    the date. An entry needs a name, an ISO date and an http(s) link; anything else is skipped and reported, never repaired by guessing.
+    Returns (items, problems). Only entries that have not ended yet become items."""
+    today = (today or now_utc().date()).isoformat()
+    names = {e["name"] for e in entities(cfg)}
+    out, bad = [], []
+    for n, ev in enumerate(cfg.get("events") or [], 1):
+        ev = ev if isinstance(ev, dict) else {}
+        name, start = str(ev.get("name") or "").strip(), str(ev.get("date") or "").strip()
+        end, url = str(ev.get("end") or "").strip(), str(ev.get("url") or "").strip()
+        ok_date = lambda v: bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", v)) and bool(parse_date(v))
+        if not name or not ok_date(start) or not url.startswith(("http://", "https://")) or (end and (not ok_date(end) or end < start)):
+            bad.append(f"events entry {n} ({name or 'no name'}): needs name, date (YYYY-MM-DD), https link, and an end date on or after the start")
+            continue
+        if (end or start) < today:
+            continue
+        co = ev.get("company") if ev.get("company") in names else "Industry events"
+        where = str(ev.get("location") or "").strip()
+        label = start if not end or end == start else f"{start} to {end}"
+        out.append(item(co, "Event", name + (f" ({where})" if where else ""), url, start,
+                        f"Date {label}" + (f" · {where}" if where else "") + " as listed in competitors.yaml; check the link for the current date",
+                        {"event": True, "event_key": f"evt:{make_id(name)}", **({"end_date": end} if end and end != start else {})},
+                        uid=make_id("EVT", name, start)))
+    return out, bad
+
+
 def collect(only: str | None = None):
     cfg = load_config()
     s = cfg["settings"]
@@ -1020,6 +1047,13 @@ def collect(only: str | None = None):
                 print(f"  ! {e['name']} / {label}: {ex}", file=sys.stderr)
             time.sleep(0.5)
 
+    if not only:
+        evs, bad = config_events(cfg)
+        collected.extend(evs)
+        if evs or bad:
+            health.append({"entity": "Events", "source": "competitors.yaml events", "ok": not bad, "count": len(evs), "secs": 0, **({"error": "; ".join(bad)[:300]} if bad else {})})
+            for b in bad:
+                print(f"  ! {b}", file=sys.stderr)
     known |= {f["id"] for f in load_json(DATA / "filtered.json", [])}   # A5: items the AI triage already set aside
     new, added = 0, set()
     for it in collected:

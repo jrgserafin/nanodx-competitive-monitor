@@ -27,6 +27,14 @@
 #   award_keywords  Federal awards matching keywords (best on a topic)
 #   nih_query       NIH RePORTER search for newly funded research projects (topics)
 #   workstream      (topics) Research workstream the topic feeds, shown on the dashboard
+#   events          (top level, not under a company) Conferences and other dated events. Each needs
+#                   name, date (YYYY-MM-DD), url (the page that states the date); optional end, location,
+#                   company (a name from this file). They appear under Today > Next 30 days and on the
+#                   Events page. Nothing is guessed: an entry missing a date or link is skipped and shown
+#                   on Help as a problem. Example (remove the # signs and fill in from the event page):
+#                     events:
+#                       - {name: "Example Neurotrauma Symposium", date: "2027-06-14", end: "2027-06-16",
+#                          location: "Denver, CO", url: "https://example.org/symposium"}
 #   profile         Battlecard notes your team maintains: hq, ticker, products,
 #                   pricing, positioning, notes. The AI battlecard reads these.
 #

@@ -1708,6 +1708,11 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
 #pubEv,#pubTable{min-width:900px}#pubEv th,#pubEv td,#pubTable th,#pubTable td{vertical-align:top;font-size:14px}#pubEv th[scope=row],#pubTable th[scope=row]{font-weight:600;text-align:left}
 #pubEv ul{margin:0;padding-left:16px;display:grid;gap:4px}
 .pub-new{display:flex!important;grid-template-columns:none!important;align-items:center;gap:8px!important;min-height:44px}
+
+/* B7: event calendar */
+.ev-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
+.ev-date{display:inline-block;min-width:120px;font-variant-numeric:tabular-nums;margin-right:8px}
+@media(max-width:700px){.ev-date{display:block}}
 </style>
 </head>
 <body class="gated">
@@ -1919,7 +1924,7 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
   <!-- ================= COMPANIES ================= -->
   <section class="view" id="v-companies" hidden>
     <h1 class="sr">Companies</h1>
-    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched. <a href="#compare" id="cmpOpen">Compare two companies</a> &middot; <a href="#trials" id="trkOpen">Trial tracker</a> &middot; <a href="#fda" id="fdaOpen">FDA tracker</a> &middot; <a href="#hiring" id="hirOpen">Hiring signals</a> &middot; <a href="#pubs" id="pubOpen">Publications</a></p></header>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched. <a href="#compare" id="cmpOpen">Compare two companies</a> &middot; <a href="#trials" id="trkOpen">Trial tracker</a> &middot; <a href="#fda" id="fdaOpen">FDA tracker</a> &middot; <a href="#hiring" id="hirOpen">Hiring signals</a> &middot; <a href="#pubs" id="pubOpen">Publications</a> &middot; <a href="#events" id="evOpen">Event calendar</a></p></header>
     <section class="card pad mx" id="matrix" aria-labelledby="mxH">
       <h3 id="mxH">Landscape matrix</h3>
       <p class="note">Technology by care setting, with the stage on each company. Every cell is read from the category and stage text in competitors.yaml; &ldquo;Not stated&rdquo; means that text does not say.</p>
@@ -2077,6 +2082,19 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
     </div>
     <p class="note" id="pubSince"></p>
     <div class="card pad"><div class="tw" tabindex="0" role="region" aria-label="Publications table"><table id="pubTable"><thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Title</th><th scope="col">Journal and authors</th><th scope="col">Biomarkers named</th></tr></thead><tbody id="pubBody"></tbody></table></div><p class="note" id="pubCount"></p></div>
+  </section>
+
+  <section class="view" id="v-events" hidden>
+    <h1 class="sr">Event calendar</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Event calendar</h2><p>Dates that a public source states: conferences listed in competitors.yaml, trial completion dates on ClinicalTrials.gov, and Federal Register comment and effective dates. Every row links to the page that states the date. <a href="#companies">Back to Companies</a></p></header>
+    <div class="card pad trk-bar" id="evBar">
+      <label>Type <select id="evType"><option value="">All types</option></select></label>
+      <label>Company <select id="evCo"><option value="">All companies</option></select></label>
+      <span></span>
+      <button type="button" class="btn" id="evReset">Clear filters</button>
+    </div>
+    <div id="evBody"></div>
+    <p class="note" id="evCount"></p>
   </section>
 
   <section class="view" id="v-help" hidden>
@@ -2421,7 +2439,7 @@ var NxWave = (function(){
 
   /* ---------- tabs ---------- */
   var VIEWS = ["today","overview","companies","emerging","activity","reports","help"];
-  var EXTRA = ["compare", "trials", "fda", "hiring", "pubs"];   /* routed views without a tab: #compare/<company>/<company> */
+  var EXTRA = ["compare", "trials", "fda", "hiring", "pubs", "events"];   /* routed views without a tab: #compare/<company>/<company> */
   function tabFade(){ var n = document.querySelector("nav.tabs"); if (!n) return;
     n.style.setProperty("--fl", n.scrollLeft > 2 ? "28px" : "0px"); n.style.setProperty("--fr", n.scrollLeft + n.clientWidth < n.scrollWidth - 2 ? "28px" : "0px"); }
   function keepTabInView(){ var n = document.querySelector("nav.tabs"), b = document.querySelector('nav.tabs button[aria-selected="true"]'); if (!n || !b) return;
@@ -2435,7 +2453,7 @@ var NxWave = (function(){
     swapView(name, push);
   }
   /* views other than the one on screen are built the first time they are opened */
-  var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }], trials:[function(){ renderTrials(); }], fda:[function(){ renderFda(); }], hiring:[function(){ renderHiring(); }], pubs:[function(){ renderPubs(); }]};
+  var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }], trials:[function(){ renderTrials(); }], fda:[function(){ renderFda(); }], hiring:[function(){ renderHiring(); }], pubs:[function(){ renderPubs(); }], events:[function(){ renderEvents(); }]};
   function ensureView(name){ var l = LAZY[name]; if (!l) return; LAZY[name] = null; l.forEach(function(f){ try { f(); } catch(e){ console.error(e); } }); }
   function swapView(name, push){
     ensureView(name);
@@ -3186,6 +3204,34 @@ var NxWave = (function(){
       : '<tr><td colspan="5"><span class="note">' + (PUB.rows.length ? "No papers match these filters." : "No publications collected yet.") + "</span></td></tr>";
     $("pubCount").textContent = rows.length + " of " + PUB.rows.length + " papers" + (rows.length > 200 ? " (first 200 shown)" : "") + (PUB.base ? ", " + PUB.rows.filter(isNew).length + " new since your last visit" : "");
     if (typeof twHintAll === "function") setTimeout(twHintAll, 50);
+  }
+  /* ---------- B7: event calendar ---------- */
+  function evType(i){ return i.source === "Event" ? "Conference or event" : i.source === "Clinical trial" ? "Trial date" : i.source === "Federal Register" ? "Federal Register date" : i.source; }
+  function evRows(todayIso){
+    return S.items.filter(function(i){ var d = itemDate(i); return d > todayIso && (i.event || i.source === "Event") && /^https?:/.test(i.url || ""); })
+      .sort(function(a, b){ return itemDate(a).localeCompare(itemDate(b)) || a.title.localeCompare(b.title); });
+  }
+  window.nxEvents = evRows;
+  function renderEvents(){
+    var rows = evRows(daysAgo(0));
+    var uniq = function(f){ var o = {}; rows.forEach(function(i){ o[f(i)] = 1; }); return Object.keys(o).sort(); };
+    var fill = function(id, vals, all){ var sel = $(id), cur = sel.value; sel.innerHTML = '<option value="">' + all + "</option>" + vals.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join(""); sel.value = vals.indexOf(cur) >= 0 ? cur : ""; };
+    fill("evType", uniq(evType), "All types"); fill("evCo", uniq(function(i){ return i.competitor; }), "All companies");
+    $("evType").onchange = evDraw; $("evCo").onchange = evDraw;
+    $("evReset").onclick = function(){ $("evType").value = ""; $("evCo").value = ""; evDraw(); };
+    window.nxEventRows = rows; evDraw();
+  }
+  function evDraw(){
+    var all = window.nxEventRows || [], ty = $("evType").value, co = $("evCo").value;
+    var rows = all.filter(function(i){ return (!ty || evType(i) === ty) && (!co || i.competitor === co); });
+    if (!rows.length) { $("evBody").innerHTML = '<div class="card pad" id="evEmpty"><p><b>' + (all.length ? "No events match these filters." : "No upcoming events.") + '</b></p>' + (all.length ? "" : '<p class="note">Nothing in the collected data carries a future date. Trial and Federal Register dates appear on their own; conferences appear once an <code>events</code> list is added to competitors.yaml.</p>') + "</div>"; $("evCount").textContent = ""; return; }
+    var groups = {}, order = [];
+    rows.forEach(function(i){ var m = itemDate(i).slice(0, 7); if (!groups[m]) { groups[m] = []; order.push(m); } groups[m].push(i); });
+    $("evBody").innerHTML = order.map(function(m){
+      return '<section class="card pad mt ev-month" data-month="' + m + '"><h3 class="h">' + esc(new Date(m + "-15T12:00:00").toLocaleDateString([], {month: "long", year: "numeric"})) + '</h3><ul class="ev-list">'
+        + groups[m].map(function(i){ var end = i.end_date && i.end_date !== itemDate(i) ? " to " + i.end_date : "";
+            return '<li><b class="ev-date">' + esc(i.date_label || itemDate(i)) + esc(end) + '</b><span class="trk-tag">' + esc(evType(i)) + "</span> " + esc(i.competitor) + ' · <a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("") + "</ul></section>"; }).join("");
+    $("evCount").textContent = rows.length + " of " + all.length + " upcoming dates";
   }
   /* ---------- quick search ---------- */
   var qsSel = 0, qsRows = [], qsLast = null;
