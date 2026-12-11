@@ -852,13 +852,13 @@
       "id": "C2",
       "area": "Presentation",
       "title": "Executive one-pager v2",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A single-page print/PDF per week with emblems and sparklines.",
       "verify": [
         "print layout test: one page"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "0386792: Full suite 326 passed. The weekly one-pager (data/weekly/<date>.html) gains a Momentum by company table: inline SVG emblem, this week and last week counts, a week-over-week arrow (Rising/Steady/Falling; needs a change of 2 items and 50 percent, so one extra item is noise) and an inline SVG sparkline of up to 8 weeks built from the earlier weekly files. Print styles tightened. Print layout test with the fullest content (5 long moves, 8 threat rows, 6 catalysts, 10 company rows) makes a PDF of exactly 1 Letter page; phone width has no sideways scroll; older callers of onepager_html still work. tests/test_onepager_v2.py 7 tests."
     },
     {
       "id": "C3",
