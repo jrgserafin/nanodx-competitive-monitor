@@ -641,27 +641,27 @@
       "id": "S2",
       "area": "Testing",
       "title": "test_source_counts independent of data age",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "test_source_counts reads a dedicated element for the source count, not the first number in #statusTxt, and passes when the data timestamp is 3 days old.",
       "verify": [
         "a Playwright test with a faked 3-day-old health.json that passes",
         "the old test fails against the old markup (shown before the fix)"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "425a692: Full suite 227 passed. The working-source count now lives in its own element (#srcCount); test_source_counts reads it, and a new test with a 3-day-old health.json proves the header sentence starts with the age (first number 3) while the count still equals intro, Today and Overview."
     },
     {
       "id": "S3",
       "area": "Testing",
       "title": "Visual test fails only where baselines match",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The visual test fails only on platforms that have baselines; elsewhere it skips with a clear message naming the platform and how to create baselines.",
       "verify": [
         "a test of the skip message on a platform without baselines",
         "CI (REQUIRE_VISUAL) still fails when linux baselines are missing"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "425a692: Full suite 227 passed. The visual test checks for baselines before starting a browser: a platform without baselines skips with one clear message naming the platform and the platforms that have baselines; CI (REQUIRE_VISUAL) fails instead. Unit test of the message."
     },
     {
       "id": "S4",
