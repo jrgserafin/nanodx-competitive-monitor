@@ -775,14 +775,14 @@
       "id": "B6",
       "area": "Intelligence",
       "title": "Publications tracker",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "PubMed items per company and biomarker, new since last visit, and an evidence table (GFAP, UCH-L1, S100B) built only from collected titles and metadata.",
       "verify": [
         "fixture tests of the biomarker table",
         "Playwright test"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "2c4f2c2: Full suite 283 passed (Companies win32 baselines refreshed on purpose). #pubs page: every collected Publication item with company, title link, journal and authors, biomarkers named (GFAP, UCH-L1, S100B read from the title and journal line only, never abstracts); evidence table per biomarker with paper count, companies, latest date, journals, three most recent titles; company and biomarker filters; New marks and a new-only filter from localStorage saved on leave; empty states. tests/test_publications.py 7 tests incl. detection rules, counts excluding news, new-since-visit; axe clean at 1440 and 390 px."
     },
     {
       "id": "B7",
