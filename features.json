@@ -864,13 +864,13 @@
       "id": "C3",
       "area": "Email",
       "title": "Email digest v2",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Top 3 moves, a quiet-night message and per-company momentum arrows; rendered at 600 and 390 px.",
       "verify": [
         "render tests at both widths"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "b0c3b85: Full suite 334 passed. Digest email now opens with Top moves (the 3 highest-signal items, each with emblem, source, why it matters); the rest of the flagged items follow under More high signal, none twice. With nothing flagged it says Quiet night. Nothing that changes the picture. (and how many lower-priority items follow, or that there was no activity). Each company heading carries a momentum arrow (Rising, Steady, Falling) with counts for the last 7 days against the 7 before, computed from collected items (stale and future-dated events excluded). Rendered in Chromium at 600 and 390 px, busy and quiet cases: no sideways scroll, sections visible; screenshots saved. tests/test_digest_v2.py 8 tests; existing email design, cadence and guard tests unchanged and green."
     },
     {
       "id": "C4",
