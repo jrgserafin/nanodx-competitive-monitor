@@ -1703,6 +1703,11 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
 .hir-svg{width:220px;max-width:100%;height:auto;color:var(--ink2);display:block}
 #hirTable{min-width:980px}#hirTable th,#hirTable td{vertical-align:top;font-size:14px}#hirTable th[scope=row]{font-weight:600;text-align:left}
 .hir-det summary{cursor:pointer;font-weight:600}.hir-det ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+
+/* B6: publications */
+#pubEv,#pubTable{min-width:900px}#pubEv th,#pubEv td,#pubTable th,#pubTable td{vertical-align:top;font-size:14px}#pubEv th[scope=row],#pubTable th[scope=row]{font-weight:600;text-align:left}
+#pubEv ul{margin:0;padding-left:16px;display:grid;gap:4px}
+.pub-new{display:flex!important;grid-template-columns:none!important;align-items:center;gap:8px!important;min-height:44px}
 </style>
 </head>
 <body class="gated">
@@ -1914,7 +1919,7 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
   <!-- ================= COMPANIES ================= -->
   <section class="view" id="v-companies" hidden>
     <h1 class="sr">Companies</h1>
-    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched. <a href="#compare" id="cmpOpen">Compare two companies</a> &middot; <a href="#trials" id="trkOpen">Trial tracker</a> &middot; <a href="#fda" id="fdaOpen">FDA tracker</a> &middot; <a href="#hiring" id="hirOpen">Hiring signals</a></p></header>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched. <a href="#compare" id="cmpOpen">Compare two companies</a> &middot; <a href="#trials" id="trkOpen">Trial tracker</a> &middot; <a href="#fda" id="fdaOpen">FDA tracker</a> &middot; <a href="#hiring" id="hirOpen">Hiring signals</a> &middot; <a href="#pubs" id="pubOpen">Publications</a></p></header>
     <section class="card pad mx" id="matrix" aria-labelledby="mxH">
       <h3 id="mxH">Landscape matrix</h3>
       <p class="note">Technology by care setting, with the stage on each company. Every cell is read from the category and stage text in competitors.yaml; &ldquo;Not stated&rdquo; means that text does not say.</p>
@@ -2058,6 +2063,20 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
     <h1 class="sr">Hiring signals</h1>
     <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Hiring signals</h2><p>Roles opened and closed on each company&rsquo;s public job board, by function, over the last 90 days. The function is read from the job title (keywords), so treat it as a guide. The first time a board is read its roles count as open but not as &ldquo;opened&rdquo;, because the real opening date is unknown. <a href="#companies">Back to Companies</a></p></header>
     <div id="hirBody"></div>
+  </section>
+
+  <section class="view" id="v-pubs" hidden>
+    <h1 class="sr">Publications tracker</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Publications</h2><p>New PubMed papers about each tracked company or product, with the biomarkers named in each title. Only titles, journal names and dates are read, never abstracts or full text, so the counts are a floor. <a href="#companies">Back to Companies</a></p></header>
+    <div class="card pad" id="pubEvCard"><h3 class="h">Evidence by biomarker</h3><div class="tw" tabindex="0" role="region" aria-label="Evidence table"><table id="pubEv"><thead><tr><th scope="col">Biomarker</th><th scope="col">Papers</th><th scope="col">Companies</th><th scope="col">Latest</th><th scope="col">Journals</th><th scope="col">Most recent titles</th></tr></thead><tbody id="pubEvBody"></tbody></table></div><p class="note" id="pubEvNote"></p></div>
+    <div class="card pad trk-bar mt" id="pubBar">
+      <label>Company <select id="pubCo"><option value="">All companies</option></select></label>
+      <label>Biomarker <select id="pubBm"><option value="">All biomarkers</option></select></label>
+      <label class="pub-new"><input type="checkbox" id="pubNew"> New since last visit only</label>
+      <button type="button" class="btn" id="pubReset">Clear filters</button>
+    </div>
+    <p class="note" id="pubSince"></p>
+    <div class="card pad"><div class="tw" tabindex="0" role="region" aria-label="Publications table"><table id="pubTable"><thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Title</th><th scope="col">Journal and authors</th><th scope="col">Biomarkers named</th></tr></thead><tbody id="pubBody"></tbody></table></div><p class="note" id="pubCount"></p></div>
   </section>
 
   <section class="view" id="v-help" hidden>
@@ -2402,7 +2421,7 @@ var NxWave = (function(){
 
   /* ---------- tabs ---------- */
   var VIEWS = ["today","overview","companies","emerging","activity","reports","help"];
-  var EXTRA = ["compare", "trials", "fda", "hiring"];   /* routed views without a tab: #compare/<company>/<company> */
+  var EXTRA = ["compare", "trials", "fda", "hiring", "pubs"];   /* routed views without a tab: #compare/<company>/<company> */
   function tabFade(){ var n = document.querySelector("nav.tabs"); if (!n) return;
     n.style.setProperty("--fl", n.scrollLeft > 2 ? "28px" : "0px"); n.style.setProperty("--fr", n.scrollLeft + n.clientWidth < n.scrollWidth - 2 ? "28px" : "0px"); }
   function keepTabInView(){ var n = document.querySelector("nav.tabs"), b = document.querySelector('nav.tabs button[aria-selected="true"]'); if (!n || !b) return;
@@ -2416,7 +2435,7 @@ var NxWave = (function(){
     swapView(name, push);
   }
   /* views other than the one on screen are built the first time they are opened */
-  var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }], trials:[function(){ renderTrials(); }], fda:[function(){ renderFda(); }], hiring:[function(){ renderHiring(); }]};
+  var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }], trials:[function(){ renderTrials(); }], fda:[function(){ renderFda(); }], hiring:[function(){ renderHiring(); }], pubs:[function(){ renderPubs(); }]};
   function ensureView(name){ var l = LAZY[name]; if (!l) return; LAZY[name] = null; l.forEach(function(f){ try { f(); } catch(e){ console.error(e); } }); }
   function swapView(name, push){
     ensureView(name);
@@ -3125,6 +3144,47 @@ var NxWave = (function(){
       + "</tbody></table></div></div>"
       + rows.map(function(r){ return (r.opened.length || r.closed.length) ? '<details class="card pad mt hir-det"><summary>' + esc(r.company) + ": " + r.opened.length + " opened, " + r.closed.length + " closed</summary><ul>"
           + r.opened.map(function(j){ return li(j, "opened"); }).join("") + r.closed.map(function(j){ return li(j, "closed"); }).join("") + "</ul></details>" : ""; }).join("");
+    if (typeof twHintAll === "function") setTimeout(twHintAll, 50);
+  }
+  /* ---------- B6: publications tracker ---------- */
+  var BIOM = [["GFAP", /\bGFAP\b|glial fibrillary/i], ["UCH-L1", /UCH-?L1\b|ubiquitin c(?:arboxy|-terminal)/i], ["S100B", /\bS-?100[\s-]?B\b/i]];
+  function biomarkersIn(i){ var h = (i.title || "") + " " + (i.snippet || ""); return BIOM.filter(function(b){ return b[1].test(h); }).map(function(b){ return b[0]; }); }
+  window.nxBiomarkers = biomarkersIn;
+  function journalOf(i){ return String(i.snippet || "").split(". ")[0].replace(/\.$/, ""); }
+  var PUB = {rows: [], base: undefined, key: "ndx-pubs-seen"};
+  function pubLoad(){ try { return JSON.parse(localStorage.getItem(PUB.key) || "null"); } catch(e){ return null; } }
+  function pubSave(){ if (!PUB.rows.length) return; try { localStorage.setItem(PUB.key, JSON.stringify({at: new Date().toISOString(), ids: PUB.rows.map(function(i){ return i.id; }).slice(0, 3000)})); } catch(e){} }
+  window.nxPubsSave = pubSave;
+  addEventListener("pagehide", pubSave);
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") pubSave(); });
+  function renderPubs(){
+    var rows = PUB.rows = S.items.filter(function(i){ return i.source === "Publication"; }).sort(function(a, b){ return itemDate(b).localeCompare(itemDate(a)); });
+    if (PUB.base === undefined) { var b = pubLoad(); PUB.base = b ? {at: b.at, ids: b.ids.reduce(function(o, k){ o[k] = 1; return o; }, {})} : null; }
+    var cos = {}; rows.forEach(function(i){ cos[i.competitor] = 1; });
+    var fill = function(id, vals, all){ var sel = $(id), cur = sel.value; sel.innerHTML = '<option value="">' + all + "</option>" + vals.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join(""); sel.value = vals.indexOf(cur) >= 0 ? cur : ""; };
+    fill("pubCo", Object.keys(cos).sort(), "All companies"); fill("pubBm", BIOM.map(function(b){ return b[0]; }), "All biomarkers");
+    ["pubCo", "pubBm", "pubNew"].forEach(function(id){ $(id).onchange = pubDraw; });
+    $("pubReset").onclick = function(){ $("pubCo").value = ""; $("pubBm").value = ""; $("pubNew").checked = false; pubDraw(); };
+    $("pubSince").textContent = PUB.base ? "Papers not seen on your last visit (" + String(PUB.base.at).slice(0, 10) + ") are marked New." : "This is your first visit here. From your next visit, new papers are marked.";
+    /* evidence table: from titles and journal names only */
+    $("pubEvBody").innerHTML = BIOM.map(function(b){
+      var m = rows.filter(function(i){ return biomarkersIn(i).indexOf(b[0]) >= 0; });
+      if (!m.length) return '<tr data-bm="' + b[0] + '"><th scope="row">' + b[0] + '</th><td>0</td><td colspan="4"><span class="note">None named in the collected titles</span></td></tr>';
+      var co = {}, jr = {}; m.forEach(function(i){ co[i.competitor] = 1; var j = journalOf(i); if (j) jr[j] = 1; });
+      return '<tr data-bm="' + b[0] + '"><th scope="row">' + b[0] + "</th><td>" + m.length + "</td><td>" + esc(Object.keys(co).sort().join(", ")) + "</td><td>" + esc(itemDate(m[0])) + "</td><td>" + esc(Object.keys(jr).sort().slice(0, 4).join("; ")) + (Object.keys(jr).length > 4 ? " and " + (Object.keys(jr).length - 4) + " more" : "") + "</td><td><ul>"
+        + m.slice(0, 3).map(function(i){ return '<li><a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("") + "</ul></td></tr>"; }).join("");
+    var oldest = rows.length ? itemDate(rows[rows.length - 1]) : "";
+    $("pubEvNote").textContent = "Counted from the " + rows.length + " publication records collected" + (oldest ? " since " + oldest : "") + ". A paper that studies a biomarker without naming it in the title or journal is not counted.";
+    pubDraw();
+  }
+  function pubDraw(){
+    var co = $("pubCo").value, bm = $("pubBm").value, onlyNew = $("pubNew").checked;
+    var isNew = function(i){ return PUB.base ? !PUB.base.ids[i.id] : false; };
+    var rows = PUB.rows.filter(function(i){ return (!co || i.competitor === co) && (!bm || biomarkersIn(i).indexOf(bm) >= 0) && (!onlyNew || isNew(i)); });
+    $("pubBody").innerHTML = rows.length ? rows.slice(0, 200).map(function(i){ var bms = biomarkersIn(i);
+      return "<tr" + (isNew(i) ? ' class="trk-chg" data-new="1"' : "") + "><td>" + esc(itemDate(i)) + '</td><th scope="row">' + esc(i.competitor) + '</th><td><a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a>" + (isNew(i) ? ' <span class="trk-tag">New</span>' : "") + "</td><td>" + esc(i.snippet || "") + "</td><td>" + (bms.length ? esc(bms.join(", ")) : '<span class="note">None named</span>') + "</td></tr>"; }).join("")
+      : '<tr><td colspan="5"><span class="note">' + (PUB.rows.length ? "No papers match these filters." : "No publications collected yet.") + "</span></td></tr>";
+    $("pubCount").textContent = rows.length + " of " + PUB.rows.length + " papers" + (rows.length > 200 ? " (first 200 shown)" : "") + (PUB.base ? ", " + PUB.rows.filter(isNew).length + " new since your last visit" : "");
     if (typeof twHintAll === "function") setTimeout(twHintAll, 50);
   }
   /* ---------- quick search ---------- */
