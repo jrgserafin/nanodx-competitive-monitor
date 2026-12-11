@@ -721,14 +721,14 @@
       "id": "B2",
       "area": "Intelligence",
       "title": "Weekly what-changed per company",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "The profile shows what changed in the last 7 days: new trials, trial status changes, new FDA records, new jobs, website changes.",
       "verify": [
         "fixture tests of the diff",
         "a Playwright test on the profile"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "f22cbff: Full suite 252 passed. Profile card What changed in the last 7 days from each record's first_seen: new trials, trial status changes (status text differs from the previous record of the same NCT), new FDA records, new jobs, website changes; quiet-week message; links to sources. tests/test_changes.py: 5 tests incl. fixed fixtures, window function, axe at 1440 and 390 px."
     },
     {
       "id": "B3",
