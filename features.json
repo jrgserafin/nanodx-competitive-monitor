@@ -826,14 +826,14 @@
       "id": "B10",
       "area": "Personal",
       "title": "Local-only notes",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A per-company notes box kept only in the browser, never uploaded or committed, included in print.",
       "verify": [
         "Playwright test that no request carries the note",
         "print test"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "6cc0e96: Full suite 314 passed. My notes card at the top of every company profile: private textarea per company in localStorage (try/catch, in-memory fallback with a message), saved after typing and on leave; emptied notes are removed. Test captures requests while typing: only GETs to the local server, none carry the text; static test confirms the notes code has no fetch, XHR or beacon, monitor.py and workflows never mention the key, and no notes file is tracked in data/ or _site/. Print: a note prints under the profile (textarea hidden, text mirrored); with no note nothing prints. tests/test_notes.py 7 tests; axe clean at 1440 and 390 px."
     },
     {
       "id": "C1",
