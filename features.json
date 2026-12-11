@@ -801,14 +801,14 @@
       "id": "B8",
       "area": "Alerts",
       "title": "Alert rules in competitors.yaml",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Rules (company, keyword, source, severity) in competitors.yaml drive instant alerts; the High threat definition comes from DESIGN.md.",
       "verify": [
         "tests of rule matching and severity",
         "tests that alerts use the rules"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "f311929: Full suite 300 passed. New top-level alert_rules list in competitors.yaml (name, keyword text or list, company, source, severity high|medium|low; needs severity and one matcher; bad entries skipped and shown as a problem on Help and as a source problem). alert_verdict: a matching high rule alerts, a matching medium or low rule keeps the item in the digest, otherwise the default definition applies; instant alert emails now say Why. The high-threat definition is read from the numbered list in DESIGN.md (high_threat_definition) and shown on Help with the rules table; build-site regenerates data/alert_rules.json from the config. No rules are shipped (none were requested). tests/test_alert_rules.py 7 tests (definition parse, validation, high/low rules, source filter, precedence, unchanged default, end-to-end alerts() with a rule) and tests/test_alert_rules_ui.py 3 tests; axe clean at 1440 and 390 px."
     },
     {
       "id": "B9",
