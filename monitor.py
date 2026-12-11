@@ -392,11 +392,15 @@ def fda_item(name, kind, rec):
     else:
         num, supp, title_key = rec.get("pma_number", ""), rec.get("supplement_number", ""), "trade_name"
         link = f"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id={num}{supp}"
+    if kind == "510(k)" and num.upper().startswith("DEN"):
+        kind = "De Novo"        # B4: openFDA lists De Novo decisions in the 510(k) file with a DEN number
+        link = f"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id={num}"   # pmn.cfm answers 400 for DEN numbers
     title = f"FDA {kind} {num}{(' ' + supp) if supp else ''}: {rec.get(title_key) or rec.get('generic_name', '')}"
     snippet = (f"Applicant: {rec.get('applicant', '')}. Decision: "
                f"{rec.get('decision_description') or rec.get('decision_code', '')}.")
     return item(name, "FDA", title, link, parse_date(rec.get("decision_date")), snippet,
-                {"fda_kind": kind, "fda_number": f"{num}{supp}"}, uid=make_id("FDA", num, supp))
+                {"fda_kind": kind, "fda_number": f"{num}{supp}", **({"product_code": rec["product_code"]} if rec.get("product_code") else {})},
+                uid=make_id("FDA", num, supp))
 
 
 def collect_fda(name, applicant, cfg, ent):

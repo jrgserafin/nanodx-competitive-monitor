@@ -1694,6 +1694,10 @@ th[aria-sort=ascending] .srt::after{content:" \25B2";font-size:11px}th[aria-sort
   .trk-tag{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink)}
 tr.trk-chg>*{background:rgba(120,200,255,.12)}
 @media(max-width:700px){.trk-bar{grid-template-columns:1fr}}
+
+/* B4: FDA tracker */
+.fda-svg{width:100%;height:auto;color:var(--ink2);display:block}
+#fdaTable{min-width:900px}#fdaTable th,#fdaTable td{vertical-align:top;font-size:14px}#fdaTable th[scope=row]{font-weight:600;text-align:left}
 </style>
 </head>
 <body class="gated">
@@ -1905,7 +1909,7 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
   <!-- ================= COMPANIES ================= -->
   <section class="view" id="v-companies" hidden>
     <h1 class="sr">Companies</h1>
-    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched. <a href="#compare" id="cmpOpen">Compare two companies</a> &middot; <a href="#trials" id="trkOpen">Trial tracker</a></p></header>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched. <a href="#compare" id="cmpOpen">Compare two companies</a> &middot; <a href="#trials" id="trkOpen">Trial tracker</a> &middot; <a href="#fda" id="fdaOpen">FDA tracker</a></p></header>
     <section class="card pad mx" id="matrix" aria-labelledby="mxH">
       <h3 id="mxH">Landscape matrix</h3>
       <p class="note">Technology by care setting, with the stage on each company. Every cell is read from the category and stage text in competitors.yaml; &ldquo;Not stated&rdquo; means that text does not say.</p>
@@ -2030,6 +2034,19 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
     </div>
     <p class="note" id="trkSince"></p>
     <div class="card pad"><div class="tw" tabindex="0" role="region" aria-label="Trial table"><table id="trkTable"><thead id="trkHead"></thead><tbody id="trkBody"></tbody></table></div><p class="note" id="trkCount"></p></div>
+  </section>
+
+  <section class="view" id="v-fda" hidden>
+    <h1 class="sr">FDA tracker</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>FDA tracker</h2><p>510(k) clearances, De Novo decisions and PMA approvals for tracked companies, from openFDA, each with a link to the FDA page. &ldquo;Not stated&rdquo; means the record has no product code. <a href="#companies">Back to Companies</a></p></header>
+    <div class="card pad trk-bar" id="fdaBar">
+      <label>Company <select id="fdaCo"><option value="">All companies</option></select></label>
+      <label>Type <select id="fdaKind"><option value="">All types</option></select></label>
+      <label>Product code <select id="fdaCode"><option value="">All product codes</option></select></label>
+      <button type="button" class="btn" id="fdaReset">Clear filters</button>
+    </div>
+    <div class="card pad" id="fdaTimeCard"><h3 class="h">Timeline</h3><div id="fdaTime"></div></div>
+    <div class="card pad mt"><div class="tw" tabindex="0" role="region" aria-label="FDA records table"><table id="fdaTable"><thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Type</th><th scope="col">Number</th><th scope="col">Device</th><th scope="col">Product code</th><th scope="col">Decision</th></tr></thead><tbody id="fdaBody"></tbody></table></div><p class="note" id="fdaCount"></p></div>
   </section>
 
   <section class="view" id="v-help" hidden>
@@ -2374,7 +2391,7 @@ var NxWave = (function(){
 
   /* ---------- tabs ---------- */
   var VIEWS = ["today","overview","companies","emerging","activity","reports","help"];
-  var EXTRA = ["compare", "trials"];   /* routed views without a tab: #compare/<company>/<company> */
+  var EXTRA = ["compare", "trials", "fda"];   /* routed views without a tab: #compare/<company>/<company> */
   function tabFade(){ var n = document.querySelector("nav.tabs"); if (!n) return;
     n.style.setProperty("--fl", n.scrollLeft > 2 ? "28px" : "0px"); n.style.setProperty("--fr", n.scrollLeft + n.clientWidth < n.scrollWidth - 2 ? "28px" : "0px"); }
   function keepTabInView(){ var n = document.querySelector("nav.tabs"), b = document.querySelector('nav.tabs button[aria-selected="true"]'); if (!n || !b) return;
@@ -2388,7 +2405,7 @@ var NxWave = (function(){
     swapView(name, push);
   }
   /* views other than the one on screen are built the first time they are opened */
-  var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }], trials:[function(){ renderTrials(); }]};
+  var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }], trials:[function(){ renderTrials(); }], fda:[function(){ renderFda(); }]};
   function ensureView(name){ var l = LAZY[name]; if (!l) return; LAZY[name] = null; l.forEach(function(f){ try { f(); } catch(e){ console.error(e); } }); }
   function swapView(name, push){
     ensureView(name);
@@ -3016,6 +3033,47 @@ var NxWave = (function(){
   }
   addEventListener("pagehide", function(){ if (TRK.rows.length) trkSave(); });
   document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden" && TRK.rows.length) trkSave(); });
+  /* ---------- B4: FDA tracker ---------- */
+  var FDAK = {"510(k)": "#7aa7ff", "De Novo": "#6ee7b7", "PMA": "#fbbf24"};
+  function fdaRows(){
+    var by = {};
+    var add = function(co, r){ var k = co + "|" + (r.fda_number || r.id); var cur = by[k]; if (!cur) by[k] = {company: co, r: r}; else if (!cur.r.product_code && r.product_code) cur.r.product_code = r.product_code; };
+    Object.keys(S.reg || {}).forEach(function(co){ ((S.reg[co] || {}).records || []).forEach(function(r){ add(co, JSON.parse(JSON.stringify(r))); }); });
+    S.items.forEach(function(i){ if (i.source === "FDA" && i.fda_number) add(i.competitor, i); });
+    return Object.keys(by).map(function(k){ var o = by[k], r = o.r, m = String(r.title || "").match(/^FDA [^ ]+(?: [^ ]+)? [A-Z0-9]+(?: \d+)?: (.*)$/), dec = String(r.snippet || "").match(/Decision: (.*?)\.?$/);
+      var den = /^DEN/i.test(r.fda_number || "");   /* records collected before De Novo was told apart */
+      return {company: o.company, date: r.date || "", kind: den ? "De Novo" : (r.fda_kind || ""), number: r.fda_number || "", device: m ? m[1] : r.title, url: den ? "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=" + encodeURIComponent(r.fda_number) : r.url, code: r.product_code || "", decision: dec ? dec[1] : ""}; })
+      .sort(function(a, b){ return b.date.localeCompare(a.date) || a.number.localeCompare(b.number); });
+  }
+  function renderFda(){
+    var rows = fdaRows(); window.nxFdaRows = rows;
+    var uniq = function(f){ var o = {}; rows.forEach(function(r){ if (f(r)) o[f(r)] = 1; }); return Object.keys(o).sort(); };
+    var fill = function(id, vals, all){ var sel = $(id), cur = sel.value; sel.innerHTML = '<option value="">' + all + "</option>" + vals.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join(""); sel.value = vals.indexOf(cur) >= 0 ? cur : ""; };
+    fill("fdaCo", uniq(function(r){ return r.company; }), "All companies"); fill("fdaKind", uniq(function(r){ return r.kind; }), "All types"); fill("fdaCode", uniq(function(r){ return r.code; }), "All product codes");
+    ["fdaCo", "fdaKind", "fdaCode"].forEach(function(id){ $(id).onchange = fdaDraw; });
+    $("fdaReset").onclick = function(){ ["fdaCo", "fdaKind", "fdaCode"].forEach(function(id){ $(id).value = ""; }); fdaDraw(); };
+    fdaDraw();
+  }
+  function fdaDraw(){
+    var all = window.nxFdaRows || [], co = $("fdaCo").value, kd = $("fdaKind").value, cd = $("fdaCode").value;
+    var rows = all.filter(function(r){ return (!co || r.company === co) && (!kd || r.kind === kd) && (!cd || r.code === cd); });
+    $("fdaBody").innerHTML = rows.length ? rows.map(function(r){ var nd = '<span class="note">Not stated</span>';
+      return "<tr><td>" + esc(r.date || "") + "</td><th scope=\"row\">" + esc(r.company) + "</th><td>" + esc(r.kind || "") + '</td><td><a href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">' + esc(r.number) + "</a></td><td>" + esc(r.device) + "</td><td>" + (r.code ? esc(r.code) : nd) + "</td><td>" + (r.decision ? esc(r.decision) : nd) + "</td></tr>"; }).join("")
+      : '<tr><td colspan="7"><span class="note">No FDA records match these filters.</span></td></tr>';
+    $("fdaCount").textContent = rows.length + " of " + all.length + " records";
+    /* timeline: one dot per record, one lane per type, oldest to newest left to right */
+    var kinds = Object.keys(FDAK).filter(function(k){ return rows.some(function(r){ return r.kind === k; }); });
+    var dated = rows.filter(function(r){ return /^\d{4}-\d{2}-\d{2}$/.test(r.date); });
+    if (!dated.length) { $("fdaTime").innerHTML = '<p class="note" id="fdaNone">No dated FDA records match these filters.</p>'; return; }
+    var t0 = Date.parse(dated[dated.length - 1].date), t1 = Date.parse(dated[0].date), span = Math.max(t1 - t0, 864e5), W = 1000, L = 90, R = 20, H = 34 * kinds.length + 40;
+    var x = function(d){ return L + (Date.parse(d) - t0) / span * (W - L - R); };
+    var yrs = [], y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear(); for (var y = y0; y <= y1; y++) yrs.push(y);
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="fda-svg" role="img" aria-label="' + esc(dated.length + " FDA records between " + dated[dated.length - 1].date + " and " + dated[0].date + ". The table below lists each one.") + '">';
+    kinds.forEach(function(k, ix){ var yy = 20 + ix * 34; svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="currentColor" opacity=".15"/><text x="0" y="' + (yy + 4) + '" fill="currentColor" font-size="13">' + esc(k) + "</text>";
+      dated.filter(function(r){ return r.kind === k; }).forEach(function(r){ svg += '<circle cx="' + x(r.date).toFixed(1) + '" cy="' + yy + '" r="6" fill="' + FDAK[k] + '" stroke="#000" stroke-opacity=".3"><title>' + esc(r.date + " · " + r.company + " · " + r.number) + "</title></circle>"; }); });
+    yrs.forEach(function(y){ var xx = x(y + "-01-01"); if (xx < L - 1 || xx > W - R) return; svg += '<text x="' + xx.toFixed(1) + '" y="' + (H - 6) + '" fill="currentColor" opacity=".7" font-size="12" text-anchor="middle">' + y + "</text>"; });
+    $("fdaTime").innerHTML = svg + "</svg>";
+  }
   /* ---------- quick search ---------- */
   var qsSel = 0, qsRows = [], qsLast = null;
   function openQS(){ if (!$("qs").hidden) return; loadArchive(function(){ if (!$("qs").hidden) renderQS(); }); qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; QSF = {type: "all", co: "", days: ""}; $("qsCo").value = ""; $("qsDate").value = ""; setQSFilter(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }

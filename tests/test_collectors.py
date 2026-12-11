@@ -329,3 +329,12 @@ def test_store_trials_merges_and_keeps_trials_that_left_the_page(monkeypatch, tm
     assert [(t["nct"], t["status"]) for t in got] == [("NCT00000001", "Completed"), ("NCT00000002", "Completed")]
     monitor.store_trials("Acme", [])
     assert len(json.loads((tmp_path / "trials.json").read_text(encoding="utf-8"))["Acme"]["trials"]) == 2
+
+
+def test_fda_item_classifies_de_novo_and_keeps_product_code():
+    r510 = monitor.fda_item("Acme", "510(k)", {"k_number": "K123456", "device_name": "Test", "applicant": "Acme", "decision_date": "20260102", "product_code": "QAB"})
+    assert r510["fda_kind"] == "510(k)" and r510["product_code"] == "QAB" and "pmn.cfm?ID=K123456" in r510["url"]
+    den = monitor.fda_item("Acme", "510(k)", {"k_number": "DEN200012", "device_name": "Novel", "applicant": "Acme", "decision_date": "20260102"})
+    assert den["fda_kind"] == "De Novo" and den["title"].startswith("FDA De Novo DEN200012") and "denovo.cfm?id=DEN200012" in den["url"] and "product_code" not in den
+    pma = monitor.fda_item("Acme", "PMA", {"pma_number": "P200001", "supplement_number": "", "trade_name": "Valve", "applicant": "Acme", "decision_date": "20260102", "product_code": "NIQ"})
+    assert pma["fda_kind"] == "PMA" and pma["product_code"] == "NIQ"
