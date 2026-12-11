@@ -2145,25 +2145,86 @@ def threat_section_email(changes):
                  f"<td style='padding:6px 0;border-bottom:1px solid #232b36;color:#a3b6c6;text-align:right'>{e(note)}</td></tr>" for n, l, _b, note in changes)
 
 
-def onepager_html(key, start, end, moves, changes, strategy_note, catalysts):
+def week_momentum(cur, prior):
+    """C2/C3: week against week. Rising or falling needs a change of at least 2 items and 50 percent; anything smaller is steady.
+    Returns (key, arrow, label)."""
+    if not cur and not prior:
+        return "none", "\u2013", "No activity"
+    d = cur - prior
+    if d >= 2 and cur >= prior * 1.5:
+        return "rising", "\u25b2", "Rising"
+    if -d >= 2 and cur <= prior * 0.5:
+        return "falling", "\u25bc", "Falling"
+    return "steady", "\u25a0", "Steady"
+
+
+def momentum_rows(counts, prior_weeks, limit=10):
+    """C2/C3: per-company rows for this week's one-pager and email. counts = this week's [{name, this_week, last_week, signal}];
+    prior_weeks = [{name: this_week_count}] oldest first (from earlier weekly files). Companies with no activity in the weeks
+    shown are left out; the busiest come first."""
+    rows = []
+    for c in counts:
+        series = [w.get(c["name"], 0) for w in prior_weeks] + [c["this_week"]]
+        key, arrow, label = week_momentum(c["this_week"], c["last_week"])
+        if not any(series) and not c["last_week"]:
+            continue
+        rows.append({"name": c["name"], "this_week": c["this_week"], "last_week": c["last_week"], "signal": c["signal"],
+                     "key": key, "arrow": arrow, "label": label, "series": series})
+    rows.sort(key=lambda r: (-r["this_week"], -r["last_week"], r["name"]))
+    return rows[:limit]
+
+
+def sparkline_svg(series, w=96, h=24, color="#5b4bd6"):
+    """Inline SVG sparkline. One value draws a single dot; all zeros a flat line. No script, no external file."""
+    n = len(series)
+    top = max(series + [1])
+    pts = [((i / (n - 1) * (w - 4) if n > 1 else (w - 4) / 2) + 2, h - 3 - (v / top) * (h - 6)) for i, v in enumerate(series)]
+    label = f"{n} week{'s' if n != 1 else ''}, latest {series[-1]}, highest {max(series)}"
+    body = (f"<polyline fill='none' stroke='{color}' stroke-width='1.6' points='{' '.join(f'{x:.1f},{y:.1f}' for x, y in pts)}'/>" if n > 1 else "")
+    last = pts[-1]
+    return (f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' viewBox='0 0 {w} {h}' role='img' aria-label='{e(label)}'>{body}"
+            f"<circle cx='{last[0]:.1f}' cy='{last[1]:.1f}' r='2.4' fill='{color}'/></svg>")
+
+
+def emblem_svg(name, size=22):
+    """Inline SVG version of the email emblem tile (same shape glyph and colour family), for pages that are printed from a browser."""
+    glyph = EMBLEM_GLYPHS[_h32(EMBLEM_CATS.get(name, "")) % 6]
+    c = emblem_color(name)
+    return (f"<svg xmlns='http://www.w3.org/2000/svg' width='{size}' height='{size}' viewBox='0 0 {size} {size}' role='img' aria-label='{e(name)} emblem'>"
+            f"<rect x='1' y='1' width='{size - 2}' height='{size - 2}' rx='6' fill='#0a1417' stroke='{c}' stroke-width='1.4'/>"
+            f"<text x='{size / 2}' y='{size / 2 + 4.5}' text-anchor='middle' font-size='{size * .6:.0f}' fill='{c}'>{e(glyph)}</text></svg>")
+
+
+def onepager_html(key, start, end, moves, changes, strategy_note, catalysts, momentum=None):
     """Print-friendly executive page: light, one Letter page, no scripts. Moves/catalysts are public data; threat levels follow publish_strategy."""
     mv = "".join(f"<li><a href='{e(i.get('url') or '#')}'>{e(i['title'])}</a><span class='muted'>{e(i['competitor'])} \u00b7 {e(i['source'])} \u00b7 {e(item_date(i))}"
                  f" \u00b7 flagged for {e(', '.join(i['signal'][:4]))}</span></li>" for i in moves) or "<li class='muted'>No flagged moves this week.</li>"
     cat = "".join(f"<li><b>{e(item_date(i))}</b> \u00b7 {e(i['competitor'])}: <a href='{e(i.get('url') or '#')}'>{e(i['title'])}</a></li>" for i in catalysts[:6]) \
         or "<li class='muted'>No dated catalysts in the next 30 days. Only items that carry a future date are listed.</li>"
+    mom = ""
+    if momentum:
+        arrow_c = {"rising": "#067647", "falling": "#b42318", "steady": "#475467", "none": "#475467"}
+        mom = ("<h2>Momentum by company</h2><table class='tbl mom'><tr><th></th><th>Company</th><th>This week</th><th>Last week</th><th>Trend</th><th>Weeks shown</th></tr>"
+               + "".join(f"<tr data-co='{e(r['name'])}'><td>{emblem_svg(r['name'], 20)}</td><td>{e(r['name'])}</td><td>{r['this_week']}</td><td>{r['last_week']}</td>"
+                         f"<td style='color:{arrow_c[r['key']]};white-space:nowrap'><b>{r['arrow']}</b> {e(r['label'])}</td><td>{sparkline_svg(r['series'], 84, 20)}</td></tr>" for r in momentum)
+               + "</table>")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Weekly one-pager {e(key)}</title><style>
-@page{{size:Letter;margin:.6in}}
+@page{{size:Letter;margin:.5in}}
+.mom td{{padding:2px 8px 2px 0;font-size:12px;vertical-align:middle}}.mom svg{{display:block}}
+h1,h2,.tbl tr,li{{break-inside:avoid}}
 body{{font:14px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#101828;background:#fff;max-width:7.2in;margin:24px auto;padding:0 16px}}
 h1{{font-size:24px;margin:0 0 2px}}h2{{font-size:15px;margin:20px 0 6px;border-bottom:2px solid #5b4bd6;padding-bottom:3px;text-transform:uppercase;letter-spacing:.06em}}
 .muted{{color:#475467;font-size:12.5px}}ul{{margin:0;padding-left:18px}}li{{margin:0 0 7px}}li span{{display:block}}
 a{{color:#175cd3}}.tbl{{border-collapse:collapse;width:100%}}.tbl td,.tbl th{{border-bottom:1px solid #d0d5dd;padding:4px 8px 4px 0;text-align:left;font-size:13px}}
-@media print{{body{{margin:0;padding:0;max-width:none}}a{{color:#101828;text-decoration:none}}}}
+@media print{{body{{margin:0;padding:0;max-width:none;font-size:11.5px;line-height:1.35}}a{{color:#101828;text-decoration:none}}h1{{font-size:20px}}
+h2{{margin:11px 0 4px;font-size:13px}}li{{margin:0 0 3px}}.muted{{font-size:11px}}.tbl td,.tbl th{{padding:2px 8px 2px 0;font-size:11.5px}}.mom td{{padding:1px 8px 1px 0}}}}
 </style></head><body>
 <h1>Weekly one-pager</h1><div class="muted">{e(key)} \u00b7 {start + dt.timedelta(days=1):%b %d} \u2013 {end:%b %d, %Y} \u00b7 NanoDx competitive monitor</div>
 <h2>Top moves</h2><ol>{mv}</ol>
 <h2>Threat change, direct competitors</h2>{threat_section_html(changes, strategy_note)}
 <h2>Upcoming catalysts (next 30 days)</h2><ul>{cat}</ul>
+{mom}
 <p class="muted" style="margin-top:22px">Public sources only. Headlines are links to the original reporting; verify before acting.</p>
 </body></html>"""
 
@@ -2273,7 +2334,12 @@ def weekly(embed=False):
     moves5 = top_moves([i for i in this_wk if item_date(i) <= end.isoformat()])   # a future-dated item is a catalyst, not a move
     catalysts = upcoming_catalysts(history, end)
     note_public = "" if pub_now else "Threat levels are sent by email only (publish_strategy is off for this public repository)."
-    one_public = onepager_html(key, start, end, moves5, changes if pub_now else [], note_public, catalysts)
+    prior_weeks = []
+    for pj in sorted((DATA / "weekly").glob("20*.json")):
+        if pj.stem < key:
+            prior_weeks.append({c["name"]: c.get("this_week", 0) for c in load_json(pj, {}).get("counts") or []})
+    mom_rows = momentum_rows(counts, prior_weeks[-7:])
+    one_public = onepager_html(key, start, end, moves5, changes if pub_now else [], note_public, catalysts, mom_rows)
     rows_html = "".join(
         f"<tr><td style='padding:6px 0;border-bottom:1px solid #eaecf0'>{e(c['name'])}</td>"
         f"<td style='padding:6px 0;border-bottom:1px solid #eaecf0;text-align:right'>{c['this_week']}</td>"
