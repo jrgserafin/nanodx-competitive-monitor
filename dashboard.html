@@ -1713,6 +1713,11 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
 .ev-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
 .ev-date{display:inline-block;min-width:120px;font-variant-numeric:tabular-nums;margin-right:8px}
 @media(max-width:700px){.ev-date{display:block}}
+
+/* B9: watchlist and saved views */
+.wl-add{display:flex;gap:8px;align-items:center;margin-top:12px}.wl-add select{min-height:44px;min-width:200px}
+.wl-co h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wl-co ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.sv{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.sv input{min-height:44px;min-width:150px}.sv select{min-height:44px}
 </style>
 </head>
 <body class="gated">
@@ -1853,6 +1858,11 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
       <div id="tdQuietTxt"><b>Quiet night.</b> Nothing new has been picked up since your last visit, and nothing is dated in the next 30 days. Check back after the next morning run.</div>
     </div>
     <div class="card pad sect" id="tdMatters" hidden><h2 class="h">What matters</h2><ol class="td-list" id="tdMattersList"></ol><p class="td-note" id="tdAiNote" hidden>Ranked by how many keywords matched and how recent the item is. AI ranking and threat levels turn on when the Anthropic key is added.</p></div>
+    <div class="card pad sect" id="tdWatch"><h2 class="h">My watchlist</h2>
+      <p class="note" id="tdWatchNote"></p>
+      <div id="tdWatchBody"></div>
+      <div class="wl-add no-print"><label class="sr" for="wlPick">Company to watch</label><select id="wlPick"></select> <button type="button" class="btn" id="wlAdd">Watch</button></div>
+    </div>
     <div class="card pad sect" id="tdNew" hidden><h2 class="h" id="tdNewH">New since your last visit</h2><div id="tdNewBody"></div></div>
     <div class="brk" aria-hidden="true"><span></span><svg class="art"><use href="#a-ribbon"/></svg><span></span></div>
     <div class="card pad sect" id="tdEvents"><h2 class="h">Next 30 days</h2><div id="tdEventsBody"></div></div>
@@ -2009,6 +2019,13 @@ tr.trk-chg>*{background:rgba(120,200,255,.12)}
       <select id="fSrc" aria-label="Source"><option value="">All sources</option></select>
       <select id="fRange" aria-label="Date range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option></select>
       <label class="tog"><input type="checkbox" id="fSig"> Key moves only</label>
+      <span class="sv" role="group" aria-label="Saved views">
+        <label class="sr" for="svList">Saved views</label><select id="svList"><option value="">Saved views</option></select>
+        <label class="sr" for="svName">Name for this view</label><input id="svName" type="text" maxlength="40" placeholder="Name this view" autocomplete="off">
+        <button class="btn" type="button" id="svSave">Save view</button>
+        <button class="btn" type="button" id="svDel" disabled>Delete</button>
+      </span>
+      <span class="note" id="svMsg" role="status"></span>
       <button class="btn" type="button" id="csvBtn" title="Download these results as a spreadsheet"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Export CSV</button>
     </div>
     <div class="note" id="count" style="margin:0 0 8px"></div>
@@ -2836,6 +2853,7 @@ var NxWave = (function(){
   });
   function renderData(first){
     try { renderToday(); } catch(e){ console.error(e); }
+    try { renderWatch(); initViews(); } catch(e){ console.error(e); }
     var srcs = S.health.sources || [];
     var ss = sourceStats(), skip = ss.skip, ok = ss.ok, bad = ss.bad;
     var when = S.health.checked ? new Date(S.health.checked) : null;
@@ -3248,6 +3266,47 @@ var NxWave = (function(){
         + groups[m].map(function(i){ var end = i.end_date && i.end_date !== itemDate(i) ? " to " + i.end_date : "";
             return '<li><b class="ev-date">' + esc(i.date_label || itemDate(i)) + esc(end) + '</b><span class="trk-tag">' + esc(evType(i)) + "</span> " + esc(i.competitor) + ' · <a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("") + "</ul></section>"; }).join("");
     $("evCount").textContent = rows.length + " of " + all.length + " upcoming dates";
+  }
+  /* ---------- B9: watchlist and saved views (this browser only; localStorage inside try/catch) ---------- */
+  var MEM = {};   /* fallback when the browser refuses storage: kept for this tab only */
+  function lsGet(k, d){ try { var v = localStorage.getItem(k); if (v !== null) return JSON.parse(v); } catch(e){} return MEM.hasOwnProperty(k) ? MEM[k] : d; }
+  function lsSet(k, v){ MEM[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+  function watchList(){ var w = lsGet("ndx-watchlist", []); return Array.isArray(w) ? w.filter(function(n){ return S.comps.some(function(c){ return c.name === n; }); }) : []; }
+  function watchSet(list){ lsSet("ndx-watchlist", list); renderWatch(); }
+  function wlToggle(name){ var w = watchList(), ix = w.indexOf(name); if (ix >= 0) w.splice(ix, 1); else w.push(name); watchSet(w); return ix < 0; }
+  function wlButton(btn, name){ if (!btn) return; var paint = function(){ var on = watchList().indexOf(name) >= 0; btn.textContent = on ? "Watching" : "Watch"; btn.setAttribute("aria-pressed", on ? "true" : "false"); };
+    paint(); btn.onclick = function(){ var on = wlToggle(name); paint(); toast(on ? name + " added to My watchlist" : name + " removed from My watchlist"); }; }
+  window.nxWatch = {list: watchList, toggle: wlToggle};
+  function renderWatch(){
+    var w = watchList(), pick = $("wlPick"); if (!pick) return;
+    var names = S.comps.map(function(c){ return c.name; }).sort(function(a, b){ return a.localeCompare(b); }).filter(function(n){ return w.indexOf(n) < 0; });
+    pick.innerHTML = names.map(function(n){ return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("");
+    $("wlAdd").disabled = !names.length; $("wlAdd").onclick = function(){ if (pick.value) { var l = watchList(); l.push(pick.value); watchSet(l); } };
+    $("tdWatchNote").textContent = w.length ? "Companies you chose to follow. This list stays in this browser only." : "No companies yet. Pick one below, or press Watch on any company profile. This list stays in this browser only.";
+    var d7 = daysAgo(7);
+    $("tdWatchBody").innerHTML = w.map(function(n){
+      var mine = S.items.filter(function(i){ return hasTag(i, n) && !i.event; }).sort(function(a, b){ return itemDate(b).localeCompare(itemDate(a)); });
+      var wk = mine.filter(function(i){ return itemDate(i) >= d7; });
+      return '<div class="td-grp wl-co" data-co="' + esc(n) + '"><h3><a href="#company/' + esc(slugOf(n)) + '">' + esc(n) + "</a> " + momentumBadge(n) + ' <span class="note">' + wk.length + " new in 7 days</span> "
+        + '<button type="button" class="btn wl-rm" data-co="' + esc(n) + '" aria-label="Stop watching ' + esc(n) + '">Stop watching</button></h3><ul>'
+        + (mine.slice(0, 3).map(function(i){ return '<li><a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a> <span class="note">' + esc(i.source) + " · " + esc(itemDate(i)) + "</span></li>"; }).join("") || '<li class="note">Nothing collected yet.</li>') + "</ul></div>"; }).join("");
+    $("tdWatchBody").onclick = function(e){ var b = e.target.closest(".wl-rm"); if (!b) return; var l = watchList(); l.splice(l.indexOf(b.dataset.co), 1); watchSet(l); };
+  }
+  function views(){ var v = lsGet("ndx-views", []); return Array.isArray(v) ? v : []; }
+  function initViews(){
+    var sel = $("svList"); if (!sel || sel.dataset.ready) return; sel.dataset.ready = "1";
+    var fill = function(cur){ sel.innerHTML = '<option value="">Saved views</option>' + views().map(function(v, i){ return '<option value="' + i + '">' + esc(v.name) + "</option>"; }).join(""); sel.value = cur === undefined ? "" : String(cur); $("svDel").disabled = sel.value === ""; };
+    fill();
+    $("svSave").onclick = function(){
+      var name = $("svName").value.trim(); if (!name) { $("svMsg").textContent = "Type a name first."; $("svName").focus(); return; }
+      var state = {name: name, q: $("q").value, co: $("fCo").value, src: $("fSrc").value, range: $("fRange").value, sig: $("fSig").checked};
+      var l = views().filter(function(v){ return v.name !== name; }); l.push(state); l = l.slice(-20);
+      var ok = lsSet("ndx-views", l); fill(l.length - 1); $("svName").value = "";
+      $("svMsg").textContent = ok ? 'Saved "' + name + '" in this browser.' : 'Saved "' + name + '" for this tab only: the browser does not allow storage.';
+    };
+    sel.onchange = function(){ var v = views()[+sel.value]; $("svDel").disabled = sel.value === ""; if (!v) return;
+      ensureView("activity"); $("q").value = v.q; $("fCo").value = v.co; $("fSrc").value = v.src; $("fRange").value = v.range; $("fSig").checked = !!v.sig; S.limit = 40; S.fresh = false; S.day = null; renderFeed(); $("svMsg").textContent = 'Applied "' + v.name + '".'; };
+    $("svDel").onclick = function(){ if (sel.value === "") return; var l = views(), v = l[+sel.value]; l.splice(+sel.value, 1); lsSet("ndx-views", l); fill(); $("svMsg").textContent = 'Deleted "' + (v ? v.name : "") + '".'; };
   }
   /* ---------- quick search ---------- */
   var qsSel = 0, qsRows = [], qsLast = null;
@@ -3694,7 +3753,7 @@ var NxWave = (function(){
     var facts = [["Headquarters", p.hq], ["Founded", p.founded], ["Stage", p.stage], ["Employees", p.employees], ["Listing", p.ticker], ["Customers", p.customers]].filter(function(f){ return f[1]; });
     var html = '<div class="dh"><span class="av" style="--tc:' + TIERC[t] + '">' + NxEmblem.svg(name, catOf(c)) + '</span><div style="flex:1;min-width:180px"><div class="sub"><span class="tier ' + t + '">' + (t === "topic" ? (c.workstream ? "Research topic" : "Market topic") : t === "direct" ? "Direct competitor" : "Indirect competitor") + '</span> ' + esc(catOf(c)) + '</div>'
       + '<h3 id="dTitle">' + esc(name) + '</h3><div class="sub">' + (c.website ? '<a href="' + esc(safeUrl(c.website)) + '" target="_blank" rel="noopener">' + esc(c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + ' ' + ic("ext") + '</a>' : '') + '</div></div>'
-      + '<div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="dCsv">' + ic("download") + 'CSV</button><button class="btn" id="dLink">' + ic("link") + 'Copy link</button><button class="btn" id="dPrint">' + ic("print") + 'Print</button><button class="btn icon-btn" id="dClose" aria-label="Close">' + ic("close") + '</button></div></div>'
+      + '<div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="dWatch" type="button" aria-pressed="false">Watch</button><button class="btn" id="dCsv">' + ic("download") + 'CSV</button><button class="btn" id="dLink">' + ic("link") + 'Copy link</button><button class="btn" id="dPrint">' + ic("print") + 'Print</button><button class="btn icon-btn" id="dClose" aria-label="Close">' + ic("close") + '</button></div></div>'
       + '<div class="db">'
       + '<div class="mini"><div><b>' + recent.length + '</b><span>items · 30 days</span></div><div><b>' + recent.filter(isSig).length + '</b><span>key moves · 30 days</span></div>' + (isTopic
         ? '<div><b>' + mine.length + '</b><span>items on record</span></div><div><b>' + sourcesFor(name).length + '</b><span>sources watched</span></div></div>'
@@ -3734,6 +3793,7 @@ var NxWave = (function(){
     $("dClose").onclick = closeCompany; $("dPrint").onclick = function(){ window.print(); };
     $("dLink").onclick = function(){ var u = location.origin + location.pathname + "#company/" + slugOf(name);
       (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ toast("Link copied: share it to open " + name + " directly"); }, function(){ window.prompt("Copy this link", u); }); };
+    wlButton($("dWatch"), name);
     $("dCsv").onclick = function(){ downloadCSV(mine, "nanodx-" + name.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".csv"); toast(mine.length + " rows exported"); };
     setTimeout(function(){ $("dClose").focus({preventScroll:true}); }, 60);
     try { history.replaceState(null, "", "#company/" + slugOf(name)); } catch(e){}
