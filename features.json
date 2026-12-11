@@ -762,14 +762,14 @@
       "id": "B5",
       "area": "Intelligence",
       "title": "Hiring signals",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Roles opened and closed per company grouped by function (R&D, regulatory, commercial) with a 90-day trend.",
       "verify": [
         "fixture tests of the open/close tracking and function grouping",
         "Playwright test"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "1a82927: Full suite 276 passed (Companies win32 baselines refreshed on purpose). Collector keeps data/hiring.json per company: each role with function (read from the title by keyword), opened and closed dates, daily open count. First read of a board is a baseline, not counted as opened; a missing role is closed that day; returning roles reopen; 120-day pruning. #hiring page: per company open now and open/opened/closed for R&D, Regulatory, Commercial, Other, 90-day weekly opened/closed bars, role links, empty state. No company has a job board configured in competitors.yaml, so the live page shows the empty state until one is added (no slugs invented). tests/test_hiring.py 6 tests + 2 collector tests; axe clean at 1440 and 390 px."
     },
     {
       "id": "B6",
