@@ -667,7 +667,7 @@
       "id": "S4",
       "area": "Design",
       "title": "Design audit against DESIGN.md",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Every tab at 1440 and 390 px compared with DESIGN.md; the 5 biggest gaps listed in DECISIONS.md; the top 3 fixed (glass depth, type hierarchy, spacing) with before and after screenshots, axe clean.",
       "verify": [
         "DECISIONS.md lists 5 gaps",
@@ -676,7 +676,7 @@
         "visual baselines refreshed on purpose"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "6756636: Full suite 231 passed. Audit of all 7 tabs at 1440 and 390 px against DESIGN.md: five gaps listed in DECISIONS.md (glass depth, type hierarchy, spacing fixed; Today why-it-matters line blocked on the AI key; phone tab bar and matrix scroll hint left as a small follow-up). Before and after contact sheets in tests/visual/audit/. tests/test_design_audit.py: every tab at both sizes has frosted translucent cards with a bright top edge, 18 px sentence-case card titles, 20 px card gaps, three-column What matters on a laptop, no sideways scroll, axe clean. Win32 baselines refreshed on purpose."
     },
     {
       "id": "S5",
