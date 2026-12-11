@@ -734,7 +734,7 @@
       "id": "B3",
       "area": "Intelligence",
       "title": "Trial tracker",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A Trials view lists every tracked trial with phase, status, enrollment, dates and sponsor, sortable and filterable, with changes since the last visit highlighted.",
       "verify": [
         "parser test for phase and enrollment",
@@ -742,7 +742,7 @@
         "axe clean"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "bd7942f: Full suite 261 passed. #trials page (reached from Companies): company, trial, phase, status, enrollment, start, primary completion, completion, sponsor, updated. collect_trials now also writes data/trials.json from the registry (trial_record: missing fields stay empty and show Not stated); until a run writes it the page falls back to the collected trial items. Sortable headers with aria-sort, company/status/phase filters, changes since last visit (new trial, status changed, updated) highlighted from localStorage saved on leave, first-visit message. tests/test_trials.py 7 tests plus 2 collector tests; axe clean at 1440 and 390 px."
     },
     {
       "id": "B4",

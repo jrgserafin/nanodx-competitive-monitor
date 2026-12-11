@@ -6,7 +6,7 @@ Run 4 (branch claude/run-4, PR 6): Q1-Q4 are all passing with evidence in featur
 
 ## Resume here
 
-Run 5 (branch claude/run-5, PR 7) is in progress. Next feature to build: **B3** (see features.json, order list: S2-S6, B1-B10, C1-C6, D9-D12). Rules: full suite green, record evidence with the feature, commit and push after every feature; do not merge. Test venv: C:/Code/pages-work/venv-nxapp; run `python monitor.py build-site` before browser tests; run the suite without PYTHONUTF8. Human steps still open: review and merge PR 7, add the secrets in BLOCKERS.md.
+Run 5 (branch claude/run-5, PR 7) is in progress. Next feature to build: **B4** (see features.json, order list: S2-S6, B1-B10, C1-C6, D9-D12). Rules: full suite green, record evidence with the feature, commit and push after every feature; do not merge. Test venv: C:/Code/pages-work/venv-nxapp; run `python monitor.py build-site` before browser tests; run the suite without PYTHONUTF8. Human steps still open: review and merge PR 7, add the secrets in BLOCKERS.md.
 
 ## Run log
 _(One line per finished or attempted feature: date · id · result · commit · notes.)_
@@ -63,3 +63,4 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-11 · S6 · passing · 597525c · S6 known limits: fixed what is fixable, documented the rest
 - 2026-12-11 · B1 · passing · 08bec28 · B1 head-to-head compare
 - 2026-12-11 · B2 · passing · f22cbff · B2 weekly what-changed on profile
+- 2026-12-11 · B3 · passing · bd7942f · B3 trial tracker page
