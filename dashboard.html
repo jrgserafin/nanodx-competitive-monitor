@@ -1678,6 +1678,11 @@ h2.h a,h2.h button.lnk{font:600 14px var(--body,inherit);letter-spacing:0;text-t
 .cmp-who{display:none;font-weight:600;color:var(--ink)}
 .cmp-share{margin:12px 0 0;word-break:break-all}
 @media(max-width:700px){.cmp-pick{grid-template-columns:1fr}.cmp-row{grid-template-columns:1fr;gap:14px}.cmp-who{display:block;margin-bottom:4px}.cmp-row.cmp-top .cmp-cell+.cmp-cell{border-top:1px solid var(--line);padding-top:14px}}
+
+/* B2: what changed */
+.chg-sum{margin:0 0 8px;color:var(--ink2);font-size:14.5px}
+#pfChanges h5{margin:12px 0 4px;font-size:14px;font-weight:600;color:var(--ink)}
+#pfChanges ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
 </style>
 </head>
 <body class="gated">
@@ -3292,6 +3297,39 @@ var NxWave = (function(){
   function slugOf(n){ return String(n).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
   function compBySlug(sl){ return S.comps.filter(function(c){ return slugOf(c.name) === sl; })[0]; }
   function nctOf(i){ var m = String(i.url || "").match(/\/study\/(NCT\d+)/); return m ? m[1] : ""; }
+  /* ---------- B2: what changed in the last 7 days (by when this site first saw each record) ---------- */
+  function trialStatus(i){ return (String(i.title).match(/\(([^()]+)\)\s*$/) || [])[1] || ""; }
+  function changesFor(mine, sinceIso){
+    var seen = function(i){ return (i.first_seen || "") >= sinceIso; }, byT = {};
+    mine.forEach(function(i){ var n = nctOf(i); if (n && i.source === "Clinical trial" && !i.event) (byT[n] = byT[n] || []).push(i); });
+    var newTrials = [], status = [];
+    Object.keys(byT).forEach(function(n){
+      var L = byT[n].slice().sort(function(a, b){ return (a.first_seen || "").localeCompare(b.first_seen || ""); });
+      if (seen(L[0])) { newTrials.push(L[L.length - 1]); return; }
+      var last = L[L.length - 1], prev = L[L.length - 2];
+      if (prev && seen(last) && trialStatus(last) !== trialStatus(prev)) status.push({item: last, from: trialStatus(prev) || "not stated", to: trialStatus(last) || "not stated"});
+    });
+    var pick = function(f){ return mine.filter(function(i){ return seen(i) && !i.event && f(i); }); };
+    return {newTrials: newTrials, status: status, fda: pick(function(i){ return i.source === "FDA"; }), jobs: pick(function(i){ return i.source === "Hiring"; }),
+            web: pick(function(i){ return i.source === "Website" || i.source === "RSS"; })};
+  }
+  window.nxChanges = changesFor;
+  function changesCard(name, mine){
+    var since = new Date(Date.now() - 7 * 864e5).toISOString(), c = changesFor(mine, since);
+    var link = function(i){ return '<a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(String(i.title).replace(/\s*\([^()]+\)\s*$/, "")) + "</a>"; };
+    var sec = function(label, rows){ return rows.length ? '<h5>' + label + ' · ' + rows.length + '</h5><ul>' + rows.slice(0, 6).map(function(r){ return "<li>" + r + "</li>"; }).join("") + (rows.length > 6 ? "<li>and " + (rows.length - 6) + " more in Activity</li>" : "") + "</ul>" : ""; };
+    var total = c.newTrials.length + c.status.length + c.fda.length + c.jobs.length + c.web.length;
+    return '<div class="card pad sect" id="pfChanges"><h4>What changed in the last 7 days</h4>'
+      + (total ? '<p class="chg-sum" id="pfChangeSum">' + [[c.newTrials, "new trial"], [c.status, "trial status change"], [c.fda, "new FDA record"], [c.jobs, "new job"], [c.web, "website change"]].map(function(x){
+            return "<b>" + x[0].length + "</b> " + x[1] + (x[0].length === 1 ? "" : "s"); }).join(" · ") + "</p>"
+          + sec("New trials", c.newTrials.map(function(i){ return link(i) + ' <span class="note">' + esc(nctOf(i)) + (trialStatus(i) ? " · " + esc(trialStatus(i)) : "") + "</span>"; }))
+          + sec("Trial status changes", c.status.map(function(x){ return link(x.item) + ' <span class="note">' + esc(nctOf(x.item)) + ": " + esc(x.from) + " to " + esc(x.to) + "</span>"; }))
+          + sec("New FDA records", c.fda.map(function(i){ return link(i) + ' <span class="note">' + esc(itemDate(i)) + "</span>"; }))
+          + sec("New jobs", c.jobs.map(function(i){ return link(i); }))
+          + sec("Website changes", c.web.map(function(i){ return link(i); }))
+        : '<p class="note" id="pfChangeSum">No new trials, trial status changes, FDA records, jobs or website changes were collected for ' + esc(name) + " in the last 7 days.</p>")
+      + "</div>";
+  }
   function profileExtras(name, mine, isTopic){
     var d90 = daysAgo(90), today = daysAgo(0);
     var tl = mine.filter(function(i){ return !i.event && itemDate(i) >= d90 && itemDate(i) <= today; });
@@ -3311,7 +3349,7 @@ var NxWave = (function(){
     var pubs = mine.filter(function(i){ return i.source === "Publication"; }), web = mine.filter(function(i){ return i.source === "Website" || i.source === "RSS"; });
     var jobs = S.jobs[name], jobItems = mine.filter(function(i){ return i.source === "Hiring"; });
     var srcs = sourcesFor(name);
-    return '<div class="card pad sect" id="pfTimelineCard"><h4>Timeline · last 90 days</h4>' + tlHtml + '</div>'
+    return (isTopic ? "" : changesCard(name, mine)) + '<div class="card pad sect" id="pfTimelineCard"><h4>Timeline · last 90 days</h4>' + tlHtml + '</div>'
       + '<div class="card pad sect"><h4>Clinical trials</h4>' + trHtml + '</div>'
       + '<div class="grid g2c" style="gap:12px">'
       + '<div class="card pad sect"><h4>Publications</h4>' + listOf(pubs, 6) + '</div>'
