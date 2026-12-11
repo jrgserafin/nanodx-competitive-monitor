@@ -889,14 +889,14 @@
       "id": "C5",
       "area": "Delivery",
       "title": "RSS/JSON feed and webhook",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A feed of high-signal items and an optional webhook sender that only runs when SLACK_WEBHOOK_URL exists.",
       "verify": [
         "feed tests",
         "a sender test with the network mocked and a no-op test without the secret"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "79f0dc9: Full suite 348 passed (this run also re-checked the C4 README fix). Every site build writes feed.xml (RSS 2.0) and feed.json (JSON Feed 1.1): newest 50 flagged items from the last 60 days, company, title, source, date, flag keywords, original link; no threat levels or AI text; the page advertises both with link rel=alternate. send_slack posts one message per batch of instant alerts to SLACK_WEBHOOK_URL only when that secret exists, only if it is a hooks.slack.com address, never prints it, survives network errors; with no secret it is a no-op (tested directly and through alerts()). docs/FEEDS.md, README secret table, BLOCKERS.md entry for the optional secret. tests/test_feeds.py 8 tests (feed filtering, XML and JSON validity and escaping, no-op without secret, mocked send, bad address, error path, end-to-end alerts)."
     },
     {
       "id": "C6",
