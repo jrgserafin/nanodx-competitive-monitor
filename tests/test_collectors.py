@@ -302,3 +302,30 @@ def test_r2_a_changed_registry_date_replaces_the_old_event_and_only_dated_linked
     plain = {"id": "d", "date": "2026-12-12", "url": "https://x.org/d", "title": "dated item"}
     got = monitor.upcoming_catalysts([old, new, nolink, plain], TODAY, days=30)
     assert [i["id"] for i in got] == ["d", "b"]
+
+
+def test_trial_record_keeps_only_what_the_registry_states():
+    study = {"protocolSection": {
+        "identificationModule": {"nctId": "NCT01234567", "briefTitle": "A study"},
+        "statusModule": {"overallStatus": "ACTIVE_NOT_RECRUITING", "startDateStruct": {"date": "2024-03"}, "primaryCompletionDateStruct": {"date": "2026-06-30", "type": "ESTIMATED"},
+                         "lastUpdatePostDateStruct": {"date": "2026-11-02"}},
+        "designModule": {"phases": ["PHASE2", "PHASE3"], "enrollmentInfo": {"count": 240, "type": "ESTIMATED"}},
+        "sponsorCollaboratorsModule": {"leadSponsor": {"name": "Example Sponsor"}}}}
+    r = monitor.trial_record(study)
+    assert r["nct"] == "NCT01234567" and r["status"] == "Active Not Recruiting" and r["phases"] == ["Phase 2", "Phase 3"]
+    assert r["enrollment"] == 240 and r["enrollment_type"] == "Estimated" and r["start"] == "2024-03" and r["primary_completion"] == "2026-06-30"
+    assert r["completion"] is None and r["sponsor"] == "Example Sponsor" and r["url"] == "https://clinicaltrials.gov/study/NCT01234567"
+    bare = monitor.trial_record({"protocolSection": {"identificationModule": {"nctId": "NCT09999999", "briefTitle": "Bare"}}})
+    assert bare["phases"] is None and bare["enrollment"] is None and bare["status"] is None and bare["sponsor"] is None   # nothing invented
+    assert monitor.trial_record({"protocolSection": {}}) is None
+
+
+def test_store_trials_merges_and_keeps_trials_that_left_the_page(monkeypatch, tmp_path):
+    monkeypatch.setattr(monitor, "DATA", tmp_path)
+    mk = lambda n, st: {"protocolSection": {"identificationModule": {"nctId": n, "briefTitle": n}, "statusModule": {"overallStatus": st}}}
+    monitor.store_trials("Acme", [mk("NCT00000001", "RECRUITING"), mk("NCT00000002", "COMPLETED")])
+    monitor.store_trials("Acme", [mk("NCT00000001", "COMPLETED")])
+    got = json.loads((tmp_path / "trials.json").read_text(encoding="utf-8"))["Acme"]["trials"]
+    assert [(t["nct"], t["status"]) for t in got] == [("NCT00000001", "Completed"), ("NCT00000002", "Completed")]
+    monitor.store_trials("Acme", [])
+    assert len(json.loads((tmp_path / "trials.json").read_text(encoding="utf-8"))["Acme"]["trials"]) == 2

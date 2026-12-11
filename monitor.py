@@ -442,6 +442,42 @@ def trial_milestones(name, study, today=None):
     return out
 
 
+PHASE_LABEL = {"NA": "Not applicable", "EARLY_PHASE1": "Early Phase 1", "PHASE1": "Phase 1", "PHASE2": "Phase 2", "PHASE3": "Phase 3", "PHASE4": "Phase 4"}
+
+
+def trial_record(study):
+    """B3: the facts a trial tracker shows, exactly as the registry states them. A field the registry leaves out is None,
+    never filled in. Dates are kept as the registry writes them (YYYY-MM or YYYY-MM-DD)."""
+    p = study.get("protocolSection", {})
+    ident, status, design = p.get("identificationModule", {}), p.get("statusModule", {}), p.get("designModule", {})
+    nct = ident.get("nctId", "")
+    if not nct:
+        return None
+    enr = design.get("enrollmentInfo") or {}
+    d = lambda key: (status.get(key) or {}).get("date")
+    return {"nct": nct, "title": ident.get("briefTitle", ""), "url": f"https://clinicaltrials.gov/study/{nct}",
+            "status": (status.get("overallStatus") or "").replace("_", " ").title() or None,
+            "phases": [PHASE_LABEL.get(x, x.replace("_", " ").title()) for x in design.get("phases", [])] or None,
+            "enrollment": enr.get("count"), "enrollment_type": (enr.get("type") or "").title() or None,
+            "start": d("startDateStruct"), "primary_completion": d("primaryCompletionDateStruct"), "completion": d("completionDateStruct"),
+            "sponsor": p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name") or None,
+            "updated": d("lastUpdatePostDateStruct")}
+
+
+def store_trials(name, studies):
+    """B3: keep one record per trial per company in data/trials.json (newer data replaces older; trials no longer in the
+    latest page stay, so a tracked trial never silently disappears)."""
+    recs = [r for r in (trial_record(s) for s in studies) if r]
+    if not recs:
+        return
+    store = load_json(DATA / "trials.json", {})
+    cur = {r["nct"]: r for r in store.get(name, {}).get("trials", [])}
+    for r in recs:
+        cur[r["nct"]] = r
+    store[name] = {"checked": stamp(), "trials": sorted(cur.values(), key=lambda r: r["nct"])}
+    save_json(DATA / "trials.json", store)
+
+
 def collect_trials(name, sponsor, cfg, ent):
     url = ("https://clinicaltrials.gov/api/v2/studies?query.spons=" + urllib.parse.quote(sponsor)
            + "&sort=LastUpdatePostDate:desc&pageSize=10")
@@ -449,7 +485,9 @@ def collect_trials(name, sponsor, cfg, ent):
     if terms:  # big sponsors: only trials about our space
         url += "&query.term=" + urllib.parse.quote(" OR ".join(f'"{t}"' if " " in t else t for t in terms))
     out = []
-    for s in get(url).json().get("studies", []):
+    studies = get(url).json().get("studies", [])
+    store_trials(name, studies)
+    for s in studies:
         p = s.get("protocolSection", {})
         ident, status = p.get("identificationModule", {}), p.get("statusModule", {})
         nct = ident.get("nctId", "")
@@ -2480,7 +2518,7 @@ def build_site():
         (out / "data" / "items-archive.json").write_text(json.dumps(older, ensure_ascii=False), encoding="utf-8")   # loaded on demand
         # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
     defaults = {"items.json": [], "competitors.json": [], "health.json": {"sources": []}, "battlecards.json": {},
-                "regulatory.json": {}, "jobs.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
+                "regulatory.json": {}, "jobs.json": {}, "trials.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
                 "digests/index.json": [], "weekly/index.json": [], "status.json": {}, "items-archive.json": [], "reliability.json": {}}
     for rel, val in defaults.items():
         f = out / "data" / rel
