@@ -839,14 +839,14 @@
       "id": "C1",
       "area": "Presentation",
       "title": "Board mode",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "One click opens a 5-slide board summary (top moves, landscape, trials, FDA, momentum) in presentation mode with PDF export through print CSS.",
       "verify": [
         "Playwright test of 5 slides",
         "a PDF made from the print styles"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "275539f: Full suite 320 passed (all win32 tab baselines refreshed on purpose: the header gained a Board summary button; visual test re-run green). One click on the new header button (or key B) opens the presentation overlay with 5 slides: top moves, competitive landscape, clinical trials (counts by status and trial dates in the next 90 days), FDA (12-month counts by type and latest records), momentum (30 days against the 30 before). Save as PDF builds the same 5 slides into a print-only document, one landscape A4 page each, and restores the page after printing. A PDF made with Chromium from those print styles has exactly 5 landscape pages (checked by counting page objects and media boxes). tests/test_board.py 6 tests; axe clean at 1440 and 390 px; the daily presentation deck still works."
     },
     {
       "id": "C2",
