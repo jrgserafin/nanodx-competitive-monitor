@@ -1037,10 +1037,12 @@
    "b9af3d3b2a3c3367",
    "bc980a89471d0839",
    "1579bfd23169a331",
-   "7cb5b92d76cfa1cc"
+   "7cb5b92d76cfa1cc",
+   "e37572f6cf7b4a73",
+   "db2e1c60cfbdb951"
   ],
-  "checks": 232,
-  "collect_runs": 2,
+  "checks": 349,
+  "collect_runs": 3,
   "errors": {}
  }
 }

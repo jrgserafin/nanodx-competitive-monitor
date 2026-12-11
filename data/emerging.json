@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-11T04:25:58+00:00",
+ "checked": "2026-12-11T07:19:55+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -397,6 +397,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-07T20:09:38+00:00"
+  },
+  {
+   "id": "19a89ead464297ff",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "GE HealthCare Technologies (NasdaqGS:GEHC) Stock Forecast & Analyst Predictions",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNS2xWNE84djJ4Z3ZPaElJdzQ3bTJDaVVVWUxqOFN4a3NLM0JEdl8ydi1LMTB3VXZjS25zOG9PV3RPczdiT0t2YXozcmZtUUY0ZGgyTGhxNWdRRWFfeTEtNDQ1RmsxMGU3Zk1UVHk1QkJ1aHZPY1hPemtMRWNpaUNMMmowa3d4OTBLbDY0OVd0ai1HUQ?oc=5",
+   "date": "2026-12-07",
+   "snippet": "",
+   "publisher": "Simply Wall St",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-11T07:19:55+00:00"
   },
   {
    "id": "0b23008415bd4978",
@@ -2906,19 +2919,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-13T19:26:29+00:00"
-  },
-  {
-   "id": "3546fd3a4d154721",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Astek Diagnostics Prepping for Clinical Evaluations of Point-of-Care Pooled AST System, UTI Test",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZFc4cFV5MVgwZFA4WGR6UFQxRmQwYXplZnZkd05aemg0amYwbWxDVTlBZjdRc0VjYTlTNzZtck9NRjZkQXBrWU04cUJFam5uc0JqSkpCWXE4dFJiZEF4a29rMkh1M29CZUpiUUQ0cm1nV3JSNFNObWhqdXZEQ0hDc0NBV1laLUtnZnIwQlBDMDhKbmt2MldTZkFybDF5WFpwQWswQjRiSQ?oc=5",
-   "date": "2026-10-13",
-   "snippet": "",
-   "publisher": "GenomeWeb",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-14T11:22:14+00:00"
   }
  ],
  "scope": {
