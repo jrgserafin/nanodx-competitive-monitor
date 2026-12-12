@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-12T04:13:26+00:00",
+ "checked": "2026-12-12T07:16:16+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -852,6 +852,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-08T16:34:38+00:00"
+  },
+  {
+   "id": "4ba248148df002ae",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Biomedix - Point-of-care vascular diagnostics",
+   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFB4UWthUUlvUGhkWGFJazhZN1dteXZ5NUVBcnQxaDZtS0hXQUYzek51Yzh6RmdreUpuRVVMNWllUjNKUQ?oc=5",
+   "date": "2026-11-28",
+   "snippet": "",
+   "publisher": "yespress.io",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-12T07:16:16+00:00"
   },
   {
    "id": "764484072e192e5f",
@@ -2904,19 +2917,6 @@
    "snippet": "",
    "publisher": "BetaKit",
    "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-14T23:21:57+00:00"
-  },
-  {
-   "id": "e2a2b890d5dae056",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "CorVista System With Pulmonary Capillary Wedge Pressure Add-On Earns FDA Clearance",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSTE2VHY2bF9vVy1WT2d4ZTZ4U3lMVnF4djc4YmhLX28xb3ZmaEp3bldXbjZOMUdYZ1hVOWlnU29FRDg4Q2RnUVVSUXlVWlpGajJyb3hWMWxScDdZMktRSzRCYzJJZXdLRHJWaEtkWjRFaHhEVXlCNVdsR1lJVVhKa0hrYkpIdTdmWXY0TV9vTDQ3VTNtQnBrUjJuQ1dOVzQ1R0hXZ2FnSGZPeHh1Y0hXVkNrbkpJR0o1aFNZeU1B?oc=5",
-   "date": "2026-10-14",
-   "snippet": "",
-   "publisher": "Medical Product Outsourcing",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-14T23:21:57+00:00"
   }
