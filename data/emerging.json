@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-11T07:19:55+00:00",
+ "checked": "2026-12-12T04:13:26+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -320,6 +320,45 @@
   }
  ],
  "news": [
+  {
+   "id": "af6c7b17f0e1785c",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Startup Mantra: From grassroots diagnostics to global medtech ambitions | Hindustan Times",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNRU9rU0VwWUhSNVZubmhYeFoteHBlazBuM2NXREp3ajVDeFA4UW9rdmsySExabXBVMlY2czh1YUpYNzBvbU5jME03VUxNYXk5akpfNUt4a2R4TkV3cTduWU40aG1NeVdlQVMtRFZSS1hsLWJId3pjemdCV3VSZVBBY1ZWRXNDX29hbUx6elQ0N1I3UU8yeURzQUdQa2h4M0FPSlBQbjJfMXVXSEJWaHNUMnkzSVFYUUFEd1ZGM2xCeWZKLWRMMURrZGtueXREYTg3V3d1VlBn0gHbAUFVX3lxTFBMeV8tTWpyQXg2bjNLeFBiZWhOZU14MjBnaFZqWDlsLVN6SjNESWs0U1FTZW92VzBndHdTeHNiTElnSGRJZTlGVW40QVRKdXdLd0M3bEV5MTlxWVh2c251dDRFQUVUTmRpbUI4OTZTRVg1UzhHbkZVUDZPTHh0c0FVVE1pN1hIS0laUXVTWGZ1V1JfY0Nwc0E0Q1VaazhmNlFuT3FHMno4SUl2RElPeWhEZnNTZ0lJZ0QzbVZoMmVvZV93REl0aXUyVmlyOWpJSUtTU0ZFR05jWEJXVQ?oc=5",
+   "date": "2026-12-12",
+   "snippet": "",
+   "publisher": "Hindustan Times",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-12T04:13:26+00:00"
+  },
+  {
+   "id": "89ebeff8ba6c6aaf",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Point of Care Diagnostics Market to Reach USD 94.1 Billion by 2036, Growing at 7.0% CAGR",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOOGpZcDM0OGQwTVIyU0tmbVFDNm0wSFpzX1NMYzJqX2I4cHFxMUVHTF9WTGc2S3RtQVVVWS0tYUdCMkVnMXVSWWxNQ0pwZlFvdXZvcWJ4Q2JHVVRoN2Nscmt6Y1RYS2EwdUt5SHhoczBlSkxzRGdDdmg2d1hPVXlKLVZGY3R5cnVwM3gxVXprMHVTNXZ0TWQzbk5R?oc=5",
+   "date": "2026-12-11",
+   "snippet": "",
+   "publisher": "openPR.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-12T04:13:26+00:00"
+  },
+  {
+   "id": "7482ec2002fe3b3e",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "AI-Enabled Clinical Laboratory Analyzer Market Size & Trends Report, 2027-2036",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSjdGR3ltRnRjUFdyLWU5MWxQN1l5OFNkV1ZucDlNWFRtd2hpQ1dJOTZRS2FwOUhnVmRuWFNsZFlVT3ZjTldzamxvN25aaExwUlNLYlNkVl9ydTBHLUlUMjJLYXRfNUx4YWlWVnFWZ1NMaV9pMHd2anVGcElYMS1HSkN0dWRzNklTZGVUZmRlWWs?oc=5",
+   "date": "2026-12-10",
+   "snippet": "",
+   "publisher": "SNS Insider",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-12T04:13:26+00:00"
+  },
   {
    "id": "285d79608eebdb38",
    "competitor": "Emerging (POC)",
@@ -722,6 +761,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-08T20:26:22+00:00"
+  },
+  {
+   "id": "9ce150ddf8aaf537",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "List of 175 Native AI in Healthcare Startups in Canada & Market Trends (Nov 2026)",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRXZXZ1JCZmZqZ1VxMndHc3JnVHh4bGZhNnd3YTAwTGYtQ1B0dXRDeTA5djRMQkpRZTZBaXlHZXBkYWgzdFUwVjN2RGNsZE5EOER1SzhSd3pqTXUzUGZUbzRwZ2RfeG9OWnBUVExtTWh3NHVkMVVZaVpKTDF1OHhfWDhzbmJHdDVOMHdDWUgzRERxWWM4VzFNME1Td05MTGd0cG41bExzQ2dBZEZJYWk2bGV0ZDZBaEs1?oc=5",
+   "date": "2026-11-30",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-12T04:13:26+00:00"
   },
   {
    "id": "64257a5fa8be2a86",
@@ -2867,58 +2919,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-14T23:21:57+00:00"
-  },
-  {
-   "id": "ec84fba5d3184329",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Meet the 55 deep tech startups pitching investors at UNSW’s showcase",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTHJzQ3F2ckpJREVUemZjQzU5LTFDUzNxMkI4R3pZcmtpSVRabzY1a0lwTFU5MDBJWnhwVWxLUlV1Sk42Qkh1SGFrb2Jzel9EX3FxNEl6RDc5MkllakZQbEYydU9VTjgwbFEtSTdkR2E4WkthYnZDYy03MWk5Z09zeUVMVnVJUlJYakQ4eG1GdGk4cUtnNjNoamFNTUlYSnpsNEF0U3lmWTBfajI3NFUtdmN1c0M?oc=5",
-   "date": "2026-10-14",
-   "snippet": "",
-   "publisher": "Startup Daily",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-21T15:27:11+00:00"
-  },
-  {
-   "id": "cadf73d0c81b2ea1",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Nexsen Limited (ASX:NXN): Rapid Diagnostics Development and 2026 Regulatory Milestones",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPam1ZOWFZcDFjY0lscm8zanBTWlNZNGRPQU5KV2MwY1daUzFmbWdlNlpoeEJzejgyWHJsZnlCVHpfNHhKY0ZrZ0JybnRHOG1UcnVGNEdMYUgtMWI0ZG93TmdUQl9wTVRfTE5TeWVrUzVhLTZLUll3R1hMamVCa3M1TVNoRTh2X2FxdXlkX0l6STN0V2FCOVFtdWdSQ3prN3ROTFYydXljeWlyTXozNDg0UzIzY192Ykt3SGdNSWVn?oc=5",
-   "date": "2026-10-14",
-   "snippet": "",
-   "publisher": "Kalkine",
-   "query": "\"rapid test\" \"brain injury\"",
-   "tbi": false,
-   "first_seen": "2026-10-22T11:23:50+00:00"
-  },
-  {
-   "id": "c3a90549e754abb2",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Abram Scientific Awarded Up To $8.3 Million under a DARPA Contract to Advance Rapid, Portable Blood Coagulation Diagnostics for Trauma Care",
-   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQemdRN2kxOTA3cnlpTll4X1o1MzUwUkpCelItQVJnTHNmOVFpcFRzOFBoX1Z2YzhzZkRzVjZIR3dFMG8xcWNYUjdLOUN5bnVad2RNeWQ2cUgxbjgyUTl1TmhORlk0ZFIxTlBjX0ozbHdKS0tUUUtoeXFvaXdUZEg2d3A4R2NJU25xdkRkVGFTNE5ZcDNFZVRzVktoNWVvVV9DU252b0NCRVc5UzhJd0pSY0ppTkJoczlhZVRJbVBKV3dMRXNaek1HeHFPWUZuOFhwR2p2dlFaQ3dKVWk1a2FFZUhvblpqLUVJNGROWW9nTDNObWtVVWFTcWp3V1ZjQzZNSDYzRGtGeW4?oc=5",
-   "date": "2026-10-13",
-   "snippet": "",
-   "publisher": "BioSpace",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-13T14:06:47+00:00"
-  },
-  {
-   "id": "f3258dc38da0b769",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Abram snags $8.3M US DoD contract to advance blood coagulation diagnostic",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRkpKdG1CRUdRa1M1VF9ZOWlQRzB2aVFXUHlkQ0JVRjMzS1R2dHIyVUJiRjBnVldZOGY5R19WZWlRZlVUTF9JUWFmajRqa3RQOEU0NHVyR3VEbV8wUUFpZUN0Z0JwNU1iNmRnZzRyOGRJZTdHLXNkS1dIdmhkMENkYjM3S0U3RFFiWDJrUlZ5WmtJNVFxRzlVQ2xqTnRqVlhwVXByZVVHOWlrek9mRDlDNjNsaw?oc=5",
-   "date": "2026-10-13",
-   "snippet": "",
-   "publisher": "Medical Device Network",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-13T19:26:29+00:00"
   }
  ],
  "scope": {
