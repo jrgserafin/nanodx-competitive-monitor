@@ -902,13 +902,13 @@
       "id": "C6",
       "area": "Presentation",
       "title": "Print styles for every tab",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "Every tab prints cleanly.",
       "verify": [
         "a Playwright print check on every tab"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "cf3b268: Full suite 361 passed (the first full run found one regression, the company-profile print showing the open tab behind it; fixed and re-run). Print styles in dashboard.html: the open tab alone prints as a light page (no header, tabs, footer, buttons, form controls, glass, shadows or dark gradients), dark text, status chips outlined, tables unclipped with wrapping cells, cards and rows kept whole, wide tabs on A4 landscape, a profile still prints alone. tests/test_print_tabs.py runs a Playwright print check on all 13 views (7 tabs and compare, trials, FDA, hiring, publications, events): exactly one view shows, no chrome or controls, white page, no light text, no sideways overflow, under 12 percent dark ink, and Chromium makes a PDF of 1 to 40 pages. Screenshots tests/screenshots/C6-*.png checked by eye."
     },
     {
       "id": "D9",
