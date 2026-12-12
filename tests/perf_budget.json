@@ -1,0 +1,10 @@
+{
+ "_about": "D10 performance budget. page_bytes is _site/index.html; js_bytes is all inline and local script bytes. Growth beyond max_growth fails CI unless a note below records the new size and the reason. Timings are for a repeat visit (intro already seen) on the CI runner.",
+ "page_bytes": 388186,
+ "js_bytes": 175427,
+ "max_growth": 0.15,
+ "repeat_visit_ms": 1500,
+ "splash_ms": 3000,
+ "recorded": {"date": "2026-12-11", "machine": "developer laptop, Windows, Chromium via Playwright", "repeat_visit_ms_best_of_3": 319, "splash_ms_best_of_3": 1680},
+ "notes": []
+}

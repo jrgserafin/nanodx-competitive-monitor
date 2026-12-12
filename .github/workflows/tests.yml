@@ -46,6 +46,11 @@ jobs:
         env:
           REQUIRE_VISUAL: "1"
         run: python -m pytest -q tests/test_visual.py -rs
+      # D10: repeat-visit load must show Today within 1.5 s on this runner; page and JS size may not grow >15% without a note
+      - name: Performance budget
+        env:
+          REQUIRE_PERF: "1"
+        run: python -m pytest -q -s tests/test_perf_budget.py
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4

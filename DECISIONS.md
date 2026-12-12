@@ -152,3 +152,8 @@ Every "Known limit", "Known issue" and "Not verified" note found in DECISIONS.md
 - **One run per push:** the Tests workflow now triggers on `pull_request` only, and its jobs run only when the head branch starts with `claude/`. Before, each push ran once as a push and once as a pull request. Consequence: pushes to branches without a pull request, and pull requests from other branch names, are no longer checked by this workflow. main is only written by the monitor workflow and merged pull requests.
 - **Cadence:** from now on at most one push per 3 features (commits stay local between pushes; Resume here in PROGRESS.md is committed with each feature). Exception: a push that fixes CI.
 - Refresh routine after any intended design change: push, run update-baselines, pull the bot commit, look at the changed PNGs.
+
+## D10: what the performance budget measures
+- **Repeat visit** = a visit after the intro has been seen (the page then goes straight to Today). The budget is on the time until Today's "What matters" card has content: 1.5 s, best of three loads, measured by Playwright on the CI runner (visual job). Recorded locally: 319 ms.
+- **The splash screen** (the loader that fades out on every visit, about 1.7 s locally) is a design choice and is not counted inside the 1.5 s; it has its own, looser limit of 3 s so a slower splash is still caught. Counting it would fail the budget by design, not by a slow page.
+- **Size**: index.html (388,186 bytes) and the JS inside it (175,427 bytes) are recorded in tests/perf_budget.json. More than 15 percent growth fails unless the same file has a note naming the metric, the new size and the reason. Data files are not in the size budget because they grow daily by design.
