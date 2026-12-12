@@ -926,13 +926,13 @@
       "id": "D10",
       "area": "Operations",
       "title": "Performance budget",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "CI fails when repeat-visit load exceeds 1.5 s on the runner or the page weight grows more than 15 percent without a note.",
       "verify": [
         "a budget test and the recorded baseline"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "8cae8fd: Full suite 371 passed. tests/perf_budget.json records the baseline (index.html 388,186 bytes, JS 175,427 bytes, repeat visit 319 ms best of 3, splash 1680 ms). tests/test_perf_budget.py fails when a repeat visit takes over 1.5 s to show Today's content (best of 3, Playwright, run on the CI runner by a new step in the visual job with REQUIRE_PERF=1), when the splash exceeds 3 s, or when page or JS bytes grow more than 15 percent over the baseline without a note (metric, new size, reason) in the budget file; the rule itself is unit-tested (within limit, over limit, note accepted, note without reason, note too small, note for another metric). DECISIONS.md explains why the splash screen is measured separately."
     },
     {
       "id": "D11",
