@@ -44,6 +44,7 @@ import time
 import urllib.parse
 import urllib.robotparser
 import xml.etree.ElementTree as ET
+import zipfile
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
@@ -2752,6 +2753,77 @@ def split_recent(items, today=None, days=ITEMS_WINDOW_DAYS):
     return recent, older
 
 
+SNAP_MANIFEST = "SNAPSHOT.json"
+
+
+def _data_files(root):
+    return sorted(f for f in Path(root).rglob("*") if f.is_file() and "__pycache__" not in f.parts)
+
+
+def make_snapshot(out_dir, data_dir=None, today=None):
+    """D9: one zip of everything the monitor has collected (the data/ folder), with a manifest of sizes and SHA-256 hashes so a restore can
+    prove the copy is whole. Only the data folder: no secrets, no browser notes or watchlists (those live in each browser)."""
+    data_dir = Path(data_dir or DATA)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    day = (today or today_et()).isoformat()
+    files = _data_files(data_dir)
+    if not files:
+        raise SystemExit(f"Nothing to snapshot: {data_dir} has no files.")
+    manifest = {"format": 1, "created": stamp(), "day": day, "files": {}}
+    dest = out_dir / f"nanodx-data-{day}.zip"
+    with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in files:
+            rel = f.relative_to(data_dir).as_posix()
+            raw = f.read_bytes()
+            manifest["files"][rel] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+            z.writestr(zipfile.ZipInfo(f"data/{rel}", date_time=(1980, 1, 1, 0, 0, 0)), raw, zipfile.ZIP_DEFLATED)
+        z.writestr(SNAP_MANIFEST, json.dumps(manifest, indent=1, sort_keys=True))
+    print(f"Snapshot written: {dest.name} ({len(files)} files, {dest.stat().st_size // 1024} KB)")
+    return dest
+
+
+def verify_snapshot(zip_path):
+    """Return the manifest if every listed file is present with the right size and hash and nothing extra is inside; otherwise raise ValueError."""
+    with zipfile.ZipFile(zip_path) as z:
+        if SNAP_MANIFEST not in z.namelist():
+            raise ValueError("not a NanoDx snapshot: SNAPSHOT.json is missing")
+        manifest = json.loads(z.read(SNAP_MANIFEST))
+        listed = manifest.get("files") or {}
+        names = {n for n in z.namelist() if n != SNAP_MANIFEST}
+        for n in names:                                              # no path can leave the data folder
+            if not n.startswith("data/") or n.startswith("/") or ".." in Path(n).parts or "\\" in n or ":" in n:
+                raise ValueError(f"unsafe path inside the snapshot: {n}")
+        if names != {f"data/{r}" for r in listed}:
+            raise ValueError("the snapshot's files do not match its manifest")
+        for rel, meta in listed.items():
+            raw = z.read(f"data/{rel}")
+            if len(raw) != meta["bytes"] or hashlib.sha256(raw).hexdigest() != meta["sha256"]:
+                raise ValueError(f"damaged file: {rel}")
+    return manifest
+
+
+def restore_snapshot(zip_path, data_dir=None, force=False):
+    """D9: put a snapshot back. Verifies it first. A folder that already has files is only replaced with force=True, and its old contents are
+    moved aside (data.before-restore-<time>) rather than deleted."""
+    data_dir = Path(data_dir or DATA)
+    manifest = verify_snapshot(zip_path)
+    if data_dir.exists() and any(data_dir.iterdir()):
+        if not force:
+            raise SystemExit(f"{data_dir} already has files. Restore into an empty folder (--into) or add --force to move the current data aside first.")
+        aside = data_dir.with_name(f"{data_dir.name}.before-restore-{now_utc():%Y%m%dT%H%M%SZ}")
+        shutil.move(str(data_dir), str(aside))
+        print(f"Current data moved aside to {aside.name}")
+    data_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(zip_path) as z:
+        for rel in manifest["files"]:
+            target = data_dir / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(z.read(f"data/{rel}"))
+    print(f"Restored {len(manifest['files'])} files from the snapshot of {manifest['day']} into {data_dir}")
+    return manifest
+
+
 SITE_URL = "https://nanodx.app/"
 FEED_DAYS, FEED_MAX = 60, 50
 
@@ -2994,6 +3066,12 @@ def main():
     sm.add_argument("--show", action="store_true", help="print the threat levels, reasons and brief text (local runs only while publish_strategy is off)")
     sk = sub.add_parser("smoke", help="after a deploy: open the live site, click every tab, fail on console errors, an empty Today or stale data")
     sk.add_argument("--url", default="https://nanodx.app")
+    sn = sub.add_parser("snapshot", help="zip the data folder with a hash manifest (weekly backup)")
+    sn.add_argument("--out", default="snapshots")
+    rs = sub.add_parser("restore", help="restore a snapshot zip into the data folder (verifies it first)")
+    rs.add_argument("zip")
+    rs.add_argument("--into", default=None, help="restore here instead of data/")
+    rs.add_argument("--force", action="store_true", help="replace a data folder that already has files (the old one is moved aside)")
     for name in ("alerts", "digest", "weekly", "build-site", "preview-email", "health-issue"):
         sp = sub.add_parser(name)
         if name == "digest":
@@ -3013,6 +3091,13 @@ def main():
         record_quality()
     elif a.cmd == "build-site":
         build_site()
+    elif a.cmd == "snapshot":
+        make_snapshot(a.out)
+    elif a.cmd == "restore":
+        try:
+            restore_snapshot(a.zip, a.into, a.force)
+        except (ValueError, zipfile.BadZipFile) as ex:
+            sys.exit(f"Restore stopped, nothing was changed: {ex}")
     elif a.cmd == "ai-smoke":
         code = ai_smoke(show=a.show)
         if BUDGET.calls or BUDGET.capped:

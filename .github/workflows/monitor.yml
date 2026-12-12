@@ -143,6 +143,19 @@ jobs:
           SEND_EMAIL: ${{ steps.plan.outputs.send }}
         run: python monitor.py weekly
 
+      # D9: a weekly snapshot of the data folder (Monday runs and manual weekly runs), kept 90 days as a workflow artifact.
+      - name: Weekly data snapshot
+        if: steps.plan.outputs.weekly == 'true' && steps.plan.outputs.mode != 'deploy'
+        run: python monitor.py snapshot --out snapshots
+      - name: Keep the snapshot
+        if: steps.plan.outputs.weekly == 'true' && steps.plan.outputs.mode != 'deploy'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanodx-data-snapshot
+          path: snapshots/*.zip
+          retention-days: 90
+          if-no-files-found: error
+
       - name: Save data to repo
         if: steps.plan.outputs.mode != 'deploy'
         run: |
