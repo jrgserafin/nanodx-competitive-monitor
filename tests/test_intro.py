@@ -30,7 +30,7 @@ def test_first_visit_shows_the_intro_and_second_visit_lands_on_today_in_under_a_
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch()
-        ctx = b.new_context(viewport=ua.VIEWPORTS["desktop"])
+        ctx = b.new_context(bypass_csp=True, viewport=ua.VIEWPORTS["desktop"])
         pg = ctx.new_page()
         errs = []
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)

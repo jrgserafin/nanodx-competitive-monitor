@@ -15,3 +15,9 @@ in features.json, and move on to the next feature. Never ask for secret values; 
 ## Resolved
 _(move items here with the date)_
 - [x] **Claude GitHub app**: not needed. Claude pushes with George's own GitHub login. Resolved 2026-12-07.
+
+## C4: ICS_TOKEN secret needed for the calendar feed
+The code, tests and docs (docs/CALENDAR.md) are done. The feed is only written when the repository secret `ICS_TOKEN` exists, because the secret address is the protection. George: create the secret as described in docs/CALENDAR.md. Until then the site simply has no calendar file.
+
+## C5: SLACK_WEBHOOK_URL secret (optional)
+The webhook sender and its tests are done (docs/FEEDS.md). It only runs when George creates the Slack incoming webhook and stores it as the `SLACK_WEBHOOK_URL` repository secret. Not needed for the feeds.

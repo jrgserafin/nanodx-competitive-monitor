@@ -43,7 +43,32 @@
     "Q1",
     "Q2",
     "Q3",
-    "Q4"
+    "Q4",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "D9",
+    "D10",
+    "D11",
+    "D12"
   ],
   "features": [
     {
@@ -611,6 +636,328 @@
       ],
       "blocked_by": [],
       "evidence": "3220dd9: Full suite 199 passed. Cause: every emblem of a company used the same SVG ids, so the profile emblem pointed at the gradient of a copy in a hidden page and drew nothing. Ids are now unique per drawing. tests/test_print_emblem.py: no duplicate ids on the page, and in print emulation the emblem is 56 px with visible ink (failed before the fix on duplicate ids); screenshot tests/screenshots/Q4-emblem-print.png. test_art determinism check now compares the drawing, not the ids (DECISIONS)."
+    },
+    {
+      "id": "S2",
+      "area": "Testing",
+      "title": "test_source_counts independent of data age",
+      "status": "passing",
+      "acceptance": "test_source_counts reads a dedicated element for the source count, not the first number in #statusTxt, and passes when the data timestamp is 3 days old.",
+      "verify": [
+        "a Playwright test with a faked 3-day-old health.json that passes",
+        "the old test fails against the old markup (shown before the fix)"
+      ],
+      "blocked_by": [],
+      "evidence": "425a692: Full suite 227 passed. The working-source count now lives in its own element (#srcCount); test_source_counts reads it, and a new test with a 3-day-old health.json proves the header sentence starts with the age (first number 3) while the count still equals intro, Today and Overview."
+    },
+    {
+      "id": "S3",
+      "area": "Testing",
+      "title": "Visual test fails only where baselines match",
+      "status": "passing",
+      "acceptance": "The visual test fails only on platforms that have baselines; elsewhere it skips with a clear message naming the platform and how to create baselines.",
+      "verify": [
+        "a test of the skip message on a platform without baselines",
+        "CI (REQUIRE_VISUAL) still fails when linux baselines are missing"
+      ],
+      "blocked_by": [],
+      "evidence": "425a692: Full suite 227 passed. The visual test checks for baselines before starting a browser: a platform without baselines skips with one clear message naming the platform and the platforms that have baselines; CI (REQUIRE_VISUAL) fails instead. Unit test of the message."
+    },
+    {
+      "id": "S4",
+      "area": "Design",
+      "title": "Design audit against DESIGN.md",
+      "status": "passing",
+      "acceptance": "Every tab at 1440 and 390 px compared with DESIGN.md; the 5 biggest gaps listed in DECISIONS.md; the top 3 fixed (glass depth, type hierarchy, spacing) with before and after screenshots, axe clean.",
+      "verify": [
+        "DECISIONS.md lists 5 gaps",
+        "before and after screenshots in tests/screenshots",
+        "axe clean on all tabs at both sizes",
+        "visual baselines refreshed on purpose"
+      ],
+      "blocked_by": [],
+      "evidence": "6756636: Full suite 231 passed. Audit of all 7 tabs at 1440 and 390 px against DESIGN.md: five gaps listed in DECISIONS.md (glass depth, type hierarchy, spacing fixed; Today why-it-matters line blocked on the AI key; phone tab bar and matrix scroll hint left as a small follow-up). Before and after contact sheets in tests/visual/audit/. tests/test_design_audit.py: every tab at both sizes has frosted translucent cards with a bright top edge, 18 px sentence-case card titles, 20 px card gaps, three-column What matters on a laptop, no sideways scroll, axe clean. Win32 baselines refreshed on purpose."
+    },
+    {
+      "id": "S5",
+      "area": "Operations",
+      "title": "Source reliability on Help",
+      "status": "passing",
+      "acceptance": "Help shows each source kind's 30-day success rate, its last good fetch, and flags sources failing 3 or more days in a row.",
+      "verify": [
+        "fixture tests of the rate and last-good math",
+        "a Playwright test of the Help table at 390 px, axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": "37482b8: Full suite 238 passed. collect now keeps each source's checks and successes per day in data/state.json (30 days, skipped sources not counted) and writes data/reliability.json: success rate, last good fetch, failing days from the existing fail_since record, flag at 3 or more days in a row. Help has a Source reliability card (flagged first, worst rate next, first 8 rows then Show all). tests/test_reliability.py: 7 tests (counting, 30-day pruning, ordering and flags, collect end to end, table at 1440 and 390 px with axe, empty state). Counting starts at the first run after merge and the card says so."
+    },
+    {
+      "id": "S6",
+      "area": "Docs",
+      "title": "Fix every fixable known limit",
+      "status": "passing",
+      "acceptance": "Every Known limit or Known issue in DECISIONS.md and PROGRESS.md that can be fixed without secrets is fixed; the rest are listed as blocked with the reason.",
+      "verify": [
+        "a list in DECISIONS.md of each limit and its fix or blocker",
+        "tests for each fix"
+      ],
+      "blocked_by": [],
+      "evidence": "597525c: Full suite 241 passed. DECISIONS.md S6 table gives every known limit an outcome (fixed, blocked with the reason, or by design). Fixed: first data-quality report written by the first run instead of the first Monday; every scrollable table fades its cut edge (matrix on a phone). Corrected an earlier note: the tab bar already had its edge fade. tests/test_known_limits.py checks the table and the hint behaviour; test_data_quality updated for the first-report rule."
+    },
+    {
+      "id": "B1",
+      "area": "Intelligence",
+      "title": "Competitor head-to-head",
+      "status": "passing",
+      "acceptance": "Pick two companies and compare timeline, trials, FDA, hiring and momentum side by side; the comparison is deep-linkable (#compare/<a>/<b>).",
+      "verify": [
+        "a Playwright test of the page, deep link and phone layout",
+        "axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": "08bec28: Full suite 245 passed plus 2 visual baselines refreshed on purpose (Companies intro gained a Compare link; visual tests re-run green). #compare/<a>/<b> deep link, two selectors with Swap, rows for momentum, 30-day activity, latest moves, trials, FDA records, hiring, sources; stacks on a phone; unknown or identical companies explained; axe clean at 1440 and 390 px. tests/test_compare.py: 6 tests."
+    },
+    {
+      "id": "B2",
+      "area": "Intelligence",
+      "title": "Weekly what-changed per company",
+      "status": "passing",
+      "acceptance": "The profile shows what changed in the last 7 days: new trials, trial status changes, new FDA records, new jobs, website changes.",
+      "verify": [
+        "fixture tests of the diff",
+        "a Playwright test on the profile"
+      ],
+      "blocked_by": [],
+      "evidence": "f22cbff: Full suite 252 passed. Profile card What changed in the last 7 days from each record's first_seen: new trials, trial status changes (status text differs from the previous record of the same NCT), new FDA records, new jobs, website changes; quiet-week message; links to sources. tests/test_changes.py: 5 tests incl. fixed fixtures, window function, axe at 1440 and 390 px."
+    },
+    {
+      "id": "B3",
+      "area": "Intelligence",
+      "title": "Trial tracker",
+      "status": "passing",
+      "acceptance": "A Trials view lists every tracked trial with phase, status, enrollment, dates and sponsor, sortable and filterable, with changes since the last visit highlighted.",
+      "verify": [
+        "parser test for phase and enrollment",
+        "Playwright tests for sort, filter and highlight",
+        "axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": "bd7942f: Full suite 261 passed. #trials page (reached from Companies): company, trial, phase, status, enrollment, start, primary completion, completion, sponsor, updated. collect_trials now also writes data/trials.json from the registry (trial_record: missing fields stay empty and show Not stated); until a run writes it the page falls back to the collected trial items. Sortable headers with aria-sort, company/status/phase filters, changes since last visit (new trial, status changed, updated) highlighted from localStorage saved on leave, first-visit message. tests/test_trials.py 7 tests plus 2 collector tests; axe clean at 1440 and 390 px."
+    },
+    {
+      "id": "B4",
+      "area": "Intelligence",
+      "title": "FDA tracker",
+      "status": "passing",
+      "acceptance": "A view of 510(k), De Novo and PMA records by company and product code with a timeline and a source link on each.",
+      "verify": [
+        "fixture tests of grouping",
+        "Playwright tests",
+        "axe clean"
+      ],
+      "blocked_by": [],
+      "evidence": "5cb6d20: Full suite 267 passed plus the Companies visual baselines refreshed on purpose (intro gained links; visual test re-run green). #fda page: records from regulatory.json and collected items merged, columns date/company/type/number/device/product code/decision, filters by company, type and product code, SVG timeline with one lane per type and a table equivalent, source link on every row. De Novo now told apart by DEN number with the denovo.cfm link (pmn.cfm answers 400 for DEN numbers, checked); product_code now stored on new records, shown as Not stated where missing. tests/test_fda_tracker.py 6 tests, 1 collector test; axe clean at 1440 and 390 px."
+    },
+    {
+      "id": "B5",
+      "area": "Intelligence",
+      "title": "Hiring signals",
+      "status": "passing",
+      "acceptance": "Roles opened and closed per company grouped by function (R&D, regulatory, commercial) with a 90-day trend.",
+      "verify": [
+        "fixture tests of the open/close tracking and function grouping",
+        "Playwright test"
+      ],
+      "blocked_by": [],
+      "evidence": "1a82927: Full suite 276 passed (Companies win32 baselines refreshed on purpose). Collector keeps data/hiring.json per company: each role with function (read from the title by keyword), opened and closed dates, daily open count. First read of a board is a baseline, not counted as opened; a missing role is closed that day; returning roles reopen; 120-day pruning. #hiring page: per company open now and open/opened/closed for R&D, Regulatory, Commercial, Other, 90-day weekly opened/closed bars, role links, empty state. No company has a job board configured in competitors.yaml, so the live page shows the empty state until one is added (no slugs invented). tests/test_hiring.py 6 tests + 2 collector tests; axe clean at 1440 and 390 px."
+    },
+    {
+      "id": "B6",
+      "area": "Intelligence",
+      "title": "Publications tracker",
+      "status": "passing",
+      "acceptance": "PubMed items per company and biomarker, new since last visit, and an evidence table (GFAP, UCH-L1, S100B) built only from collected titles and metadata.",
+      "verify": [
+        "fixture tests of the biomarker table",
+        "Playwright test"
+      ],
+      "blocked_by": [],
+      "evidence": "2c4f2c2: Full suite 283 passed (Companies win32 baselines refreshed on purpose). #pubs page: every collected Publication item with company, title link, journal and authors, biomarkers named (GFAP, UCH-L1, S100B read from the title and journal line only, never abstracts); evidence table per biomarker with paper count, companies, latest date, journals, three most recent titles; company and biomarker filters; New marks and a new-only filter from localStorage saved on leave; empty states. tests/test_publications.py 7 tests incl. detection rules, counts excluding news, new-since-visit; axe clean at 1440 and 390 px."
+    },
+    {
+      "id": "B7",
+      "area": "Intelligence",
+      "title": "Conference and event calendar",
+      "status": "passing",
+      "acceptance": "A calendar of events from collected data only (real dates with links), shown in Today Upcoming.",
+      "verify": [
+        "parser test with saved data",
+        "Playwright test"
+      ],
+      "blocked_by": [],
+      "evidence": "ce7a6f4: Full suite 290 passed (Companies win32 baselines refreshed on purpose). New top-level events list in competitors.yaml (name, date, link; optional end, location, company); monitor.config_events validates it (missing date or link, bad date, end before start are skipped and reported on Help as a source problem, never guessed), keeps only events not yet ended, and turns each into a dated Event item with event_key so a changed date supersedes. #events page: future-dated items with a link (conferences, trial dates, Federal Register dates) grouped by month, type and company filters, registry month labels and end dates kept; Today Next 30 days already lists any future-dated item, tested to show the conference. No conference entries are shipped: no dates were invented and none could be verified from collected data, so the page says how to add them. 1 collector test, tests/test_events.py 6 tests; axe clean at 1440 and 390 px."
+    },
+    {
+      "id": "B8",
+      "area": "Alerts",
+      "title": "Alert rules in competitors.yaml",
+      "status": "passing",
+      "acceptance": "Rules (company, keyword, source, severity) in competitors.yaml drive instant alerts; the High threat definition comes from DESIGN.md.",
+      "verify": [
+        "tests of rule matching and severity",
+        "tests that alerts use the rules"
+      ],
+      "blocked_by": [],
+      "evidence": "f311929: Full suite 300 passed. New top-level alert_rules list in competitors.yaml (name, keyword text or list, company, source, severity high|medium|low; needs severity and one matcher; bad entries skipped and shown as a problem on Help and as a source problem). alert_verdict: a matching high rule alerts, a matching medium or low rule keeps the item in the digest, otherwise the default definition applies; instant alert emails now say Why. The high-threat definition is read from the numbered list in DESIGN.md (high_threat_definition) and shown on Help with the rules table; build-site regenerates data/alert_rules.json from the config. No rules are shipped (none were requested). tests/test_alert_rules.py 7 tests (definition parse, validation, high/low rules, source filter, precedence, unchanged default, end-to-end alerts() with a rule) and tests/test_alert_rules_ui.py 3 tests; axe clean at 1440 and 390 px."
+    },
+    {
+      "id": "B9",
+      "area": "Personal",
+      "title": "Saved views and watchlists",
+      "status": "passing",
+      "acceptance": "Pin companies and save filters per browser (localStorage in try/catch); My watchlist on Today.",
+      "verify": [
+        "Playwright tests including storage blocked"
+      ],
+      "blocked_by": [],
+      "evidence": "eaaadee: Full suite 307 passed (Today and Activity win32 baselines refreshed on purpose). My watchlist card on Today: pick a company or press Watch on any profile; each watched company shows momentum, new items in 7 days, its three latest items, and Stop watching. Saved views on Activity: name the current search, company, source, range and key-moves filters, apply from a list, delete; up to 20. Everything is stored in localStorage inside try/catch, with an in-memory fallback and a message when storage is blocked; unknown companies and corrupt values in storage are ignored. tests/test_watchlist_views.py 7 tests incl. reload persistence, blocked storage, axe clean on Today and Activity at 1440 and 390 px."
+    },
+    {
+      "id": "B10",
+      "area": "Personal",
+      "title": "Local-only notes",
+      "status": "passing",
+      "acceptance": "A per-company notes box kept only in the browser, never uploaded or committed, included in print.",
+      "verify": [
+        "Playwright test that no request carries the note",
+        "print test"
+      ],
+      "blocked_by": [],
+      "evidence": "6cc0e96: Full suite 314 passed. My notes card at the top of every company profile: private textarea per company in localStorage (try/catch, in-memory fallback with a message), saved after typing and on leave; emptied notes are removed. Test captures requests while typing: only GETs to the local server, none carry the text; static test confirms the notes code has no fetch, XHR or beacon, monitor.py and workflows never mention the key, and no notes file is tracked in data/ or _site/. Print: a note prints under the profile (textarea hidden, text mirrored); with no note nothing prints. tests/test_notes.py 7 tests; axe clean at 1440 and 390 px."
+    },
+    {
+      "id": "C1",
+      "area": "Presentation",
+      "title": "Board mode",
+      "status": "passing",
+      "acceptance": "One click opens a 5-slide board summary (top moves, landscape, trials, FDA, momentum) in presentation mode with PDF export through print CSS.",
+      "verify": [
+        "Playwright test of 5 slides",
+        "a PDF made from the print styles"
+      ],
+      "blocked_by": [],
+      "evidence": "275539f: Full suite 320 passed (all win32 tab baselines refreshed on purpose: the header gained a Board summary button; visual test re-run green). One click on the new header button (or key B) opens the presentation overlay with 5 slides: top moves, competitive landscape, clinical trials (counts by status and trial dates in the next 90 days), FDA (12-month counts by type and latest records), momentum (30 days against the 30 before). Save as PDF builds the same 5 slides into a print-only document, one landscape A4 page each, and restores the page after printing. A PDF made with Chromium from those print styles has exactly 5 landscape pages (checked by counting page objects and media boxes). tests/test_board.py 6 tests; axe clean at 1440 and 390 px; the daily presentation deck still works."
+    },
+    {
+      "id": "C2",
+      "area": "Presentation",
+      "title": "Executive one-pager v2",
+      "status": "passing",
+      "acceptance": "A single-page print/PDF per week with emblems and sparklines.",
+      "verify": [
+        "print layout test: one page"
+      ],
+      "blocked_by": [],
+      "evidence": "0386792: Full suite 326 passed. The weekly one-pager (data/weekly/<date>.html) gains a Momentum by company table: inline SVG emblem, this week and last week counts, a week-over-week arrow (Rising/Steady/Falling; needs a change of 2 items and 50 percent, so one extra item is noise) and an inline SVG sparkline of up to 8 weeks built from the earlier weekly files. Print styles tightened. Print layout test with the fullest content (5 long moves, 8 threat rows, 6 catalysts, 10 company rows) makes a PDF of exactly 1 Letter page; phone width has no sideways scroll; older callers of onepager_html still work. tests/test_onepager_v2.py 7 tests."
+    },
+    {
+      "id": "C3",
+      "area": "Email",
+      "title": "Email digest v2",
+      "status": "passing",
+      "acceptance": "Top 3 moves, a quiet-night message and per-company momentum arrows; rendered at 600 and 390 px.",
+      "verify": [
+        "render tests at both widths"
+      ],
+      "blocked_by": [],
+      "evidence": "b0c3b85: Full suite 334 passed. Digest email now opens with Top moves (the 3 highest-signal items, each with emblem, source, why it matters); the rest of the flagged items follow under More high signal, none twice. With nothing flagged it says Quiet night. Nothing that changes the picture. (and how many lower-priority items follow, or that there was no activity). Each company heading carries a momentum arrow (Rising, Steady, Falling) with counts for the last 7 days against the 7 before, computed from collected items (stale and future-dated events excluded). Rendered in Chromium at 600 and 390 px, busy and quiet cases: no sideways scroll, sections visible; screenshots saved. tests/test_digest_v2.py 8 tests; existing email design, cadence and guard tests unchanged and green."
+    },
+    {
+      "id": "C4",
+      "area": "Delivery",
+      "title": "Calendar feed",
+      "status": "passing",
+      "acceptance": "An .ics of upcoming catalysts at a random-token path kept out of search, documented.",
+      "verify": [
+        "ics parse test",
+        "robots and path tests"
+      ],
+      "blocked_by": [],
+      "evidence": "f05cdeb: Full suite run: 339 passed, 1 failed (test_every_secret_the_workflow_uses_is_documented, because ICS_TOKEN was not yet in the README secrets table). Fixed by documenting ICS_TOKEN in README.md; tests/test_docs.py re-run 5 passed; the next feature's full suite re-runs everything. monitor.build_ics writes an iCalendar feed (RFC 5545 escaping, 75-octet folding, whole-day events with exclusive end, stable UIDs, only dated events with a link that have not ended). write_calendar puts it at _site/cal/<ICS_TOKEN>.ics only when the ICS_TOKEN secret is set and strong (24 to 128 chars); the token is never printed, committed, in the page or in data; robots.txt disallows /cal/; the Cloudflare artifact excludes /cal. docs/CALENDAR.md covers setup, rotation and the privacy limits; BLOCKERS.md lists creating the secret. tests/test_calendar.py 6 tests."
+    },
+    {
+      "id": "C5",
+      "area": "Delivery",
+      "title": "RSS/JSON feed and webhook",
+      "status": "passing",
+      "acceptance": "A feed of high-signal items and an optional webhook sender that only runs when SLACK_WEBHOOK_URL exists.",
+      "verify": [
+        "feed tests",
+        "a sender test with the network mocked and a no-op test without the secret"
+      ],
+      "blocked_by": [],
+      "evidence": "79f0dc9: Full suite 348 passed (this run also re-checked the C4 README fix). Every site build writes feed.xml (RSS 2.0) and feed.json (JSON Feed 1.1): newest 50 flagged items from the last 60 days, company, title, source, date, flag keywords, original link; no threat levels or AI text; the page advertises both with link rel=alternate. send_slack posts one message per batch of instant alerts to SLACK_WEBHOOK_URL only when that secret exists, only if it is a hooks.slack.com address, never prints it, survives network errors; with no secret it is a no-op (tested directly and through alerts()). docs/FEEDS.md, README secret table, BLOCKERS.md entry for the optional secret. tests/test_feeds.py 8 tests (feed filtering, XML and JSON validity and escaping, no-op without secret, mocked send, bad address, error path, end-to-end alerts)."
+    },
+    {
+      "id": "C6",
+      "area": "Presentation",
+      "title": "Print styles for every tab",
+      "status": "passing",
+      "acceptance": "Every tab prints cleanly.",
+      "verify": [
+        "a Playwright print check on every tab"
+      ],
+      "blocked_by": [],
+      "evidence": "cf3b268: Full suite 361 passed (the first full run found one regression, the company-profile print showing the open tab behind it; fixed and re-run). Print styles in dashboard.html: the open tab alone prints as a light page (no header, tabs, footer, buttons, form controls, glass, shadows or dark gradients), dark text, status chips outlined, tables unclipped with wrapping cells, cards and rows kept whole, wide tabs on A4 landscape, a profile still prints alone. tests/test_print_tabs.py runs a Playwright print check on all 13 views (7 tabs and compare, trials, FDA, hiring, publications, events): exactly one view shows, no chrome or controls, white page, no light text, no sideways overflow, under 12 percent dark ink, and Chromium makes a PDF of 1 to 40 pages. Screenshots tests/screenshots/C6-*.png checked by eye."
+    },
+    {
+      "id": "D9",
+      "area": "Operations",
+      "title": "Backup and restore",
+      "status": "passing",
+      "acceptance": "A weekly snapshot of the data as a workflow artifact, a restore document, and a test that a snapshot restores.",
+      "verify": [
+        "a snapshot and restore round-trip test"
+      ],
+      "blocked_by": [],
+      "evidence": "fad3d0c: Full suite 367 passed. python monitor.py snapshot zips data/ with SNAPSHOT.json (size and SHA-256 per file) into nanodx-data-<date>.zip; the monitor workflow runs it on Mondays and manual weekly runs and keeps it 90 days as artifact nanodx-data-snapshot. python monitor.py restore verifies every file first (damaged, missing, extra, absolute or .. paths are refused with nothing written), restores into an empty folder (--into) and replaces a populated folder only with --force, moving the old one aside. docs/RESTORE.md has the steps. tests/test_snapshot.py 6 tests: round trip of a fixture and of the real data folder compared byte for byte, tamper/missing/extra/unsafe-path refusals, force and move-aside, empty folder, workflow step and docs present."
+    },
+    {
+      "id": "D10",
+      "area": "Operations",
+      "title": "Performance budget",
+      "status": "passing",
+      "acceptance": "CI fails when repeat-visit load exceeds 1.5 s on the runner or the page weight grows more than 15 percent without a note.",
+      "verify": [
+        "a budget test and the recorded baseline"
+      ],
+      "blocked_by": [],
+      "evidence": "8cae8fd: Full suite 371 passed. tests/perf_budget.json records the baseline (index.html 388,186 bytes, JS 175,427 bytes, repeat visit 319 ms best of 3, splash 1680 ms). tests/test_perf_budget.py fails when a repeat visit takes over 1.5 s to show Today's content (best of 3, Playwright, run on the CI runner by a new step in the visual job with REQUIRE_PERF=1), when the splash exceeds 3 s, or when page or JS bytes grow more than 15 percent over the baseline without a note (metric, new size, reason) in the budget file; the rule itself is unit-tested (within limit, over limit, note accepted, note without reason, note too small, note for another metric). DECISIONS.md explains why the splash screen is measured separately."
+    },
+    {
+      "id": "D11",
+      "area": "Security",
+      "title": "Security pass",
+      "status": "passing",
+      "acceptance": "No secrets in the repo or built site, CSP-friendly output, dependency audit, docs/SECURITY.md.",
+      "verify": [
+        "a secret-scan test over the repo and _site",
+        "pip audit result recorded"
+      ],
+      "blocked_by": [],
+      "evidence": "b13c372: Full suite 379 passed (the first full run found 10 failures: Playwright's wait_for_function evaluates strings, which the new CSP forbids, and the scanner flagged its own allow-list text; test pages now bypass the CSP except tests/test_security.py, which enforces it; scanner skips its own file). tests/test_security.py: secret scan over every tracked file and every _site file (GitHub, Anthropic/OpenAI, AWS, Google, Slack, Cloudflare tokens, Slack webhooks, private keys, long literals assigned to key/secret/password names) finds nothing and is itself tested against planted fakes; no .env or key files tracked; workflows reference secrets only by ${{ secrets.X }}. CSP: build-site injects a meta Content-Security-Policy with a SHA-256 for every inline script (no unsafe-inline or unsafe-eval for scripts, object-src none, base-uri none, form-action none, only fonts.googleapis.com, fonts.gstatic.com and api.github.com besides self) and writes _site/_headers (same policy plus frame-ancestors none, nosniff, referrer and permissions policy); the one inline onload handler was replaced by a hashed script; a browser test loads the real site under the policy, clicks every tab with zero violations and proves an unlisted inline script is blocked. pip-audit 2.10.1 on requirements.txt: No known vulnerabilities found (recorded in docs/SECURITY.md; CI job audit re-runs it). docs/SECURITY.md written."
+    },
+    {
+      "id": "D12",
+      "area": "Docs",
+      "title": "Docs update",
+      "status": "passing",
+      "acceptance": "README and OPERATIONS.md updated and a one-page George's morning checklist in docs/.",
+      "verify": [
+        "a test that the checklist fits one printed page"
+      ],
+      "blocked_by": [],
+      "evidence": "037dad6: Full suite 382 passed; CI on the pull request green after the last push (pytest, visual, audit). README lists the run 5 features, the new commands (snapshot, restore), the new secrets and the current CI rules; docs/OPERATIONS.md adds baseline refresh, backup and restore, calendar, feed and Slack, performance budget, security and alert rules/events. docs/morning-checklist.md (source) and docs/morning-checklist.html (printable, generated by tests/docs_render.py) hold George's one-page checklist: 16 tick boxes in four steps. tests/test_checklist.py: the HTML matches the Markdown, Chromium prints it as exactly 1 Letter page, and every dashboard label, key, file and message it names exists."
     }
   ]
 }

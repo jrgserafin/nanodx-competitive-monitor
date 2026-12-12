@@ -25,10 +25,12 @@ def serve():
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
 
 
-def open_dashboard(pw, url, viewport, reduced_motion=False, block_backdrop=False, route=None):
+def open_dashboard(pw, url, viewport, reduced_motion=False, block_backdrop=False, route=None, init_script=None, enforce_csp=False):
     """Open the page, pass the intro, return (browser, page, errors)."""
     b = pw.chromium.launch()
-    ctx = b.new_context(viewport=viewport, reduced_motion="reduce" if reduced_motion else "no-preference")
+    # D11: the page ships a Content-Security-Policy. Playwright's wait_for_function evaluates strings, which that policy forbids, so test pages bypass it
+    # unless a test asks to enforce it (tests/test_security.py does, and proves the policy blocks an unlisted inline script).
+    ctx = b.new_context(bypass_csp=not enforce_csp, viewport=viewport, reduced_motion="reduce" if reduced_motion else "no-preference")
     pg = ctx.new_page()
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -36,6 +38,8 @@ def open_dashboard(pw, url, viewport, reduced_motion=False, block_backdrop=False
     if block_backdrop:   # emulate a browser without backdrop-filter support
         pg.add_init_script("""const _s = CSS.supports.bind(CSS); CSS.supports = function(a, b){
             const t = String(a) + String(b || ''); return /backdrop-filter/.test(t) ? false : _s.apply(null, arguments); };""")
+    if init_script:   # e.g. emulate a browser that refuses storage
+        pg.add_init_script(init_script)
     if route:
         pg.route(*route)
     pg.goto(url)

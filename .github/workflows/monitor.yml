@@ -54,6 +54,7 @@ jobs:
       OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
       NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
       COMPANY_CONTEXT: ${{ secrets.COMPANY_CONTEXT }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}   # C5: optional; no secret, no Slack message
     steps:
       - uses: actions/checkout@v5
         with:
@@ -142,6 +143,19 @@ jobs:
           SEND_EMAIL: ${{ steps.plan.outputs.send }}
         run: python monitor.py weekly
 
+      # D9: a weekly snapshot of the data folder (Monday runs and manual weekly runs), kept 90 days as a workflow artifact.
+      - name: Weekly data snapshot
+        if: steps.plan.outputs.weekly == 'true' && steps.plan.outputs.mode != 'deploy'
+        run: python monitor.py snapshot --out snapshots
+      - name: Keep the snapshot
+        if: steps.plan.outputs.weekly == 'true' && steps.plan.outputs.mode != 'deploy'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanodx-data-snapshot
+          path: snapshots/*.zip
+          retention-days: 90
+          if-no-files-found: error
+
       - name: Save data to repo
         if: steps.plan.outputs.mode != 'deploy'
         run: |
@@ -157,6 +171,8 @@ jobs:
           exit 1
 
       - name: Build dashboard
+        env:
+          ICS_TOKEN: ${{ secrets.ICS_TOKEN }}   # C4: names the private calendar file; unset means no calendar feed
         run: python monitor.py build-site
 
       - uses: actions/upload-pages-artifact@v5
@@ -167,7 +183,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: site
-          path: _site
+          path: |
+            _site
+            !_site/cal
           retention-days: 3
 
       # A2: open/update one "monitor-health" issue on a failed run or a source failing 3+ days; close it on recovery.
