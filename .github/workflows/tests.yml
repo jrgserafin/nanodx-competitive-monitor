@@ -26,6 +26,19 @@ jobs:
       # tests never use the network; browser tests skip themselves when playwright is not installed
       - run: python -m pytest -q
 
+  # D11: known-vulnerability check of the dependencies
+  audit:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt
+
   # Q1: the visual regression check, in a real browser on the same runner image the Linux baselines were taken on.
   # It fails (never skips) when baselines are missing. Every run uploads the screenshots it took, so new baselines can be
   # taken from a run: copy visual-actual/linux/*.png into tests/visual/baseline/linux/ after checking them by eye.

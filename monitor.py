@@ -29,6 +29,7 @@ Emails only go out when SEND_EMAIL=true.
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import email.utils
 import hashlib
@@ -2962,6 +2963,40 @@ def write_calendar(out, items, env=None):
     return n
 
 
+CSP_BASE = ("default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+            "img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'")
+
+
+def inline_script_hashes(page):
+    """SHA-256 source hashes (CSP syntax) of every inline <script> in the page, in order, without duplicates."""
+    out = []
+    for m in re.finditer(r"<script(?![^>]*\ssrc=)[^>]*>(.*?)</script>", page, re.S | re.I):
+        h = "'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode() + "'"
+        if h not in out:
+            out.append(h)
+    return out
+
+
+def csp_for(page):
+    """D11: a Content-Security-Policy that lets exactly this page's own inline scripts run (by hash): no 'unsafe-inline' and no 'unsafe-eval' for scripts.
+    Styles keep 'unsafe-inline' because the page uses inline style attributes."""
+    return f"script-src 'self' {' '.join(inline_script_hashes(page))}; {CSP_BASE}"
+
+
+SECURITY_HEADERS = {"X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin",
+                    "Permissions-Policy": "camera=(), microphone=(), geolocation=()", "X-Frame-Options": "DENY"}
+
+
+def apply_security(page, out):
+    """Add the CSP as a meta tag (GitHub Pages cannot set headers) and write a _headers file with the same policy plus the header-only protections
+    (frame-ancestors, nosniff) for hosts that read it, such as the Cloudflare Pages copy."""
+    csp = csp_for(page)
+    page = page.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{html.escape(csp, quote=True)}">', 1)
+    lines = ["/*", f"  Content-Security-Policy: {csp}; frame-ancestors 'none'"] + [f"  {k}: {v}" for k, v in SECURITY_HEADERS.items()]
+    (out / "_headers").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return page
+
+
 def build_site():
     out = ROOT / "_site"
     shutil.rmtree(out, ignore_errors=True)
@@ -2969,7 +3004,7 @@ def build_site():
     page = (ROOT / "dashboard.html").read_text(encoding="utf-8")
     if not page.lstrip().lower().startswith("<!doctype html>") or 'name="viewport"' not in page:
         sys.exit("dashboard.html must start with <!doctype html> and include a viewport meta tag")
-    (out / "index.html").write_text(page, encoding="utf-8")
+    (out / "index.html").write_text(apply_security(page, out), encoding="utf-8")
     if DATA.exists():
         shutil.copytree(DATA, out / "data", ignore=shutil.ignore_patterns("pages", "email-preview.html", "state.json"))
     items_file = out / "data" / "items.json"
