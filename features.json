@@ -938,14 +938,14 @@
       "id": "D11",
       "area": "Security",
       "title": "Security pass",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "No secrets in the repo or built site, CSP-friendly output, dependency audit, docs/SECURITY.md.",
       "verify": [
         "a secret-scan test over the repo and _site",
         "pip audit result recorded"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "b13c372: Full suite 379 passed (the first full run found 10 failures: Playwright's wait_for_function evaluates strings, which the new CSP forbids, and the scanner flagged its own allow-list text; test pages now bypass the CSP except tests/test_security.py, which enforces it; scanner skips its own file). tests/test_security.py: secret scan over every tracked file and every _site file (GitHub, Anthropic/OpenAI, AWS, Google, Slack, Cloudflare tokens, Slack webhooks, private keys, long literals assigned to key/secret/password names) finds nothing and is itself tested against planted fakes; no .env or key files tracked; workflows reference secrets only by ${{ secrets.X }}. CSP: build-site injects a meta Content-Security-Policy with a SHA-256 for every inline script (no unsafe-inline or unsafe-eval for scripts, object-src none, base-uri none, form-action none, only fonts.googleapis.com, fonts.gstatic.com and api.github.com besides self) and writes _site/_headers (same policy plus frame-ancestors none, nosniff, referrer and permissions policy); the one inline onload handler was replaced by a hashed script; a browser test loads the real site under the policy, clicks every tab with zero violations and proves an unlisted inline script is blocked. pip-audit 2.10.1 on requirements.txt: No known vulnerabilities found (recorded in docs/SECURITY.md; CI job audit re-runs it). docs/SECURITY.md written."
     },
     {
       "id": "D12",
