@@ -914,13 +914,13 @@
       "id": "D9",
       "area": "Operations",
       "title": "Backup and restore",
-      "status": "todo",
+      "status": "passing",
       "acceptance": "A weekly snapshot of the data as a workflow artifact, a restore document, and a test that a snapshot restores.",
       "verify": [
         "a snapshot and restore round-trip test"
       ],
       "blocked_by": [],
-      "evidence": ""
+      "evidence": "fad3d0c: Full suite 367 passed. python monitor.py snapshot zips data/ with SNAPSHOT.json (size and SHA-256 per file) into nanodx-data-<date>.zip; the monitor workflow runs it on Mondays and manual weekly runs and keeps it 90 days as artifact nanodx-data-snapshot. python monitor.py restore verifies every file first (damaged, missing, extra, absolute or .. paths are refused with nothing written), restores into an empty folder (--into) and replaces a populated folder only with --force, moving the old one aside. docs/RESTORE.md has the steps. tests/test_snapshot.py 6 tests: round trip of a fixture and of the real data folder compared byte for byte, tamper/missing/extra/unsafe-path refusals, force and move-aside, empty folder, workflow step and docs present."
     },
     {
       "id": "D10",
