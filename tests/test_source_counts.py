@@ -28,7 +28,7 @@ def test_header_intro_and_today_agree_on_the_source_count(site, vp):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_context(viewport=ua.VIEWPORTS[vp]).new_page()
+        pg = b.new_context(bypass_csp=True, viewport=ua.VIEWPORTS[vp]).new_page()
         pg.goto(site)
         pg.locator("#ldGo").click()
         pg.locator("#loader.done").wait_for(state="attached", timeout=30000)

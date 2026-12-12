@@ -51,7 +51,7 @@ def test_repeat_visit_shows_todays_content_within_budget():
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch()
-            ctx = b.new_context(viewport={"width": 1440, "height": 900})
+            ctx = b.new_context(bypass_csp=True, viewport={"width": 1440, "height": 900})
             pg = ctx.new_page()
             pg.goto(url)                                           # first visit: plays the intro once, fills the HTTP cache and localStorage
             pg.locator("#ldGo").click()

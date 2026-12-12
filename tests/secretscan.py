@@ -36,6 +36,8 @@ def scan(files, base):
             continue
         text = f.read_text(encoding="utf-8", errors="ignore")
         rel = f.relative_to(base).as_posix()
+        if rel == "tests/secretscan.py":          # holds the allow-list text itself
+            continue
         for name, rx in PATTERNS.items():
             for m in rx.finditer(text):
                 if (rel, m.group(0)) not in ALLOW:

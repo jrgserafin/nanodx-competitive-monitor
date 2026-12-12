@@ -86,7 +86,7 @@ def test_site_runs_under_the_policy_with_no_violations_and_blocks_an_unlisted_sc
     srv, url = ua.serve()
     try:
         with sync_playwright() as pw:
-            b, pg, errs = ua.open_dashboard(pw, url, ua.VIEWPORTS["desktop"])
+            b, pg, errs = ua.open_dashboard(pw, url, ua.VIEWPORTS["desktop"], enforce_csp=True)
             try:
                 for tab in ("overview", "companies", "emerging", "activity", "reports", "help", "today"):
                     ua.show_tab(pg, tab)

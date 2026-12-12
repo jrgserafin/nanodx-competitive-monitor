@@ -63,7 +63,7 @@ def test_older_items_load_only_on_demand(site):
     recent, older = site_json("items.json"), site_json("items-archive.json")
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        pg = b.new_context(viewport=ua.VIEWPORTS["desktop"], reduced_motion="reduce").new_page()
+        pg = b.new_context(bypass_csp=True, viewport=ua.VIEWPORTS["desktop"], reduced_motion="reduce").new_page()
         asked, errs = [], []
         pg.on("request", lambda r: asked.append(r.url.split("?")[0].rsplit("/", 1)[-1]) if "/data/" in r.url else None)
         pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -95,7 +95,7 @@ def test_search_fetches_the_archive_and_finds_an_old_item(site):
     word = max(target["title"].split(), key=len)
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        pg = b.new_context(viewport=ua.VIEWPORTS["desktop"], reduced_motion="reduce").new_page()
+        pg = b.new_context(bypass_csp=True, viewport=ua.VIEWPORTS["desktop"], reduced_motion="reduce").new_page()
         pg.goto(site)
         pg.locator("#loader").wait_for(state="hidden", timeout=30000)
         pg.keyboard.press("Control+k")
@@ -120,7 +120,7 @@ def test_repeat_visit_is_under_a_second_and_numbers_are_recorded(site):
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for _ in range(3):
-            ctx = b.new_context(viewport=ua.VIEWPORTS["desktop"])
+            ctx = b.new_context(bypass_csp=True, viewport=ua.VIEWPORTS["desktop"])
             ctx.add_init_script(watch)
             pg = ctx.new_page()
             pg.goto(site)
