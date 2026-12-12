@@ -9,6 +9,13 @@ Automated competitive intelligence for NanoDx, run by GitHub Actions:
 - **Emerging competitors:** every run scans the wider point-of-care space (new FDA 510(k) clearances in lab-diagnostic and neurology panels, company-sponsored TBI/concussion diagnostic trials, and a news radar) for companies that are *not* on the watchlist yet, and scores them.
 - **Research topics** from the TBI Master Research Workbook: biomarker evidence, point-of-care & capillary sampling, epidemiology & ED burden, CT avoidance & economics, clinical guidelines, CPT 0570U reimbursement, military, EMS and international tests — each tagged with its workstream (Companies → *Topics & research*). The Help tab lists the workbook's source directory and which sources are monitored automatically.
 - **Noise control:** the same story from several outlets is grouped into one item ("+2 sources"); paid market-research releases and law-firm "investor alert" spam are dropped; market topics only keep items that are actually about brain injury.
+- **Trackers** (reached from the Companies page): **Compare two companies** side by side (`#compare/<a>/<b>`), **Trial tracker**, **FDA tracker** with timeline, **Hiring signals**, **Publications** (GFAP, UCH-L1, S100B evidence) and **Event calendar**. Profiles show **what changed in the last 7 days**.
+- **Alert rules:** the "high threat" definition in `DESIGN.md` plus optional `alert_rules:` in `competitors.yaml`; each alert says why it fired (Help tab, Alert rules).
+- **Your own view, kept in your browser only:** My watchlist on Today, saved views on Activity, private notes on each profile. Nothing is uploaded.
+- **Leadership output:** **Board mode** (key `B`, Save as PDF, five landscape pages), the weekly **one-pager** with company emblems, momentum arrows and sparklines (one printed Letter page), and every tab prints as a clean light page.
+- **Email digest** opens with the top 3 moves, says plainly when the night was quiet, and shows a momentum arrow per company.
+- **Feeds and calendar:** `feed.xml` / `feed.json` of high-signal items (`docs/FEEDS.md`), an optional private `.ics` calendar (`docs/CALENDAR.md`), an optional Slack webhook for instant alerts.
+- **Safety net:** a weekly snapshot of the data folder (`docs/RESTORE.md`), a performance budget and security checks in CI (`docs/SECURITY.md`).
 - **Dashboard** on GitHub Pages (or private on Cloudflare, see `docs/ACCESS.md`), dark liquid-glass design: **Today** check-in (what matters, new since your last visit, next 30 days), Overview with landscape map and charts, Companies with generated emblems, profiles and FDA record, Emerging competitors, a searchable Activity feed with CSV export, Reports and source health. Keyboard: `/` search, `←`/`→` switch sections, `P` presentation mode (`Esc` leaves), `Esc` closes a profile. The intro plays on the first visit only; the footer has a replay link.
 
 ## Use it
@@ -27,6 +34,11 @@ Automated competitive intelligence for NanoDx, run by GitHub Actions:
 | Change or remove the intro music | Replace `assets/intro.mp3` (keep it under 600 KB), or delete it. Visitors can switch it off with the speaker button; the choice is remembered |
 | Change the schedule | Edit the `cron` lines in `.github/workflows/monitor.yml` (times are UTC), or use the exact-time scheduler in `docs/SCHEDULER.md` |
 | Add a competitor, rotate a token, handle a health issue | `docs/OPERATIONS.md` |
+| Start the day | `docs/morning-checklist.html` (one printed page) |
+| Add a conference or dated event to the calendar | `events:` list in `competitors.yaml` (documented in the file) |
+| Change what counts as an instant alert | `alert_rules:` in `competitors.yaml` (documented in the file) |
+| Restore data from a backup | `docs/RESTORE.md` |
+| Subscribe to the feed, calendar or Slack | `docs/FEEDS.md`, `docs/CALENDAR.md` |
 
 ## One-time setup: email secrets
 
@@ -70,6 +82,8 @@ python monitor.py weekly           # weekly review, battlecards and one-pager on
 python monitor.py ai-smoke         # with ANTHROPIC_API_KEY: triage 3 items, write one brief, print the cost (add --show to read the text on a local run)
 python monitor.py health-issue     # update the monitor-health issue (needs GITHUB_TOKEN)
 python monitor.py build-site       # dashboard into _site/
+python monitor.py snapshot         # zip data/ with a hash manifest into snapshots/ (weekly artifact in CI)
+python monitor.py restore snapshots/nanodx-data-<date>.zip --into restored-data   # verified restore, see docs/RESTORE.md
 python -m http.server -d _site     # open http://localhost:8000
 ```
 
@@ -81,4 +95,4 @@ python -m pytest -q
 python monitor.py build-site && python tests/ui_audit.py   # screenshots in tests/screenshots/ (gitignored)
 ```
 
-The **Tests** workflow runs the offline tests on every branch and pull request, and the daily run tests before it collects anything.
+The **Tests** workflow runs on pull requests from `claude/**` branches (once per push): the offline tests, the visual regression check, the performance budget and a dependency audit. The daily run tests before it collects anything. After an intended design change, run **Actions → Tests → Run workflow** on the branch (job `update-baselines`) to retake the Linux screenshots, then look at them.

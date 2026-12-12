@@ -52,4 +52,10 @@ The monitor opens one GitHub issue titled **Monitor health: attention needed** (
 - **Strategy text in the repository:** keep `publish_strategy: false` while the repository is public. Threat levels, AI briefs and battlecard strategy are then emailed only.
 - **Private hosting:** `docs/ACCESS.md` moves the dashboard behind a login on Cloudflare Pages.
 - **Exact schedule:** `docs/SCHEDULER.md` sets up cron-job.org so the digest arrives on time.
-- **Before merging a change:** the **Tests** workflow runs on every branch and pull request. Do not merge on red.
+- **Before merging a change:** the **Tests** workflow runs on pull requests from `claude/**` branches. Do not merge on red.
+- **Red Visual regression after an intended design change:** open the branch's Actions page, **Tests → Run workflow** on that branch (job `update-baselines`). It retakes the Linux screenshots and commits them. Pull, look at the changed images in `tests/visual/baseline/linux/` to confirm only the intended change shows, and push once.
+- **Backup and restore:** every Monday run keeps a 90-day snapshot of `data/` as the `nanodx-data-snapshot` artifact; steps to restore are in `docs/RESTORE.md`.
+- **Calendar, feed and Slack:** secrets `ICS_TOKEN` and `SLACK_WEBHOOK_URL` switch on the private calendar and the Slack alerts (`docs/CALENDAR.md`, `docs/FEEDS.md`). The feeds need no secret.
+- **Performance budget:** CI fails if a repeat visit takes over 1.5 s to show Today, or if the page or its JavaScript grows more than 15 percent over `tests/perf_budget.json` without a note there saying why.
+- **Security:** `docs/SECURITY.md` (secret scan, content security policy, dependency audit).
+- **Alert rules and events:** `alert_rules:` and `events:` in `competitors.yaml` (the comments there explain each field); the Help tab shows the rules in force.
