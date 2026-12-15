@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-15T08:41:08+00:00",
+ "checked": "2026-12-15T11:44:55+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -345,6 +345,45 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-15T08:41:08+00:00"
+  },
+  {
+   "id": "95757fc739e25795",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "MOMM Diagnostics raises $1.04 million to move preeclampsia test to the clinic",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRWZLRE1zQTY2R2JCaVJQY1RWdGVnX2J2SnF6c040R1VsMjZ6eGdYRy1iX01xc1lBb2NNMDdMbjhMOElCQ0VETDdiaFB0VXpoTWp0MDFSYmkyXzBNY0t2MDVmZlRLWGtHNi13ay1XS3hJUmUyX0FHelV1YnYyajFtMGxMZFhNYUNrLUJ0YTV6dmZFZHBoWm5yRzRNTVVTd0xqbHI2aDFtcWRsQTIzb1RV?oc=5",
+   "date": "2026-12-15",
+   "snippet": "",
+   "publisher": "Dealroom",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-15T11:44:55+00:00"
+  },
+  {
+   "id": "a4766cf480d440cc",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "MOMM Diagnostics secures CHF900,000 to bring preeclampsia testing to the point of care",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSTlIaHEyQ24zdmZXcWhpU1kyOU4xQVgwajMtVXF5RTlTRUJ5TEgySWZHVU5IRnFHM2p0b1JwWnZjclpkeG9JUVUtWTBFU2dJekxNMEZqc1JncTVZdXdMR3RrS0MwMU9GaUNHeTY0cWtqbVgwN1lRNUxqMmNlNHh3NFRlem03T3ZuWnhwZmZ4dnFSZ2lKdlY5RFREMXFMSHFwMHFmdFRmazUzV2FudlVLLWtHZzVtZDdSTkk5dmZoc3dqQQ?oc=5",
+   "date": "2026-12-15",
+   "snippet": "",
+   "publisher": "Startupticker.ch",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-15T11:44:55+00:00"
+  },
+  {
+   "id": "b21e50567d94be7c",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Lumos Diagnostics (ASX:LDX): What Does a US$4.2 Million FebriDx Order Complete?",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQelBBRE5DMmkzRldVNmwyZjJMR3d6SHY2VHRrelI2eTFNM1JRQWZXYVpxRjQyQmhyaDc4cnRMWHRiVUtob3htYkpoM2NrNDN0Q1kwZUVkSGRzaU9vbE9NaDFZTC1CRm5TUWxLbE84cUxmYU5ZWS11Sjc0U2hwSk8zZ0RaTWN1NkZCSG04UVlWSEc4S0U2dHZ2anRORk95UUZReW9aREM5LUdlTmdNVHc4UQ?oc=5",
+   "date": "2026-12-15",
+   "snippet": "",
+   "publisher": "Kalkine",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-15T11:44:55+00:00"
   },
   {
    "id": "988ac8785dba7876",
@@ -2880,45 +2919,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-19T19:29:21+00:00"
-  },
-  {
-   "id": "7f1d429a9c10ae82",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "[Korean Startup Weekly News #140] Wearable Robotics Powers Korea’s Deep Tech Rally",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9Dcjk2OTZucTJHUURZbDN5MWxHU2tHS3d2RmlmNUVvRGdUVE1aLXFxTUQ3eVVWLW52T0dxd3gwVWRQZFhmWGVfdG9lMFV0T2J1cng0?oc=5",
-   "date": "2026-10-18",
-   "snippet": "",
-   "publisher": "Wowtale",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-19T11:23:40+00:00"
-  },
-  {
-   "id": "0a9ee160595d1c77",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Men are using a button to track their testosterone at home. It's part of a booming new health market.",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOUVdKWGwyVmJqVWVjQ25kelY0MkFGbnhyOG1tcTd6V1NCdldEa1B0elFaSV9jNEMtVjhtbUpIb2xLWWp2RzYwaVZBYzdoQlhnaU1NcWk3QnZmcldUdHhTcXo3azNQTWFJeTdGekFMQU9VVlhEYWs3Q2liWktUcXVDcFdoOFhXcW1FN2sw?oc=5",
-   "date": "2026-10-17",
-   "snippet": "",
-   "publisher": "Business Insider",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-19T11:23:40+00:00"
-  },
-  {
-   "id": "35c88ce8e318e9f7",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "DNA Nanosensors Paired With AI Aim to Catch Brain Inflammation Early",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOc3dIWk56b3FwUHpQRjdBMk9tLXkyMVI2S3hXbDNvaDdYSUVkYTUwcFYxb1BzX3FiODRhSGNnMzVwZ3BlcXI2M28xNkZESHdHaE5CdUFRU0VEaU5hTWhRVUgxcnJVYlY2SnBIUU0zcFZlam9Ka0Q1VGF3bjlRYWdRMnlwNWhGUlBnTzJkMHh4di1ISHpvNzJ4OQ?oc=5",
-   "date": "2026-10-17",
-   "snippet": "",
-   "publisher": "Bioengineer.org",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": true,
-   "first_seen": "2026-10-19T11:23:40+00:00"
   }
  ],
  "scope": {

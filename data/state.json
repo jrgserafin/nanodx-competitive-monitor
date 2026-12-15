@@ -1114,10 +1114,12 @@
    "8576169f40e14229",
    "b0a25a10218a5211",
    "4e3cda89d52ddecd",
-   "524f23e97d753d6d"
+   "524f23e97d753d6d",
+   "f770dc61ed03e230",
+   "8f522504cb2978bc"
   ],
-  "checks": 699,
-  "collect_runs": 6,
+  "checks": 815,
+  "collect_runs": 7,
   "errors": {}
  }
 }
