@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-15T11:44:55+00:00",
+ "checked": "2026-12-16T05:04:48+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -321,6 +321,19 @@
  ],
  "news": [
   {
+   "id": "b0665f1de649bc0b",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Archer wins $1.96M grant to push blood-test Biosensor towards clinics",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdmZCNUJnVkJHME5hQXlzVjZKMk9WSUtPSW5rWUhMLVVQYVdQV3lId1hDRG81Vzg2d19PaXRwaUowbTg3RUxVY0RNZEozQWZvVXZXa2pROExGU2xFQ2hRaHgwb0libUZHU0NVdW11T1poZk54ZzhmVm9sQmhwS0NUWVVZWVRlYVlERjRrTldsdlFZeGc2Y0Jxdm5Mcm45SW52Q0Q1cA?oc=5",
+   "date": "2026-12-16",
+   "snippet": "",
+   "publisher": "Dealroom",
+   "query": "\"point-of-care\" biosensor raises",
+   "tbi": false,
+   "first_seen": "2026-12-16T05:04:48+00:00"
+  },
+  {
    "id": "23db7bd4cd8cf965",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -384,6 +397,32 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-15T11:44:55+00:00"
+  },
+  {
+   "id": "937f03372a2ef91f",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Portland startup launches handheld ‘smart’ blood tester designed for rapid results",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdkQyZ0ZvY3BkX0phMEhkcXNPeFk0dUlRcDR6MVFtNVlOME5kc1VBTFp2QmFSZWpQRXJReU1yem1BUEZZZWdEQnhzUG9ZZ1lZUl85a2lKcEpmclM0QTlTVm9kV3JDRFQ1SUptZ3JWSDVBM3lhc1JsLWprbE9oN2phNVo4NEhRNTBHZ19SNnNiYy1YbFdYRy1TQ0tsRFNuZzE3OE0wWVRFNHMteXZhZ1VN?oc=5",
+   "date": "2026-12-15",
+   "snippet": "",
+   "publisher": "Mainebiz",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-16T05:04:48+00:00"
+  },
+  {
+   "id": "66c1018071576853",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Cardiac Marker Testing Market to Hit US$ 13.19 Billion by 2031, Registering 9.5% CAGR: Wissen Research",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQTUVlSnNkTUdVbTBuQkNyR2FYNndyVTBNSkJhcHZ3YWh2aFBWb2FuYzVvNndhZ1hnVWI3Sy04NnVYR2dyckFhRkwtcTFqTFlmTERZajJMcEdya3VOY1RwVGExZjVBNGM5bUM3eHhBZ3dEcnRYYXc0NVlWSklNSXNleHNoNktETlJ3N0hlTWpsUXk3UjRZZC1hRnc5ck91Tl9ORFJEckpCaEo4c18wcmc5SmU2ZkFtaGtRVEpMeUNaNVhxZWZKSHl6bkRjNlZyVm84YXdEX3kzM1VFOGNPYVI4OXkxeHVsTHlnekYtcFpR?oc=5",
+   "date": "2026-12-15",
+   "snippet": "",
+   "publisher": "PR Newswire UK",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-16T05:04:48+00:00"
   },
   {
    "id": "988ac8785dba7876",
@@ -2880,45 +2919,6 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-10-19T11:23:40+00:00"
-  },
-  {
-   "id": "d51ad0f551a78bc1",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "SD Biosensor lists TB test globally and reports growth for SD Biosensor stock",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbWk3RUpUUTgxbTJzTFk4NE9NdlYzWThPSEJ1TTd6RUNxMUtsSFZrMTRJczlNVGs5aVhVclkyaUgtdElYSURpRGZOazFiR1RLZW9EQy03NkExZGFFdWduM216d2I5Z3JVa0dEcm9LRFNXcE8zZmI5UDVFNWkzV0UxSmVwRDN0MDFpNHllWHFiVEY1cWt4TlI0NGNQcE9zYjVQNHNxZlA5UWRlYmQtTFZyMXAwTV9qRGRYMmlqRlZwU21mQXFmRFpnMVFkVHdtNW15TWc?oc=5",
-   "date": "2026-10-19",
-   "snippet": "",
-   "publisher": "ad-hoc-news.de",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-10-19T11:23:40+00:00"
-  },
-  {
-   "id": "03207ee41a432213",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Medicortex International publishes company presentation",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZ0hCYUFVNHhEbnlkejdyN2VKaXVucnN6YzFMMlJ5QjJpTVpsMHJtbjJwZEdMNnppZnlDNFRDbFlyVFdjMmEwbUd5UnBpTjRNQWlMejU2b21jcjRHSDRSc1RES3Z5aUR5eG5RWlVubEh4ZUloOG1lSmhJRXp5Nk5sMUVCZ3Azajl6UXZHTUxMdmNnci1uNEkwODF3SF9GcHNvczRsQW9nWGt4ZG9WNUJqMmM5X2FmWS1zSURPdDJn?oc=5",
-   "date": "2026-10-19",
-   "snippet": "",
-   "publisher": "TradingView",
-   "query": "\"rapid test\" \"brain injury\"",
-   "tbi": false,
-   "first_seen": "2026-10-19T11:23:40+00:00"
-  },
-  {
-   "id": "26d58acbd5cbbfdd",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "FDA Grants 510(k) Clearances to Beckman Coulter, Abbott, BioMérieux, Others in September",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWEZZWFZWenFwSnFOa2xjTEN5QlhRYUJkemNybmFQYXM3X2ZDaE9EMWxZbkJuN3c1YkZ6V3liQndiSWRnYmFWX3lxdFV4WVZaTTJJT1pwb3ZCVFdla3RQYlZtMmdfUGg1cmxfdkFHdk41YW9uODFLaV9SZnpPYm9NcjI4THp0R3FZdnRLZ2h0LVhhdVJH?oc=5",
-   "date": "2026-10-19",
-   "snippet": "",
-   "publisher": "GenomeWeb",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-19T19:29:21+00:00"
   }
  ],
  "scope": {

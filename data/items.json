@@ -78,6 +78,73 @@
   "signal": []
  },
  {
+  "id": "7dad452c2008247b",
+  "competitor": "BrainScope",
+  "source": "Website",
+  "title": "BrainScope Appoints Neuroscientist and AI Innovator Dr. Carl Saab as Senior Scientific Advisor",
+  "url": "https://www.brainscope.com/all-pr/brainscope-appoints-neuroscientist-and-ai-innovator-dr.-carl-saab-as-senior-scientific-advisor",
+  "date": "2026-12-16",
+  "snippet": "New on https://www.brainscope.com",
+  "page": "https://www.brainscope.com",
+  "first_seen": "2026-12-16T05:01:46+00:00",
+  "signal": []
+ },
+ {
+  "id": "9287e635bdde6260",
+  "competitor": "BrainScope",
+  "source": "News",
+  "title": "Concussion Care's Best-Kept Secret: BrainScope's FDA-Cleared, Objective Concussion Biomarker Can Support Safer Play, Faster Returns and Longer Careers for Athletes",
+  "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxOaVJiVUFtLWEwVkNsWjlGUF85NkhNeTZVME1ZelJ3blBUQ2o1dWRvVUhGRm1DQ3FkdXdhbEp2WTNpbVBVTUZqdWxEeTZnVXg2ay1RbGQ3R2xTbDdyOFdhNHJzLUxmRjlraE9ISElNVmw4UGlUNTRWU2p2UXFYWUxXbnY5c2ZoT0N0RUdiekFBZmh6emJoX3ZEMHRVWE9RaHkwQjJXWUFrZmpKTEN5M2RlenhGTlNkLWI5SFBsUkZSd216Snh2T244QWQwb1dVYnVQVlpHVlFubmZYd0JmN25BSWlFZlVYMUhIZlhSSDBTSE5uQlZXUHluNjZLXy1mQ3ZORmdUUHNxcjR3LWlORURfcndWUkstV0VzYVR3WWlEOVBGME8wOXYxUzhCVVhHTmVhMjdVR1NrWjRGQQ?oc=5",
+  "date": "2026-12-15",
+  "snippet": "",
+  "publisher": "PR Newswire",
+  "query": "\"BrainScope\"",
+  "first_seen": "2026-12-16T05:01:46+00:00",
+  "signal": [
+   "FDA",
+   "concussion"
+  ]
+ },
+ {
+  "id": "fec0f45fa8a2d0ba",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "QuidelOrtho retreats 9% to a new 52-week low (QDEL)",
+  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNanFjSldNVjdjN3F2REJGVGM1TWJ4TlJBZVpsVmwtYllQcUpWSE9aWWg0UE9wYnhGdzl6ZnlFYjdYMUwzdlA5WEVSYi00M1hWcXkwWVpzWXZKUnZnQ216bGNSdDdoM09HSGpOQ1hFY3otdkFPX1VWU0dCeU9ndDZhWUoySkFzUGFY?oc=5",
+  "date": "2026-12-15",
+  "snippet": "",
+  "publisher": "Seeking Alpha",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-16T05:01:46+00:00",
+  "signal": []
+ },
+ {
+  "id": "70dabbabb4d13187",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Why Are QuidelOrtho (NASDAQ:QDEL) Shares Under Pressure Today After the November Guidance Cut and China Decline?",
+  "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQcEpPb2tJbjZodmlGVXIxNGN0bUlJNXpYYkJzTkoxcUZPZjdYLTZCa2NlNXFmNkVKQWFnanFkUWRidGF5YXVabzJtVTA2dHdvVG44elVzVU92djNoenhuNnJMSHNUVkxfZTlwR3dqWVdaQjVsc3gweUlEVDB0anhtbWh0N1dkb1dFY1VaVFhjNldCY3A4M21wS0JzYXdVZDY2XzgzN1JxM2lINV9wN1hNQVFiRHlTM1BBV2FKQlpuM3d5RkVUUkhLN3hwTXJRcVNLdEhOZkVVbXF2RDk4TmY3eA?oc=5",
+  "date": "2026-12-15",
+  "snippet": "",
+  "publisher": "Kalkine",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-16T05:01:46+00:00",
+  "signal": []
+ },
+ {
+  "id": "59466066ac28ce63",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "QuidelOrtho Corporation (QDEL) Stock Chart",
+  "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9GSmRLSDRxd2JCTEJLTnNqUzc3aEgtQ01hUlFWdWV2Z3haTHYxUTZIRzI3N1lvNFVkb3R2dm5FU1ZmUS02Slp1enBjOG15eFJJ?oc=5",
+  "date": "2026-12-15",
+  "snippet": "",
+  "publisher": "StockTitan",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-16T05:01:46+00:00",
+  "signal": []
+ },
+ {
   "id": "51131bf61b28f749",
   "competitor": "TBI diagnostics market",
   "source": "News",
@@ -805,6 +872,19 @@
   "publisher": "Yahoo Finance",
   "query": "\"QuidelOrtho\"",
   "first_seen": "2026-12-04T09:49:37+00:00",
+  "signal": []
+ },
+ {
+  "id": "4f47e73213c04483",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "A Savings Target Over $80 Million and $618.9 Million of Quarterly Revenue Push QuidelOrtho (NASDAQ:QDEL) Up 7%",
+  "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNSXJoaktRUkw1XzZDeE1Db2dJYUZnYjNoV0RoaVlBdGdlY2xudVVmOFdMU1kwOUpzdk1sVmxpNVdpdWFrRHdpNy1PbVVUYUoxazluTktIeEZiVnU3Y2xWczJwcHZFeERTZ0Fud25Lc3ZTbHVUZVo4YVNzLWE3aE9Eb3pKNjNGRGpUaFZRMVJPcFRySUVxRkF0UlgtLXNkOFo1OFpiaVBMWmNzVEdpTTQ5MzNGZnVIZVpFUjVsdk0zaWVkSmFmSFNGbERYWDdfejhuOTBDOA?oc=5",
+  "date": "2026-12-02",
+  "snippet": "",
+  "publisher": "kalkine.ca",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-16T05:01:46+00:00",
   "signal": []
  },
  {
