@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-17T17:16:47+00:00",
+ "checked": "2026-12-17T19:19:58+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -371,6 +371,19 @@
    "query": "\"rapid test\" \"brain injury\"",
    "tbi": false,
    "first_seen": "2026-12-17T17:16:47+00:00"
+  },
+  {
+   "id": "23a47f6a51e6350b",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Kyntox Biotech: Developing Rapid Snakebite Diagnostics and Antibody-Based Solutions for Human and Animal Health",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQOVlWbGVPMEFydHhSeGJYcFJtWkhpeG50c0RWOERDci1ZY2RVREFNZzBhWjNRREpaQm9tclJOZDdIdFlXUVgwZ0dkZ25waDM4U25YNHptLVNsN3JMbFAycE5aRFVUekRvVERrNWpGX1F3VVIydWxDOXVTcVJwRXNVdHhNaElyODhlaVVMMW9xcXVTcVp0YnJlcmhEb24tdmxJOFhacE9jdjk4bWFBTTI2ZWF2TUJZT3g5ejlObjhfR01xaVZvamZlcEpQQ1Y2WmdST3czeUFBRDdDM3Z5ZjB2QjlyMWhvSTE0dmhybG5jLWZ4cG1pYVE?oc=5",
+   "date": "2026-12-17",
+   "snippet": "",
+   "publisher": "BioSpectrum India",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-17T19:19:58+00:00"
   },
   {
    "id": "b0665f1de649bc0b",
@@ -2906,19 +2919,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-22T19:29:31+00:00"
-  },
-  {
-   "id": "9f86ab8e9d69d301",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "World Urea Enzymatic Biosensors - Market Analysis, Forecast, Size, Trends and Insights",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdXVqYjlqUDVhQUV5RWFiSVNxSEhvNE03WWxtVV9qc19Tcmxoam9EUXd4dFd5cmUtZWpKVXAyZTJEMjh3ZV90Qko5VkNHM1BKeUp6UGk3bHJmeUxwVUZVbXZCQXJyUGh3SHkwaUNqUTlKQ0d4V2ZaTVpMblYtaGxHZWhpNUlrS1R3bm90c1NWZ3EwTHhKWmx4bHZoYjBWWm9tbkljQ0Y4MEFPcm5kRFZ5NU95ZmM4ajJMcGtZanhUQWRTLXpORHR3M1FB?oc=5",
-   "date": "2026-10-22",
-   "snippet": "",
-   "publisher": "IndexBox",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-10-23T15:29:12+00:00"
   }
  ],
  "scope": {
