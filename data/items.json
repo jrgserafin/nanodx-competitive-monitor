@@ -65,6 +65,22 @@
   "signal": []
  },
  {
+  "id": "292eaf655d1e1fe2",
+  "competitor": "bioMérieux",
+  "source": "Clinical trial",
+  "title": "Study completion due: Glial Fibrillary Acidic Protein (GFAP) and Ubiquitin Carboxy-terminal Hydrolase L1 (UCH-L1) to Exclude Lesions Linked to Significant Traumatic Brain Injuries",
+  "url": "https://clinicaltrials.gov/study/NCT05885529",
+  "date": "2027-03-30",
+  "snippet": "NCT05885529 · study completion date 2027-03-30 (estimated) as stated on ClinicalTrials.gov",
+  "event": true,
+  "event_key": "NCT05885529:Study completion",
+  "first_seen": "2026-12-17T17:12:56+00:00",
+  "signal": [
+   "GFAP",
+   "UCH-L1"
+  ]
+ },
+ {
   "id": "72057cd103d9431a",
   "competitor": "Quanterix",
   "source": "Clinical trial",
@@ -76,6 +92,104 @@
   "event_key": "NCT07680335:Primary completion",
   "first_seen": "2026-12-08T20:23:51+00:00",
   "signal": []
+ },
+ {
+  "id": "6d4e3b385c680b37",
+  "competitor": "bioMérieux",
+  "source": "Clinical trial",
+  "title": "Glial Fibrillary Acidic Protein (GFAP) and Ubiquitin Carboxy-terminal Hydrolase L1 (UCH-L1) to Exclude Lesions Linked to Significant Traumatic Brain Injuries (Active Not Recruiting)",
+  "url": "https://clinicaltrials.gov/study/NCT05885529",
+  "date": "2026-12-17",
+  "snippet": "NCT05885529 · lead sponsor Centre Hospitalier Princesse Grace · updated 2026-12-17",
+  "first_seen": "2026-12-17T17:12:56+00:00",
+  "signal": [
+   "GFAP",
+   "UCH-L1"
+  ]
+ },
+ {
+  "id": "2a25cb3c9915ed28",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix stock: TruPath partnership expands Alzheimer's testing access",
+  "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbFRXeVEza2gtMGFhTjJESG5SNWFWRTY2cy16bTVkSUtobFVubW1Rd2pYVEVld3hIN09uV2ZXQk1CU0lWcnBpOGFPN3pNMFk2NE1fUVBfWVRvY2ViRkZhSWlwNkJkR3NEcjNST25DVmdnMmdwVnFrM1FjV0hiRUZNSVFYSEZ6cUhqLUZ0Zk1SNHB5bkFXRndhbTRVLWRyc1ZhcnVDbnVvZHZYbXhfM25LSnM3c3otR05MLUN1U0JTWEV5a00tNHBpTA?oc=5",
+  "date": "2026-12-17",
+  "snippet": "",
+  "publisher": "AD HOC NEWS",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-17T17:12:56+00:00",
+  "signal": [
+   "partnership"
+  ]
+ },
+ {
+  "id": "5efa262e670f05d7",
+  "competitor": "Medicortex",
+  "source": "News",
+  "title": "Medicortex to convert SEK 1.26 million of loans and interest into shares",
+  "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOeHBtWTVSWkl2OWdZTVJPVW9qUHZxSXZ0Nlo3eEtDaGJzMXJ0VGlZZ2pndVc1bVJpN1FFazhHZEJyc3JTZXpiLUdWUVlWMlk2TE9iLTlTZ0xrZmJUMDd6R3JIM3IxNGZMQU1XZ0E4VkhQMzBaZ3VoYWJ2N3FlaFJZWlpVcERYaWFDaHFXek12T3h4azByd244WmpWekxUMHpGWlpucy1OQS1UdHdhQ2pUbTNjWVVXaXBUWUJ4SFhaTDd1cUxKMDhGZkNsZHR4d2ZjRWxKMA?oc=5",
+  "date": "2026-12-17",
+  "snippet": "",
+  "publisher": "TradingView",
+  "query": "\"Medicortex\"",
+  "first_seen": "2026-12-17T17:12:56+00:00",
+  "signal": []
+ },
+ {
+  "id": "1b74ef3fd65489fa",
+  "competitor": "Medicortex",
+  "source": "News",
+  "title": "Medicortex International AB (publ) (MEDFIN.B) Plans 4.5% Dilutive Debt Conversion",
+  "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNk55cXJuS09oWjcwNnNpcVhCOHMtZXczYllhMFdRalVDSEZybVktZHJPNmJtS1JYc2FLSER1dlkzYjB2aU02R194NWRMLUZhQUo3VWhxdE9BeThUdVBuVjFFdW1xcXFqcmtaR3NWOHIxNDRhaUt6R1lFcVA2TnExdUNTelhzalJHanFGdkJzTHZrU250ellZaHNJRTB0Uk5EbTFNNmxtaDRXd3k5S0FDdGluQnNrT0M5V0pNWkluNlNvY2JGbzlHbHctMm05Y0lXZ0lvQw?oc=5",
+  "date": "2026-12-17",
+  "snippet": "",
+  "publisher": "TradingView",
+  "query": "\"Medicortex\"",
+  "first_seen": "2026-12-17T17:12:56+00:00",
+  "signal": []
+ },
+ {
+  "id": "0d91700d858698ab",
+  "competitor": "TBI diagnostics market",
+  "source": "News",
+  "title": "Astrocyte Pharmaceuticals Appoints Four Brain Injury Experts to Clinical Advisory Board",
+  "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZm0wSk9CSzlfdS1Ld1BxWmNibzBLNUVya1ZvU3lhUkJNaUtnUEZpZG5PemZ4U2hvRFh3eUlOOTZUc2lzbDdpazlFOC02aVhfdDJPRDhYeEFxdWg1UGMyRUVicFhnSmxnb0k4TTZ6dzA2X3pyZm54WVdNb3VnOVk3eVo3NEpYQXhnWGJDcmJFaG1iS1Naa0FHV2M0NWgwZE9Jemc5UHhKYkp0alBhOVhmN3F6bU9lUW9VVWV0UDh6anM4UTFR?oc=5",
+  "date": "2026-12-17",
+  "snippet": "",
+  "publisher": "citybiz",
+  "query": "\"traumatic brain injury\" blood test",
+  "first_seen": "2026-12-17T17:12:56+00:00",
+  "signal": []
+ },
+ {
+  "id": "612a2466ac608b3f",
+  "competitor": "TBI diagnostics market",
+  "source": "News",
+  "title": "Review Finds Nursing Care May Affect Brain Clearance, but Evidence Remains Theoretical",
+  "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRXM2Qk5YUUkxZWxzQURQckl5M3czT0FPRHhXT09DbzVTTEFKYjAxN01fd3JlbTg0Nm5XWE1nNElhYVJDSU5iaGRkX2RZYmFBQVd3OXNjdDJ0bVlCSFQ3dF9EOThDY0VNRWItLTQ4VUpHeHJ1amNZN05Eb1JpbVJKZDJfSU1ycnBOX1RUSUN6cmE4NktrR1NKd1hxTUJ4dThCYzFpWFo1QUZVdXdWOGk4?oc=5",
+  "date": "2026-12-17",
+  "snippet": "",
+  "publisher": "Bioengineer.org",
+  "query": "\"traumatic brain injury\" blood test",
+  "first_seen": "2026-12-17T17:12:56+00:00",
+  "signal": [
+   "clearance"
+  ]
+ },
+ {
+  "id": "2a8de78d996f6ef2",
+  "competitor": "Lab reimbursement (CMS)",
+  "source": "News",
+  "title": "CMS Finalizes HIPAA And CLIA Amendments Intended To Increase Patient Access To Test Results",
+  "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOZkJWVVZ2MmlmQ2JqdHlVNUFqYzYwS3dPNU5DSUYzMFdseHFRMFg2dENtenRENHFyel92NENabnRjQ0FZcktUeDBLN1lwRndPMk95bmxFamxNdnFZc21lQ3JiRTlNMXJQaGtKVGZ0V21ranJFMkZRUU94NUlpMnd3MnVsME5LbE4xX09BNVJUd3kzWUJxRHNTdzhoWTJ2S2twU2lPaUg1VEZMejBhYTlIS1VCNFVXVTRtOGZ0RG1LdEc1OER2V05JcGl1LUE5aC15TXpMaEdiaFFTbk1ZY0pzLWUwRHNrLUhjTWZHQWVYZ1doRzk4emM1cGxCUzVFLUgybUtQUm9wOU5VUTQ?oc=5",
+  "date": "2026-12-16",
+  "snippet": "",
+  "publisher": "Legal 500",
+  "query": "CMS \"clinical laboratory fee schedule\"",
+  "first_seen": "2026-12-17T17:12:56+00:00",
+  "signal": [
+   "CLIA"
+  ]
  },
  {
   "id": "3500dab1c18e097f",
@@ -233,6 +347,19 @@
   "publisher": "Bioengineer.org",
   "query": "\"traumatic brain injury\" blood test",
   "first_seen": "2026-12-15T11:40:28+00:00",
+  "signal": []
+ },
+ {
+  "id": "f0c010d27d63f8e4",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix Corporation(NasdaqGM: QTRX) dropped from Russell 2500 Index",
+  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOY3BQbnhZZnBEVUxkUWlXcW9FSU8xWG1ad2J2MVdkQ2hTbnNqbzlPMFVYbDBWMVBGZC1vQ3hVY0I2ZnQ5QVRTcjBISkQ2U0VIRnVuTlA2bzVtZ2paYWpVcUxDVG5HZ01HSHZLMWhHWU02S2ctOER2cUtNOUpkdzRZeUpjYWVRSHJZWk5ZZTJ3YzJCTV9tbjJUMkVKVm9jYTNaVVJpeXJrekk2RjFCWktlbnFiQXpkLWVUVDR2VA?oc=5",
+  "date": "2026-12-14",
+  "snippet": "",
+  "publisher": "www.marketscreener.com",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-17T17:12:56+00:00",
   "signal": []
  },
  {
