@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-18T01:46:46+00:00",
+ "checked": "2026-12-18T16:48:31+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -321,6 +321,19 @@
  ],
  "news": [
   {
+   "id": "64e7affda8165da9",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "PhAST’s 100-Minute Blood Culture Test Puts Phenotypic AST On A Same-Shift Clock",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOUFkzSHJnLUZBazhWdjVOVEhMdnVYcm5fUUVicUFkYVBqWHplS1FKTlRvd0Qya19CYzVpNDFGN3VXWE14SVV5U2FIOEpmdzdMSG5aOFNLVFZGQzEtMGlrQ09xZkVuUGdtUmVqaVpwclZNNVhYZURvS0pxaUx6OGNxTXJvNkhCSHdEb205X2ZRRUN1akpjdV95eEZoc2VPR0dwcWZUWDk0M0dWMjFULXRVS3Bmd1VCQndUekRGVERIR1pBa0VlR01fZWJuVHNqbVA2ZmdqUnlkc3EwV3pTeGMzdXlBTkxaN1NCSmo2cWRrTm1SdW4wQ1VlaWlTRVJqaTlkYVpydQ?oc=5",
+   "date": "2026-12-18",
+   "snippet": "",
+   "publisher": "insights.citeline.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-18T16:48:31+00:00"
+  },
+  {
    "id": "191e1c48b77dac38",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -449,6 +462,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-18T01:46:46+00:00"
+  },
+  {
+   "id": "59e4cc8b7bbac553",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "BioMEMS Market Size, Share & Forecast 2036",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9yQXdVelFuR2YyTXR3dWNtTnhnaGJZMlVETzJ6VUJHeVo4TENSOG5YWVhnVWp3UU40dVZKVDQxN3hGWUxHTldGQ3lRRnVQMHJmLXJpbEJXdw?oc=5",
+   "date": "2026-12-16",
+   "snippet": "",
+   "publisher": "Fact.MR",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-18T16:48:31+00:00"
   },
   {
    "id": "23db7bd4cd8cf965",
@@ -2893,32 +2919,6 @@
    "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-10-27T19:37:21+00:00"
-  },
-  {
-   "id": "24ed4a6c1f5319ef",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Wearable Biosensor Patch Systems Market To 2035: Remote Monitoring Demand Drives Growth - News and Statistics",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc0o4UWYxWWpaZ01vQVJrZ3IwX05TOVZSVGZlMVYzWWFXRDdDWG1ydVBnRVNWLVR0MTdBSUIwNHdoaHY3TDFoU2NkVkN0N0lWa1pnNlR4T0RqMlpzN1BIMS1UeVBjOFF0MENneTJnOWo0T0dZM1VkY2ZFb0pYUlhlbHA5dGRDeTdkMDE0b1M5TV80c2NvU21QbUxYMHA0VF9fV095b3Z2NGtMMjFUM2ZKSGpCMzktWDAzWnpCZkhWX2ZzSWt3b0c4OA?oc=5",
-   "date": "2026-10-23",
-   "snippet": "",
-   "publisher": "IndexBox",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-10-28T11:31:15+00:00"
-  },
-  {
-   "id": "ff58eb13f4987c53",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Blood Test May Detect Brain Injuries Missed by CT Scans",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZ0hSWDlHckp1N044UkJwcHFQUFNYZlF0QXlzYWpmd2FzZXVzRjJ3dURQVm9lczZJR09YdGptS2xSVlpzU0dQRlhoS1AzLUVxNlQyZlNrWHlaWDBhUURzWUZ1OHMtQVB5WjRUTkEyd0pnNkFUV0puRVhaaXVtMWo4Mkl1MDRiQzY1R1J2ZngySmVoVHFGWUFkbnhzWHZoVndpLUtrUlNKLUVKQWo3WDBrNnNGYnhwU05DZEdVWVJZR1lpaWppWUxvck1meV8wQQ?oc=5",
-   "date": "2026-10-23",
-   "snippet": "",
-   "publisher": "Clinical Lab Products",
-   "query": "\"rapid test\" \"brain injury\"",
-   "tbi": true,
-   "first_seen": "2026-11-02T11:42:58+00:00"
   }
  ],
  "scope": {

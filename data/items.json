@@ -94,6 +94,62 @@
   "signal": []
  },
  {
+  "id": "e0a7fffacbb50e76",
+  "competitor": "TBI diagnostics market",
+  "source": "News",
+  "title": "Review Maps Brain Energy Failure Across Neurological Disorders",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUGhVZWZ5VktxNlkwWGdJblByZFJMREpzTjZYUXc3WmZNbkNhdHpVOGhGZXRaZkFJdmt6VE5JM2E4SHQ0QVY0S1d1UmFNazFqWXBuSXJuVFMyei1wNHpEWmJUZFV3RlJ6czVTTmZRQnNqM1ZXN0JDWEZuRG5lb19QcmtzWldSSUlCMmlMSnRDei0?oc=5",
+  "date": "2026-12-18",
+  "snippet": "",
+  "publisher": "Bioengineer.org",
+  "query": "\"traumatic brain injury\" blood test",
+  "first_seen": "2026-12-18T16:45:51+00:00",
+  "signal": []
+ },
+ {
+  "id": "86907b95110467d8",
+  "competitor": "Medicortex",
+  "source": "News",
+  "title": "Medicortex sets the course for a 2029 launch",
+  "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMXNKM2J3T3d1S1lLNGJndUE2U0ZiNEhoOTdlc2NySnZTdVlNZkFFMHhmZ1pvbTNfVWFOVVZVdnRWQmU5VjVXMG5aOEIwWTBNSzRVZmRZbkUxYjQ2d084TGJrZkZYV19kMHlOaG5XSDBSamZmMEQ2ZUZDakdaRy1VMTV3YzJWZw?oc=5",
+  "date": "2026-12-17",
+  "snippet": "",
+  "publisher": "Biostock",
+  "query": "\"Medicortex\"",
+  "first_seen": "2026-12-18T16:45:51+00:00",
+  "signal": [
+   "launch"
+  ],
+  "alert": true
+ },
+ {
+  "id": "b392dc26dac38ab2",
+  "competitor": "Medicortex",
+  "source": "News",
+  "title": "Medicortex aims for launch in 2029",
+  "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBjcGRGM3hDXzZwV0FWNExiVGdsZ3lBSnIzbUxnUTl5SGVnVlh0UEVCZkxMVFNsTjJwWEhYOTNDXzRaMFdZYXR4cGZ1RE5zczNoek5kTVpsa1hlYzJfUFVDeDVkSlNBWW0zaEtYMlh6TmZOaDI2bFNN?oc=5",
+  "date": "2026-12-17",
+  "snippet": "",
+  "publisher": "Biostock",
+  "query": "\"Medicortex\"",
+  "first_seen": "2026-12-18T16:45:51+00:00",
+  "signal": [
+   "launch"
+  ],
+  "alert": true
+ },
+ {
+  "id": "591cfd3db2457053",
+  "competitor": "EMS & prehospital TBI",
+  "source": "Publication",
+  "title": "Assessing the state of Prehospital Transport for Pediatric Major Traumas.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43205638/",
+  "date": "2026-12-17",
+  "snippet": "Journal of pediatric surgery. Dhiantravan S, Burjonrappa S",
+  "first_seen": "2026-12-18T16:45:51+00:00",
+  "signal": []
+ },
+ {
   "id": "6d4e3b385c680b37",
   "competitor": "bioMérieux",
   "source": "Clinical trial",
@@ -389,6 +445,30 @@
   "signal": []
  },
  {
+  "id": "e1e813b2bf88f22f",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix Corporation(NasdaqGM: QTRX) dropped from Russell 3000E Index",
+  "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxOX3V2d05qcERiNzZodkdLTkRFeGZqZjNQSDVNVUNtU1VlcXlDU1BoSVMtNUV6bWhONzBWeXJSZV9sSEdlY0Y3Y1puM2RwZUV3Y0F4Vk1rbGU4NFY0LVRzQ2lKcFcyR3ZuNVpSWUNGTDRCWG5FYVlMck43NVR1TUZDU0hJS19LRm96dFRYaGN6WjF0RF9ScjdYbmx4V0xUZkZ4T1dnVmFiaWNKbGlRRWw2a3pScjJBLTRmU3A5X0hNOUpwV3dCejNnaGVEZ0kySUkzZmZsWlpMWk1BVlYxX202amZRdHloX0RRZHJCQk5pZXcwM25Uakc3cWhseHFZYmRkNFJ1bXo5MXNlSkM4R0J1cUtNRXNXQmJFNDN1V0JlRDFROVVtbi1yWWxJRXVzOC1ySDV4cG1reVVneUU?oc=5",
+  "date": "2026-12-14",
+  "snippet": "",
+  "publisher": "www.marketscreener.com",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-18T16:45:51+00:00",
+  "signal": []
+ },
+ {
+  "id": "95f74f2654864d08",
+  "competitor": "Point-of-care & capillary sampling",
+  "source": "Publication",
+  "title": "Analytical Stability of Brain Health Fluid Biomarkers Using Remote Capillary Blood Collection Methods.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43183847/",
+  "date": "2026-12-14",
+  "snippet": "Alzheimer's & Dementia. Swann O, Hicks S, Lynch CG et al.",
+  "first_seen": "2026-12-18T16:45:51+00:00",
+  "signal": []
+ },
+ {
   "id": "f0c010d27d63f8e4",
   "competitor": "Quanterix",
   "source": "News",
@@ -532,6 +612,17 @@
   "date": "2026-12-14",
   "snippet": "Annals of epidemiology. Hsu IL, Hsu MC, Chang YH et al.",
   "first_seen": "2026-12-15T08:38:25+00:00",
+  "signal": []
+ },
+ {
+  "id": "89178f5e53b1ecb0",
+  "competitor": "TBI epidemiology & ED burden",
+  "source": "Publication",
+  "title": "Nationwide retrospective study of CT utilization in pediatric isolated head injury in the emergency department.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43205104/",
+  "date": "2026-12-13",
+  "snippet": "The American journal of emergency medicine. Yoon SM, Won H, Lee JI et al.",
+  "first_seen": "2026-12-18T16:45:51+00:00",
   "signal": []
  },
  {
