@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-17T19:19:58+00:00",
+ "checked": "2026-12-18T01:46:46+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -438,6 +438,19 @@
    "first_seen": "2026-12-16T20:19:06+00:00"
   },
   {
+   "id": "7227903253c4176a",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Lymphedema Diagnostics Market Size, Share & Forecast 2036",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9fU0M0RVpYaUtKTlNIekJRZGVqT2ZfTHVwRk1UWVRxZzJMMDZEdHBEd1NBb21vM2ZIMEpnZGNSdFFGVEUzQ0l4cUltemh2WUV3a1hzWG9EMk5IZWpHVlktQ1BCQjNPbGdUa1ZR?oc=5",
+   "date": "2026-12-16",
+   "snippet": "",
+   "publisher": "Fact.MR",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-18T01:46:46+00:00"
+  },
+  {
    "id": "23db7bd4cd8cf965",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -529,6 +542,19 @@
    "first_seen": "2026-12-16T05:04:48+00:00"
   },
   {
+   "id": "5d6c33a688e71a39",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "CurveBeam AI (ASX:CVB) - Stock Analysis",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9xNmdBc0JhZXI5dV85a3lWT1NIR2JwTF91VDlWQjNKM0l6S3daVVQ2blhGNE45OF92bFlETEpsbk5CVWtmaGg0c08ycndzSE5neksycXMwQ25VakkxNEYzME9GWUt1OEJhYXNuWmhPeTlmbnV4Y0lIRTdR?oc=5",
+   "date": "2026-12-15",
+   "snippet": "",
+   "publisher": "Simply Wall St",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-18T01:46:46+00:00"
+  },
+  {
    "id": "988ac8785dba7876",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -618,6 +644,19 @@
    "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-12-15T08:41:08+00:00"
+  },
+  {
+   "id": "fad3fec4887350ac",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "S&P 500 drops 1.2% after an early gain for US stocks quickly evaporates",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOU193d3A5bHZJaGVVV1MxY0VTV05jYlpaMlFCbDdCMWhfNm9mRDlRMmJZZGEyRG5zbDBXazJfMTRva1BxbGVpaFhteUxCdmY3RFFXbjJQWXZNU1Yybzd3RGFIdE82clN0d3hWM01WZEtlanpjc1hOTGVSeE1taXZ2clZTbnNraXVZV2F6Tm9hWEJJT1E0X092OTNUWElZaDJIV2h6QnE2c1hPQXQ0cnByaHpPdHV6amdLelJzM05xNi01YjhndmMzVm5seC15M2tDbGJGWjc5M2RDeHM?oc=5",
+   "date": "2026-12-14",
+   "snippet": "",
+   "publisher": "The Globe and Mail",
+   "query": "\"point-of-care\" biosensor raises",
+   "tbi": false,
+   "first_seen": "2026-12-18T01:46:46+00:00"
   },
   {
    "id": "fd8f697f0db58a16",
@@ -2880,45 +2919,6 @@
    "query": "\"rapid test\" \"brain injury\"",
    "tbi": true,
    "first_seen": "2026-11-02T11:42:58+00:00"
-  },
-  {
-   "id": "6be824da0e38c813",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "FDA Clears Point-of-Care Vaginitis PCR Panel with CLIA Waiver",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQaWF5LU9UclFMUDc1VWlCVkpBQWdMVm9GZ1kwdWl5d3lFbmNsT0JXSGlWUkM0NjloOG5Gd3d5WVpNN3lqZ1JvMm5uZUhZeXMxa1YwNXRDQzluRDJfRkpIem9sa2QzeUF6RzhKbzNjY29RNGlHaUhhSG9pTHVrUWFDOHMwakotOXhjTEdnY3RxNmdJQnhNTEFVREJEZUk5MVp2dDczbGh4ZTdoSDhM?oc=5",
-   "date": "2026-10-22",
-   "snippet": "",
-   "publisher": "Clinical Lab Products",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-22T19:29:31+00:00"
-  },
-  {
-   "id": "e62630a42bd44e79",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "RIVANNA Wins FDA Clearance for BoneEnhance AI Module on Accuro XV",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMnBMQ1JZYVhmdlRMRFRnVTFIcFU4U25maklpZjFpWHhBOGhjLXhzck9pVEEzRG84Yk9Zd1hIdzV6TkFqTEVkUGVTeFFpdTZ3WjRCNXFuOEFxTDlqS2tXcTVVVlZRdzRFRlRRX3UtZERneUdETHNWVHhDOHY1RWNtejEyTG8wWTdZX2ZxV0ZHUDU?oc=5",
-   "date": "2026-10-22",
-   "snippet": "",
-   "publisher": "Unite.AI",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-22T19:29:31+00:00"
-  },
-  {
-   "id": "da0748605f7a48b2",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Eko Health Launches Stethoscope with AI-Based Murmur Detection",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZDB4WDJtaDhCZEJXNlJETkZtdTdxOVRUQVhhZjZDc09mWnFOM2NfdjRWQUJJX052VVROblU3a051SGNkUE9BRWtRaHBFcG42X3VMQ1VHdjNONDBpNHQ0Z1gzOVR6YXMxWThkVmR2Wk5zbElTM3czZ3FOeERianJ6NDFpVUItVkxfZ0pua1N2MlhYVzRPWVpxZHNJUnJfUzNiX3RN?oc=5",
-   "date": "2026-10-22",
-   "snippet": "",
-   "publisher": "Medical Product Outsourcing",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-22T19:29:31+00:00"
   }
  ],
  "scope": {
