@@ -4,6 +4,7 @@
 <script>if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="NanoDx high-signal items" href="feed.xml"><link rel="alternate" type="application/feed+json" title="NanoDx high-signal items" href="feed.json">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <title>NanoDx Competitive Intelligence</title>
@@ -11,7 +12,8 @@
 <meta name="description" content="NanoDx competitive intelligence: TBI and point-of-care diagnostics competitors, emerging companies, FDA, trials and news.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link id="fontcss" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<script>(function(){var l=document.getElementById('fontcss');if(!l)return;if(l.sheet){l.media='all';}else{l.addEventListener('load',function(){l.media='all';});}})();</script>
 <style>
 :root{
   color-scheme: dark;
@@ -1635,6 +1637,147 @@ table.gloss td{vertical-align:top}
 .dq-grid span{font-size:13px;color:var(--ink2)}
 .dq-t{margin-top:10px}
 @media(max-width:700px){.dq-grid{grid-template-columns:1fr}}
+
+/* S4: design audit fixes (DESIGN.md): glass depth, type hierarchy, spacing */
+:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) #v-today .card{
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.045)),rgba(4,8,14,.34);
+  border-color:rgba(255,255,255,.15);border-top-color:rgba(255,255,255,.36);
+  box-shadow:0 18px 46px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.04)}
+h2.h,.card h2.h{font:600 18px/1.3 var(--body,inherit);letter-spacing:0;text-transform:none;color:var(--ink);min-height:0;margin:0 0 14px}
+h2.h .note{font-size:13.5px;font-weight:400;font-family:inherit;letter-spacing:0;text-transform:none}
+h2.h a,h2.h button.lnk{font:600 14px var(--body,inherit);letter-spacing:0;text-transform:none}
+.sect h4{font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--ink2)}
+.td-list a{font-size:16px;line-height:1.4}
+.mt{margin-top:20px}
+.card.pad{padding:24px 28px}
+@media(max-width:640px){.card.pad{padding:20px 18px}.mt{margin-top:16px}}
+@media(min-width:1100px){
+  .td-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+  .td-list li,.td-list li:first-child{border-top:0;padding:0}
+  .td-list li+li{border-left:1px solid var(--line);padding-left:32px}}
+
+/* S5: source reliability */
+.rel-sum{margin:0 0 10px;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.rel-flag{color:#ffb3a8}
+.rel-t td:first-child{max-width:420px}
+.rel-bad td{background:rgba(255,99,85,.08)}
+.rel-more{margin-top:10px}.rel-more summary{cursor:pointer;color:var(--brand,#74d0ff);font-weight:600}
+
+/* S6: a table that scrolls sideways fades its cut edge, like the tab bar does */
+.tw{--tl:0px;--tr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--tl),#000 calc(100% - var(--tr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--tl),#000 calc(100% - var(--tr)),transparent 100%)}
+
+/* B1: head to head */
+.cmp-pick{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end;margin-bottom:20px}
+.cmp-pick label{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+.cmp-pick select{min-height:44px}
+.cmp-row{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:16px 0;border-top:1px solid var(--line)}
+.cmp-row.cmp-top{border-top:0;padding-top:0}
+.cmp-row>h4{grid-column:1/-1;margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink2)}
+.cmp-head{display:flex;gap:12px;align-items:center}.cmp-head h3{margin:0;font-size:20px}
+.cmp-head .av{width:48px;height:48px;flex:none}
+.cmp-cell ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px}
+.cmp-cell p{margin:0 0 6px}
+.cmp-who{display:none;font-weight:600;color:var(--ink)}
+.cmp-share{margin:12px 0 0;word-break:break-all}
+@media(max-width:700px){.cmp-pick{grid-template-columns:1fr}.cmp-row{grid-template-columns:1fr;gap:14px}.cmp-who{display:block;margin-bottom:4px}.cmp-row.cmp-top .cmp-cell+.cmp-cell{border-top:1px solid var(--line);padding-top:14px}}
+
+/* B2: what changed */
+.chg-sum{margin:0 0 8px;color:var(--ink2);font-size:14.5px}
+#pfChanges h5{margin:12px 0 4px;font-size:14px;font-weight:600;color:var(--ink)}
+#pfChanges ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+
+/* B3: trial tracker */
+.trk-bar{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:14px;align-items:end;margin-bottom:12px}
+.trk-bar label{display:grid;gap:6px;font-size:14px;color:var(--ink2)}.trk-bar select{min-height:44px}
+#trkTable{min-width:1100px}#trkTable th,#trkTable td{vertical-align:top;font-size:14px}
+#trkTable th[scope=row]{font-weight:600;text-align:left}
+.srt{all:unset;cursor:pointer;font:inherit;font-weight:600;padding:8px 4px;min-height:24px;text-decoration:underline dotted}.srt:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+th[aria-sort=ascending] .srt::after{content:" \25B2";font-size:11px}th[aria-sort=descending] .srt::after{content:" \25BC";font-size:11px}
+  .trk-tag{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink)}
+tr.trk-chg>*{background:rgba(120,200,255,.12)}
+@media(max-width:700px){.trk-bar{grid-template-columns:1fr}}
+
+/* B4: FDA tracker */
+.fda-svg{width:100%;height:auto;color:var(--ink2);display:block}
+#fdaTable{min-width:900px}#fdaTable th,#fdaTable td{vertical-align:top;font-size:14px}#fdaTable th[scope=row]{font-weight:600;text-align:left}
+
+/* B5: hiring signals */
+.hir-svg{width:220px;max-width:100%;height:auto;color:var(--ink2);display:block}
+#hirTable{min-width:980px}#hirTable th,#hirTable td{vertical-align:top;font-size:14px}#hirTable th[scope=row]{font-weight:600;text-align:left}
+.hir-det summary{cursor:pointer;font-weight:600}.hir-det ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+
+/* B6: publications */
+#pubEv,#pubTable{min-width:900px}#pubEv th,#pubEv td,#pubTable th,#pubTable td{vertical-align:top;font-size:14px}#pubEv th[scope=row],#pubTable th[scope=row]{font-weight:600;text-align:left}
+#pubEv ul{margin:0;padding-left:16px;display:grid;gap:4px}
+.pub-new{display:flex!important;grid-template-columns:none!important;align-items:center;gap:8px!important;min-height:44px}
+
+/* B7: event calendar */
+.ev-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
+.ev-date{display:inline-block;min-width:120px;font-variant-numeric:tabular-nums;margin-right:8px}
+@media(max-width:700px){.ev-date{display:block}}
+
+/* B9: watchlist and saved views */
+.wl-add{display:flex;gap:8px;align-items:center;margin-top:12px}.wl-add select{min-height:44px;min-width:200px}
+.wl-co h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wl-co ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.sv{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.sv input{min-height:44px;min-width:150px}.sv select{min-height:44px}
+
+/* B10: private notes */
+#pfNotes textarea{width:100%;box-sizing:border-box;min-height:110px;resize:vertical;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+.note-print{display:none;white-space:pre-wrap;font-size:14px}
+@media print{#pfNotes:not(.has-note){display:none}#pfNotes textarea{display:none!important}#pfNotes .note-print{display:block!important;color:#000}}
+
+/* C1: board summary */
+.pr-btns{display:flex;gap:8px}
+#boardDoc{display:none}
+.bd-slide{page:board}
+@page board{size:A4 landscape;margin:12mm}
+@media print{
+  body.printing-board>*:not(#boardDoc){display:none!important}
+  body.printing-board #boardDoc{display:block!important}
+  body.printing-board{background:#fff!important;color:#111!important}
+  .bd-slide{break-after:page;page-break-after:always;color:#111;background:#fff;min-height:170mm;box-sizing:border-box}
+  .bd-slide:last-child{break-after:auto;page-break-after:auto}
+  .bd-head{display:flex;justify-content:space-between;font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:#444;border-bottom:1px solid #bbb;padding-bottom:6px;margin-bottom:16px}
+  .bd-slide h2{font-size:24pt;line-height:1.15;margin:0 0 14px;color:#111;font-weight:600}
+  .bd-slide .pr-list{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+  .bd-slide .pr-list li{font-size:15pt;line-height:1.3;color:#111;padding-left:1em;position:relative}
+  .bd-slide .pr-list li::before{background:#3b4ba8;width:.4em;height:.4em;top:.55em}
+  .bd-slide .pr-list small{display:block;font-size:10.5pt;color:#444;margin-top:2px}
+  .bd-slide .pr-land svg{width:100%;height:135mm}
+  .bd-slide .pr-land .lbl{fill:#111;stroke:#fff;stroke-width:3px;paint-order:stroke}
+  .bd-slide .pr-land .tip,.bd-slide .pr-land .flow{display:none}
+}
+
+@page wide{size:A4 landscape;margin:12mm}
+@page{margin:12mm}
+/* C6: every tab prints as a clean light page: the open tab only, no chrome, no glass, tables unclipped, links followed by their address */
+@media print{
+  html[data-theme]{color-scheme:light;--bg:#fff;--bg2:#fff;--card:#fff;--card2:#fff;--line:rgba(0,0,0,.28);--line2:rgba(0,0,0,.45);--ink:#111;--ink2:#333;--ink3:#555;
+    --panel:#fff;--trk:rgba(0,0,0,.1);--btnbg:#fff;--btnbg2:#fff;--hot:#8a4f00;--hot-soft:#fff3d9;--good:#0b7a70;--bad:#b3202d;--brand:#005D7D;--cyan:#005D7D;--hud:#005D7D;--glow:transparent;--grid:transparent}
+  body:not(.printing-board):not(.drawer-open) .wrap,body:not(.printing-board):not(.drawer-open) main{max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]){display:block!important;padding:0!important;margin:0!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) *{animation:none!important;transition:none!important;opacity:1!important;box-shadow:none!important;text-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) :where(h1,h2,h3,h4,p,li,td,th,span,small,div,a,b,strong,em,label,summary,dt,dd,text,code){color:#111!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) :where(small,.note,.mono,.muted,.sub,.meta){color:#444!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) :where(.card,.item,.co-card,.kpi,.sect,.hero,.panel,.em-card,.row,.td-head){background:#fff!important;background-image:none!important;border:1px solid #c9ccd3!important;break-inside:avoid;clip-path:none!important;filter:none!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) :where(.card,.item,.co-card,.kpi,.sect,.hero,.panel,.em-card,.row,.td-head)::before,body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) :where(.card,.item,.co-card,.kpi,.sect,.hero,.panel,.em-card,.row,.td-head)::after{display:none!important}
+  html:root:not(.nx) body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) :where(.pill,.tag,.sig,.chip,.threat,.tier,.badge,.ico,.stat,.kind,.src,.cat){background:#fff!important;background-image:none!important;border:1px solid #888!important;color:#111!important}
+  html:root:not(.nx) body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) .ico{border:0!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) .co-card{display:block!important;text-align:left;font:inherit;width:auto!important;height:auto!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) :where(button:not(.co-card),.btn,.seg,.no-print,select,input,textarea,.search,.tog,.pill-btn,.filters,.fbar,.toolbar){display:none!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) th button{display:inline!important;border:0;background:none;font:inherit;padding:0;color:#111!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) .tw{overflow:visible!important}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) table{width:100%!important;min-width:0!important;table-layout:auto;font-size:9.5pt}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) :where(th,td){white-space:normal!important;word-break:normal!important;overflow-wrap:break-word;padding:3px 5px!important;font-size:8.5pt}
+  html:root:not(.nx) body:not(.printing-board):not(.drawer-open) #v-today::before{display:none!important}
+  html:root:not(.nx) body:not(.printing-board):not(.drawer-open) #v-today .card,html:root:not(.nx) body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) .card{background:#fff!important;background-image:none!important;border:1px solid #c9ccd3!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  #v-trials,#v-fda,#v-hiring,#v-pubs,#v-events,#v-compare,#v-activity,#v-reports{page:wide}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) :where(tr,.item,.card){break-inside:avoid}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) :where(h1,h2,h3){break-after:avoid}
+  body:not(.printing-board):not(.drawer-open) section.view:not([hidden]) svg{max-width:100%}
+  body:not(.printing-board):not(.drawer-open) #pdfHdr{display:block!important}
+}
+#pdfHdr{display:none}
 </style>
 </head>
 <body class="gated">
@@ -1728,9 +1871,10 @@ table.gloss td{vertical-align:top}
       <span class="bsub">Competitive<br>Intelligence</span>
     </a>
     <div class="pc" id="pc"><b>01</b> / 06</div>
-    <span class="status" title="Source status"><span class="dot" id="dot"></span><span id="statusTxt">Loading…</span></span>
+    <span class="status" title="Source status"><span class="dot" id="dot"></span><span id="statusTxt">Loading…</span><span id="srcCount" hidden data-note="working sources; read by tests and scripts">0</span></span>
     <a class="btn primary" id="runLink" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Run a lookup</a>
     <button class="btn qs-btn" id="qsBtn" type="button" title="Search everything · Ctrl+K"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="qs-lbl">Search</span><kbd>Ctrl K</kbd></button>
+    <button class="btn icon-btn" id="boardBtn" type="button" aria-label="Board summary (B)" title="Board summary · B"><svg class="i" aria-hidden="true"><use href="#i-bars"/></svg></button>
     <button class="btn icon-btn" id="presentBtn" type="button" aria-label="Presentation mode (P)" title="Presentation mode · P"><svg class="i" aria-hidden="true"><use href="#i-landscape"/></svg></button>
     <button class="btn icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Intro music" title="Intro music on / off"><svg class="i s-on" aria-hidden="true"><use href="#i-sound"/></svg><svg class="i s-off" aria-hidden="true"><use href="#i-mute"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <audio id="intro" src="assets/intro.mp3" preload="none"></audio>
@@ -1757,10 +1901,11 @@ table.gloss td{vertical-align:top}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b9be8"/><stop offset="1" stop-color="#a5f2cc"/></linearGradient></defs></svg>
 
 <div class="present" id="present" role="dialog" aria-modal="true" aria-label="Presentation mode" hidden>
-  <div class="pr-top"><span class="pr-title" id="prTitle"></span><button type="button" class="btn" id="prExit">Exit · Esc</button></div>
+  <div class="pr-top"><span class="pr-title" id="prTitle"></span><span class="pr-btns"><button type="button" class="btn" id="prPdf" hidden>Save as PDF</button> <button type="button" class="btn" id="prExit">Exit · Esc</button></span></div>
   <div class="pr-stage" id="prStage" aria-live="polite"></div>
   <div class="pr-foot"><span id="prDots" aria-hidden="true"></span><span class="pr-hint">Left and right arrows to move · Esc to exit</span></div>
 </div>
+<div id="boardDoc" aria-hidden="true"></div>
 <div class="stale-banner no-print" id="staleBanner" role="status" hidden><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span id="staleTxt"></span></div>
 <div class="wrap" id="main" role="main" tabindex="-1">
   <!-- ================= TODAY (check-in) ================= -->
@@ -1775,6 +1920,11 @@ table.gloss td{vertical-align:top}
       <div id="tdQuietTxt"><b>Quiet night.</b> Nothing new has been picked up since your last visit, and nothing is dated in the next 30 days. Check back after the next morning run.</div>
     </div>
     <div class="card pad sect" id="tdMatters" hidden><h2 class="h">What matters</h2><ol class="td-list" id="tdMattersList"></ol><p class="td-note" id="tdAiNote" hidden>Ranked by how many keywords matched and how recent the item is. AI ranking and threat levels turn on when the Anthropic key is added.</p></div>
+    <div class="card pad sect" id="tdWatch"><h2 class="h">My watchlist</h2>
+      <p class="note" id="tdWatchNote"></p>
+      <div id="tdWatchBody"></div>
+      <div class="wl-add no-print"><label class="sr" for="wlPick">Company to watch</label><select id="wlPick"></select> <button type="button" class="btn" id="wlAdd">Watch</button></div>
+    </div>
     <div class="card pad sect" id="tdNew" hidden><h2 class="h" id="tdNewH">New since your last visit</h2><div id="tdNewBody"></div></div>
     <div class="brk" aria-hidden="true"><span></span><svg class="art"><use href="#a-ribbon"/></svg><span></span></div>
     <div class="card pad sect" id="tdEvents"><h2 class="h">Next 30 days</h2><div id="tdEventsBody"></div></div>
@@ -1846,7 +1996,7 @@ table.gloss td{vertical-align:top}
   <!-- ================= COMPANIES ================= -->
   <section class="view" id="v-companies" hidden>
     <h1 class="sr">Companies</h1>
-    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched.</p></header>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Companies</h2><p>Every tracked competitor and market topic, with 30-day activity and the sources watched. <a href="#compare" id="cmpOpen">Compare two companies</a> &middot; <a href="#trials" id="trkOpen">Trial tracker</a> &middot; <a href="#fda" id="fdaOpen">FDA tracker</a> &middot; <a href="#hiring" id="hirOpen">Hiring signals</a> &middot; <a href="#pubs" id="pubOpen">Publications</a> &middot; <a href="#events" id="evOpen">Event calendar</a></p></header>
     <section class="card pad mx" id="matrix" aria-labelledby="mxH">
       <h3 id="mxH">Landscape matrix</h3>
       <p class="note">Technology by care setting, with the stage on each company. Every cell is read from the category and stage text in competitors.yaml; &ldquo;Not stated&rdquo; means that text does not say.</p>
@@ -1931,6 +2081,13 @@ table.gloss td{vertical-align:top}
       <select id="fSrc" aria-label="Source"><option value="">All sources</option></select>
       <select id="fRange" aria-label="Date range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option></select>
       <label class="tog"><input type="checkbox" id="fSig"> Key moves only</label>
+      <span class="sv" role="group" aria-label="Saved views">
+        <label class="sr" for="svList">Saved views</label><select id="svList"><option value="">Saved views</option></select>
+        <label class="sr" for="svName">Name for this view</label><input id="svName" type="text" maxlength="40" placeholder="Name this view" autocomplete="off">
+        <button class="btn" type="button" id="svSave">Save view</button>
+        <button class="btn" type="button" id="svDel" disabled>Delete</button>
+      </span>
+      <span class="note" id="svMsg" role="status"></span>
       <button class="btn" type="button" id="csvBtn" title="Download these results as a spreadsheet"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Export CSV</button>
     </div>
     <div class="note" id="count" style="margin:0 0 8px"></div>
@@ -1949,6 +2106,76 @@ table.gloss td{vertical-align:top}
   </section>
 
   <!-- ================= HELP ================= -->
+  <section class="view" id="v-compare" hidden>
+    <h1 class="sr">Compare two companies</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Head to head</h2><p>Two companies side by side: activity, momentum, latest moves, trials, FDA records and hiring. The address of this page can be shared.</p></header>
+    <div class="card pad cmp-pick" id="cmpPick">
+      <label>Company A <select id="cmpA" aria-label="First company"></select></label>
+      <button type="button" class="btn" id="cmpSwap" aria-label="Swap the two companies">Swap</button>
+      <label>Company B <select id="cmpB" aria-label="Second company"></select></label>
+    </div>
+    <div id="cmpBody"></div>
+  </section>
+
+  <section class="view" id="v-trials" hidden>
+    <h1 class="sr">Clinical trial tracker</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Trial tracker</h2><p>Every tracked company&rsquo;s trials on ClinicalTrials.gov, as the registry states them. &ldquo;Not stated&rdquo; means the registry leaves that field empty. <a href="#companies">Back to Companies</a></p></header>
+    <div class="card pad trk-bar" id="trkBar">
+      <label>Company <select id="trkCo"><option value="">All companies</option></select></label>
+      <label>Status <select id="trkSt"><option value="">All statuses</option></select></label>
+      <label>Phase <select id="trkPh"><option value="">All phases</option></select></label>
+      <button type="button" class="btn" id="trkReset">Clear filters</button>
+    </div>
+    <p class="note" id="trkSince"></p>
+    <div class="card pad"><div class="tw" tabindex="0" role="region" aria-label="Trial table"><table id="trkTable"><thead id="trkHead"></thead><tbody id="trkBody"></tbody></table></div><p class="note" id="trkCount"></p></div>
+  </section>
+
+  <section class="view" id="v-fda" hidden>
+    <h1 class="sr">FDA tracker</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>FDA tracker</h2><p>510(k) clearances, De Novo decisions and PMA approvals for tracked companies, from openFDA, each with a link to the FDA page. &ldquo;Not stated&rdquo; means the record has no product code. <a href="#companies">Back to Companies</a></p></header>
+    <div class="card pad trk-bar" id="fdaBar">
+      <label>Company <select id="fdaCo"><option value="">All companies</option></select></label>
+      <label>Type <select id="fdaKind"><option value="">All types</option></select></label>
+      <label>Product code <select id="fdaCode"><option value="">All product codes</option></select></label>
+      <button type="button" class="btn" id="fdaReset">Clear filters</button>
+    </div>
+    <div class="card pad" id="fdaTimeCard"><h3 class="h">Timeline</h3><div id="fdaTime"></div></div>
+    <div class="card pad mt"><div class="tw" tabindex="0" role="region" aria-label="FDA records table"><table id="fdaTable"><thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Type</th><th scope="col">Number</th><th scope="col">Device</th><th scope="col">Product code</th><th scope="col">Decision</th></tr></thead><tbody id="fdaBody"></tbody></table></div><p class="note" id="fdaCount"></p></div>
+  </section>
+
+  <section class="view" id="v-hiring" hidden>
+    <h1 class="sr">Hiring signals</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Hiring signals</h2><p>Roles opened and closed on each company&rsquo;s public job board, by function, over the last 90 days. The function is read from the job title (keywords), so treat it as a guide. The first time a board is read its roles count as open but not as &ldquo;opened&rdquo;, because the real opening date is unknown. <a href="#companies">Back to Companies</a></p></header>
+    <div id="hirBody"></div>
+  </section>
+
+  <section class="view" id="v-pubs" hidden>
+    <h1 class="sr">Publications tracker</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Publications</h2><p>New PubMed papers about each tracked company or product, with the biomarkers named in each title. Only titles, journal names and dates are read, never abstracts or full text, so the counts are a floor. <a href="#companies">Back to Companies</a></p></header>
+    <div class="card pad" id="pubEvCard"><h3 class="h">Evidence by biomarker</h3><div class="tw" tabindex="0" role="region" aria-label="Evidence table"><table id="pubEv"><thead><tr><th scope="col">Biomarker</th><th scope="col">Papers</th><th scope="col">Companies</th><th scope="col">Latest</th><th scope="col">Journals</th><th scope="col">Most recent titles</th></tr></thead><tbody id="pubEvBody"></tbody></table></div><p class="note" id="pubEvNote"></p></div>
+    <div class="card pad trk-bar mt" id="pubBar">
+      <label>Company <select id="pubCo"><option value="">All companies</option></select></label>
+      <label>Biomarker <select id="pubBm"><option value="">All biomarkers</option></select></label>
+      <label class="pub-new"><input type="checkbox" id="pubNew"> New since last visit only</label>
+      <button type="button" class="btn" id="pubReset">Clear filters</button>
+    </div>
+    <p class="note" id="pubSince"></p>
+    <div class="card pad"><div class="tw" tabindex="0" role="region" aria-label="Publications table"><table id="pubTable"><thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Title</th><th scope="col">Journal and authors</th><th scope="col">Biomarkers named</th></tr></thead><tbody id="pubBody"></tbody></table></div><p class="note" id="pubCount"></p></div>
+  </section>
+
+  <section class="view" id="v-events" hidden>
+    <h1 class="sr">Event calendar</h1>
+    <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>Event calendar</h2><p>Dates that a public source states: conferences listed in competitors.yaml, trial completion dates on ClinicalTrials.gov, and Federal Register comment and effective dates. Every row links to the page that states the date. <a href="#companies">Back to Companies</a></p></header>
+    <div class="card pad trk-bar" id="evBar">
+      <label>Type <select id="evType"><option value="">All types</option></select></label>
+      <label>Company <select id="evCo"><option value="">All companies</option></select></label>
+      <span></span>
+      <button type="button" class="btn" id="evReset">Clear filters</button>
+    </div>
+    <div id="evBody"></div>
+    <p class="note" id="evCount"></p>
+  </section>
+
   <section class="view" id="v-help" hidden>
     <h1 class="sr">Help</h1>
     <header class="vhead"><div class="vk">NanoDx &middot; Competitive intelligence</div><h2>How it works</h2><p>What the monitor watches, how often it runs and how to read each page.</p></header>
@@ -1973,6 +2200,16 @@ table.gloss td{vertical-align:top}
     <div class="card pad mt" id="glossary">
       <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>Glossary</span><span class="note">plain English, with sources</span></h2>
       <div class="tw"><table class="gloss"><thead><tr><th>Term</th><th>What it means</th><th>Source</th></tr></thead><tbody><tr data-term="TBI (traumatic brain injury)" data-own="1"><th scope="row">TBI (traumatic brain injury)</th><td>Damage to the brain from a blow, jolt or penetrating injury. A concussion is a mild TBI. This dashboard follows companies that build tests to help assess it.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="GFAP"><th scope="row">GFAP</th><td>Glial fibrillary acidic protein, a protein found in support cells of the brain. It can be measured in blood after a head injury and is studied as a way to judge whether a CT scan is needed.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/42931255/" target="_blank" rel="noopener">PubMed: GFAP use in emergency medicine, a narrative review</a></td></tr><tr data-term="UCH-L1"><th scope="row">UCH-L1</th><td>Ubiquitin C-terminal hydrolase L1, a protein found mainly in nerve cells. It is measured in blood, often together with GFAP, after a head injury.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/42822098/" target="_blank" rel="noopener">PubMed: structural blood biomarkers in pediatric TBI (GFAP and UCH-L1)</a></td></tr><tr data-term="Point-of-care"><th scope="row">Point-of-care</th><td>A test run at the patient's side, such as in an emergency department or clinic, instead of being sent to a central laboratory.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/overview-ivd-regulation" target="_blank" rel="noopener">FDA: overview of IVD regulation</a></td></tr><tr data-term="IVD (in vitro diagnostic)"><th scope="row">IVD (in vitro diagnostic)</th><td>A test run on a sample taken from the body, such as blood, rather than on the patient directly. Most products tracked here are IVDs.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/overview-ivd-regulation" target="_blank" rel="noopener">FDA: overview of IVD regulation</a></td></tr><tr data-term="510(k)"><th scope="row">510(k)</th><td>An FDA submission showing that a device is substantially equivalent to a legally marketed device. FDA “clears” a 510(k); it does not “approve” it.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/premarket-notification-510k" target="_blank" rel="noopener">FDA: Premarket Notification 510(k)</a></td></tr><tr data-term="De Novo"><th scope="row">De Novo</th><td>An FDA route for a new kind of device that has no similar device to compare with. A granted De Novo creates a new device type that later products can use as their comparison.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/de-novo-classification-request" target="_blank" rel="noopener">FDA: De Novo Classification Request</a></td></tr><tr data-term="PMA (premarket approval)"><th scope="row">PMA (premarket approval)</th><td>The FDA route for the highest-risk devices. FDA “approves” a PMA after reviewing clinical evidence.</td><td><a href="https://www.fda.gov/medical-devices/premarket-submissions/premarket-approval-pma" target="_blank" rel="noopener">FDA: Premarket Approval (PMA)</a></td></tr><tr data-term="CLIA and CLIA waiver"><th scope="row">CLIA and CLIA waiver</th><td>The U.S. rules that set quality standards for laboratory testing. A CLIA waiver lets a simple test be run outside a full laboratory, for example in a clinic.</td><td><a href="https://www.fda.gov/medical-devices/ivd-regulatory-assistance/clinical-laboratory-improvement-amendments-clia" target="_blank" rel="noopener">FDA: Clinical Laboratory Improvement Amendments (CLIA)</a></td></tr><tr data-term="Primary completion date"><th scope="row">Primary completion date</th><td>The date the last participant in a clinical trial is examined or treated for the main outcome. The Upcoming list uses it for trials that have not finished.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="Study completion date"><th scope="row">Study completion date</th><td>The date the last participant is examined or treated for all outcomes of a clinical trial. It is the same as or later than the primary completion date.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="NCT number"><th scope="row">NCT number</th><td>The unique identifier of a study on ClinicalTrials.gov, such as NCT01234567. Company profiles show it next to each trial.</td><td><a href="https://clinicaltrials.gov/study-basics/glossary" target="_blank" rel="noopener">ClinicalTrials.gov glossary</a></td></tr><tr data-term="Signal" data-own="1"><th scope="row">Signal</th><td>A headline or record that this dashboard flags as worth a look, such as a launch, an FDA clearance, a deal, a recall or a reimbursement decision.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="Momentum" data-own="1"><th scope="row">Momentum</th><td>Whether a company has more, about the same or less activity than before: the last 30 days compared with the 30 days before that. Rising needs at least 3 more items and 25% more; falling needs at least 3 fewer and 25% fewer.</td><td><span class="note">Defined by this dashboard</span></td></tr><tr data-term="N sources" data-own="1"><th scope="row">N sources</th><td>One story that several outlets reported. The dashboard shows it once and lists every outlet, so a widely covered story does not look like many separate events.</td><td><span class="note">Defined by this dashboard</span></td></tr></tbody></table></div>
+    </div>
+    <div class="card pad mt" id="alertCard">
+      <h3 class="h">Alert rules</h3>
+      <p class="note" id="alertIntro"></p>
+      <ol id="alertDef"></ol>
+      <div id="alertRules"></div>
+    </div>
+    <div class="card pad mt" id="relCard">
+      <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg></span>Source reliability</span><span class="note" id="relMeta"></span></h2>
+      <div id="relBody"></div>
     </div>
     <div class="card pad mt" id="dqCard">
       <h2 class="h"><span class="ttl"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg></span>Data quality</span><span class="note" id="dqMeta"></span></h2>
@@ -2160,6 +2397,17 @@ var NxWave = (function(){
     return {svg: svg};
   })();
   window.NxEmblem = NxEmblem;
+  /* S6: set the edge fade on every scrollable table (.tw) and expose which edges are cut, for tests and styling */
+  function twHint(el){
+    var l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+    el.style.setProperty("--tl", l ? "28px" : "0px"); el.style.setProperty("--tr", r ? "28px" : "0px");
+    el.setAttribute("data-more", ((l ? "left " : "") + (r ? "right" : "")).trim()); if (!l && !r) el.removeAttribute("data-more");
+  }
+  function twHintAll(){ document.querySelectorAll(".tw").forEach(twHint); }
+  document.addEventListener("scroll", function(e){ if (e.target && e.target.classList && e.target.classList.contains("tw")) twHint(e.target); }, true);
+  window.addEventListener("resize", twHintAll);
+  try { new MutationObserver(function(){ clearTimeout(twHintAll._t); twHintAll._t = setTimeout(twHintAll, 120); }).observe(document.body, {childList:true, subtree:true}); } catch(e){}
+  setTimeout(twHintAll, 400);
   /* ---------- D6: every empty / error state gets a small line illustration ---------- */
   function decorateEmpties(){
     document.querySelectorAll(".empty:not([data-art])").forEach(function(el){
@@ -2276,6 +2524,7 @@ var NxWave = (function(){
 
   /* ---------- tabs ---------- */
   var VIEWS = ["today","overview","companies","emerging","activity","reports","help"];
+  var EXTRA = ["compare", "trials", "fda", "hiring", "pubs", "events"];   /* routed views without a tab: #compare/<company>/<company> */
   function tabFade(){ var n = document.querySelector("nav.tabs"); if (!n) return;
     n.style.setProperty("--fl", n.scrollLeft > 2 ? "28px" : "0px"); n.style.setProperty("--fr", n.scrollLeft + n.clientWidth < n.scrollWidth - 2 ? "28px" : "0px"); }
   function keepTabInView(){ var n = document.querySelector("nav.tabs"), b = document.querySelector('nav.tabs button[aria-selected="true"]'); if (!n || !b) return;
@@ -2285,18 +2534,18 @@ var NxWave = (function(){
   var VNAME = {today:"Today", overview:"Overview", companies:"Companies", emerging:"Emerging competitors", activity:"Activity", reports:"Reports", help:"Help"}, curView = "today", xbusy = false;
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
   function show(name, push){
-    if (VIEWS.indexOf(name) < 0) name = "today";
+    if (VIEWS.indexOf(name) < 0 && EXTRA.indexOf(name) < 0) name = "today";
     swapView(name, push);
   }
   /* views other than the one on screen are built the first time they are opened */
-  var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }]};
+  var LAZY = {companies:[function(){ renderCompanies(); }], emerging:[function(){ renderEmerging(); }], activity:[function(){ renderFeed(); }], reports:[function(){ renderReports(); renderHealth(); }], trials:[function(){ renderTrials(); }], fda:[function(){ renderFda(); }], hiring:[function(){ renderHiring(); }], pubs:[function(){ renderPubs(); }], events:[function(){ renderEvents(); }]};
   function ensureView(name){ var l = LAZY[name]; if (!l) return; LAZY[name] = null; l.forEach(function(f){ try { f(); } catch(e){ console.error(e); } }); }
   function swapView(name, push){
     ensureView(name);
     curView = name; window.scrollTo(0, 0);
-    if ($("pc")) $("pc").innerHTML = "<b>" + pad2(VIEWS.indexOf(name) + 1) + "</b> / " + pad2(VIEWS.length);
+    if ($("pc") && VIEWS.indexOf(name) >= 0) $("pc").innerHTML = "<b>" + pad2(VIEWS.indexOf(name) + 1) + "</b> / " + pad2(VIEWS.length);
     document.querySelectorAll("nav.tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === name); });
-    VIEWS.forEach(function(v){ var el = $("v-" + v); if (v === name) { el.hidden = false; el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; } else el.hidden = true; });
+    VIEWS.concat(EXTRA).forEach(function(v){ var el = $("v-" + v); if (v === name) { el.hidden = false; el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; } else el.hidden = true; });
     moveInk(); keepTabInView();
     if (name === "emerging") animateScores();
     if ($("loader").classList.contains("done")) decodeView(name);
@@ -2334,17 +2583,19 @@ var NxWave = (function(){
   function isFresh(i){ return !!VISIT && (i.first_seen || "") > VISIT; }
   var LNAME = {"data/items.json":"Signal feed synced","data/competitors.json":"Watchlist loaded","data/digests/index.json":"Digest archive indexed","data/health.json":"Source health verified",
     "data/battlecards.json":"Battlecards compiled","data/regulatory.json":"FDA regulatory record linked","data/jobs.json":"Hiring signals parsed","data/alerts.json":"Alert channel armed",
-    "data/weekly/index.json":"Weekly reviews indexed","data/emerging.json":"Point-of-care radar scanned","data/status.json":"Feature status checked"};
+    "data/weekly/index.json":"Weekly reviews indexed","data/emerging.json":"Point-of-care radar scanned","data/status.json":"Feature status checked","data/reliability.json":"Source reliability measured","data/trials.json":"Trial registry records read","data/hiring.json":"Hiring history read","data/alert_rules.json":"Alert rules loaded"};
   var FAILED = {};
   function get(path, fb){ return fetch(path, {cache:"no-cache"}).then(function(r){ if (!r.ok) FAILED[path] = 1; return r.ok ? r.json() : fb; }).catch(function(){ FAILED[path] = 1; return fb; }).then(function(v){ lprog(LNAME[path]); return v; }); }
   var DATA = [["data/items.json", []], ["data/competitors.json", []], ["data/digests/index.json", []], ["data/health.json", {sources:[]}],
     ["data/battlecards.json", {}], ["data/regulatory.json", {}], ["data/jobs.json", {}], ["data/alerts.json", []], ["data/weekly/index.json", []],
-    ["data/emerging.json", {companies:[], news:[]}], ["data/status.json", {}]];
+    ["data/emerging.json", {companies:[], news:[]}], ["data/status.json", {}], ["data/reliability.json", {}], ["data/trials.json", {}], ["data/hiring.json", {}], ["data/alert_rules.json", {}]];
   function applyData(r){
     S.items = groupStories((Array.isArray(r[0]) ? r[0] : []).filter(function(i){ return !i.stale; }));
     S.comps = Array.isArray(r[1]) ? r[1] : []; S.digests = Array.isArray(r[2]) ? r[2] : []; S.health = r[3] || {sources:[]};
+    S.trials = r[12] || {}; S.hiring = r[13] || {}; S.alertRules = r[14] || {};
     S.cards = r[4] || {}; S.reg = r[5] || {}; S.jobs = r[6] || {}; S.alerts = Array.isArray(r[7]) ? r[7] : []; S.weeks = Array.isArray(r[8]) ? r[8] : [];
     S.em = (r[9] && r[9].companies) ? r[9] : {companies:[], news:[]}; S.status = (r[10] && typeof r[10] === "object" && !Array.isArray(r[10])) ? r[10] : {};
+    S.rel = (r[11] && Array.isArray(r[11].sources)) ? r[11] : {sources: []};
   }
   /* R11: items older than the recent window are in data/items-archive.json and are fetched only when asked for
      (the "All time" range or the search box), so the first load stays small */
@@ -2629,9 +2880,44 @@ var NxWave = (function(){
     $("tdEvents").hidden = quiet;
     var brk = document.querySelector("#v-today .brk"); if (brk) brk.style.display = quiet ? "none" : "";
   }
+  /* ---------- C1: board summary (5 slides, presentation mode, PDF through print CSS) ---------- */
+  function boardPanels(){
+    var today = daysAgo(0), d30 = daysAgo(30), d365 = daysAgo(365), d90f = new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10);
+    var cos = S.comps.filter(function(c){ return c.kind !== "topic"; });
+    var li = function(title, small){ return "<li>" + esc(title) + (small ? "<small>" + esc(small) + "</small>" : "") + "</li>"; };
+    var moves = S.items.filter(function(i){ return isSig(i) && !i.event && itemDate(i) >= d30 && itemDate(i) <= today; }).sort(function(a, b){ return itemDate(b).localeCompare(itemDate(a)); }).slice(0, 5);
+    var trials = trkRows(), byStatus = {}; trials.forEach(function(r){ var k = r.status || "Status not stated"; byStatus[k] = (byStatus[k] || 0) + 1; });
+    var stat = Object.keys(byStatus).sort(function(a, b){ return byStatus[b] - byStatus[a] || a.localeCompare(b); }).slice(0, 5);
+    var mile = S.items.filter(function(i){ return i.source === "Clinical trial" && i.event && itemDate(i) > today && itemDate(i) <= d90f; }).sort(function(a, b){ return itemDate(a).localeCompare(itemDate(b)); }).slice(0, 4);
+    var fda = fdaRows().filter(function(r){ return r.date >= d365; }), byKind = {}; fda.forEach(function(r){ byKind[r.kind || "Other"] = (byKind[r.kind || "Other"] || 0) + 1; });
+    var mom = cos.map(function(c){ var m = momentumCounts(c.name); return {name: c.name, cur: m[0], prior: m[1], m: momentum(m[0], m[1])}; })
+      .filter(function(x){ return x.cur || x.prior; }).sort(function(a, b){ return b.cur - a.cur || a.name.localeCompare(b.name); }).slice(0, 8);
+    return [
+      {t:"Top moves", h:function(){ return "<h2>Top moves in the last 30 days</h2><ul class=\"pr-list\">" + (moves.map(function(i){ return li(i.title, i.competitor + " · " + i.source + " · " + itemDate(i)); }).join("") || "<li>No flagged moves in the last 30 days.</li>") + "</ul>"; }},
+      {t:"Landscape", h:function(){ return "<h2>Competitive landscape</h2><div class=\"pr-land\">" + ($("land").innerHTML || "").replace(/ id=\"[^\"]*\"/g, "") + "</div>"; }},
+      {t:"Clinical trials", h:function(){ return "<h2>" + trials.length + " tracked clinical trial" + (trials.length === 1 ? "" : "s") + "</h2><ul class=\"pr-list\">"
+        + (stat.length ? "<li>By status<small>" + esc(stat.map(function(k){ return k + " " + byStatus[k]; }).join(" · ")) + "</small></li>" : "<li>No trials collected yet.</li>")
+        + mile.map(function(i){ return li(i.title.split(" due")[0] + ": " + i.title.replace(/^[^:]*: /, ""), i.competitor + " · " + (i.date_label || itemDate(i))); }).join("") + "</ul>"; }},
+      {t:"FDA", h:function(){ return "<h2>" + fda.length + " FDA record" + (fda.length === 1 ? "" : "s") + " in the last 12 months</h2><ul class=\"pr-list\">"
+        + (fda.length ? "<li>By type<small>" + esc(Object.keys(byKind).sort().map(function(k){ return k + " " + byKind[k]; }).join(" · ")) + "</small></li>" : "<li>No FDA records in the last 12 months.</li>")
+        + fda.slice(0, 4).map(function(r){ return li(r.number + ": " + r.device, r.company + " · " + r.kind + " · " + r.date); }).join("") + "</ul>"; }},
+      {t:"Momentum", h:function(){ return "<h2>Momentum, last 30 days against the 30 before</h2><ul class=\"pr-list\">"
+        + (mom.map(function(x){ return li(x.m.icon + " " + x.name + ": " + x.m.label, x.cur + " items against " + x.prior); }).join("") || "<li>No activity collected yet.</li>") + "</ul>"; }}
+    ];
+  }
+  function boardPrint(){
+    var doc = $("boardDoc"), ps = boardPanels(), stamp = new Date().toLocaleDateString([], {year:"numeric", month:"long", day:"numeric"});
+    doc.innerHTML = ps.map(function(p, k){ return '<section class="bd-slide" data-slide="' + (k + 1) + '"><div class="bd-head"><span>NanoDx competitive intelligence · Board summary</span><span>' + esc(stamp) + " · " + (k + 1) + " of " + ps.length + "</span></div>" + p.h() + "</section>"; }).join("");
+    document.body.classList.add("printing-board");
+    var done = function(){ document.body.classList.remove("printing-board"); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    setTimeout(function(){ window.print(); }, 60);
+  }
+  window.nxBoard = {panels: function(){ return boardPanels().map(function(p){ return p.t; }); }, build: function(){ var doc = $("boardDoc"), ps = boardPanels(); doc.innerHTML = ps.map(function(p, k){ return '<section class="bd-slide" data-slide="' + (k + 1) + '"><div class="bd-head"><span>NanoDx competitive intelligence · Board summary</span><span>' + (k + 1) + " of " + ps.length + "</span></div>" + p.h() + "</section>"; }).join(""); document.body.classList.add("printing-board"); }, clear: function(){ document.body.classList.remove("printing-board"); }};
   /* ---------- D7: presentation mode (P to open, Esc to leave) ---------- */
-  var PR = {on:false, i:0, timer:null, back:null}, PR_MS = 12000;
-  function prPanels(){
+  var PR = {on:false, i:0, timer:null, back:null, deck:"day"}, PR_MS = 12000;
+  function prPanels(){ return PR.deck === "board" ? boardPanels() : dayPanels(); }
+  function dayPanels(){
     var today = daysAgo(0), d30 = daysAgo(30), d30f = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
     var moves = S.items.filter(function(i){ return isSig(i) && itemDate(i) >= d30 && itemDate(i) <= today; })
       .sort(function(a,b){ return itemDate(b).localeCompare(itemDate(a)); }).slice(0, 6);
@@ -2652,18 +2938,20 @@ var NxWave = (function(){
     $("prDots").innerHTML = ps.map(function(p, k){ return '<i class="' + (k === PR.i ? "on" : "") + '"></i>'; }).join("");
     clearInterval(PR.timer); PR.timer = setInterval(function(){ prShow(PR.i + 1); }, PR_MS);
   }
-  function prOpen(){ if (PR.on) return; PR.on = true; PR.back = document.activeElement; $("present").hidden = false; document.body.classList.add("presenting"); prShow(0); $("prExit").focus();
+  function prOpen(deck){ if (PR.on) return; PR.deck = deck === "board" ? "board" : "day"; $("prPdf").hidden = PR.deck !== "board"; PR.on = true; PR.back = document.activeElement; $("present").hidden = false; document.body.classList.add("presenting"); prShow(0); $("prExit").focus();
     try { var el = document.documentElement; if (el.requestFullscreen) el.requestFullscreen().catch(function(){}); } catch(e){} }
   function prClose(){ if (!PR.on) return; PR.on = false; clearInterval(PR.timer); $("present").hidden = true; document.body.classList.remove("presenting");
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){}
     try { if (PR.back && PR.back.focus) PR.back.focus(); } catch(e){} }
-  $("presentBtn").onclick = prOpen; $("prExit").onclick = prClose;
+  $("presentBtn").onclick = function(){ prOpen("day"); }; $("boardBtn").onclick = function(){ prOpen("board"); }; $("prExit").onclick = prClose; $("prPdf").onclick = boardPrint;
   document.addEventListener("keydown", function(e){
     if (PR.on) { if (e.key === "Escape") { e.preventDefault(); prClose(); } else if (e.key === "ArrowRight") { e.preventDefault(); prShow(PR.i + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); prShow(PR.i - 1); } else if (e.key === "p" || e.key === "P") { e.preventDefault(); prClose(); } return; }
-    if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) && !e.target.isContentEditable && $("loader").classList.contains("done")) { e.preventDefault(); prOpen(); }
+    if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) && !e.target.isContentEditable && $("loader").classList.contains("done")) { e.preventDefault(); prOpen("day"); }
+    if ((e.key === "b" || e.key === "B") && !PR.on && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) && !e.target.isContentEditable && $("loader").classList.contains("done")) { e.preventDefault(); prOpen("board"); }
   });
   function renderData(first){
     try { renderToday(); } catch(e){ console.error(e); }
+    try { renderWatch(); initViews(); } catch(e){ console.error(e); }
     var srcs = S.health.sources || [];
     var ss = sourceStats(), skip = ss.skip, ok = ss.ok, bad = ss.bad;
     var when = S.health.checked ? new Date(S.health.checked) : null;
@@ -2671,6 +2959,7 @@ var NxWave = (function(){
     var ageH = when ? (Date.now() - when.getTime()) / 36e5 : 0, dow = new Date().getDay(), stale = when && ageH > (dow === 0 || dow === 1 || dow === 6 ? 84 : 36);
     $("statusTxt").innerHTML = !srcs.length ? "Waiting for first run" : stale ? "Data is " + Math.round(ageH / 24) + " days old" + (bad ? " · " + bad + " sources failing" : "")
       : (bad ? bad + " source" + (bad > 1 ? "s" : "") + " need attention" : "All " + ok + " sources healthy") + (when ? '<span class="long"> · updated ' + esc(when.toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})) + "</span>" : "");
+    $("srcCount").textContent = ok;   /* S2: the one place the working-source count lives, whatever the status sentence says */
     $("statusTxt").parentNode.title = stale ? "No update since " + when.toLocaleString() + ". The scheduled collection may have stopped." : "Source status";
     $("dot").classList.toggle("bad", !!bad || !!stale);
     var lateH = runLateHours(S.status, new Date());
@@ -2712,6 +3001,30 @@ var NxWave = (function(){
       if (LAZY.reports === null) { renderReports(); renderHealth(); }
     }
   }
+  /* ---------- B8: alert rules on Help ---------- */
+  function renderAlertRules(){
+    var a = S.alertRules || {}, def = a.definition || [], rules = a.rules || [], bad = a.problems || [];
+    $("alertIntro").textContent = "An instant alert is sent only for high-threat items. The definition below is the one written in DESIGN.md. Rules in competitors.yaml can raise an item to high, or keep an item in the daily digest (medium or low).";
+    $("alertDef").innerHTML = def.length ? def.map(function(x){ return "<li><b>" + esc(x.title) + ":</b> " + esc(x.detail) + "</li>"; }).join("") : '<li class="note">The definition is not available in this build.</li>';
+    $("alertRules").innerHTML = (rules.length ? '<div class="tw" tabindex="0" role="region" aria-label="Alert rules table"><table id="alertTable"><thead><tr><th scope="col">Rule</th><th scope="col">Company</th><th scope="col">Keywords</th><th scope="col">Source</th><th scope="col">Severity</th></tr></thead><tbody>'
+        + rules.map(function(r){ return '<tr data-sev="' + esc(r.severity) + '"><th scope="row">' + esc(r.name) + "</th><td>" + (r.company ? esc(r.company) : '<span class="note">any</span>') + "</td><td>" + (r.keywords.length ? esc(r.keywords.join(", ")) : '<span class="note">any</span>') + "</td><td>" + (r.source ? esc(r.source) : '<span class="note">any</span>') + "</td><td>" + esc(r.severity) + "</td></tr>"; }).join("") + "</tbody></table></div>"
+      : '<p class="note" id="alertNoRules">No custom rules. Add an <code>alert_rules</code> list to competitors.yaml to change what triggers an alert.</p>')
+      + (bad.length ? '<ul id="alertBad" class="note">' + bad.map(function(b){ return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" : "");
+  }
+  function renderReliability(){
+    var rel = S.rel || {sources: []}, rows = rel.sources || [], box = $("relBody");
+    if (!rows.length) { $("relMeta").textContent = "Counted from each daily run"; box.innerHTML = '<p class="note" style="margin:0">No history yet. The first numbers appear after the next collection run.</p>'; return; }
+    var flagged = rows.filter(function(r){ return r.flagged; }), checks = rows.reduce(function(a, r){ return a + r.checks; }, 0), oks = rows.reduce(function(a, r){ return a + r.ok; }, 0);
+    $("relMeta").textContent = "Last " + (rel.window_days || 30) + " days" + (rel.counting_since ? " · counting since " + rel.counting_since : "");
+    var when = function(iso){ if (!iso) return "never"; var d = new Date(iso); return isNaN(d) ? "unknown" : d.toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); };
+    var tr = function(r){ return '<tr' + (r.flagged ? ' class="rel-bad"' : "") + '><td>' + esc(r.entity) + '<span class="note"> · ' + esc(r.source) + '</span></td><td>' + r.rate + '%</td><td>' + esc(when(r.last_good)) + '</td><td>'
+      + (r.flagged ? '<b class="rel-flag">Failing ' + r.failing_days + ' days</b>' : r.failing_days ? "Failing " + r.failing_days + (r.failing_days > 1 ? " days" : " day") : "Working") + "</td></tr>"; };
+    var head = '<div class="tw"><table class="rel-t"><thead><tr><th>Source</th><th>Success rate</th><th>Last good fetch</th><th>Status</th></tr></thead><tbody>';
+    box.innerHTML = '<p class="rel-sum"><b>' + Math.round(100 * oks / Math.max(1, checks)) + '%</b> of ' + checks.toLocaleString() + ' source checks worked across ' + rows.length + ' sources. '
+      + (flagged.length ? '<b class="rel-flag">' + flagged.length + ' source' + (flagged.length > 1 ? "s have" : " has") + ' failed 3 or more days in a row.</b>' : "No source has failed 3 days in a row.") + "</p>"
+      + head + rows.slice(0, 8).map(tr).join("") + "</tbody></table></div>"
+      + (rows.length > 8 ? '<details class="rel-more"><summary>Show all ' + rows.length + ' sources</summary>' + head + rows.slice(8).map(tr).join("") + "</tbody></table></div></details>" : "");
+  }
   function renderQuality(){
     var q = (S.status || {}).data_quality, box = $("dqBody");
     if (!q || typeof q !== "object") { $("dqMeta").textContent = "Reported every Monday"; box.innerHTML = '<p class="note" style="margin:0">The first report appears after the next Monday run.</p>'; return; }
@@ -2728,7 +3041,7 @@ var NxWave = (function(){
       + (+q.set_aside_by_ai ? '<p class="note" style="margin:8px 0 0">' + n(q.set_aside_by_ai) + ' more were set aside by the AI relevance check.</p>' : "");
   }
   function renderFeatures(){
-    renderQuality();
+    renderQuality(); renderReliability(); renderAlertRules();
     var st = S.status || {}, known = typeof st.email_enabled === "boolean";
     var rows = [
       ["Email digest and alerts", st.email_enabled, "Gmail secrets, recipients and sending switched on"],
@@ -2775,18 +3088,343 @@ var NxWave = (function(){
     watchUI();
 
     var h = location.hash.slice(1);
-    if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 900); }
+    if (h.indexOf("compare") === 0) openCompare(h);
+    else if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 900); }
     else if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 900); }
     else show(h || "today", false);
     requestAnimationFrame(moveInk);
     addEventListener("hashchange", function(){
       var h = location.hash.slice(1);
-      if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 300); }
+      if (h.indexOf("compare") === 0) { closeCompany(); openCompare(h); }
+      else if (h.indexOf("company/") === 0) { show("companies", false); setTimeout(function(){ openProfileSlug(decodeURIComponent(h.slice(8))); }, 300); }
       else if (h.indexOf("c=") === 0) { show("companies", false); setTimeout(function(){ openCompany(decodeURIComponent(h.slice(2))); }, 300); }
       else { closeCompany(); show(h || "today", false); }
     });
   }
 
+  /* ---------- B1: head to head ---------- */
+  function cmpHash(a, b){ return "#compare/" + encodeURIComponent(slugOf(a)) + "/" + encodeURIComponent(slugOf(b)); }
+  function topTwo(){ return S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return [c.name, momentumCounts(c.name)[0]]; })
+    .sort(function(x, y){ return y[1] - x[1] || x[0].localeCompare(y[0]); }).slice(0, 2).map(function(x){ return x[0]; }); }
+  function openCompare(h){
+    var parts = h.split("/").slice(1).map(function(x){ return decodeURIComponent(x); });
+    var a = compBySlug(parts[0] || ""), b = compBySlug(parts[1] || "");
+    if (!parts[0] && !parts[1]) { var t2 = topTwo(); a = compBySlug(slugOf(t2[0] || "")); b = compBySlug(slugOf(t2[1] || "")); }
+    show("compare", false);
+    renderCompare(a, b, parts);
+  }
+  function cmpTrials(name){
+    var by = {};
+    S.items.forEach(function(i){ var n = nctOf(i); if (!n || !hasTag(i, name)) return;
+      var r = by[n] = by[n] || {nct: n, title: "", status: "", date: "", url: i.url};
+      if (!i.event && itemDate(i) >= r.date) { r.date = itemDate(i); var m = String(i.title).match(/^(.*) \(([^()]+)\)$/); r.title = m ? m[1] : i.title; r.status = m ? m[2] : ""; }
+      else if (!r.title) r.title = String(i.title).replace(/^(Primary|Study) completion due: /, ""); });
+    return Object.keys(by).map(function(k){ return by[k]; }).sort(function(x, y){ return (y.date || "").localeCompare(x.date || ""); });
+  }
+  function cmpCell(name){
+    var c = compBySlug(slugOf(name)), cat = (c && c.category) || "", mine = S.items.filter(function(i){ return hasTag(i, name) && !i.event; }).sort(function(x, y){ return itemDate(y).localeCompare(itemDate(x)); });
+    var mc = momentumCounts(name), trials = cmpTrials(name), reg = (S.reg[name] || {}).records || [], jobs = S.jobs[name];
+    var src = ((S.health && S.health.sources) || []).filter(function(x){ return x.entity === name; }).length;
+    var li = function(i){ return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a><span class="note"> ' + esc(i.source) + " · " + esc(itemDate(i)) + "</span></li>"; };
+    return {
+      head: '<div class="cmp-head"><span class="av">' + NxEmblem.svg(name, cat) + '</span><div><h3>' + esc(name) + '</h3><span class="note">' + esc(cat) + "</span></div></div>",
+      momentum: momentumBadge(name) + '<span class="note"> ' + mc[0] + " items in the last 30 days, " + mc[1] + " in the 30 days before</span>",
+      spark: spark(name),
+      moves: mine.length ? "<ul>" + mine.slice(0, 6).map(li).join("") + "</ul>" : '<p class="note">No items collected yet.</p>',
+      trials: trials.length ? "<p><b>" + trials.length + "</b> tracked trial" + (trials.length > 1 ? "s" : "") + "</p><ul>" + trials.slice(0, 5).map(function(r){
+        return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title || r.nct) + '</a><span class="note"> ' + esc(r.nct) + (r.status ? " · " + esc(r.status) : "") + "</span></li>"; }).join("") + "</ul>" : '<p class="note">No clinical trials found.</p>',
+      fda: reg.length ? "<p><b>" + reg.length + "</b> FDA record" + (reg.length > 1 ? "s" : "") + "</p><ul>" + reg.slice(0, 5).map(li).join("") + "</ul>" : '<p class="note">No FDA records found.</p>',
+      hiring: jobs && typeof jobs.open_roles === "number" ? "<p><b>" + jobs.open_roles + "</b> open roles</p>" : '<p class="note">No hiring data collected.</p>',
+      sources: "<p><b>" + src + "</b> sources watched</p>"
+    };
+  }
+  function renderCompare(a, b, parts){
+    var names = S.comps.filter(function(c){ return c.kind !== "topic"; }).map(function(c){ return c.name; }).sort(function(x, y){ return x.localeCompare(y); });
+    ["cmpA", "cmpB"].forEach(function(id, k){ var sel = $(id), cur = (k ? b : a); sel.innerHTML = names.map(function(n){ return '<option value="' + esc(slugOf(n)) + '"' + (cur && cur.name === n ? " selected" : "") + ">" + esc(n) + "</option>"; }).join(""); });
+    var go = function(){ location.hash = "#compare/" + $("cmpA").value + "/" + $("cmpB").value; };
+    $("cmpA").onchange = go; $("cmpB").onchange = go;
+    $("cmpSwap").onclick = function(){ var x = $("cmpA").value; $("cmpA").value = $("cmpB").value; $("cmpB").value = x; go(); };
+    var box = $("cmpBody");
+    if (!a || !b) {
+      var bad = [!a ? parts[0] : "", !b ? parts[1] : ""].filter(Boolean);
+      box.innerHTML = '<div class="card pad" id="cmpMissing"><p>' + (bad.length ? "No tracked company matches " + bad.map(function(x){ return '"' + esc(x) + '"'; }).join(" or ") + ". Pick two companies above." : "Pick two companies above.") + "</p></div>"; return; }
+    if (a.name === b.name) { box.innerHTML = '<div class="card pad" id="cmpMissing"><p>Pick two different companies to compare.</p></div>'; return; }
+    var A = cmpCell(a.name), B = cmpCell(b.name);
+    var row = function(key, label){ return '<section class="cmp-row" data-row="' + key + '"><h4>' + label + '</h4><div class="cmp-cell" data-co="' + esc(a.name) + '"><span class="cmp-who">' + esc(a.name) + "</span>" + A[key] + '</div><div class="cmp-cell" data-co="' + esc(b.name) + '"><span class="cmp-who">' + esc(b.name) + "</span>" + B[key] + "</div></section>"; };
+    box.innerHTML = '<div class="card pad cmp" id="cmpGrid"><div class="cmp-row cmp-top"><div class="cmp-cell">' + A.head + '</div><div class="cmp-cell">' + B.head + "</div></div>"
+      + row("momentum", "Momentum") + row("spark", "Activity, last 30 days") + row("moves", "Latest moves") + row("trials", "Clinical trials") + row("fda", "FDA records") + row("hiring", "Hiring") + row("sources", "Sources watched") + "</div>"
+      + '<p class="note cmp-share">Share this comparison: <a href="' + cmpHash(a.name, b.name) + '" id="cmpLink">' + esc(location.origin + location.pathname) + cmpHash(a.name, b.name) + "</a></p>";
+  }
+  window.nxCompare = function(a, b){ location.hash = cmpHash(a, b); };
+  /* ---------- B3: trial tracker ---------- */
+  var TRK = {sort: "updated", dir: -1, rows: [], base: null, seenKey: "ndx-trials-seen"};
+  var TRK_COLS = [["company","Company"],["title","Trial"],["phase","Phase"],["status","Status"],["enrollment","Enrollment"],["start","Start"],["primary","Primary completion"],["completion","Completion"],["sponsor","Sponsor"],["updated","Updated"]];
+  function trkRows(){
+    var rows = [], have = {};
+    Object.keys(S.trials || {}).forEach(function(co){ ((S.trials[co] || {}).trials || []).forEach(function(r){
+      have[co + "|" + r.nct] = 1;
+      rows.push({company: co, nct: r.nct, title: r.title, url: r.url, phase: (r.phases || []).join(", "), status: r.status || "", enrollment: typeof r.enrollment === "number" ? r.enrollment : null,
+        enrType: r.enrollment_type || "", start: r.start || "", primary: r.primary_completion || "", completion: r.completion || "", sponsor: r.sponsor || "", updated: r.updated || ""}); }); });
+    /* trials seen in the news-style feed but not (yet) in the registry file: shown with only what the feed states */
+    var byN = {};
+    S.items.forEach(function(i){ var n = nctOf(i); if (!n || i.source !== "Clinical trial") return; var co = i.competitor; if (have[co + "|" + n]) return;
+      var r = byN[co + "|" + n] = byN[co + "|" + n] || {company: co, nct: n, title: "", url: i.url, phase: "", status: "", enrollment: null, enrType: "", start: "", primary: "", completion: "", sponsor: "", updated: ""};
+      if (i.event) { var key = /^Primary/.test(i.title) ? "primary" : "completion"; if (!r[key]) r[key] = i.date_label || itemDate(i); if (!r.title) r.title = String(i.title).replace(/^(Primary|Study) completion due: /, ""); }
+      else if (itemDate(i) >= r.updated) { var m = String(i.title).match(/^(.*) \(([^()]+)\)$/); r.title = m ? m[1] : i.title; r.status = m ? m[2] : ""; r.updated = itemDate(i); } });
+    Object.keys(byN).forEach(function(k){ rows.push(byN[k]); });
+    return rows;
+  }
+  function trkSnap(rows){ var o = {}; rows.forEach(function(r){ o[r.company + "|" + r.nct] = r.status + "|" + r.updated; }); return o; }
+  function trkLoad(){ try { return JSON.parse(localStorage.getItem(TRK.seenKey) || "null"); } catch(e){ return null; } }
+  function trkSave(){ try { localStorage.setItem(TRK.seenKey, JSON.stringify({at: new Date().toISOString(), snap: trkSnap(TRK.rows.length ? TRK.rows : trkRows())})); } catch(e){} }
+  window.nxTrialsSave = trkSave;
+  function trkChange(r){ if (!TRK.base) return ""; var k = r.company + "|" + r.nct, was = TRK.base.snap[k];
+    if (was === undefined) return "new"; var w = was.split("|"); if (w[0] !== (r.status)) return "status"; if (w[1] !== r.updated) return "updated"; return ""; }
+  function trkCell(r, k){
+    if (k === "company") return esc(r.company);
+    if (k === "title") return '<a href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">' + esc(r.title || r.nct) + '</a> <span class="note">' + esc(r.nct) + "</span>";
+    if (k === "enrollment") return r.enrollment === null ? '<span class="note">Not stated</span>' : esc(String(r.enrollment)) + (r.enrType ? ' <span class="note">' + esc(r.enrType.toLowerCase()) + "</span>" : "");
+    var v = k === "phase" ? r.phase : r[k]; return v ? esc(v) : '<span class="note">Not stated</span>';
+  }
+  function renderTrials(){
+    var rows = TRK.rows = trkRows();
+    if (TRK.base === null) TRK.base = trkLoad() || false;
+    var uniq = function(f){ var o = {}; rows.forEach(function(r){ f(r).forEach(function(x){ if (x) o[x] = 1; }); }); return Object.keys(o).sort(); };
+    var fill = function(id, vals, all){ var sel = $(id), cur = sel.value; sel.innerHTML = '<option value="">' + all + "</option>" + vals.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join(""); sel.value = vals.indexOf(cur) >= 0 ? cur : ""; };
+    fill("trkCo", uniq(function(r){ return [r.company]; }), "All companies"); fill("trkSt", uniq(function(r){ return [r.status]; }), "All statuses"); fill("trkPh", uniq(function(r){ return r.phase ? r.phase.split(", ") : []; }), "All phases");
+    ["trkCo", "trkSt", "trkPh"].forEach(function(id){ $(id).onchange = trkDraw; });
+    $("trkReset").onclick = function(){ ["trkCo", "trkSt", "trkPh"].forEach(function(id){ $(id).value = ""; }); trkDraw(); };
+    $("trkHead").innerHTML = "<tr>" + TRK_COLS.map(function(c){ return '<th scope="col" aria-sort="' + (TRK.sort === c[0] ? (TRK.dir > 0 ? "ascending" : "descending") : "none") + '"><button type="button" class="srt" data-k="' + c[0] + '">' + c[1] + "</button></th>"; }).join("") + "</tr>";
+    $("trkHead").onclick = function(e){ var b = e.target.closest("button[data-k]"); if (!b) return; var k = b.dataset.k; TRK.dir = TRK.sort === k ? -TRK.dir : (k === "updated" || k === "enrollment" ? -1 : 1); TRK.sort = k; renderTrials(); };
+    $("trkSince").textContent = TRK.base ? "Changes since your last visit on " + String(TRK.base.at).slice(0, 10) + " are highlighted." : "This is your first visit here. From your next visit, new trials and status changes are highlighted.";
+    trkDraw();
+  }
+  function trkDraw(){
+    var co = $("trkCo").value, st = $("trkSt").value, ph = $("trkPh").value, k = TRK.sort, dir = TRK.dir;
+    var rows = TRK.rows.filter(function(r){ return (!co || r.company === co) && (!st || r.status === st) && (!ph || r.phase.split(", ").indexOf(ph) >= 0); });
+    var val = function(r){ return k === "enrollment" ? (r.enrollment === null ? -1 : r.enrollment) : k === "title" ? (r.title || r.nct).toLowerCase() : String(r[k] || "").toLowerCase(); };
+    rows.sort(function(a, b){ var x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * dir || a.nct.localeCompare(b.nct); });
+    var lab = {"new": "New", status: "Status changed", updated: "Updated"};
+    $("trkBody").innerHTML = rows.length ? rows.map(function(r){ var c = trkChange(r);
+      return '<tr' + (c ? ' class="trk-chg" data-chg="' + c + '"' : "") + ">" + TRK_COLS.map(function(col, ix){ return (ix === 0 ? '<th scope="row">' : "<td>") + trkCell(r, col[0]) + (ix === 1 && c ? ' <span class="trk-tag">' + lab[c] + "</span>" : "") + (ix === 0 ? "</th>" : "</td>"); }).join("") + "</tr>"; }).join("")
+      : '<tr><td colspan="' + TRK_COLS.length + '"><span class="note">No trials match these filters.</span></td></tr>';
+    $("trkCount").textContent = rows.length + " of " + TRK.rows.length + " trials" + (TRK.base ? ", " + rows.filter(function(r){ return trkChange(r); }).length + " changed since your last visit" : "");
+    if (typeof twHintAll === "function") setTimeout(twHintAll, 50);
+  }
+  addEventListener("pagehide", function(){ if (TRK.rows.length) trkSave(); });
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden" && TRK.rows.length) trkSave(); });
+  /* ---------- B4: FDA tracker ---------- */
+  var FDAK = {"510(k)": "#7aa7ff", "De Novo": "#6ee7b7", "PMA": "#fbbf24"};
+  function fdaRows(){
+    var by = {};
+    var add = function(co, r){ var k = co + "|" + (r.fda_number || r.id); var cur = by[k]; if (!cur) by[k] = {company: co, r: r}; else if (!cur.r.product_code && r.product_code) cur.r.product_code = r.product_code; };
+    Object.keys(S.reg || {}).forEach(function(co){ ((S.reg[co] || {}).records || []).forEach(function(r){ add(co, JSON.parse(JSON.stringify(r))); }); });
+    S.items.forEach(function(i){ if (i.source === "FDA" && i.fda_number) add(i.competitor, i); });
+    return Object.keys(by).map(function(k){ var o = by[k], r = o.r, m = String(r.title || "").match(/^FDA [^ ]+(?: [^ ]+)? [A-Z0-9]+(?: \d+)?: (.*)$/), dec = String(r.snippet || "").match(/Decision: (.*?)\.?$/);
+      var den = /^DEN/i.test(r.fda_number || "");   /* records collected before De Novo was told apart */
+      return {company: o.company, date: r.date || "", kind: den ? "De Novo" : (r.fda_kind || ""), number: r.fda_number || "", device: m ? m[1] : r.title, url: den ? "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=" + encodeURIComponent(r.fda_number) : r.url, code: r.product_code || "", decision: dec ? dec[1] : ""}; })
+      .sort(function(a, b){ return b.date.localeCompare(a.date) || a.number.localeCompare(b.number); });
+  }
+  function renderFda(){
+    var rows = fdaRows(); window.nxFdaRows = rows;
+    var uniq = function(f){ var o = {}; rows.forEach(function(r){ if (f(r)) o[f(r)] = 1; }); return Object.keys(o).sort(); };
+    var fill = function(id, vals, all){ var sel = $(id), cur = sel.value; sel.innerHTML = '<option value="">' + all + "</option>" + vals.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join(""); sel.value = vals.indexOf(cur) >= 0 ? cur : ""; };
+    fill("fdaCo", uniq(function(r){ return r.company; }), "All companies"); fill("fdaKind", uniq(function(r){ return r.kind; }), "All types"); fill("fdaCode", uniq(function(r){ return r.code; }), "All product codes");
+    ["fdaCo", "fdaKind", "fdaCode"].forEach(function(id){ $(id).onchange = fdaDraw; });
+    $("fdaReset").onclick = function(){ ["fdaCo", "fdaKind", "fdaCode"].forEach(function(id){ $(id).value = ""; }); fdaDraw(); };
+    fdaDraw();
+  }
+  function fdaDraw(){
+    var all = window.nxFdaRows || [], co = $("fdaCo").value, kd = $("fdaKind").value, cd = $("fdaCode").value;
+    var rows = all.filter(function(r){ return (!co || r.company === co) && (!kd || r.kind === kd) && (!cd || r.code === cd); });
+    $("fdaBody").innerHTML = rows.length ? rows.map(function(r){ var nd = '<span class="note">Not stated</span>';
+      return "<tr><td>" + esc(r.date || "") + "</td><th scope=\"row\">" + esc(r.company) + "</th><td>" + esc(r.kind || "") + '</td><td><a href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">' + esc(r.number) + "</a></td><td>" + esc(r.device) + "</td><td>" + (r.code ? esc(r.code) : nd) + "</td><td>" + (r.decision ? esc(r.decision) : nd) + "</td></tr>"; }).join("")
+      : '<tr><td colspan="7"><span class="note">No FDA records match these filters.</span></td></tr>';
+    $("fdaCount").textContent = rows.length + " of " + all.length + " records";
+    /* timeline: one dot per record, one lane per type, oldest to newest left to right */
+    var kinds = Object.keys(FDAK).filter(function(k){ return rows.some(function(r){ return r.kind === k; }); });
+    var dated = rows.filter(function(r){ return /^\d{4}-\d{2}-\d{2}$/.test(r.date); });
+    if (!dated.length) { $("fdaTime").innerHTML = '<p class="note" id="fdaNone">No dated FDA records match these filters.</p>'; return; }
+    var t0 = Date.parse(dated[dated.length - 1].date), t1 = Date.parse(dated[0].date), span = Math.max(t1 - t0, 864e5), W = 1000, L = 90, R = 20, H = 34 * kinds.length + 40;
+    var x = function(d){ return L + (Date.parse(d) - t0) / span * (W - L - R); };
+    var yrs = [], y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear(); for (var y = y0; y <= y1; y++) yrs.push(y);
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="fda-svg" role="img" aria-label="' + esc(dated.length + " FDA records between " + dated[dated.length - 1].date + " and " + dated[0].date + ". The table below lists each one.") + '">';
+    kinds.forEach(function(k, ix){ var yy = 20 + ix * 34; svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="currentColor" opacity=".15"/><text x="0" y="' + (yy + 4) + '" fill="currentColor" font-size="13">' + esc(k) + "</text>";
+      dated.filter(function(r){ return r.kind === k; }).forEach(function(r){ svg += '<circle cx="' + x(r.date).toFixed(1) + '" cy="' + yy + '" r="6" fill="' + FDAK[k] + '" stroke="#000" stroke-opacity=".3"><title>' + esc(r.date + " · " + r.company + " · " + r.number) + "</title></circle>"; }); });
+    yrs.forEach(function(y){ var xx = x(y + "-01-01"); if (xx < L - 1 || xx > W - R) return; svg += '<text x="' + xx.toFixed(1) + '" y="' + (H - 6) + '" fill="currentColor" opacity=".7" font-size="12" text-anchor="middle">' + y + "</text>"; });
+    $("fdaTime").innerHTML = svg + "</svg>";
+  }
+  /* ---------- B5: hiring signals ---------- */
+  var HFN = ["R&D", "Regulatory", "Commercial", "Other"];
+  function hiringSummary(store, todayIso){
+    var T = Date.parse(todayIso), day = 864e5, since = T - 90 * day;
+    return Object.keys(store || {}).sort().map(function(co){
+      var c = store[co], jobs = Object.keys(c.jobs || {}).map(function(k){ return c.jobs[k]; });
+      var open = jobs.filter(function(j){ return !j.closed; }), by = {}; HFN.forEach(function(f){ by[f] = {open: 0, opened: 0, closed: 0}; });
+      open.forEach(function(j){ (by[j.function] || by.Other).open++; });
+      var weeks = []; for (var w = 0; w < 13; w++) weeks.push({opened: 0, closed: 0});
+      var wk = function(iso){ return Math.floor((T - Date.parse(iso)) / (7 * day)); }, inWin = function(iso){ var x = Date.parse(iso); return x >= since && x <= T + day - 1; };
+      var opened = [], closed = [];
+      jobs.forEach(function(j){ var f = by[j.function] || by.Other;
+        if (j.opened && inWin(j.opened)) { f.opened++; opened.push(j); var a = wk(j.opened); if (a >= 0 && a < 13) weeks[a].opened++; }
+        if (j.closed && inWin(j.closed)) { f.closed++; closed.push(j); var b = wk(j.closed); if (b >= 0 && b < 13) weeks[b].closed++; } });
+      var daily = Object.keys(c.daily || {}).sort().filter(function(d){ return Date.parse(d) >= since; }).map(function(d){ return [d, c.daily[d]]; });
+      return {company: co, since: c.since, open: open.length, by: by, opened: opened, closed: closed, weeks: weeks.reverse(), daily: daily};
+    });
+  }
+  window.nxHiring = hiringSummary;
+  function hirTrend(r){
+    var W = 220, H = 52, bw = W / 13, max = Math.max(1, Math.max.apply(null, r.weeks.map(function(w){ return Math.max(w.opened, w.closed); })));
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="hir-svg" role="img" aria-label="' + esc(r.company + ": " + r.opened.length + " roles opened and " + r.closed.length + " closed in the last 90 days, by week") + '">';
+    svg += '<line x1="0" x2="' + W + '" y1="26" y2="26" stroke="currentColor" opacity=".25"/>';
+    r.weeks.forEach(function(w, i){ var ho = w.opened / max * 22, hc = w.closed / max * 22;
+      if (ho) svg += '<rect x="' + (i * bw + 2).toFixed(1) + '" y="' + (26 - ho).toFixed(1) + '" width="' + (bw - 4).toFixed(1) + '" height="' + ho.toFixed(1) + '" fill="#6ee7b7"><title>' + w.opened + " opened</title></rect>";
+      if (hc) svg += '<rect x="' + (i * bw + 2).toFixed(1) + '" y="26" width="' + (bw - 4).toFixed(1) + '" height="' + hc.toFixed(1) + '" fill="#fb7185"><title>' + w.closed + " closed</title></rect>"; });
+    return svg + "</svg>";
+  }
+  function renderHiring(){
+    var box = $("hirBody"), rows = hiringSummary(S.hiring, daysAgo(0));
+    if (!rows.length) { box.innerHTML = '<div class="card pad" id="hirEmpty"><p><b>No hiring history yet.</b></p><p class="note">No tracked company has a public job board set up. Add a <code>jobs</code> line (Greenhouse, Lever or Ashby) to a company in competitors.yaml; the first collection after that starts the history.</p></div>'; return; }
+    var li = function(j, k){ return '<li><a href="' + esc(safeUrl(j.url || "#")) + '" target="_blank" rel="noopener">' + esc(j.title) + '</a> <span class="note">' + esc(j.function) + " · " + k + " " + esc(j[k]) + "</span></li>"; };
+    box.innerHTML = '<div class="card pad"><div class="tw" tabindex="0" role="region" aria-label="Hiring signals table"><table id="hirTable"><thead><tr><th scope="col">Company</th><th scope="col">Open now</th>'
+      + HFN.map(function(f){ return '<th scope="col">' + esc(f) + " (open / opened / closed)</th>"; }).join("") + '<th scope="col">90-day trend</th></tr></thead><tbody>'
+      + rows.map(function(r){ return '<tr data-co="' + esc(r.company) + '"><th scope="row">' + esc(r.company) + '<div class="note">tracked since ' + esc(r.since) + "</div></th><td><b>" + r.open + "</b></td>"
+          + HFN.map(function(f){ var b = r.by[f]; return '<td data-fn="' + esc(f) + '">' + b.open + " / " + b.opened + " / " + b.closed + "</td>"; }).join("")
+          + "<td>" + hirTrend(r) + '<div class="note">green opened, red closed, per week</div></td></tr>'; }).join("")
+      + "</tbody></table></div></div>"
+      + rows.map(function(r){ return (r.opened.length || r.closed.length) ? '<details class="card pad mt hir-det"><summary>' + esc(r.company) + ": " + r.opened.length + " opened, " + r.closed.length + " closed</summary><ul>"
+          + r.opened.map(function(j){ return li(j, "opened"); }).join("") + r.closed.map(function(j){ return li(j, "closed"); }).join("") + "</ul></details>" : ""; }).join("");
+    if (typeof twHintAll === "function") setTimeout(twHintAll, 50);
+  }
+  /* ---------- B6: publications tracker ---------- */
+  var BIOM = [["GFAP", /\bGFAP\b|glial fibrillary/i], ["UCH-L1", /UCH-?L1\b|ubiquitin c(?:arboxy|-terminal)/i], ["S100B", /\bS-?100[\s-]?B\b/i]];
+  function biomarkersIn(i){ var h = (i.title || "") + " " + (i.snippet || ""); return BIOM.filter(function(b){ return b[1].test(h); }).map(function(b){ return b[0]; }); }
+  window.nxBiomarkers = biomarkersIn;
+  function journalOf(i){ return String(i.snippet || "").split(". ")[0].replace(/\.$/, ""); }
+  var PUB = {rows: [], base: undefined, key: "ndx-pubs-seen"};
+  function pubLoad(){ try { return JSON.parse(localStorage.getItem(PUB.key) || "null"); } catch(e){ return null; } }
+  function pubSave(){ if (!PUB.rows.length) return; try { localStorage.setItem(PUB.key, JSON.stringify({at: new Date().toISOString(), ids: PUB.rows.map(function(i){ return i.id; }).slice(0, 3000)})); } catch(e){} }
+  window.nxPubsSave = pubSave;
+  addEventListener("pagehide", pubSave);
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") pubSave(); });
+  function renderPubs(){
+    var rows = PUB.rows = S.items.filter(function(i){ return i.source === "Publication"; }).sort(function(a, b){ return itemDate(b).localeCompare(itemDate(a)); });
+    if (PUB.base === undefined) { var b = pubLoad(); PUB.base = b ? {at: b.at, ids: b.ids.reduce(function(o, k){ o[k] = 1; return o; }, {})} : null; }
+    var cos = {}; rows.forEach(function(i){ cos[i.competitor] = 1; });
+    var fill = function(id, vals, all){ var sel = $(id), cur = sel.value; sel.innerHTML = '<option value="">' + all + "</option>" + vals.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join(""); sel.value = vals.indexOf(cur) >= 0 ? cur : ""; };
+    fill("pubCo", Object.keys(cos).sort(), "All companies"); fill("pubBm", BIOM.map(function(b){ return b[0]; }), "All biomarkers");
+    ["pubCo", "pubBm", "pubNew"].forEach(function(id){ $(id).onchange = pubDraw; });
+    $("pubReset").onclick = function(){ $("pubCo").value = ""; $("pubBm").value = ""; $("pubNew").checked = false; pubDraw(); };
+    $("pubSince").textContent = PUB.base ? "Papers not seen on your last visit (" + String(PUB.base.at).slice(0, 10) + ") are marked New." : "This is your first visit here. From your next visit, new papers are marked.";
+    /* evidence table: from titles and journal names only */
+    $("pubEvBody").innerHTML = BIOM.map(function(b){
+      var m = rows.filter(function(i){ return biomarkersIn(i).indexOf(b[0]) >= 0; });
+      if (!m.length) return '<tr data-bm="' + b[0] + '"><th scope="row">' + b[0] + '</th><td>0</td><td colspan="4"><span class="note">None named in the collected titles</span></td></tr>';
+      var co = {}, jr = {}; m.forEach(function(i){ co[i.competitor] = 1; var j = journalOf(i); if (j) jr[j] = 1; });
+      return '<tr data-bm="' + b[0] + '"><th scope="row">' + b[0] + "</th><td>" + m.length + "</td><td>" + esc(Object.keys(co).sort().join(", ")) + "</td><td>" + esc(itemDate(m[0])) + "</td><td>" + esc(Object.keys(jr).sort().slice(0, 4).join("; ")) + (Object.keys(jr).length > 4 ? " and " + (Object.keys(jr).length - 4) + " more" : "") + "</td><td><ul>"
+        + m.slice(0, 3).map(function(i){ return '<li><a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("") + "</ul></td></tr>"; }).join("");
+    var oldest = rows.length ? itemDate(rows[rows.length - 1]) : "";
+    $("pubEvNote").textContent = "Counted from the " + rows.length + " publication records collected" + (oldest ? " since " + oldest : "") + ". A paper that studies a biomarker without naming it in the title or journal is not counted.";
+    pubDraw();
+  }
+  function pubDraw(){
+    var co = $("pubCo").value, bm = $("pubBm").value, onlyNew = $("pubNew").checked;
+    var isNew = function(i){ return PUB.base ? !PUB.base.ids[i.id] : false; };
+    var rows = PUB.rows.filter(function(i){ return (!co || i.competitor === co) && (!bm || biomarkersIn(i).indexOf(bm) >= 0) && (!onlyNew || isNew(i)); });
+    $("pubBody").innerHTML = rows.length ? rows.slice(0, 200).map(function(i){ var bms = biomarkersIn(i);
+      return "<tr" + (isNew(i) ? ' class="trk-chg" data-new="1"' : "") + "><td>" + esc(itemDate(i)) + '</td><th scope="row">' + esc(i.competitor) + '</th><td><a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a>" + (isNew(i) ? ' <span class="trk-tag">New</span>' : "") + "</td><td>" + esc(i.snippet || "") + "</td><td>" + (bms.length ? esc(bms.join(", ")) : '<span class="note">None named</span>') + "</td></tr>"; }).join("")
+      : '<tr><td colspan="5"><span class="note">' + (PUB.rows.length ? "No papers match these filters." : "No publications collected yet.") + "</span></td></tr>";
+    $("pubCount").textContent = rows.length + " of " + PUB.rows.length + " papers" + (rows.length > 200 ? " (first 200 shown)" : "") + (PUB.base ? ", " + PUB.rows.filter(isNew).length + " new since your last visit" : "");
+    if (typeof twHintAll === "function") setTimeout(twHintAll, 50);
+  }
+  /* ---------- B7: event calendar ---------- */
+  function evType(i){ return i.source === "Event" ? "Conference or event" : i.source === "Clinical trial" ? "Trial date" : i.source === "Federal Register" ? "Federal Register date" : i.source; }
+  function evRows(todayIso){
+    return S.items.filter(function(i){ var d = itemDate(i); return d > todayIso && (i.event || i.source === "Event") && /^https?:/.test(i.url || ""); })
+      .sort(function(a, b){ return itemDate(a).localeCompare(itemDate(b)) || a.title.localeCompare(b.title); });
+  }
+  window.nxEvents = evRows;
+  function renderEvents(){
+    var rows = evRows(daysAgo(0));
+    var uniq = function(f){ var o = {}; rows.forEach(function(i){ o[f(i)] = 1; }); return Object.keys(o).sort(); };
+    var fill = function(id, vals, all){ var sel = $(id), cur = sel.value; sel.innerHTML = '<option value="">' + all + "</option>" + vals.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join(""); sel.value = vals.indexOf(cur) >= 0 ? cur : ""; };
+    fill("evType", uniq(evType), "All types"); fill("evCo", uniq(function(i){ return i.competitor; }), "All companies");
+    $("evType").onchange = evDraw; $("evCo").onchange = evDraw;
+    $("evReset").onclick = function(){ $("evType").value = ""; $("evCo").value = ""; evDraw(); };
+    window.nxEventRows = rows; evDraw();
+  }
+  function evDraw(){
+    var all = window.nxEventRows || [], ty = $("evType").value, co = $("evCo").value;
+    var rows = all.filter(function(i){ return (!ty || evType(i) === ty) && (!co || i.competitor === co); });
+    if (!rows.length) { $("evBody").innerHTML = '<div class="card pad" id="evEmpty"><p><b>' + (all.length ? "No events match these filters." : "No upcoming events.") + '</b></p>' + (all.length ? "" : '<p class="note">Nothing in the collected data carries a future date. Trial and Federal Register dates appear on their own; conferences appear once an <code>events</code> list is added to competitors.yaml.</p>') + "</div>"; $("evCount").textContent = ""; return; }
+    var groups = {}, order = [];
+    rows.forEach(function(i){ var m = itemDate(i).slice(0, 7); if (!groups[m]) { groups[m] = []; order.push(m); } groups[m].push(i); });
+    $("evBody").innerHTML = order.map(function(m){
+      return '<section class="card pad mt ev-month" data-month="' + m + '"><h3 class="h">' + esc(new Date(m + "-15T12:00:00").toLocaleDateString([], {month: "long", year: "numeric"})) + '</h3><ul class="ev-list">'
+        + groups[m].map(function(i){ var end = i.end_date && i.end_date !== itemDate(i) ? " to " + i.end_date : "";
+            return '<li><b class="ev-date">' + esc(i.date_label || itemDate(i)) + esc(end) + '</b><span class="trk-tag">' + esc(evType(i)) + "</span> " + esc(i.competitor) + ' · <a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a></li>"; }).join("") + "</ul></section>"; }).join("");
+    $("evCount").textContent = rows.length + " of " + all.length + " upcoming dates";
+  }
+  /* ---------- B9: watchlist and saved views (this browser only; localStorage inside try/catch) ---------- */
+  var MEM = {};   /* fallback when the browser refuses storage: kept for this tab only */
+  function lsGet(k, d){ try { var v = localStorage.getItem(k); if (v !== null) return JSON.parse(v); } catch(e){} return MEM.hasOwnProperty(k) ? MEM[k] : d; }
+  function lsSet(k, v){ MEM[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+  function watchList(){ var w = lsGet("ndx-watchlist", []); return Array.isArray(w) ? w.filter(function(n){ return S.comps.some(function(c){ return c.name === n; }); }) : []; }
+  function watchSet(list){ lsSet("ndx-watchlist", list); renderWatch(); }
+  function wlToggle(name){ var w = watchList(), ix = w.indexOf(name); if (ix >= 0) w.splice(ix, 1); else w.push(name); watchSet(w); return ix < 0; }
+  function wlButton(btn, name){ if (!btn) return; var paint = function(){ var on = watchList().indexOf(name) >= 0; btn.textContent = on ? "Watching" : "Watch"; btn.setAttribute("aria-pressed", on ? "true" : "false"); };
+    paint(); btn.onclick = function(){ var on = wlToggle(name); paint(); toast(on ? name + " added to My watchlist" : name + " removed from My watchlist"); }; }
+  window.nxWatch = {list: watchList, toggle: wlToggle};
+  function renderWatch(){
+    var w = watchList(), pick = $("wlPick"); if (!pick) return;
+    var names = S.comps.map(function(c){ return c.name; }).sort(function(a, b){ return a.localeCompare(b); }).filter(function(n){ return w.indexOf(n) < 0; });
+    pick.innerHTML = names.map(function(n){ return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("");
+    $("wlAdd").disabled = !names.length; $("wlAdd").onclick = function(){ if (pick.value) { var l = watchList(); l.push(pick.value); watchSet(l); } };
+    $("tdWatchNote").textContent = w.length ? "Companies you chose to follow. This list stays in this browser only." : "No companies yet. Pick one below, or press Watch on any company profile. This list stays in this browser only.";
+    var d7 = daysAgo(7);
+    $("tdWatchBody").innerHTML = w.map(function(n){
+      var mine = S.items.filter(function(i){ return hasTag(i, n) && !i.event; }).sort(function(a, b){ return itemDate(b).localeCompare(itemDate(a)); });
+      var wk = mine.filter(function(i){ return itemDate(i) >= d7; });
+      return '<div class="td-grp wl-co" data-co="' + esc(n) + '"><h3><a href="#company/' + esc(slugOf(n)) + '">' + esc(n) + "</a> " + momentumBadge(n) + ' <span class="note">' + wk.length + " new in 7 days</span> "
+        + '<button type="button" class="btn wl-rm" data-co="' + esc(n) + '" aria-label="Stop watching ' + esc(n) + '">Stop watching</button></h3><ul>'
+        + (mine.slice(0, 3).map(function(i){ return '<li><a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a> <span class="note">' + esc(i.source) + " · " + esc(itemDate(i)) + "</span></li>"; }).join("") || '<li class="note">Nothing collected yet.</li>') + "</ul></div>"; }).join("");
+    $("tdWatchBody").onclick = function(e){ var b = e.target.closest(".wl-rm"); if (!b) return; var l = watchList(); l.splice(l.indexOf(b.dataset.co), 1); watchSet(l); };
+  }
+  function views(){ var v = lsGet("ndx-views", []); return Array.isArray(v) ? v : []; }
+  function initViews(){
+    var sel = $("svList"); if (!sel || sel.dataset.ready) return; sel.dataset.ready = "1";
+    var fill = function(cur){ sel.innerHTML = '<option value="">Saved views</option>' + views().map(function(v, i){ return '<option value="' + i + '">' + esc(v.name) + "</option>"; }).join(""); sel.value = cur === undefined ? "" : String(cur); $("svDel").disabled = sel.value === ""; };
+    fill();
+    $("svSave").onclick = function(){
+      var name = $("svName").value.trim(); if (!name) { $("svMsg").textContent = "Type a name first."; $("svName").focus(); return; }
+      var state = {name: name, q: $("q").value, co: $("fCo").value, src: $("fSrc").value, range: $("fRange").value, sig: $("fSig").checked};
+      var l = views().filter(function(v){ return v.name !== name; }); l.push(state); l = l.slice(-20);
+      var ok = lsSet("ndx-views", l); fill(l.length - 1); $("svName").value = "";
+      $("svMsg").textContent = ok ? 'Saved "' + name + '" in this browser.' : 'Saved "' + name + '" for this tab only: the browser does not allow storage.';
+    };
+    sel.onchange = function(){ var v = views()[+sel.value]; $("svDel").disabled = sel.value === ""; if (!v) return;
+      ensureView("activity"); $("q").value = v.q; $("fCo").value = v.co; $("fSrc").value = v.src; $("fRange").value = v.range; $("fSig").checked = !!v.sig; S.limit = 40; S.fresh = false; S.day = null; renderFeed(); $("svMsg").textContent = 'Applied "' + v.name + '".'; };
+    $("svDel").onclick = function(){ if (sel.value === "") return; var l = views(), v = l[+sel.value]; l.splice(+sel.value, 1); lsSet("ndx-views", l); fill(); $("svMsg").textContent = 'Deleted "' + (v ? v.name : "") + '".'; };
+  }
+  /* ---------- B10: private notes per company. Kept in this browser only (localStorage); nothing here is ever sent anywhere or written to the repo ---------- */
+  function notesAll(){ var n = lsGet("ndx-notes", {}); return n && typeof n === "object" && !Array.isArray(n) ? n : {}; }
+  function notesCard(name){
+    var txt = notesAll()[name] || "";
+    return '<div class="card pad sect" id="pfNotes"><h4>My notes</h4>'
+      + '<p class="note no-print" id="noteHint">Private to this browser. Never uploaded and never stored in the repository. Printed with the profile.</p>'
+      + '<label class="sr" for="noteBox">Notes about ' + esc(name) + '</label><textarea id="noteBox" class="no-print-text" rows="5" maxlength="5000" placeholder="Your own notes about ' + esc(name) + '">' + esc(txt) + "</textarea>"
+      + '<div class="note-print" id="notePrint">' + (txt ? esc(txt) : "") + '</div><p class="note no-print" id="noteState" role="status"></p></div>';
+  }
+  function bindNotes(name){
+    var box = $("noteBox"); if (!box) return; var timer = null;
+    var paint = function(){ $("notePrint").textContent = box.value; $("pfNotes").classList.toggle("has-note", !!box.value.trim()); };
+    var save = function(){ var all = notesAll(); if (box.value.trim()) all[name] = box.value; else delete all[name];
+      var ok = lsSet("ndx-notes", all); $("noteState").textContent = ok ? "Saved in this browser." : "Kept for this tab only: the browser does not allow storage."; };
+    paint();
+    box.addEventListener("input", function(){ paint(); $("noteState").textContent = "Saving…"; clearTimeout(timer); timer = setTimeout(save, 400); });
+    box.addEventListener("blur", function(){ clearTimeout(timer); save(); });
+    window.addEventListener("pagehide", function(){ clearTimeout(timer); try { save(); } catch(e){} });
+  }
   /* ---------- quick search ---------- */
   var qsSel = 0, qsRows = [], qsLast = null;
   function openQS(){ if (!$("qs").hidden) return; loadArchive(function(){ if (!$("qs").hidden) renderQS(); }); qsLast = document.activeElement; $("qs").hidden = false; $("qsIn").value = ""; QSF = {type: "all", co: "", days: ""}; $("qsCo").value = ""; $("qsDate").value = ""; setQSFilter(); requestAnimationFrame(function(){ $("qs").classList.add("on"); $("qsIn").focus(); }); }
@@ -3150,6 +3788,39 @@ var NxWave = (function(){
   function slugOf(n){ return String(n).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
   function compBySlug(sl){ return S.comps.filter(function(c){ return slugOf(c.name) === sl; })[0]; }
   function nctOf(i){ var m = String(i.url || "").match(/\/study\/(NCT\d+)/); return m ? m[1] : ""; }
+  /* ---------- B2: what changed in the last 7 days (by when this site first saw each record) ---------- */
+  function trialStatus(i){ return (String(i.title).match(/\(([^()]+)\)\s*$/) || [])[1] || ""; }
+  function changesFor(mine, sinceIso){
+    var seen = function(i){ return (i.first_seen || "") >= sinceIso; }, byT = {};
+    mine.forEach(function(i){ var n = nctOf(i); if (n && i.source === "Clinical trial" && !i.event) (byT[n] = byT[n] || []).push(i); });
+    var newTrials = [], status = [];
+    Object.keys(byT).forEach(function(n){
+      var L = byT[n].slice().sort(function(a, b){ return (a.first_seen || "").localeCompare(b.first_seen || ""); });
+      if (seen(L[0])) { newTrials.push(L[L.length - 1]); return; }
+      var last = L[L.length - 1], prev = L[L.length - 2];
+      if (prev && seen(last) && trialStatus(last) !== trialStatus(prev)) status.push({item: last, from: trialStatus(prev) || "not stated", to: trialStatus(last) || "not stated"});
+    });
+    var pick = function(f){ return mine.filter(function(i){ return seen(i) && !i.event && f(i); }); };
+    return {newTrials: newTrials, status: status, fda: pick(function(i){ return i.source === "FDA"; }), jobs: pick(function(i){ return i.source === "Hiring"; }),
+            web: pick(function(i){ return i.source === "Website" || i.source === "RSS"; })};
+  }
+  window.nxChanges = changesFor;
+  function changesCard(name, mine){
+    var since = new Date(Date.now() - 7 * 864e5).toISOString(), c = changesFor(mine, since);
+    var link = function(i){ return '<a href="' + esc(safeUrl(i.url)) + '" target="_blank" rel="noopener">' + esc(String(i.title).replace(/\s*\([^()]+\)\s*$/, "")) + "</a>"; };
+    var sec = function(label, rows){ return rows.length ? '<h5>' + label + ' · ' + rows.length + '</h5><ul>' + rows.slice(0, 6).map(function(r){ return "<li>" + r + "</li>"; }).join("") + (rows.length > 6 ? "<li>and " + (rows.length - 6) + " more in Activity</li>" : "") + "</ul>" : ""; };
+    var total = c.newTrials.length + c.status.length + c.fda.length + c.jobs.length + c.web.length;
+    return '<div class="card pad sect" id="pfChanges"><h4>What changed in the last 7 days</h4>'
+      + (total ? '<p class="chg-sum" id="pfChangeSum">' + [[c.newTrials, "new trial"], [c.status, "trial status change"], [c.fda, "new FDA record"], [c.jobs, "new job"], [c.web, "website change"]].map(function(x){
+            return "<b>" + x[0].length + "</b> " + x[1] + (x[0].length === 1 ? "" : "s"); }).join(" · ") + "</p>"
+          + sec("New trials", c.newTrials.map(function(i){ return link(i) + ' <span class="note">' + esc(nctOf(i)) + (trialStatus(i) ? " · " + esc(trialStatus(i)) : "") + "</span>"; }))
+          + sec("Trial status changes", c.status.map(function(x){ return link(x.item) + ' <span class="note">' + esc(nctOf(x.item)) + ": " + esc(x.from) + " to " + esc(x.to) + "</span>"; }))
+          + sec("New FDA records", c.fda.map(function(i){ return link(i) + ' <span class="note">' + esc(itemDate(i)) + "</span>"; }))
+          + sec("New jobs", c.jobs.map(function(i){ return link(i); }))
+          + sec("Website changes", c.web.map(function(i){ return link(i); }))
+        : '<p class="note" id="pfChangeSum">No new trials, trial status changes, FDA records, jobs or website changes were collected for ' + esc(name) + " in the last 7 days.</p>")
+      + "</div>";
+  }
   function profileExtras(name, mine, isTopic){
     var d90 = daysAgo(90), today = daysAgo(0);
     var tl = mine.filter(function(i){ return !i.event && itemDate(i) >= d90 && itemDate(i) <= today; });
@@ -3169,7 +3840,7 @@ var NxWave = (function(){
     var pubs = mine.filter(function(i){ return i.source === "Publication"; }), web = mine.filter(function(i){ return i.source === "Website" || i.source === "RSS"; });
     var jobs = S.jobs[name], jobItems = mine.filter(function(i){ return i.source === "Hiring"; });
     var srcs = sourcesFor(name);
-    return '<div class="card pad sect" id="pfTimelineCard"><h4>Timeline · last 90 days</h4>' + tlHtml + '</div>'
+    return notesCard(name) + (isTopic ? "" : changesCard(name, mine)) + '<div class="card pad sect" id="pfTimelineCard"><h4>Timeline · last 90 days</h4>' + tlHtml + '</div>'
       + '<div class="card pad sect"><h4>Clinical trials</h4>' + trHtml + '</div>'
       + '<div class="grid g2c" style="gap:12px">'
       + '<div class="card pad sect"><h4>Publications</h4>' + listOf(pubs, 6) + '</div>'
@@ -3199,7 +3870,7 @@ var NxWave = (function(){
     var facts = [["Headquarters", p.hq], ["Founded", p.founded], ["Stage", p.stage], ["Employees", p.employees], ["Listing", p.ticker], ["Customers", p.customers]].filter(function(f){ return f[1]; });
     var html = '<div class="dh"><span class="av" style="--tc:' + TIERC[t] + '">' + NxEmblem.svg(name, catOf(c)) + '</span><div style="flex:1;min-width:180px"><div class="sub"><span class="tier ' + t + '">' + (t === "topic" ? (c.workstream ? "Research topic" : "Market topic") : t === "direct" ? "Direct competitor" : "Indirect competitor") + '</span> ' + esc(catOf(c)) + '</div>'
       + '<h3 id="dTitle">' + esc(name) + '</h3><div class="sub">' + (c.website ? '<a href="' + esc(safeUrl(c.website)) + '" target="_blank" rel="noopener">' + esc(c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + ' ' + ic("ext") + '</a>' : '') + '</div></div>'
-      + '<div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="dCsv">' + ic("download") + 'CSV</button><button class="btn" id="dLink">' + ic("link") + 'Copy link</button><button class="btn" id="dPrint">' + ic("print") + 'Print</button><button class="btn icon-btn" id="dClose" aria-label="Close">' + ic("close") + '</button></div></div>'
+      + '<div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="dWatch" type="button" aria-pressed="false">Watch</button><button class="btn" id="dCsv">' + ic("download") + 'CSV</button><button class="btn" id="dLink">' + ic("link") + 'Copy link</button><button class="btn" id="dPrint">' + ic("print") + 'Print</button><button class="btn icon-btn" id="dClose" aria-label="Close">' + ic("close") + '</button></div></div>'
       + '<div class="db">'
       + '<div class="mini"><div><b>' + recent.length + '</b><span>items · 30 days</span></div><div><b>' + recent.filter(isSig).length + '</b><span>key moves · 30 days</span></div>' + (isTopic
         ? '<div><b>' + mine.length + '</b><span>items on record</span></div><div><b>' + sourcesFor(name).length + '</b><span>sources watched</span></div></div>'
@@ -3239,6 +3910,7 @@ var NxWave = (function(){
     $("dClose").onclick = closeCompany; $("dPrint").onclick = function(){ window.print(); };
     $("dLink").onclick = function(){ var u = location.origin + location.pathname + "#company/" + slugOf(name);
       (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ toast("Link copied: share it to open " + name + " directly"); }, function(){ window.prompt("Copy this link", u); }); };
+    wlButton($("dWatch"), name); bindNotes(name);
     $("dCsv").onclick = function(){ downloadCSV(mine, "nanodx-" + name.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".csv"); toast(mine.length + " rows exported"); };
     setTimeout(function(){ $("dClose").focus({preventScroll:true}); }, 60);
     try { history.replaceState(null, "", "#company/" + slugOf(name)); } catch(e){}

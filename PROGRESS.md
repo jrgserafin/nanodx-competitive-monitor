@@ -2,11 +2,11 @@
 
 ## Manager summary
 
-Run 4 (branch claude/run-4, PR 6): Q1-Q4 are all passing with evidence in features.json. Q4 the printed emblem was blank because every emblem reused the same SVG ids; fixed. Q3 each Monday run now records filtered headlines, clustered stories and per-source error counts in data/status.json, shown as a Data quality panel on Help. Q1 the visual regression check now runs in GitHub Actions on Linux with 14 baselines taken from the CI runner. Q2 a smoke job after each Pages deploy opens nanodx.app, clicks every tab and opens or updates the monitor-health issue on console errors, an empty Today or stale data; it has run once by hand against the live site (passed) and runs by itself after the next deploy. Waiting on George: review and merge PR 6 and the secrets in BLOCKERS.md. Known limits: the Data quality panel shows nothing until the first Monday run after merge; the Linux baselines depend on the runner image's fonts (DECISIONS.md).
+Run 5 (branch claude/run-5, PR 7): all 25 features are passing with evidence in features.json (S2-S6, B1-B10, C1-C6, D9-D12); the full suite is 382 tests, green, and the pull request checks are green. What George gets: Compare, Trial tracker, FDA tracker, Hiring signals, Publications and Event calendar pages; "what changed in the last 7 days" on every profile; alert rules with a stated reason per alert; a watchlist, saved views and private notes that stay in the browser; Board mode (key B, five landscape pages as PDF); a weekly one-pager with emblems, momentum arrows and sparklines on one printed page; an email digest that opens with the top 3 moves and says plainly when the night was quiet; every tab prints cleanly; RSS and JSON feeds; a weekly data snapshot with a verified restore; a performance budget, a secret scan, a content security policy and a dependency audit in CI; and a one-page morning checklist (docs/morning-checklist.html). CI now runs once per push on claude/** pull requests, and a manual update-baselines job retakes the Linux screenshots. Waiting on George: review and merge PR 7; create the optional secrets ICS_TOKEN (private calendar) and SLACK_WEBHOOK_URL (Slack alerts), plus the older secrets in BLOCKERS.md. Known limits: Hiring signals is empty because no company has a job board configured in competitors.yaml; no events are configured, so the Events page and calendar start empty; styles keep 'unsafe-inline' in the security policy because the page uses inline style attributes; A6 (live email send) stays blocked on the email secrets; GitHub Pages cannot send security headers, so the policy there is a meta tag.
 
 ## Resume here
 
-Nothing unblocked is left. Next human steps: review and merge PR 6, then add the secrets in BLOCKERS.md. After the merge, watch the first deploy: the new smoke job should pass. Test venv: C:/Code/pages-work/venv-nxapp; run `python monitor.py build-site` before browser tests; run the suite without PYTHONUTF8.
+Run 5 (branch claude/run-5, PR 7) is finished: every feature in the order list (S2-S6, B1-B10, C1-C6, D9-D12) is passing and recorded. Nothing is left to build. Do not merge: George reviews and merges PR 7. Human steps still open are in BLOCKERS.md (secrets, protecting main, scheduler, Cloudflare login) plus the optional ICS_TOKEN and SLACK_WEBHOOK_URL. For any follow-up work: test venv C:/Code/pages-work/venv-nxapp; run `python monitor.py build-site` before browser tests; run the suite without PYTHONUTF8 (about 30 minutes); after a design change run the update-baselines job (DECISIONS.md, CI section); push at most once per 3 features.
 
 ## Run log
 _(One line per finished or attempted feature: date · id · result · commit · notes.)_
@@ -56,3 +56,28 @@ _(One line per finished or attempted feature: date · id · result · commit · 
 - 2026-12-09 · Q3 · passing · 162072c · Q3 data quality: Monday report in data/status.json plus Help panel. Suite 208 passed.
 - 2026-12-09 · Q2 · passing · 8524b64 · Q2 smoke test: post-deploy job, fails on console errors, empty Today, stale data; opens/updates monitor-health issue. Suite 225 passed. First live run happens on the next deploy after merge.
 - 2026-12-09 · Q1 · passing · 1a53598 · Q1 Linux visual baselines: 14 baselines in tests/visual/baseline/linux; CI visual job passes on ubuntu-24.04 (3 passed, not skipped).
+- 2026-12-11 · S2 · passing · 425a692 · S2 source count independent of data age
+- 2026-12-11 · S3 · passing · 425a692 · S3 visual test skips clearly where there are no baselines
+- 2026-12-11 · S4 · passing · 6756636 · S4 design audit: top 3 fixed, gaps 4 and 5 documented
+- 2026-12-11 · S5 · passing · 37482b8 · S5 source reliability on Help
+- 2026-12-11 · S6 · passing · 597525c · S6 known limits: fixed what is fixable, documented the rest
+- 2026-12-11 · B1 · passing · 08bec28 · B1 head-to-head compare
+- 2026-12-11 · B2 · passing · f22cbff · B2 weekly what-changed on profile
+- 2026-12-11 · B3 · passing · bd7942f · B3 trial tracker page
+- 2026-12-11 · B4 · passing · 5cb6d20 · B4 FDA tracker
+- 2026-12-11 · B5 · passing · 1a82927 · B5 hiring signals
+- 2026-12-11 · B6 · passing · 2c4f2c2 · B6 publications tracker
+- 2026-12-11 · B7 · passing · ce7a6f4 · B7 event calendar
+- 2026-12-11 · B8 · passing · f311929 · B8 alert rules
+- 2026-12-11 · B9 · passing · eaaadee · B9 saved views and watchlists
+- 2026-12-11 · B10 · passing · 6cc0e96 · B10 private notes
+- 2026-12-11 · C1 · passing · 275539f · C1 board mode
+- 2026-12-11 · C2 · passing · 0386792 · C2 executive one-pager v2
+- 2026-12-11 · C3 · passing · b0c3b85 · C3 email digest v2
+- 2026-12-11 · C4 · passing · f05cdeb · C4 private .ics feed
+- 2026-12-11 · C5 · passing · 79f0dc9 · C5 feeds and Slack webhook
+- 2026-12-11 · C6 · passing · cf3b268 · C6 print styles for every tab
+- 2026-12-11 · D9 · passing · fad3d0c · D9 backup and restore
+- 2026-12-11 · D10 · passing · 8cae8fd · D10 performance budget
+- 2026-12-11 · D11 · passing · b13c372 · D11 security pass
+- 2026-12-11 · D12 · passing · 037dad6 · D12 docs and morning checklist
