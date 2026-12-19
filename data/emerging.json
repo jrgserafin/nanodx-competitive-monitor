@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-18T19:18:22+00:00",
+ "checked": "2026-12-19T01:42:01+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -332,6 +332,45 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-18T16:48:31+00:00"
+  },
+  {
+   "id": "d175ca0836280df1",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Putting things into perspective",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRmFiclRDQ19ueDhaWnYwTG4yc29RUjRQQ2w4ajUwc2ZmQ3QzTDhtOXNNb0lNVmlDVWFhVThYLU8yNlpMTDYxTkFVUVRfdnlrWHFkTXFEYnNCWHhuUXkyZ1hzVTZmSHdCbUFVSll1N0t0bFh2WkFRemxGYUpwRW90RmV2ci16TWdzTEE?oc=5",
+   "date": "2026-12-18",
+   "snippet": "",
+   "publisher": "Startupticker.ch",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-19T01:42:01+00:00"
+  },
+  {
+   "id": "8cdc5da17ff8e6d7",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Sexually Transmitted Diseases (STD) Diagnostics Market",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxObFV3NEUzamNRdFV4WmVyS2pkd3NJWHVrQldXOVZhOFRUREZ4Z3RNZjFGNlN1R0pucjMybmswaGFnb3B4S0JRM2w4RFVYbnhqOHJFWjAxY1JsNDQ5Yi1lSVc3dlJtcko5SlFuT2QyS0xiRTRpVmdmMTA0TkVsRmpsTzhvUU9kUm1kRFVQeUxWamhYQQ?oc=5",
+   "date": "2026-12-18",
+   "snippet": "",
+   "publisher": "openPR.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-19T01:42:01+00:00"
+  },
+  {
+   "id": "c0cea7cab917cfda",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "What to know about Elizabeth Holmes and her fight to get her fraud conviction thrown out",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPTEhWN1ZQS3dpSkFIZWIzNTVFRVl0S1J6TVl0emZfQUt4bXpkZm52c3U5dS02VHg4am1TTVVsVzZHdXJ5dFU3d0lpdVhxbHJmdm1TdG5VSk1EVVJ4Q0Z2QzZRTTB6V3hmNm1mU1RFUHpicEJjV0NCSk1SdnVJc3RmR1lIN2REYTk0TzhRWkhxeGhMWkpHellKemlMTVBqektoYU9LaWJUY1dWVUpMaEZZbFl6bkRtVG9LNmE2WEpzcDQ2bUVOdlo2ZE9tRzc4Z1U?oc=5",
+   "date": "2026-12-18",
+   "snippet": "",
+   "publisher": "News4JAX",
+   "query": "concussion blood test startup",
+   "tbi": false,
+   "first_seen": "2026-12-19T01:42:01+00:00"
   },
   {
    "id": "191e1c48b77dac38",
@@ -2880,45 +2919,6 @@
    "query": "\"rapid test\" \"brain injury\"",
    "tbi": true,
    "first_seen": "2026-10-23T11:23:37+00:00"
-  },
-  {
-   "id": "ec6fcc4da18e707b",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "FDA Clears Machine Learning Module for Emerging Musculoskeletal Ultrasound Platform",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTk1ETFd5Rk5DSjMzN0RjbHBrMUY1T29ndjVvOTM4QmVMTGJMVFpZRUNlSmplZDl0RldqZHF5QndDMG1STURVWUdHLXVNVkh6b1pDVDRweFFhLWFDbzlfOEhvSEdPNUxxUUJVSXhEdXhud0ZTd3E5cE9HX2R6ZjRwcEhfSWliWUtCcUJkMllfOWRXTlRwYXNXN202M1AyQmlHRUE5OUFSNk0xLUt5TDhV?oc=5",
-   "date": "2026-10-23",
-   "snippet": "",
-   "publisher": "Diagnostic Imaging",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-23T15:29:12+00:00"
-  },
-  {
-   "id": "693a9e3f53e3dfdf",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Enzyme Biosensors Market Forecast to 2035: Growth Accelerates on Rising Demand for Rapid Metabolite Detection",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNdnA3S0QtOGZEcHMxZ2t4SlRqRG1yeXVXMzRHejJJYjBRdzY2aXJDa0VUVm1oNXR6Q0NPNG9IVVZEaWF0RVpzTkVzaFVzS0NYWllCSnBTUC1PSnNscW1ieFVIdjN6SHBzanBZa3VuR0U0V3NlQjlHS210UmN0TEg5RHprSXRiUk9ULWlMcVZUQWFrUmoyTlVqNDNxRXlSNUtQVVNyRU1rOUI5VVhvbFVnMjI1dWxuTXRuN2R6ek5FYjF2Z3NtaFVYNFVXTVJRUjlwREtoQg?oc=5",
-   "date": "2026-10-23",
-   "snippet": "",
-   "publisher": "IndexBox",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-10-26T11:32:09+00:00"
-  },
-  {
-   "id": "2cfa63b22ca35e0c",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Microfluidic Biosensor Cartridges Market Forecast to 2035, Driven by Point-of-Care Testing Expansion",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZm5UQU1RUWtiaVRQMjg2a3hOeUZJN3BsNk4xNDlwOEwxM3lPZGZtT1VkUE81ajN2ZWN2bzZsWmJWUzM5NXRNUXVMR29ZQUpsNzFIV05QQjFaRS1xNjdKaFpUWWFhVGhXZzhuTmh1aEg5ZXVocnlzQTJNYUg4YlplMmVuajlLQ1NwMEo1TGt2V1dPR1pzRzVtdTZCMTVOTnZrNEVwVWVsbTM5a0s2SEpJVDNZdmtQU1g0V1cwT3VMVnltaEN0X0R5aw?oc=5",
-   "date": "2026-10-23",
-   "snippet": "",
-   "publisher": "IndexBox",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-10-27T19:37:21+00:00"
   }
  ],
  "scope": {

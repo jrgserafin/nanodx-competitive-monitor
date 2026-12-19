@@ -715,6 +715,19 @@
   "signal": []
  },
  {
+  "id": "42243beca7ad75a6",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix Corporation(NasdaqGM: QTRX) dropped from Russell 2000 Value Index",
+  "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQX0kyM2dRcnZCMzNwa2d4WWg3d2hOUk5jamgweDFuOGNFYU00YWt3bGt4S1dTR25yZ3lQdlBSenBxOExucmNBbTNmZFJoM2RVZjJLOWV2Y1FmMFZWRGtSeGNRUEdhYjByY1V2V0lzTGVWU1FyaWxuUlJ4NjItYTFGQk9wYnQ1cUlqeVRUNTM5dm1pd1A0emwwNHhRcGtNLXVINnZ5WnZ0UHNkSUx0aFpwRFlFa0xfdWtqV0dpRWNxQzdKMVJW?oc=5",
+  "date": "2026-12-10",
+  "snippet": "",
+  "publisher": "www.marketscreener.com",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-19T01:39:13+00:00",
+  "signal": []
+ },
+ {
   "id": "d2faebe112a042db",
   "competitor": "BrainBox Solutions",
   "source": "News",
@@ -827,6 +840,19 @@
   "snippet": "New on https://www.medicortex.fi",
   "page": "https://www.medicortex.fi",
   "first_seen": "2026-12-10T01:29:21+00:00",
+  "signal": []
+ },
+ {
+  "id": "b44d9f848f970f9b",
+  "competitor": "Military TBI screening",
+  "source": "News",
+  "title": "VA Research Finds Military Blast Exposure May Accelerate Biological Aging",
+  "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcHpXS0RTTUd0dFBsZEd2RE9CUWt6eGRVcmxJVm9JMXhxSHBzZjdVLTh6NDdhdTVvR2pCVkZQV3hhcjFjY0haN2FfUXFMdEZjZE9QaG1XMzVOdlhXTzdMYmhYbnB0Mm10WFhzRHVnazFXS1IxcnV6UE4zMlhkVm03aGYwUGhVVHc?oc=5",
+  "date": "2026-12-09",
+  "snippet": "",
+  "publisher": "DisabledVeterans.org",
+  "query": "military \"traumatic brain injury\" blood test OR screening OR biomarker",
+  "first_seen": "2026-12-19T01:39:13+00:00",
   "signal": []
  },
  {
