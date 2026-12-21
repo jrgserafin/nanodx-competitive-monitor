@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-21T20:16:55+00:00",
+ "checked": "2026-12-21T22:20:07+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -222,6 +222,24 @@
    "latest": "2026-10-14"
   },
   {
+   "key": "innovita tangshan biological technology",
+   "name": "Innovita (Tangshan) Biological Technology",
+   "first_seen": "2026-12-21",
+   "signals": [
+    {
+     "type": "FDA clearance",
+     "title": "K262465: Innovita Flu A/B Antigen Rapid Test",
+     "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262465",
+     "date": "2026-12-11",
+     "detail": "Substantially Equivalent · product code PSZ"
+    }
+   ],
+   "last_seen": "2026-12-21",
+   "tbi": false,
+   "score": 5,
+   "latest": "2026-12-11"
+  },
+  {
    "key": "ihealth labs",
    "name": "Ihealth Labs",
    "first_seen": "2026-10-08",
@@ -371,6 +389,19 @@
    "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-12-21T20:16:55+00:00"
+  },
+  {
+   "id": "22c12535d2091fe6",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "North America Microbiology Culture Market (2033): Astorg's",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPLVJBYTE2MWloeGZYRjNqbFV1U2syZk56dlZyWnAwSEdJaFFCbkl3alE4RVB6ZnhDam9JMXJudUttcV9JR0wweGMxS2N4NG15YXZCX1hPU3FnbzZJQzZETGdULWwwRHduMW5JekREb2tTMmw2ZEJUNlBsMHFDeGYxOFVrSW9FdDBWcnVXdDBMbzN4M0RGSnc?oc=5",
+   "date": "2026-12-21",
+   "snippet": "",
+   "publisher": "openPR.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-21T22:20:07+00:00"
   },
   {
    "id": "64e7affda8165da9",
@@ -2906,19 +2937,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-27T15:40:56+00:00"
-  },
-  {
-   "id": "c26732a5865fe29c",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "SEKISUI Diagnostics Announces 510(k) Clearance and Launch of the OSOM® COVID-19/Flu A&B Combo Test",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeUtzdDh2SVVuT0N1RjdmZ2FVOExOcEJCTUVIVGR4ZnZPLVZGYVIyRnF3aGdDSi0wSVBWbzF6VGdNVFV3bWZQLUtYSTdNMkRsNkxKOE5XSGYwUlhHd2RMb0RMME4yb0llX3VyN2FmV0VRQnFHeDJDSF9mZEUzTEVMd0VreGJDNm13YWh1OU1RTG11aUo4cF9NazZFaFA?oc=5",
-   "date": "2026-10-27",
-   "snippet": "",
-   "publisher": "Yahoo Finance",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-28T11:31:15+00:00"
   }
  ],
  "scope": {
