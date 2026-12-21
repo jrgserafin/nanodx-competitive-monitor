@@ -3,6 +3,22 @@
  "ai_enabled": false,
  "patents_enabled": false,
  "sec_contact_set": false,
- "last_run_utc": "2026-12-19T01:42:01Z",
- "last_run_mode": "alerts"
+ "last_run_utc": "2026-12-21T20:16:55Z",
+ "last_run_mode": "digest",
+ "data_quality": {
+  "week_ending": "2026-12-21",
+  "since": "2026-12-10",
+  "collect_runs": 19,
+  "filtered_by_rules": 484,
+  "set_aside_by_ai": 0,
+  "items_checked": 80,
+  "stories_clustered": 0,
+  "reports_merged": 0,
+  "source_checks": 2212,
+  "errors_by_source": {
+   "Google News point-of-care radar": 1,
+   "News": 44
+  },
+  "generated": "2026-12-21T20:17:08+00:00"
+ }
 }

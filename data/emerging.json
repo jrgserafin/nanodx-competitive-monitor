@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-19T01:42:01+00:00",
+ "checked": "2026-12-21T20:16:55+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -321,6 +321,58 @@
  ],
  "news": [
   {
+   "id": "4b307d614d6cd429",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "European tech weekly recap: Over €1.8B invested across 85+ deals",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQjRaN3BkMlh5dEJWemxOUkVtZTRYRFJ6WFBDVzJpSTduZzJQcnlKcDItcm1xU3ppTU1oWVFLNHdwTmV3ck1lQ0JpYXNVTXcxRGlJdXBJb2todFpnVXRVRjI1N3kyTEtFQlp3RmxqTWdvRkRxTEFmYklscW1KUDIzeU9TMGFwYnY1ZUYtMzZLUWo4WDk5TFE?oc=5",
+   "date": "2026-12-21",
+   "snippet": "",
+   "publisher": "Tech.eu",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-21T20:16:55+00:00"
+  },
+  {
+   "id": "f3af15ef7f8273a9",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "World Portable Lactate Analyzer Device - Market Analysis, Forecast, Size, Trends and Insights",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNbnQyTzdCMnFHclUzOWYyYlUwbUliUlo1MVBIeHNwYlE5dU41Y2tTeWw0NjE1N202UVBtWjA4QWd2YmVRN2hjSC1TNkd4YndRMnpvVzRxS042clU1Wmt4RGowalo0QW5QSXUzNGd1dmtlY1d4QUhXakhRQ3ZvQ2RDdjFGdGRKYk1ROWdqeHRobDhheGxMb3MxUHo3TC10SHQxcDRHU1dEMGlUcElOR0JCc240b3VVY1dibUdTR3lrT0FkSGdDdUdLM3E2ek9QWWNENUpHcDdB?oc=5",
+   "date": "2026-12-21",
+   "snippet": "",
+   "publisher": "IndexBox",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-21T20:16:55+00:00"
+  },
+  {
+   "id": "8b200ace0a364951",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "United States Respiratory Infectious Disease Diagnostics",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQUZKdDRQSDZVSmJqYWdLaTVodjdKWEhfUHRrMnppZ0hsSndQR0FWQXVlODVnUkNjYi1YVW5zYmItNzZ2ZVlvdDdjOVBMTmxqMjlIczQ1NU5uNVJlODNSazd6UzBHdk5kajVhTVpQWTlWcVZ0aVdOSkhTMFBiQ3dWVUFNVG5pWmYzeHg0UWhZcWVEYkxuaG93?oc=5",
+   "date": "2026-12-21",
+   "snippet": "",
+   "publisher": "openPR.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-21T20:16:55+00:00"
+  },
+  {
+   "id": "fb95cc2fa90ef7c0",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Portable Coagulation INR Meter Market Outlook Rises by 2035 on Growth in Patient Self-Testing - News and Statistics",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOUXNZcldRWnJJNGF5VkxXd29jMW1HaE9nQ2RGUU9EOExtQjZHSTlnSGN0U1Q1ME1zbG8tU2hZYzdUZUpsT2pEWmhxREtFUU1jbkx4TmFxdHJBS3NkcmViTnVIWFJOOEs5ZlJDQkVoUlZ5V0ZOU2JzbWR3WWx0RV9CRHFhU1l3MDc5UG9kckEtZDhFZjI5al9lRFJYSmc0Xzg3Mk1YT0VOOFgyYlNrMHFYeTNWME1nZldkZVhtRURPWEVqOTJDMFE?oc=5",
+   "date": "2026-12-21",
+   "snippet": "",
+   "publisher": "IndexBox",
+   "query": "\"point-of-care\" biosensor raises",
+   "tbi": false,
+   "first_seen": "2026-12-21T20:16:55+00:00"
+  },
+  {
    "id": "64e7affda8165da9",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -371,6 +423,19 @@
    "query": "concussion blood test startup",
    "tbi": false,
    "first_seen": "2026-12-19T01:42:01+00:00"
+  },
+  {
+   "id": "f877ae8168410f29",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Point of Care Diagnostics Market Report 2026-2031, By Product, Technology, and Geo",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPU2NmaGxYU0VKMkoyQ3RGT3V2UnVHckhVUXhVRWVDRHRaUGkwUWR1WWx2ZkZIZi16VXFDN3V1Z2xLdWJWSzlfV25BbVFIejdMeERrRkxfV0ZjQnd3amdiLWZfbk4tdHB6dUw0aFB3c2tyUXp6UTZIbWZ6SlJrajZ6LUpZTzF4ZnluT2JocWdueEd1aDRWbXM5SDY4MA?oc=5",
+   "date": "2026-12-18",
+   "snippet": "",
+   "publisher": "MarketsandMarkets",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-21T20:16:55+00:00"
   },
   {
    "id": "191e1c48b77dac38",
@@ -514,6 +579,32 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-18T16:48:31+00:00"
+  },
+  {
+   "id": "562e41ab0392301e",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Labcorp Holdings (NYSE:LH) - Stock Analysis",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBSYnBSaEVCMUVQZGdHRW4zMG0zTmVyWFBwbVk2MXBtZ25uQkg0Rk1YRjJNN3g4UE5nZFZMNnNLOEQ0VTZWVDFTVm1wYVd4MGtPVG4tZWdQWDFUdGtlTVRCXzJINUtFWTdOVXpvUTJYQ3EwZGVIa3c?oc=5",
+   "date": "2026-12-16",
+   "snippet": "",
+   "publisher": "Simply Wall St",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-21T20:16:55+00:00"
+  },
+  {
+   "id": "4c62d195e4fe2c65",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Roche Holding (SWX:ROP) Stock Forecast & Analyst Predictions",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPREtiQ0VZaUFXcGhqTnlHbjdsdUItZ1VKWTBxUjcwTnN4Q0w1QkNYMTZlb3JmNDJZUkdLUDFVM2hpa3U1RDJHN2h3T1hHZmxJV3dGMDRFQURfeUtsZ2NJdktZb296S2ZJMWdDSUxnUHNoenQ3YkhDYWdxWnJ3QXdYNTFSSmpKM19CRkQ0U21wdTJKMUJ0SGc?oc=5",
+   "date": "2026-12-16",
+   "snippet": "",
+   "publisher": "Simply Wall St",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-21T20:16:55+00:00"
   },
   {
    "id": "23db7bd4cd8cf965",
@@ -2828,97 +2919,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-10-28T11:31:15+00:00"
-  },
-  {
-   "id": "c0d0832f0392a955",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Capitainer Initiates Clinical Sampling for HbA1c FDA 510(k) Study",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRlVzOERvbEZzNDUtUW1aQU9NLXY4OVUyTUhKTFF1dGVZb1ZZWW41OUFjclNwY3draVUwLWZoYVE0SjJYTG5nQkNDMGl6VDlGQkpfRFhNWVktd3kzVko3eXdiS3NScHVkTlZQZVAyUUlYLVkwb1h2THlxWkptdThhdmNuZFNObWVYMGZzMFRrbnc5dFJQQVNEcDVLeFdmdy0zc3h1elhhQi0?oc=5",
-   "date": "2026-10-27",
-   "snippet": "",
-   "publisher": "Yahoo Finance",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-29T11:31:17+00:00"
-  },
-  {
-   "id": "3c197ead9f8379b5",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Preeclampsia Diagnostics Market 2025-2031 | Top",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWUtHWUJjcm1peDhyalZjNThCZ1V3bkM2TE9HSVJzc1pQdGZzMUFKcWRJYmttT28xT0JJYmZud2FBNVktelVxQVNXRHdXUWd0a2E3bnZ6eVJBVnJYd0RrbV8xMERVbVFkc2VrdzhYamx0MFdjQlJScEx1SnBLT3h2V2N2Y3N2Uk9U?oc=5",
-   "date": "2026-10-26",
-   "snippet": "",
-   "publisher": "openPR.com",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-26T17:49:33+00:00"
-  },
-  {
-   "id": "985cd854ca811877",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "FDA clears bioMérieux BIOFIRE SPOTFIRE Vaginitis Panel for rapid point-of-care molecular testing",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPY3RwZldTYjVVbzVIblV0aEg2VGs2UGx2a3VNbWdIRE1YcF9WY1hFaUZWNS11WkE4NDd2cmxxdE9JcTIzVFBSVTBzZ0xiQThtQnk3QVpxNFFQN0JJWjBYMmVhTldEc0FJUUQwU3RPN2J4WlBWbGlHbVg4OW9sNC1wcnRNdUV6RnpKcDl1NzV0V2R0QUdZc3MySVktYUpQdElERzJlN21BclowekFJVVdBc0dMRnhBU1VOTVY1ZW5FVjNZXzBTSndIbHJGMEJlbEE?oc=5",
-   "date": "2026-10-26",
-   "snippet": "",
-   "publisher": "Select Science",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-26T19:36:47+00:00"
-  },
-  {
-   "id": "098d35a0ebc8e640",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "CU Anschutz Innovations: At an Inflection Point for Healthcare",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQSE1BLXVudG9CZ1hzZDl2WTlhUll1RC1ZcFo1bXdrQXMtT0dNcGJjaXhvZHVxbE1rNW94WDRpZEFYaHBLOWxmclZSekRvNE1mSnNBc3N0MEFGR05ubXBQemdZaEhxMXZiRWFuMHZkYWY3NGJkcnh4OGxUTlloY1pjd0hVU1lqNG9XVmtEVDg0QU83TFJFLTFvNTN1eDdXUjJIU3pPMVNUSdIBtwFBVV95cUxNUC0tRU1wMUZoOG5iaUpyVU9GRk9WUW1jeXBfM2FhZHN6Q0JQaGQzRGtPUGV4cjVFRnhSRG5pVmp6NHpfVjI3MWs0ODVwTWE0Qk56TFo2ZkplZmZxYUlYTEo4Nk80MldoT2Q1SUgyN0hTRGtkMXR3RGhKTnN1TU1qOGwwQnJYMXE1QWNLaWRBQUdKLWU1a1laVGRpX1dzUHVzb09rSkRfZTE3ZGt5R2N5LUZIY3VaNnM?oc=5",
-   "date": "2026-10-26",
-   "snippet": "",
-   "publisher": "University of Colorado Anschutz",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-30T11:28:35+00:00"
-  },
-  {
-   "id": "b3147be2e9d03d80",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "bioMérieux (ENXTPA:BIM) Secures FDA Clearance As Valuation Views Start To Split",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQMUxmWThIYzhET0NHekh5ajc0UHlkZUxqczhub05JV1Iwb1I1LVZ4UGlqSldCMmNKVHQ2ZnJYYUxzaGtjZHROelBNYXl1YWx6bzZyVnZ1b09kdVB1Q2dvNXBpSzRadDYzcXdoNDFIMUhFSU1aMEZyYWZHeVcwZmpFejFFc0dCNUtWcGxqVU00QWZMdTlHR01OY0UxRzNxRXNsY1FISU1uU19YVDV2ZkNKV2d1b21iYU9hWmVmU3BGRm03OWpoR1drMDZKR0VnREHSAdQBQVVfeXFMTzYtaEthb3NFY2RwbmVleGlvSi13U3pfMEo2bmJsbDY5SnloUkgtQldSY2d5X1Bya2NXUTV3enNtcll6RnBwNThodDFPYk1NZVpTTlRHOERfc3MyVzBZZEFzYWZNU3ROeWFCZzFzMXJscjVFSkx6akNQbTRVV3dXRVBCRGp6M0c4bFdqZzFsd1pGOTJsZ0RVaXpya1g4LUx3Q19iblFwb2RUclRfUExrc004NzAwbkpRVU9vcldlekppNG5YYThVSkRLOUN3MWR3cWlobEs?oc=5",
-   "date": "2026-10-24",
-   "snippet": "",
-   "publisher": "Simply Wall Street",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-26T11:32:09+00:00"
-  },
-  {
-   "id": "566dc782f7f96cf7",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Optical Biosensors Market To 2035: POC Diagnostics Demand Supports 9–12% CAGR - News and Statistics",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVEJYaTY0MEZwYWdkeGM0S0VYR1RJVHZJa1YzT3oyNUJBY0NQQWdwV3RjQ3pqanZ3eHA5cGk3T1c5QnVOMXlMaEFiajB6eGNNYzczRW9CV1JlcGwwb1FpUE52Rmc0MmtlTmR1TlYzWVlwNVB5R1FHR29zRG42SllLTFhrbTlEOWk0c29aek9vVC16YnlMTzdmbUFxMkkyeHdqMHVlYWxGWE1FMzFNVFJURWRrTFk4UXR4TG1kMUhmdw?oc=5",
-   "date": "2026-10-24",
-   "snippet": "",
-   "publisher": "IndexBox",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-10-26T11:32:09+00:00"
-  },
-  {
-   "id": "1d3e72f31c84eb0a",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Blood test can help clinicians better identify brain injury severity in patients",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNclprbmhpTTVIM3N2U0lQZk9SWTZ6eFllZGh2YUl3WkFiaDVVcW5Kdkthdm4tbWRndi0yNnJOeDNGVkVDNGRHSV9WaEQ2YkVncEdvU1FEM1JCdzcxTUlEeFhKanA1d0FoWVRzdkpCME0tWXIwcEUwa3lTbGpaR2pJcjJTQ0wySmQ2TGc?oc=5",
-   "date": "2026-10-23",
-   "snippet": "",
-   "publisher": "Medical Xpress",
-   "query": "\"rapid test\" \"brain injury\"",
-   "tbi": true,
-   "first_seen": "2026-10-23T11:23:37+00:00"
   }
  ],
  "scope": {

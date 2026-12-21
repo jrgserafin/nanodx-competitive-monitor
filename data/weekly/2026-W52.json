@@ -1,0 +1,524 @@
+{
+ "week": "2026-W52",
+ "start": "2026-12-14",
+ "end": "2026-12-21",
+ "generated": "2026-12-21T20:17:08+00:00",
+ "onepager": "2026-12-21.html",
+ "threats": null,
+ "counts": [
+  {
+   "name": "Abbott",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "bioMérieux",
+   "this_week": 2,
+   "last_week": 0,
+   "signal": 2
+  },
+  {
+   "name": "BrainScope",
+   "this_week": 3,
+   "last_week": 0,
+   "signal": 1
+  },
+  {
+   "name": "InfraScan",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "BrainBox Solutions",
+   "this_week": 3,
+   "last_week": 4,
+   "signal": 0
+  },
+  {
+   "name": "EzDiatech",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "STATA DX",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "GLIA Diagnostics",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "Quanterix",
+   "this_week": 6,
+   "last_week": 18,
+   "signal": 1
+  },
+  {
+   "name": "Genalyte",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "Oculogica",
+   "this_week": 0,
+   "last_week": 1,
+   "signal": 0
+  },
+  {
+   "name": "Sense Neuro Diagnostics",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "Medicortex",
+   "this_week": 6,
+   "last_week": 4,
+   "signal": 2
+  },
+  {
+   "name": "Roche",
+   "this_week": 4,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "AeHealth",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "Wondfo",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "ACON",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "Hotgen",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "QuidelOrtho",
+   "this_week": 6,
+   "last_week": 3,
+   "signal": 0
+  },
+  {
+   "name": "Boditech Med",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "Getein Biotech",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "TBI diagnostics market",
+   "this_week": 10,
+   "last_week": 7,
+   "signal": 1
+  },
+  {
+   "name": "Lab reimbursement (CMS)",
+   "this_week": 3,
+   "last_week": 3,
+   "signal": 1
+  },
+  {
+   "name": "TBI biomarker evidence",
+   "this_week": 2,
+   "last_week": 2,
+   "signal": 0
+  },
+  {
+   "name": "Point-of-care & capillary sampling",
+   "this_week": 1,
+   "last_week": 1,
+   "signal": 0
+  },
+  {
+   "name": "TBI epidemiology & ED burden",
+   "this_week": 0,
+   "last_week": 2,
+   "signal": 0
+  },
+  {
+   "name": "CT avoidance & health economics",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "TBI clinical guidelines",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "TBI test reimbursement (CPT 0570U)",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "Military TBI screening",
+   "this_week": 1,
+   "last_week": 1,
+   "signal": 0
+  },
+  {
+   "name": "EMS & prehospital TBI",
+   "this_week": 1,
+   "last_week": 0,
+   "signal": 0
+  },
+  {
+   "name": "International TBI tests",
+   "this_week": 0,
+   "last_week": 0,
+   "signal": 0
+  }
+ ],
+ "top": [
+  {
+   "id": "292eaf655d1e1fe2",
+   "competitor": "bioMérieux",
+   "source": "Clinical trial",
+   "title": "Study completion due: Glial Fibrillary Acidic Protein (GFAP) and Ubiquitin Carboxy-terminal Hydrolase L1 (UCH-L1) to Exclude Lesions Linked to Significant Traumatic Brain Injuries",
+   "url": "https://clinicaltrials.gov/study/NCT05885529",
+   "date": "2027-03-30",
+   "snippet": "NCT05885529 · study completion date 2027-03-30 (estimated) as stated on ClinicalTrials.gov",
+   "event": true,
+   "event_key": "NCT05885529:Study completion",
+   "first_seen": "2026-12-17T17:12:56+00:00",
+   "signal": [
+    "GFAP",
+    "UCH-L1"
+   ]
+  },
+  {
+   "id": "86907b95110467d8",
+   "competitor": "Medicortex",
+   "source": "News",
+   "title": "Medicortex sets the course for a 2029 launch",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMXNKM2J3T3d1S1lLNGJndUE2U0ZiNEhoOTdlc2NySnZTdVlNZkFFMHhmZ1pvbTNfVWFOVVZVdnRWQmU5VjVXMG5aOEIwWTBNSzRVZmRZbkUxYjQ2d084TGJrZkZYV19kMHlOaG5XSDBSamZmMEQ2ZUZDakdaRy1VMTV3YzJWZw?oc=5",
+   "date": "2026-12-17",
+   "snippet": "",
+   "publisher": "Biostock",
+   "query": "\"Medicortex\"",
+   "first_seen": "2026-12-18T16:45:51+00:00",
+   "signal": [
+    "launch"
+   ],
+   "alert": true
+  },
+  {
+   "id": "b392dc26dac38ab2",
+   "competitor": "Medicortex",
+   "source": "News",
+   "title": "Medicortex aims for launch in 2029",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBjcGRGM3hDXzZwV0FWNExiVGdsZ3lBSnIzbUxnUTl5SGVnVlh0UEVCZkxMVFNsTjJwWEhYOTNDXzRaMFdZYXR4cGZ1RE5zczNoek5kTVpsa1hlYzJfUFVDeDVkSlNBWW0zaEtYMlh6TmZOaDI2bFNN?oc=5",
+   "date": "2026-12-17",
+   "snippet": "",
+   "publisher": "Biostock",
+   "query": "\"Medicortex\"",
+   "first_seen": "2026-12-18T16:45:51+00:00",
+   "signal": [
+    "launch"
+   ],
+   "alert": true
+  },
+  {
+   "id": "6d4e3b385c680b37",
+   "competitor": "bioMérieux",
+   "source": "Clinical trial",
+   "title": "Glial Fibrillary Acidic Protein (GFAP) and Ubiquitin Carboxy-terminal Hydrolase L1 (UCH-L1) to Exclude Lesions Linked to Significant Traumatic Brain Injuries (Active Not Recruiting)",
+   "url": "https://clinicaltrials.gov/study/NCT05885529",
+   "date": "2026-12-17",
+   "snippet": "NCT05885529 · lead sponsor Centre Hospitalier Princesse Grace · updated 2026-12-17",
+   "first_seen": "2026-12-17T17:12:56+00:00",
+   "signal": [
+    "GFAP",
+    "UCH-L1"
+   ]
+  },
+  {
+   "id": "2a25cb3c9915ed28",
+   "competitor": "Quanterix",
+   "source": "News",
+   "title": "Quanterix stock: TruPath partnership expands Alzheimer's testing access",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbFRXeVEza2gtMGFhTjJESG5SNWFWRTY2cy16bTVkSUtobFVubW1Rd2pYVEVld3hIN09uV2ZXQk1CU0lWcnBpOGFPN3pNMFk2NE1fUVBfWVRvY2ViRkZhSWlwNkJkR3NEcjNST25DVmdnMmdwVnFrM1FjV0hiRUZNSVFYSEZ6cUhqLUZ0Zk1SNHB5bkFXRndhbTRVLWRyc1ZhcnVDbnVvZHZYbXhfM25LSnM3c3otR05MLUN1U0JTWEV5a00tNHBpTA?oc=5",
+   "date": "2026-12-17",
+   "snippet": "",
+   "publisher": "AD HOC NEWS",
+   "query": "\"Quanterix\"",
+   "first_seen": "2026-12-17T17:12:56+00:00",
+   "signal": [
+    "partnership"
+   ]
+  },
+  {
+   "id": "612a2466ac608b3f",
+   "competitor": "TBI diagnostics market",
+   "source": "News",
+   "title": "Review Finds Nursing Care May Affect Brain Clearance, but Evidence Remains Theoretical",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRXM2Qk5YUUkxZWxzQURQckl5M3czT0FPRHhXT09DbzVTTEFKYjAxN01fd3JlbTg0Nm5XWE1nNElhYVJDSU5iaGRkX2RZYmFBQVd3OXNjdDJ0bVlCSFQ3dF9EOThDY0VNRWItLTQ4VUpHeHJ1amNZN05Eb1JpbVJKZDJfSU1ycnBOX1RUSUN6cmE4NktrR1NKd1hxTUJ4dThCYzFpWFo1QUZVdXdWOGk4?oc=5",
+   "date": "2026-12-17",
+   "snippet": "",
+   "publisher": "Bioengineer.org",
+   "query": "\"traumatic brain injury\" blood test",
+   "first_seen": "2026-12-17T17:12:56+00:00",
+   "signal": [
+    "clearance"
+   ]
+  },
+  {
+   "id": "2a8de78d996f6ef2",
+   "competitor": "Lab reimbursement (CMS)",
+   "source": "News",
+   "title": "CMS Finalizes HIPAA And CLIA Amendments Intended To Increase Patient Access To Test Results",
+   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOZkJWVVZ2MmlmQ2JqdHlVNUFqYzYwS3dPNU5DSUYzMFdseHFRMFg2dENtenRENHFyel92NENabnRjQ0FZcktUeDBLN1lwRndPMk95bmxFamxNdnFZc21lQ3JiRTlNMXJQaGtKVGZ0V21ranJFMkZRUU94NUlpMnd3MnVsME5LbE4xX09BNVJUd3kzWUJxRHNTdzhoWTJ2S2twU2lPaUg1VEZMejBhYTlIS1VCNFVXVTRtOGZ0RG1LdEc1OER2V05JcGl1LUE5aC15TXpMaEdiaFFTbk1ZY0pzLWUwRHNrLUhjTWZHQWVYZ1doRzk4emM1cGxCUzVFLUgybUtQUm9wOU5VUTQ?oc=5",
+   "date": "2026-12-16",
+   "snippet": "",
+   "publisher": "Legal 500",
+   "query": "CMS \"clinical laboratory fee schedule\"",
+   "first_seen": "2026-12-17T17:12:56+00:00",
+   "signal": [
+    "CLIA"
+   ]
+  },
+  {
+   "id": "9287e635bdde6260",
+   "competitor": "BrainScope",
+   "source": "News",
+   "title": "Concussion Care's Best-Kept Secret: BrainScope's FDA-Cleared, Objective Concussion Biomarker Can Support Safer Play, Faster Returns and Longer Careers for Athletes",
+   "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxOaVJiVUFtLWEwVkNsWjlGUF85NkhNeTZVME1ZelJ3blBUQ2o1dWRvVUhGRm1DQ3FkdXdhbEp2WTNpbVBVTUZqdWxEeTZnVXg2ay1RbGQ3R2xTbDdyOFdhNHJzLUxmRjlraE9ISElNVmw4UGlUNTRWU2p2UXFYWUxXbnY5c2ZoT0N0RUdiekFBZmh6emJoX3ZEMHRVWE9RaHkwQjJXWUFrZmpKTEN5M2RlenhGTlNkLWI5SFBsUkZSd216Snh2T244QWQwb1dVYnVQVlpHVlFubmZYd0JmN25BSWlFZlVYMUhIZlhSSDBTSE5uQlZXUHluNjZLXy1mQ3ZORmdUUHNxcjR3LWlORURfcndWUkstV0VzYVR3WWlEOVBGME8wOXYxUzhCVVhHTmVhMjdVR1NrWjRGQQ?oc=5",
+   "date": "2026-12-15",
+   "snippet": "",
+   "publisher": "PR Newswire",
+   "query": "\"BrainScope\"",
+   "first_seen": "2026-12-16T05:01:46+00:00",
+   "signal": [
+    "FDA",
+    "concussion"
+   ]
+  }
+ ],
+ "brief": null,
+ "brief_html": "",
+ "brief_emailed": false,
+ "cites": [
+  {
+   "url": "https://clinicaltrials.gov/study/NCT05885529",
+   "title": "Study completion due: Glial Fibrillary Acidic Protein (GFAP) and Ubiquitin Carboxy-terminal Hydrolase L1 (UCH-L1) to Exclude Lesions Linked to Significant Traumatic Brain Injuries"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMXNKM2J3T3d1S1lLNGJndUE2U0ZiNEhoOTdlc2NySnZTdVlNZkFFMHhmZ1pvbTNfVWFOVVZVdnRWQmU5VjVXMG5aOEIwWTBNSzRVZmRZbkUxYjQ2d084TGJrZkZYV19kMHlOaG5XSDBSamZmMEQ2ZUZDakdaRy1VMTV3YzJWZw?oc=5",
+   "title": "Medicortex sets the course for a 2029 launch"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBjcGRGM3hDXzZwV0FWNExiVGdsZ3lBSnIzbUxnUTl5SGVnVlh0UEVCZkxMVFNsTjJwWEhYOTNDXzRaMFdZYXR4cGZ1RE5zczNoek5kTVpsa1hlYzJfUFVDeDVkSlNBWW0zaEtYMlh6TmZOaDI2bFNN?oc=5",
+   "title": "Medicortex aims for launch in 2029"
+  },
+  {
+   "url": "https://clinicaltrials.gov/study/NCT05885529",
+   "title": "Glial Fibrillary Acidic Protein (GFAP) and Ubiquitin Carboxy-terminal Hydrolase L1 (UCH-L1) to Exclude Lesions Linked to Significant Traumatic Brain Injuries (Active Not Recruiting)"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbFRXeVEza2gtMGFhTjJESG5SNWFWRTY2cy16bTVkSUtobFVubW1Rd2pYVEVld3hIN09uV2ZXQk1CU0lWcnBpOGFPN3pNMFk2NE1fUVBfWVRvY2ViRkZhSWlwNkJkR3NEcjNST25DVmdnMmdwVnFrM1FjV0hiRUZNSVFYSEZ6cUhqLUZ0Zk1SNHB5bkFXRndhbTRVLWRyc1ZhcnVDbnVvZHZYbXhfM25LSnM3c3otR05MLUN1U0JTWEV5a00tNHBpTA?oc=5",
+   "title": "Quanterix stock: TruPath partnership expands Alzheimer's testing access"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRXM2Qk5YUUkxZWxzQURQckl5M3czT0FPRHhXT09DbzVTTEFKYjAxN01fd3JlbTg0Nm5XWE1nNElhYVJDSU5iaGRkX2RZYmFBQVd3OXNjdDJ0bVlCSFQ3dF9EOThDY0VNRWItLTQ4VUpHeHJ1amNZN05Eb1JpbVJKZDJfSU1ycnBOX1RUSUN6cmE4NktrR1NKd1hxTUJ4dThCYzFpWFo1QUZVdXdWOGk4?oc=5",
+   "title": "Review Finds Nursing Care May Affect Brain Clearance, but Evidence Remains Theoretical"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOZkJWVVZ2MmlmQ2JqdHlVNUFqYzYwS3dPNU5DSUYzMFdseHFRMFg2dENtenRENHFyel92NENabnRjQ0FZcktUeDBLN1lwRndPMk95bmxFamxNdnFZc21lQ3JiRTlNMXJQaGtKVGZ0V21ranJFMkZRUU94NUlpMnd3MnVsME5LbE4xX09BNVJUd3kzWUJxRHNTdzhoWTJ2S2twU2lPaUg1VEZMejBhYTlIS1VCNFVXVTRtOGZ0RG1LdEc1OER2V05JcGl1LUE5aC15TXpMaEdiaFFTbk1ZY0pzLWUwRHNrLUhjTWZHQWVYZ1doRzk4emM1cGxCUzVFLUgybUtQUm9wOU5VUTQ?oc=5",
+   "title": "CMS Finalizes HIPAA And CLIA Amendments Intended To Increase Patient Access To Test Results"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxOaVJiVUFtLWEwVkNsWjlGUF85NkhNeTZVME1ZelJ3blBUQ2o1dWRvVUhGRm1DQ3FkdXdhbEp2WTNpbVBVTUZqdWxEeTZnVXg2ay1RbGQ3R2xTbDdyOFdhNHJzLUxmRjlraE9ISElNVmw4UGlUNTRWU2p2UXFYWUxXbnY5c2ZoT0N0RUdiekFBZmh6emJoX3ZEMHRVWE9RaHkwQjJXWUFrZmpKTEN5M2RlenhGTlNkLWI5SFBsUkZSd216Snh2T244QWQwb1dVYnVQVlpHVlFubmZYd0JmN25BSWlFZlVYMUhIZlhSSDBTSE5uQlZXUHluNjZLXy1mQ3ZORmdUUHNxcjR3LWlORURfcndWUkstV0VzYVR3WWlEOVBGME8wOXYxUzhCVVhHTmVhMjdVR1NrWjRGQQ?oc=5",
+   "title": "Concussion Care's Best-Kept Secret: BrainScope's FDA-Cleared, Objective Concussion Biomarker Can Support Safer Play, Faster Returns and Longer Careers for Athletes"
+  },
+  {
+   "url": "https://clinicaltrials.gov/study/NCT05792020",
+   "title": "Study completion due: Safety, Parameterization, and Mechanism of Transcranial Focused Ultrasound"
+  },
+  {
+   "url": "https://clinicaltrials.gov/study/NCT07455136",
+   "title": "Study completion due: A Study to Develop a Blood-based Test for Aiding the Diagnosis/Prognosis of Traumatic Brain Injury in Adults and for Monitoring the Development of Secondary Events in Patients Diagnosed With Traumatic Brain Injury"
+  },
+  {
+   "url": "https://clinicaltrials.gov/study/NCT07455136",
+   "title": "Primary completion due: A Study to Develop a Blood-based Test for Aiding the Diagnosis/Prognosis of Traumatic Brain Injury in Adults and for Monitoring the Development of Secondary Events in Patients Diagnosed With Traumatic Brain Injury"
+  },
+  {
+   "url": "https://clinicaltrials.gov/study/NCT05792020",
+   "title": "Primary completion due: Safety, Parameterization, and Mechanism of Transcranial Focused Ultrasound"
+  },
+  {
+   "url": "https://clinicaltrials.gov/study/NCT07680335",
+   "title": "Study completion due: The BRidge Towards Implementation of Blood-based Biomarkers to Enable Early and Accurate Diagnosis of Alzheimer's Disease"
+  },
+  {
+   "url": "https://clinicaltrials.gov/study/NCT07680335",
+   "title": "Primary completion due: The BRidge Towards Implementation of Blood-based Biomarkers to Enable Early and Accurate Diagnosis of Alzheimer's Disease"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQV29WWlpSclRWNXhUUTBSZl9weWU1SHUwaW1RYjh5aDJ1TXllNHNJdVZ2WHg0RzBDYUFaTlZYN3MwQzgwOUxCbDI2SnFOdHduSl9DOXBWN1hXV3dodkRUVWZlSHRDeFdxYklJTXdQOWI3NUIxWmIwSlNYOERNRHR6S1M4RUZNRFFSUGlGcy1qV0NWZTRGZzZpRDdNd2FlT0w1azBTVVZVWGlzczRCbGN5bjJvbnpRRzItWmdYZjJsOVo5Zw?oc=5",
+   "title": "Former Quanterix CEO Everett Cunningham to Succeed Katherine Stueland at GeneDx"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxNajNTR3F4NUhrd2lNbWtBdVp6VjZRemRjRTBlMXBHbi1PTVVHTDFjREoyZnZUMmN1WXc2cUJfS296ak1oTFVvT1BHa1c5bzJFbGUzbkZVU3psbFYtc1ZGUDV5UFR3ZVJ0N0ZZUWw5MVRUNGRtTUVkUFlCVHdqX19jckxsdEdZeEJFcHJYaTN6Ujh3am5GcHRFXy1iRWVOUlpyZnBxWHB2RkpZUDNkbHphaE9HaGFtOXNjSVVOMW1LT2JJazhKNGFvV3dTd1NJMWVfc1J3endRME9TLTg2ekVNcWRCNFlkaTBPbzlyOGlCMnR1TzhEU1lqQzBOck5xa1o3bFRJQnZYcFE1dkw1cGRPZEhWMy1kcl93eHRMMGt5dFQ5UUJuWGRzeVV1aUlOVm5ZbHNCTHh3S2JkYW5O?oc=5",
+   "title": "QuidelOrtho Corporation(NasdaqGS: QDEL) dropped from S&P 600 Health Care"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdjBCRGFGWnRFWUtFRTVYM3dBU3dUQlFzMVFRY3E5LUh4UWhWNzBIdDM4RnRRMG0xZUtpR3BHRjgxZWhPcXdXUTBESGduUndmeWFoVE02enNtNDQzRFh4OHpjcGdRZDR4RjhQaUVweDJYMDNtX0ZIem9rcE9mdXNIYmJSWTI0X01jWXVtNUhzaXpZbkRWdTljdkJzeENkX2lleS00M29LUnc4dk5pZldnVUY3ajZ5N19KZGZ0UUtjWQ?oc=5",
+   "title": "QuidelOrtho Corporation(NasdaqGS: QDEL) dropped from S&P Composite 1500"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPemF3bGJvRDNyTkxMM1ZBTkJscWZNNWJYWlNfSmp2RGNSTjZQSENJNVhhSFhUSHMtSzZBYS01WjFBeG56VGNJUHZ6TV9MTGxPeFVDd25yeTlmVmN6ZERkRHNncVBqYnlfOWYtdHh0RGRpNmtuQWJleUlBMmhXZ0NYc285NHdwNjlrcGkxd0NlX09vOE9STnFSd2JzRWxQQQ?oc=5",
+   "title": "Vinpocetine Improves Several Outcomes in a Male-Mouse Brain Injury Model"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNjd3S21LTE96SnN6a2dXVzFSYTlKdHpZR0M2bVIzU1N6aExVcjYtN1pIb0QyRWQ5RWJnejhQTXYtV0NITWM0ZFc5a2VKQkVBSEdkRUJtdnlJUlNmUWpzd29rU3ZINDZ3ci1xbTdXa0RKbmNOZFZzTzNxalJ1NGNjWmNqeVB0bFkxaGRvejl3cE55N2RjS0d2dWJDZEdHWTdxckQzSEhXLU8?oc=5",
+   "title": "Should you take creatine for memory? A neurologist explains"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPblVfOU9hXzZOTWd6N29ZQzZHaUV4OHE3dU55SkJrUXl6QlN2WW9zdGl3Q2hSUnhlLWJhenpDUVo0NjZYNm56cjVIWkJuTkEtUmk1SDR1azIyeDd1WGR5cmZVM2p6NVRGbmVoUlBEeHRuQ0UtbXdvdUY5U3JCZ1YzV0MxRS1GWFViaHJyU0pSTWl2QQ?oc=5",
+   "title": "In Veterans With mTBI, Brain Coupling Varied With Cognitive Load"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPY2lSb3hRTGtaOFpncVprTFppR0NVdVFqYjdKZExaU2JPanNXcVctZjJRUTZlYUxkSHdxREt0MFlja3ZTZ2RUeW5YSDl0RWM5WldiTWRtdV9XVy13Z2MzTk9uYjNhdEJKaWo3Zld4a2lSbVZaT0dhd0Q1eGV4aHd6d3Nsc0VTZjVQQ0ZPYWJZSnJoVGxoOTRHSXBqUWdoeldrREVtakEwVVp3Y1ZTY0ZtNWc0SjdSanE3SUUwYUtBZnk5RkpVNHF4VTdWeXJHdw?oc=5",
+   "title": "Some Good and Some Bad: An Analysis of the Health Care Provisions in the Year-End Bill"
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43215220/",
+   "title": "Prevalence of Modifiable Risk Factors in Older Adults from the Population‐based Study Real AD."
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43216731/",
+   "title": "Evidence for Persistent Neuropathological Changes after Blast Exposure: Mechanisms and Candidate Biomarkers."
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43215286/",
+   "title": "Known and Unique Modifiable Risk Factors of Brain Health and Dementia Biomarkers in an African Cohort."
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43216801/",
+   "title": "Rapid Bedside Coagulation Assessment Before Emergency Neurosurgery: a Before-and-After Study."
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9lZkVSUVNDcmVQYUlUTS11QkpVYTIwdm5mYjdZN3hBeTMzdGZkZ0dqMU93VGsteTJTTmZEUnMwNTdFdzlvZWdOVDFCRzBlV1ppbGZGT0w4WlZVTXVqREhVQkN0YWlkdw?oc=5",
+   "title": "Quanterix Corporation Stocks"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1mTGhsdGZaX3gwVjBzcWVsMWFfbEw5T3ZNU1ptQWJzdG03RmpaejFGVWZtV0tzbFN0b2tBeEdsRGZla0V0SXBTd2dMNkY1TlZidWtyOVh1SDJpUHpVMnZ4UW5laDRzNndualF5eWM4UDVTRFZMenRzSm9oNA?oc=5",
+   "title": "Quanterix Corporation Common Stock (QTRX) Stock Price and Data"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNa2M3UmhKNjhDZjM1S25YYXlqWUlMV1pEaHlYZGhWQkZEUU9TQUdVVWg0ckxyMDlJTjBHc0ptMlFHbHdvR3FOaERfUjZOSTRLbWhEV2poRUpLc2VKTElWMDFmdTFUVm4zeGhqR2dOYzhwVGhFM1ppTEM2U3o5SWZadDAwTW4xTUtoVkZUZjFGWUdsTi1xc0Jwc1lpeko5S3BZMTI0?oc=5",
+   "title": "Medicortex lenders choose stocks as company eyes market"
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43213095/",
+   "title": "Interim Long‐term Biomarker Results From The Trontinemab Open‐label Extension Of The Phase Ib/IIa Brainshuttle™ AD Study."
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUGhVZWZ5VktxNlkwWGdJblByZFJMREpzTjZYUXc3WmZNbkNhdHpVOGhGZXRaZkFJdmt6VE5JM2E4SHQ0QVY0S1d1UmFNazFqWXBuSXJuVFMyei1wNHpEWmJUZFV3RlJ6czVTTmZRQnNqM1ZXN0JDWEZuRG5lb19QcmtzWldSSUlCMmlMSnRDei0?oc=5",
+   "title": "Review Maps Brain Energy Failure Across Neurological Disorders"
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43205638/",
+   "title": "Assessing the state of Prehospital Transport for Pediatric Major Traumas."
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOeHBtWTVSWkl2OWdZTVJPVW9qUHZxSXZ0Nlo3eEtDaGJzMXJ0VGlZZ2pndVc1bVJpN1FFazhHZEJyc3JTZXpiLUdWUVlWMlk2TE9iLTlTZ0xrZmJUMDd6R3JIM3IxNGZMQU1XZ0E4VkhQMzBaZ3VoYWJ2N3FlaFJZWlpVcERYaWFDaHFXek12T3h4azByd244WmpWekxUMHpGWlpucy1OQS1UdHdhQ2pUbTNjWVVXaXBUWUJ4SFhaTDd1cUxKMDhGZkNsZHR4d2ZjRWxKMA?oc=5",
+   "title": "Medicortex to convert SEK 1.26 million of loans and interest into shares"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNk55cXJuS09oWjcwNnNpcVhCOHMtZXczYllhMFdRalVDSEZybVktZHJPNmJtS1JYc2FLSER1dlkzYjB2aU02R194NWRMLUZhQUo3VWhxdE9BeThUdVBuVjFFdW1xcXFqcmtaR3NWOHIxNDRhaUt6R1lFcVA2TnExdUNTelhzalJHanFGdkJzTHZrU250ellZaHNJRTB0Uk5EbTFNNmxtaDRXd3k5S0FDdGluQnNrT0M5V0pNWkluNlNvY2JGbzlHbHctMm05Y0lXZ0lvQw?oc=5",
+   "title": "Medicortex International AB (publ) (MEDFIN.B) Plans 4.5% Dilutive Debt Conversion"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZm0wSk9CSzlfdS1Ld1BxWmNibzBLNUVya1ZvU3lhUkJNaUtnUEZpZG5PemZ4U2hvRFh3eUlOOTZUc2lzbDdpazlFOC02aVhfdDJPRDhYeEFxdWg1UGMyRUVicFhnSmxnb0k4TTZ6dzA2X3pyZm54WVdNb3VnOVk3eVo3NEpYQXhnWGJDcmJFaG1iS1Naa0FHV2M0NWgwZE9Jemc5UHhKYkp0alBhOVhmN3F6bU9lUW9VVWV0UDh6anM4UTFR?oc=5",
+   "title": "Astrocyte Pharmaceuticals Appoints Four Brain Injury Experts to Clinical Advisory Board"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbnZmcjlsREtMOC1pX01OeWZEVkU4Z19nV0wycHN5bDBaSndmSFYtZldfbkM0aU1kaUlja2RSRWE2RzBfOGdJSDR4SXRCbzd2eVB0UVU5WXBVZ3RuaVVGWGxYLWZjSktWVUtaZG9OeWtTSDhueWExVXIwZkc0UzYxSHhqZWZacmtETGNmMWhDZDdmVU56OEdTaGlYZzBXdmFBak1SOEF0anM?oc=5",
+   "title": "What Investors Overlooked Before QuidelOrtho Fell 74%"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNMThCai1mb2Voc0V6T0NPSTgtVGZIUzVQQXVDSkc1Zy1VbW9YMldVb244cmpmVjVjeWVuQ3dXWFQwWER4SVFPa20xZ0RuYjZSRV8zTnh4Wml5eVJTXzV1S1BpSkFGVDRVaWxUUWk4SHZEUVJ1M01oT0F6eTBpLWtfalRERU05ZG1JYmpTeVRadTh2VGlnMHUwWGhQSHptVzJoZmZsa21QNVhYOWZ0MkQ3c2U0dEttNVZDNlRacHBsVnlINU5xMk5YN3hSX0Q3TER4TG4wZmNvM3BldjVfM3FpRWFEd3RZNzF1ZWJJRERVcnJtcXNQZGdpVlNEbnRkQ2M1?oc=5",
+   "title": "2013 Medicare Physician Fee Schedule: Issues Of Interest To Independent Laboratories"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPREl3V1hsSUQ1RzNlYkU4emJxOGJ6YXBDTm15Xy1qTlgtMHY3S09tZDNBOFMweUlGMFlOZ0c1SVV1dEdzd2lGNHItWkNPSE9LRXlzRGd0Sm5nZTBVX0xxQ0hRMjdlcjQwUUVnSjlrRkR6TDlydlkzRGgwME5VQUNVVkUxT2dLeVhBUXRfU3BhODd5YXZGQVMxaS0zVzNmc28?oc=5",
+   "title": "A Nasogastric Tube Entered a Patient’s Brain Through a Skull Base Fracture"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOR3VNdGRHSWJ5ekw2S3RPSXgwRS1qWHZMOW42dGlFYjlMQ1h5UVZwZ2RRSDJYdTFpVENId0JIUzBIZ3RFMkpQaVhUb1lqLUtjNFdpTUVreXA1OERjWmpfV3lLMGlKZmFFNHlWeWtvT1BVanJaR0NvVXJTN1FZTUNGUHlPaDh1bE5saGI1SzJ0R2ZGaTNmMlVIWHlIcGpfSGx4UkJrMXlOTHJuVkhhOUhPRVBFaGtfVFFPN1RzZjhReFFmN2djc1hkYkUwbEhNdW9kM1hncFFxdE12VkpZTlVDMlRtOWhGMkhvakNr?oc=5",
+   "title": "Heatwaves have long-term impact on ecosystems under the sea"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxONXF4LUxrakRpVHJuejF5bmswdWZra2oyYzQydmZXRXByWElOWEh5TUREbUlsZEFzdW9rYUg1ampyVnl4aFZSMU9hMFdnQ24tZVItNzdpUVNxcmhXR2J5WDVNSUxJWVM5a2JQVTVGLXlwVzk4b3p5d1h0X0I1VjEzTTRnSXlsVVIwVGR2clZVdUdCWF90R2NVZVlFcGR6aklodGFmOTFiNF9xRGhEUE5ESHljR012ZVo5OXVXOUkxc2NILU11eGFwalVFbnNHa3Q2?oc=5",
+   "title": "Annotation comparison explorer (ACE): connecting brain cell types across studies of health and Alzheimer’s disease"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5OYk5Hd29YQ1NPNUlzZVJEbHpGMEk5dk5mOEZad2lCZkNlNnlIUGhSaWs3X3lHVVllYkpkaWNrWUppOUJWT19GelRRa0lOSVR0ZjBJaHp1UUNidUJ2N1gw?oc=5",
+   "title": "Development of an integrated perioperative risk assessment model for postoperative progressive hemorrhagic injury following traumatic brain injury"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOR0FYM0VpNk4wWm50QmljT0pYMlFDZVRQMU0yMnZQQjZOZ29QeTI5bDAwaThYNnZ6VTh1dDlrVzY4N0xPckVwTm93NVpQVmtpU3lJelptalZnZzNYSXYweHFoWGdZUmo4NFFIR2FpelVYVWNZT3hQUVRYU3hRc0x5d3hkN0plb1JjaS1QTkpWV1M5c0NmeEVPX2lJWQ?oc=5",
+   "title": "PhenoAge Acceleration Tied to TBI Outcomes, but Added Little Prediction"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQczZzRU9Hci1yRS1ERVllcFhyOUR3ajBNMVA2Qjc2WHlMdm9rM1JQS01nSW9ZM2RIYjdTMGlER1EtOVVtUjJ4VFJMYmhfUS10akhSRW9VVnJPQVZ1TENVRnJkYVFTSEE2Rlc3WXhkTGxxcFg2czQzS2RGV0RxRVlFSkhGcnQ5Mkh5TllkTmd4akJyUFQ2dXFrdzl4RnhrZ01Id3pGRGs2b3JDdXU5b2V2S19qNmdjVDJ4ekRrcHVKMmlSX1NEb0h3?oc=5",
+   "title": "Why Splitting the Defense Health Program Budget Threatens Every Generation Who Served"
+  },
+  {
+   "url": "https://www.brainscope.com/all-pr/brainscope-appoints-neuroscientist-and-ai-innovator-dr.-carl-saab-as-senior-scientific-advisor",
+   "title": "BrainScope Appoints Neuroscientist and AI Innovator Dr. Carl Saab as Senior Scientific Advisor"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObUhWS1k0bDE0eGM0UVhtYjQ5a1lXOUZtX0xUaGszb3FVaUpWS2NYemFxenhQU1hLc0tIM1daZzUyYkpVZXZ4clhRRU41LXJPUUhkYU9zX0pDMWRoNkFLdTR6ZUFvZGtLNl9DN2FpblRJTmhYbTNuaDhZV21YZklmNGtKTUlqTUMxcGZF?oc=5",
+   "title": "This is how Nosium became Medicortex – and this is the next step"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNanFjSldNVjdjN3F2REJGVGM1TWJ4TlJBZVpsVmwtYllQcUpWSE9aWWg0UE9wYnhGdzl6ZnlFYjdYMUwzdlA5WEVSYi00M1hWcXkwWVpzWXZKUnZnQ216bGNSdDdoM09HSGpOQ1hFY3otdkFPX1VWU0dCeU9ndDZhWUoySkFzUGFY?oc=5",
+   "title": "QuidelOrtho retreats 9% to a new 52-week low (QDEL)"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQcEpPb2tJbjZodmlGVXIxNGN0bUlJNXpYYkJzTkoxcUZPZjdYLTZCa2NlNXFmNkVKQWFnanFkUWRidGF5YXVabzJtVTA2dHdvVG44elVzVU92djNoenhuNnJMSHNUVkxfZTlwR3dqWVdaQjVsc3gweUlEVDB0anhtbWh0N1dkb1dFY1VaVFhjNldCY3A4M21wS0JzYXdVZDY2XzgzN1JxM2lINV9wN1hNQVFiRHlTM1BBV2FKQlpuM3d5RkVUUkhLN3hwTXJRcVNLdEhOZkVVbXF2RDk4TmY3eA?oc=5",
+   "title": "Why Are QuidelOrtho (NASDAQ:QDEL) Shares Under Pressure Today After the November Guidance Cut and China Decline?"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9GSmRLSDRxd2JCTEJLTnNqUzc3aEgtQ01hUlFWdWV2Z3haTHYxUTZIRzI3N1lvNFVkb3R2dm5FU1ZmUS02Slp1enBjOG15eFJJ?oc=5",
+   "title": "QuidelOrtho Corporation (QDEL) Stock Chart"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYnFpeG5uZkVKMENqdC1Dbl9qenpoOUlyQmVmcy1PZmFNU0FaLWFqWmZSVWZETmVSVzNwWDlOczBacmlqNUJmWjlZSVJsdkY1Zk1BTzdaYWRYMUpDbjZjMmlTZ292bUo5WDBBQUtramJuS1lFSmNpVHViTmxZUHlXRFBrTE5RTVM4Y0xvdnAxRUtxclgwNTNhbmhveXRCOUxvQW5YeQ?oc=5",
+   "title": "TBI Review Finds Microglial Metabolism Varies, but Resolution Remains Untested"
+  }
+ ]
+}
