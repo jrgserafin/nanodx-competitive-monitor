@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-22T18:01:56+00:00",
+ "checked": "2026-12-22T20:34:22+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -350,6 +350,58 @@
    "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-12-22T03:33:19+00:00"
+  },
+  {
+   "id": "e78b13108c906e8a",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "$5M NHMRC Grant to Tackle Sepsis-Related Organ Failure",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSHBrUGIwU3RVNkF2NFlRcXJHNHhwN0hzdzBwX3ZDN1p3RzJTenpNQ1FzZFB5eGtoT2hUdTN3Z2hwamdGbDIzWmlQUjV2NWxyUEVPSXlTNF9qYUV5Y21LRXJNQzFWbHZMYjBGbnhoUENaLUZzWEp4bDFRZHk4dTB2NnlnTWFxX1NM?oc=5",
+   "date": "2026-12-22",
+   "snippet": "",
+   "publisher": "Mirage News",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-22T20:34:22+00:00"
+  },
+  {
+   "id": "2b8edec031c24854",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "World Rapid Streptococcal Antigen Tests - Market Analysis, Forecast, Size, Trends and Insights",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTmVMRmkyOWZaZHJLeFFzQ2NZT2hwVGJURWYtUDJfNVNyaW5YSmxIS2dCbGl5ZTh4dk1rMU5CWjIzVUdHeHlMVEF5YWQwd1F2VE5CaFd4WEFfNDlUYnJQVk1vVXRod18ta0Zmd2lfS3BYVnl4QVlTUWlySVJ0am5hWm85VUtyejZsMEQzN0lTbnlCSTRubThZbko4MnRLLXBWejlBcmZLRFVNWHlKSVllVmRsRXlyakx6LWphZElFaFpjQWdRMXVuYW5ZLTFRRUpPZ2dSckh0aw?oc=5",
+   "date": "2026-12-22",
+   "snippet": "",
+   "publisher": "IndexBox",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-22T20:34:22+00:00"
+  },
+  {
+   "id": "295ceab64288a871",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "North America Point-of-Care Diagnostics Market (2033):",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQczZuNTdja182b2NjQWtVUWd0UldPWGE4YXNERzhnMEliR1c0c1QwaS1Qd1NpUzY2OWlfMktEZHl2SVBkdEtGSm5hTFVnejE0VmFzLWZybmR4eVhZek9ZZ2xYRWthRFM4czNzSm9fbjUwRTBiRGhBdTNuVEZCYWVld3dGZkRIYkh0akZwLUhIRFk?oc=5",
+   "date": "2026-12-22",
+   "snippet": "",
+   "publisher": "openPR.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-22T20:34:22+00:00"
+  },
+  {
+   "id": "677895101c3563c3",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Why Is the Sexually Transmitted Diseases Diagnostics Market",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMkRhbWNhRWhobFdseGZfaEN1RkJDMjkyczdEY1laUWVidFhoVmFveHpQZEpIeUN0azJ1Nkg0YlYtQkJnLXI5aE51enhjREwzTy1XcWlUMW5DM0hDdW5pc0JOZ1RvcXZEbjNVVVhMWGd0VHB0R241U3ZJRGh0UjB1WklFbW9Jcy0zc1RTNUdKNGFXNVphOTgtS24tNA?oc=5",
+   "date": "2026-12-22",
+   "snippet": "",
+   "publisher": "openPR.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-22T20:34:22+00:00"
   },
   {
    "id": "4b307d614d6cd429",
@@ -2885,58 +2937,6 @@
    "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-11-09T11:53:10+00:00"
-  },
-  {
-   "id": "4f117d96d47602f2",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Co-Diagnostics Advances India Launch of Point-of-Care TB Test After Clinical Study",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSWxuUmpxTzU1VDJVU1dCRzVHTV9KV2xYTTZ0OE5kekRadlFqY2dMMUVBeVFaN1RHTlNPZGZvanBOZEJheGNaRDRPVjZyaUdkc0E2SzgwVDQtb0Q0Tzlla3Uwc0VZWEZvdjJ3LXltQUVaYlVQZ2U3Rk1lSVhhWVBPZXhKdEowcDZkbjNzYTVJUlYtM1dyb092c2NDa01rQklMdTlibXdaQjB4Tjd4WmhGS0NHa0ZKQmM?oc=5",
-   "date": "2026-10-28",
-   "snippet": "",
-   "publisher": "Digital Health News",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-28T15:42:51+00:00"
-  },
-  {
-   "id": "11318fbd944ed980",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "George Institute Researchers Target Stroke, Heart Risk With Funding",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTHdLYzRmcTJLVEM5VVVKS29HZ21qM1ZIQWtBQThUcFdFMUk4Zlc0b29ieU9BN2tna2xFUXJwaklrVkIzUlladFhoWVhFTGV5aVF6emZrYkpPWnZTcnpfUWxRS1E5MUVFM0wtaVl1RkY3d2VkNzRoMXdPbWZTanZLWDlJRWM?oc=5",
-   "date": "2026-10-28",
-   "snippet": "",
-   "publisher": "Mirage News",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-28T19:40:07+00:00"
-  },
-  {
-   "id": "cdc018d4981750b1",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Korea Opens 1.5 Trillion Won In-House Testing Market",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeV8ybjVONVl5eVNqWFoyYWxkZldwVlZCR09QOHRSV2Z4RDJsenJwQzJ5V1Q3UW1HcXpwQTYzR1FQQWhIRjBqa0xkd3YwTUd2a2tvNWhvNlVuTXB6RlUwLUJYQUhuVU4xX2FncE0tTlNfeGNwQ21VWWxKVVVQWmRPcV9zVFZFNGZHT2IxVXlyWXp2NmZuR1M5Mw?oc=5",
-   "date": "2026-10-28",
-   "snippet": "",
-   "publisher": "Seoul Economic Daily",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-29T15:45:01+00:00"
-  },
-  {
-   "id": "38fe9feae595eaa4",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "RIVANNA Secures FDA Clearance for AI-Powered Bone Visualization Software",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTzY4SEVQLV9wd3FuTlgyWUpGc3lvSDlZbWNXNGZRcm5lUjRNNXVMWGlUVEh6N2JJRXNpeXZjSS1rYXVWRlpnMXBwNF9mTXdsS2Z6MmJmaE5JTmVpaU1RLXFYYlpZai1tT2R6WjFuQmNYNV9wRHJmNVl4Z3Znb1czaXJ5eEFTck9ESlZCVGpaQjlQQXcxRUZJRDc2QVl5QQ?oc=5",
-   "date": "2026-10-28",
-   "snippet": "",
-   "publisher": "BioBuzz",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-10-29T23:28:48+00:00"
   }
  ],
  "scope": {

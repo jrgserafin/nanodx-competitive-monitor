@@ -759,17 +759,7 @@
   "dca1cf0397b6ae73",
   "cdb79ae422218c07"
  ],
- "fail_since": {
-  "Lab reimbursement (CMS) | News: CMS \"clinical laboratory fee schedule\"": "2026-12-22",
-  "TBI biomarker evidence | News: (GFAP OR S100B OR \"UCH-L1\") \"brain injury\" blood test": "2026-12-22",
-  "TBI epidemiology & ED burden | News: CDC \"traumatic brain injury\" emergency department visits": "2026-12-22",
-  "TBI clinical guidelines | News: (ACEP OR NICE) \"head injury\" OR \"brain injury\" guideline blood biomarker": "2026-12-22",
-  "TBI test reimbursement (CPT 0570U) | News: \"0570U\" OR (\"TBI\" blood test reimbursement Medicare)": "2026-12-22",
-  "TBI test reimbursement (CPT 0570U) | News: traumatic brain injury blood test insurance coverage": "2026-12-22",
-  "Military TBI screening | News: military \"traumatic brain injury\" blood test OR screening OR biomarker": "2026-12-22",
-  "International TBI tests | News: (GFAP OR \"UCH-L1\" OR S100B) test (Europe OR \"CE mark\" OR NMPA OR Japan OR Korea) brain injury": "2026-12-22",
-  "Emerging (POC) | Google News point-of-care radar": "2026-12-22"
- },
+ "fail_since": {},
  "dq": {
   "since": "2026-12-21",
   "filtered_ids": [
@@ -1127,10 +1117,16 @@
    "9835f2497001e365",
    "bda679baaa5066ab",
    "8b133bd0d3c5a5f2",
-   "d55ce14015dc6fcf"
+   "d55ce14015dc6fcf",
+   "ebeffd8c3d16fb56",
+   "c0f07134638d5449",
+   "437590d6c819eeea",
+   "74763e08ae60e685",
+   "7ba9e4d7d00f887c",
+   "b0a25a10218a5211"
   ],
-  "checks": 348,
-  "collect_runs": 3,
+  "checks": 465,
+  "collect_runs": 4,
   "errors": {
    "News": 8,
    "Google News point-of-care radar": 1
