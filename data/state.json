@@ -1137,10 +1137,11 @@
    "9691695df7f90a73",
    "8bcfede9c6ccdd7e",
    "a029f6b508f0018e",
-   "a76739c2ff8c2536"
+   "a76739c2ff8c2536",
+   "afe0d7068e65fe71"
   ],
-  "checks": 698,
-  "collect_runs": 6,
+  "checks": 814,
+  "collect_runs": 7,
   "errors": {
    "News": 8,
    "Google News point-of-care radar": 1
