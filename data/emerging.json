@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-23T02:56:57+00:00",
+ "checked": "2026-12-23T17:56:03+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -339,6 +339,45 @@
  ],
  "news": [
   {
+   "id": "f7a222892f3a264e",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Action For India AI + Healthcare Cohort 2026 Opens To Health-Tech Startups, Closes 16 January 2027",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5ydUZpMU1nQXFFVm52Y2FCLWEwNUZ1SlFlWjRIbE1iVlpjTzdOY1hSdURJXzI1eDRMeVhZZE1DTWE0QkVKV2Y1eFBlZmlNWDZtcWlVNWVWSVExejJuOFBWWWU0aDVpUUVoNG9mNnpyVUpXM0c4YlUxZw?oc=5",
+   "date": "2026-12-23",
+   "snippet": "",
+   "publisher": "Sahyadri Startups",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-23T17:56:03+00:00"
+  },
+  {
+   "id": "9d205948d1d07c4b",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Intelligent Bio Solutions Gets New Drug Reader Prototype",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNenBreEdrVTZBX2NTMDFZb2VQeE5fRjgyWHB3NFpMd3I5RzhZczh3bnJ6cWZEUml6ejk4eWpVbkM4VW03bDdTRWNaT2FvakFNTW9BSTN3WFNfVmxPS1VaSzlaRno3bVZ4a1RxLS02bEFrWUphNXM1aEtfSjNtejNOalVScVpPUk1RWktIMHBUVVd4T3F6S3RsVWpWYk50OTZ0bXAxeE01MVdWdFJLSkpzUm4tOA?oc=5",
+   "date": "2026-12-23",
+   "snippet": "",
+   "publisher": "StockTitan",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-23T17:56:03+00:00"
+  },
+  {
+   "id": "ed62d132a9ba72ab",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Paper-Based Diagnostic Test Devices Market Growth Through 2035 Supported by Decentralized Clinical Testing",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOdldldGc0ZHdVcDgzZlpRVURUTkVkY0VDR0szbmJyVzVxaVhUY2JZYklrNmJxVFZ4akpoQ295N2tzZ1kwaVJOYXM5VFdFTVNJRGxENzJtSzlzZTY1NEhuVmFKeEVHSWJjc0xVSDRqeFNnN1NRY2Z3Yk5TTF9UR2Eyd1BBQ3hGYzlYazhMQ2RfMWNIcEVJS1JPZi1jSVd5ZndPbXBGSEUxLXIwdmVCYXhweEVDSGdVLXpzSUdtd0ZIQm5wM1M2LXNxRU4zNjM2OE5HbWc?oc=5",
+   "date": "2026-12-23",
+   "snippet": "",
+   "publisher": "IndexBox",
+   "query": "\"point-of-care\" biosensor raises",
+   "tbi": false,
+   "first_seen": "2026-12-23T17:56:03+00:00"
+  },
+  {
    "id": "da197542bccf3e76",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -402,6 +441,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-22T20:34:22+00:00"
+  },
+  {
+   "id": "e855793bee5db235",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "World Protease Digestion Reagent Formulation - Market Analysis, Forecast, Size, Trends and Insights",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPLTBtYzJQa21xb28zeVJmWkg2ZjFPcmdVYVZiZk05NVJReWxhRDFIcDc0VnJYU3NiYkhhWEljN1J1cVRMVTduNlN1U3pxb2JRU0xXRUVXSzBnZGYyYVdwcDZBVXItdkdvVnNDLXIxQ3Jzd2F2TVZEenhzcmZnMXJvUTJKRDhCZk90dFhSNDBUZlpBTTlZQjM2c1EtcE1ObnBTNzM5RGp1XzdfcGhNTno3UENsZjNENmJkNzVpZ2xNMzlhc3h3SEppYWxzNDVZWmxQeWc0?oc=5",
+   "date": "2026-12-22",
+   "snippet": "",
+   "publisher": "IndexBox",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-23T17:56:03+00:00"
   },
   {
    "id": "4b307d614d6cd429",
@@ -2885,58 +2937,6 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-11-02T11:42:58+00:00"
-  },
-  {
-   "id": "4ea4bdbfd23df7c9",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Gastrointestinal Diagnostics Market Companies, Size & Trends 2026-2035",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAtNFREREE5NHpBdDlWVUtVZjlNZjVoMmxSdmk1REhEVjI4b2tPaUxIQVdfTmM0bjZvNlAzMkd0RGhRSHJoU2xpeU9sbDBvYnlwMDdWSkY3M29NaXJPNVRmVVR3WEVOSV8xRVJEOHlBTW9wdDY5Qzh2X3pn?oc=5",
-   "date": "2026-10-31",
-   "snippet": "",
-   "publisher": "Precedence Research",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-02T11:42:58+00:00"
-  },
-  {
-   "id": "5775076e518d3f08",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Procalcitonin Testing Market Companies, Size & Trends 2026-2035",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1JU3hVMzhKTnJVb0h3VHRCX0tETk5qRkdXLXRQd3MwYUV1TUY2VFNvX3J1QUM0NlVuTDc1bkhuT3R2Wl8xX0YxRXp2enJ6Ri1CMVNseEd3el9HUXAtcllGRElYdkkyNk5xcklmaXY3MU8?oc=5",
-   "date": "2026-10-31",
-   "snippet": "",
-   "publisher": "Precedence Research",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-02T15:52:29+00:00"
-  },
-  {
-   "id": "7d83fed546c3eb0e",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Sparrow Bio Debuts With Lower-Cost At-Home qPCR System",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPRzhBZVlsUlpiU0lWTUYzc0w4eHVGa0hmVHdUVFNObWFDSmZlZnBnUUVVUU9lM05oaW1Ud0FtdXlvWGJpWU5pSnZxUmxieF90U085bndXZUc5V0htN1JSdlJJZ2dpLWlycTVPT3JGcVpBdWNJOF9DaHZKdjVEcWVvQUZIcmN0Z1hISUtKX1VOU3JfeXR3cE42WFBlcm1nNU9h?oc=5",
-   "date": "2026-10-30",
-   "snippet": "",
-   "publisher": "GenomeWeb",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-10-30T19:41:50+00:00"
-  },
-  {
-   "id": "a94a7c144b618569",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "At-Home Testing Market Size, Share, Trends 2036",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBid2pXbUVxRzZYNnIwT09fVUgtTE1iZ1BQRGZ1SFBnMFhOczY0N2hHRVA5WFRTUEdad1FyRkdObjEzeGFtU3ptNVlVS3kzaWVJOVJzbS0wMFNSOUpHRUQxV2tPRE1uYzhfNVZqNERwY2VhbE85aFE?oc=5",
-   "date": "2026-10-29",
-   "snippet": "",
-   "publisher": "Future Market Insights",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-11-09T11:53:10+00:00"
   }
  ],
  "scope": {

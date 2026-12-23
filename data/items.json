@@ -94,6 +94,45 @@
   "signal": []
  },
  {
+  "id": "fba0bc5c4036a63b",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix Corporation Market Cap – BOATS:QTRX",
+  "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1NU3AwT0M5RE01VzNPVlpxenNoTG9RZHNvM09Md085Tnl5RU1uVnZDdm9RRkRqWDVkc0JDcHZZMmhUMzhiU2FRT2NTdDY1NW9wNGFRM2JPMVRIRmp0Z2hHR2dYQ25WenpiREwycmo4RVVhRS01RlAyVw?oc=5",
+  "date": "2026-12-23",
+  "snippet": "",
+  "publisher": "TradingView",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-23T17:53:19+00:00",
+  "signal": []
+ },
+ {
+  "id": "c6c9b27c036201a3",
+  "competitor": "ACON",
+  "source": "News",
+  "title": "Paper-Based Diagnostic Test Devices Market Growth Through 2035 Supported by Decentralized Clinical Testing",
+  "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOdldldGc0ZHdVcDgzZlpRVURUTkVkY0VDR0szbmJyVzVxaVhUY2JZYklrNmJxVFZ4akpoQ295N2tzZ1kwaVJOYXM5VFdFTVNJRGxENzJtSzlzZTY1NEhuVmFKeEVHSWJjc0xVSDRqeFNnN1NRY2Z3Yk5TTF9UR2Eyd1BBQ3hGYzlYazhMQ2RfMWNIcEVJS1JPZi1jSVd5ZndPbXBGSEUxLXIwdmVCYXhweEVDSGdVLXpzSUdtd0ZIQm5wM1M2LXNxRU4zNjM2OE5HbWc?oc=5",
+  "date": "2026-12-23",
+  "snippet": "",
+  "publisher": "IndexBox",
+  "query": "\"ACON Laboratories\" (FDA OR \"point-of-care\" OR TBI OR acquisition OR launch)",
+  "first_seen": "2026-12-23T17:53:19+00:00",
+  "signal": []
+ },
+ {
+  "id": "a2faabe9769d055c",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Quidelortho Corporation Live Share Prices and Trades. QDEL.US Live Streaming Share Prices.",
+  "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdmR5WndmdTJRVEJWQ19yRVBDeGFGYzFPUURoOUxKSEhScFhtX01ISC1Ua2RlTXFsT3lBT1hwbDJFWGlsU0FxQS0zRHloT1RzdFZkbmNseEVMc2ZVWXNCd0c2M3dNeEZnaE16cHR5ZTg4SjNzSE1RWnFfZHQ1RUpuV3lTYTF5NFZsRFpXNGJFMmpUSmR3?oc=5",
+  "date": "2026-12-22",
+  "snippet": "",
+  "publisher": "London South East",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-23T17:53:19+00:00",
+  "signal": []
+ },
+ {
   "id": "7a6c6cbd45cd46c8",
   "competitor": "TBI diagnostics market",
   "source": "News",
@@ -1036,6 +1075,19 @@
   "publisher": "Yahoo Finance",
   "query": "CMS \"clinical laboratory fee schedule\"",
   "first_seen": "2026-12-12T04:10:39+00:00",
+  "signal": []
+ },
+ {
+  "id": "e277d0f550e2f50c",
+  "competitor": "Quanterix",
+  "source": "News",
+  "title": "Quanterix Corporation(NasdaqGM:QTRX) dropped from Russell Small Cap Comp Value Index",
+  "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVUYxSFVQZlJ1LUZaLUV1eldEZmpZdWxlVXFVZl8yRzJuM01HUmJwYVBsSExMYXE4WlFtWmlFOW5LWFUwMHFJdDM2Mjl2OW1yeU9SVnlQM0tBVDljQzlaTklpcGg1ekNGMlVVR1J1enR4N1dpODI5XzZ5Z05RdHVhZ3BNLVJPb2tiRU5aenZWNlJscWhNUk9QQS1YbFI4RlhzZXhtbGl1S1o5QjQ3VldTWmltdVFFMlRvREVUak5Eb1YxRlRpdGZEMzJLWVF1X3ZCcVE?oc=5",
+  "date": "2026-12-10",
+  "snippet": "",
+  "publisher": "www.marketscreener.com",
+  "query": "\"Quanterix\"",
+  "first_seen": "2026-12-23T17:53:19+00:00",
   "signal": []
  },
  {
