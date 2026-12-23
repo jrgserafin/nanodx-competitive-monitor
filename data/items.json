@@ -94,6 +94,19 @@
   "signal": []
  },
  {
+  "id": "7a6c6cbd45cd46c8",
+  "competitor": "TBI diagnostics market",
+  "source": "News",
+  "title": "$24 Million for Childhood Mental Health, Brain Injury Research",
+  "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNa2NiclAtdkt6MTNHZTF3NzdUT0dURnNmaWtzenk4TEZfTUlGMkNZMkZlNnpYQ3FUeDlneDJuYWQ1aDJxV244QURuY05EZHdXOHJBb3R5dFJpSW16eUFYVUtlUm0tYXZ3bU10SXJBVlZaekZUNFhFZFpFY2hTaDdsMERLRldweEE?oc=5",
+  "date": "2026-12-22",
+  "snippet": "",
+  "publisher": "Mirage News",
+  "query": "\"traumatic brain injury\" blood test",
+  "first_seen": "2026-12-23T02:53:43+00:00",
+  "signal": []
+ },
+ {
   "id": "24708b4ebe35424a",
   "competitor": "QuidelOrtho",
   "source": "News",
@@ -275,7 +288,14 @@
   "publisher": "Bioengineer.org",
   "query": "\"traumatic brain injury\" blood test",
   "first_seen": "2026-12-21T20:13:44+00:00",
-  "signal": []
+  "signal": [],
+  "tags": [
+   "TBI diagnostics market",
+   "Military TBI screening"
+  ],
+  "ids": [
+   "2b16506ae605c554"
+  ]
  },
  {
   "id": "dc176bc0ecb76fd7",
