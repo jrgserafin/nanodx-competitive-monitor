@@ -117,3 +117,43 @@ Claude Code: log every non-obvious call you make here, so George and the conduct
 - Q1: the Linux baselines were taken from a CI run on ubuntu-24.04 rather than made locally, because the runner's fonts are the reference. If GitHub changes the runner image and fonts move, the visual job fails; refresh by copying visual-actual/linux/*.png from that run's "visual" artifact into tests/visual/baseline/linux/ after looking at them. The pytest job stays without a browser so it stays fast; the browser tests run locally and the visual ones also in the visual job.
 - Q2: "empty Today" means the status line is missing or still waiting for the first run, the page says the data could not be loaded, or items.json has no items. A quiet day with data is not a failure. "Stale" reuses the dashboard's own limits (84 hours on Sat/Sun/Mon, 36 hours otherwise). A failed look is repeated up to three times because a fresh deploy can take a moment to reach everyone. A pass does not close the monitor-health issue; the monitor's own run does that, and the next smoke test reopens it if the site is still broken.
 - Q3: the week's counters live in data/state.json (key dq). "Filtered by rules" counts distinct headlines the relevance rules rejected (each counted once per week); "set aside by AI" is the triage audit list and stays 0 until an API key exists. The report is written by the Monday weekly or weekly-digest run.
+
+## S4 design audit (run 5): every tab at 1440 and 390 px against DESIGN.md
+The five biggest gaps, found by comparing the screens (tests/visual/audit/S4-before-*.png) with DESIGN.md:
+1. **Glass depth (fixed).** Cards were 60 percent opaque dark slabs (rgba(6,10,16,.6)); DESIGN.md asks for translucent white 0.06 to 0.10 with a bright top edge and a lifted shadow, so the waves barely showed through. Now a translucent white gradient over a light dark tint, a brighter top edge, a stronger shadow and an inner highlight.
+2. **Type hierarchy (fixed).** Card titles were 12.5 px all-caps micro labels between 64 px page titles and 14 px body text, against the sentence-case, 14 px-or-larger rule from the Dec 1 readability pass. Card titles are now 18 px, sentence case, weight 600; the Today item titles are 16 px.
+3. **Spacing (fixed).** Stacked cards sat 14 px apart with 22 and 24 px padding, and the Today "What matters" list left the right half of a laptop screen empty. Cards are now 20 px apart with 24 and 28 px padding (20 and 18 on phones), and the three items sit side by side from 1100 px.
+4. **"Why it matters to NanoDx" line and threat level on Today (not fixed, blocked).** DESIGN.md asks for a one-sentence reason and a threat level on each item; both need the AI key and strategy publishing (BLOCKERS.md), so Today says "Threat not rated" and shows the matched keywords only.
+5. **Phone tab bar and landscape matrix (not fixed).** The tab bar scrolls sideways and clips "Emerging" and "Help"; the matrix table scrolls sideways inside its card. Both work, but neither hints that there is more. A scroll hint is a small follow-up; it was left out to keep the three requested fixes reviewable.
+Visual baselines (win32 and linux) were refreshed on purpose for this change.
+
+## S6 known limits and issues (run 5): what was fixed, what cannot be
+Every "Known limit", "Known issue" and "Not verified" note found in DECISIONS.md, PROGRESS.md and the Manager summaries, with its outcome:
+
+| Limit | Outcome |
+|---|---|
+| Company emblem blank when a profile is printed (R9) | **Fixed in Q4** (duplicate SVG ids). |
+| Only future-dated items appear in Upcoming; otherwise the page says none (D2, D7, D-run catalysts note) | **Fixed in R2**: dated trial milestones and Federal Register dates, each with a source link. The older notes above refer to the situation before R2. |
+| No per-item threat level or future events in public data (earlier Manager summary) | Future events: fixed in R2. Threat level: **by design while `publish_strategy` is off**, because the repository is public; needs the AI key and George's decision to publish (BLOCKERS.md). |
+| Data quality panel empty until the first Monday after merge (Q3) | **Fixed**: the first report is written by the first run that finds none; later reports are written on Mondays. |
+| Wide tables (the landscape matrix on a phone) scroll sideways with no hint (S4 gap 5) | **Fixed**: every scrollable table fades its cut edge, as the tab bar already did. The S4 note said the tab bar had no hint; that was wrong, it already fades its cut edge (checked in the code). |
+| Emblem in email is a glyph tile, not the SVG | **Left as is, with the reason**: mail clients do not render SVG, and a picture would need an image renderer added to the monitor workflow. The tile uses the same colour family as the site emblem. |
+| Real mail clients (Gmail, Outlook, Apple Mail) not checked; a live test send needs the email secrets | **Blocked** on GMAIL_USER, GMAIL_APP_PASSWORD, DIGEST_RECIPIENTS (BLOCKERS.md). Chromium renders at 600 and 390 px are tested. |
+| Rotation steps for Google, Anthropic, Cloudflare and cron-job.org written from memory | **Cannot be verified from here**; those sites need George's logins. Stays listed in docs/OPERATIONS.md. |
+| Live `ai-smoke --show` check (R6) | **Blocked** on ANTHROPIC_API_KEY (BLOCKERS.md). |
+| Speed numbers measured on localhost, not over a real network (R11) | **Partly fixed in D10**: the repeat-visit time is also measured on the CI runner and has a budget. A real-network number needs a test from outside the runner. |
+| Landscape matrix cells are read from the category and stage text in competitors.yaml (R8) | **By design**: no technology or care-setting fields exist, and inventing them would be inventing facts. |
+| Linux visual baselines depend on the runner image's fonts (Q1) | **Mitigated**: the refresh steps are in DECISIONS.md Q1-Q3 and the CI run uploads its screenshots. |
+| "Why it matters" line on Today (S4 gap 4) | **Blocked** on the AI key and strategy publishing. |
+
+## CI: Linux visual baselines, one run per push, push cadence (2026-12-11)
+- **Cause of the red Visual job:** the Linux screenshots in tests/visual/baseline/linux were taken before the intended design changes of this run (C1 board button in the header, B9 watchlist on Today and saved views on Activity). Not a regression.
+- **Fix:** the Tests workflow has a manual `update-baselines` job (Actions, Tests, Run workflow, on a claude/** branch). It retakes the Linux screenshots on the CI runner, commits them to the branch, and re-runs the visual check against the committed files in the same job (a push made with GITHUB_TOKEN does not start other workflows, so the job proves the result itself). Run on claude/run-5 as run 48899545049. The new screenshots were looked at (Today shows the board button, watchlist card; Activity phone shows the saved-views row) and match the intended changes.
+- **One run per push:** the Tests workflow now triggers on `pull_request` only, and its jobs run only when the head branch starts with `claude/`. Before, each push ran once as a push and once as a pull request. Consequence: pushes to branches without a pull request, and pull requests from other branch names, are no longer checked by this workflow. main is only written by the monitor workflow and merged pull requests.
+- **Cadence:** from now on at most one push per 3 features (commits stay local between pushes; Resume here in PROGRESS.md is committed with each feature). Exception: a push that fixes CI.
+- Refresh routine after any intended design change: push, run update-baselines, pull the bot commit, look at the changed PNGs.
+
+## D10: what the performance budget measures
+- **Repeat visit** = a visit after the intro has been seen (the page then goes straight to Today). The budget is on the time until Today's "What matters" card has content: 1.5 s, best of three loads, measured by Playwright on the CI runner (visual job). Recorded locally: 319 ms.
+- **The splash screen** (the loader that fades out on every visit, about 1.7 s locally) is a design choice and is not counted inside the 1.5 s; it has its own, looser limit of 3 s so a slower splash is still caught. Counting it would fail the budget by design, not by a slow page.
+- **Size**: index.html (388,186 bytes) and the JS inside it (175,427 bytes) are recorded in tests/perf_budget.json. More than 15 percent growth fails unless the same file has a note naming the metric, the new size and the reason. Data files are not in the size budget because they grow daily by design.

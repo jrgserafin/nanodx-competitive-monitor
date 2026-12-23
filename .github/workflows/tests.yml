@@ -1,16 +1,18 @@
 name: Tests
 
-# Runs on every push to any branch and on pull requests, so a change is checked before it can reach main.
+# Checks run once per push to a claude/** pull request (not once for the push and again for the pull request).
+# update-baselines is started by hand (Actions, Tests, Run workflow) after an intended design change: it retakes the Linux
+# screenshots on the CI runner, commits them to the branch, then re-runs the visual check against what it committed.
 on:
-  push:
-    branches-ignore: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   pytest:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -24,10 +26,24 @@ jobs:
       # tests never use the network; browser tests skip themselves when playwright is not installed
       - run: python -m pytest -q
 
+  # D11: known-vulnerability check of the dependencies
+  audit:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt
+
   # Q1: the visual regression check, in a real browser on the same runner image the Linux baselines were taken on.
   # It fails (never skips) when baselines are missing. Every run uploads the screenshots it took, so new baselines can be
   # taken from a run: copy visual-actual/linux/*.png into tests/visual/baseline/linux/ after checking them by eye.
   visual:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -43,11 +59,61 @@ jobs:
         env:
           REQUIRE_VISUAL: "1"
         run: python -m pytest -q tests/test_visual.py -rs
+      # D10: repeat-visit load must show Today within 1.5 s on this runner; page and JS size may not grow >15% without a note
+      - name: Performance budget
+        env:
+          REQUIRE_PERF: "1"
+        run: python -m pytest -q -s tests/test_perf_budget.py
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: visual
+          path: tests/screenshots
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Retake the Linux baselines on the runner and commit them. A push made with GITHUB_TOKEN does not start other workflows,
+  # so this job proves the result itself: the last step runs the visual check against the committed files.
+  update-baselines:
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'claude/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: python monitor.py build-site
+      - name: Retake the Linux baselines
+        env:
+          UPDATE_VISUAL: "1"
+        run: python -m pytest -q tests/test_visual.py -rs
+      - name: Commit them to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual/baseline/linux
+          if git diff --cached --quiet; then echo "Baselines already match."; exit 0; fi
+          git commit -m "Retake Linux visual baselines on the CI runner"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
+      - name: Check the committed baselines
+        env:
+          REQUIRE_VISUAL: "1"
+        run: python -m pytest -q tests/test_visual.py -rs
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines
           path: tests/screenshots
           retention-days: 7
           if-no-files-found: ignore

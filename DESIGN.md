@@ -64,6 +64,7 @@ A direct competitor's TBI or point-of-care news in any of these areas:
 3. **Clinical data:** new trial results or publications on GFAP, UCH-L1 or comparable TBI biomarkers.
 4. **Commercial wins:** hospital, EMS or military contracts, distribution deals, reimbursement codes (for example CPT 0570U).
 Anything else is medium or low and appears in the digest, not as an alert.
+The numbered list above is read by the monitor (`high_threat_definition`) and shown on Help. Rules under `alert_rules` in competitors.yaml can raise an item to high or keep it in the digest; an item that no rule matches follows this definition.
 
 ## Email cadence
 - A **daily digest** each weekday morning (the email version of Today).

@@ -302,3 +302,82 @@ def test_r2_a_changed_registry_date_replaces_the_old_event_and_only_dated_linked
     plain = {"id": "d", "date": "2026-12-12", "url": "https://x.org/d", "title": "dated item"}
     got = monitor.upcoming_catalysts([old, new, nolink, plain], TODAY, days=30)
     assert [i["id"] for i in got] == ["d", "b"]
+
+
+def test_trial_record_keeps_only_what_the_registry_states():
+    study = {"protocolSection": {
+        "identificationModule": {"nctId": "NCT01234567", "briefTitle": "A study"},
+        "statusModule": {"overallStatus": "ACTIVE_NOT_RECRUITING", "startDateStruct": {"date": "2024-03"}, "primaryCompletionDateStruct": {"date": "2026-06-30", "type": "ESTIMATED"},
+                         "lastUpdatePostDateStruct": {"date": "2026-11-02"}},
+        "designModule": {"phases": ["PHASE2", "PHASE3"], "enrollmentInfo": {"count": 240, "type": "ESTIMATED"}},
+        "sponsorCollaboratorsModule": {"leadSponsor": {"name": "Example Sponsor"}}}}
+    r = monitor.trial_record(study)
+    assert r["nct"] == "NCT01234567" and r["status"] == "Active Not Recruiting" and r["phases"] == ["Phase 2", "Phase 3"]
+    assert r["enrollment"] == 240 and r["enrollment_type"] == "Estimated" and r["start"] == "2024-03" and r["primary_completion"] == "2026-06-30"
+    assert r["completion"] is None and r["sponsor"] == "Example Sponsor" and r["url"] == "https://clinicaltrials.gov/study/NCT01234567"
+    bare = monitor.trial_record({"protocolSection": {"identificationModule": {"nctId": "NCT09999999", "briefTitle": "Bare"}}})
+    assert bare["phases"] is None and bare["enrollment"] is None and bare["status"] is None and bare["sponsor"] is None   # nothing invented
+    assert monitor.trial_record({"protocolSection": {}}) is None
+
+
+def test_store_trials_merges_and_keeps_trials_that_left_the_page(monkeypatch, tmp_path):
+    monkeypatch.setattr(monitor, "DATA", tmp_path)
+    mk = lambda n, st: {"protocolSection": {"identificationModule": {"nctId": n, "briefTitle": n}, "statusModule": {"overallStatus": st}}}
+    monitor.store_trials("Acme", [mk("NCT00000001", "RECRUITING"), mk("NCT00000002", "COMPLETED")])
+    monitor.store_trials("Acme", [mk("NCT00000001", "COMPLETED")])
+    got = json.loads((tmp_path / "trials.json").read_text(encoding="utf-8"))["Acme"]["trials"]
+    assert [(t["nct"], t["status"]) for t in got] == [("NCT00000001", "Completed"), ("NCT00000002", "Completed")]
+    monitor.store_trials("Acme", [])
+    assert len(json.loads((tmp_path / "trials.json").read_text(encoding="utf-8"))["Acme"]["trials"]) == 2
+
+
+def test_fda_item_classifies_de_novo_and_keeps_product_code():
+    r510 = monitor.fda_item("Acme", "510(k)", {"k_number": "K123456", "device_name": "Test", "applicant": "Acme", "decision_date": "20260102", "product_code": "QAB"})
+    assert r510["fda_kind"] == "510(k)" and r510["product_code"] == "QAB" and "pmn.cfm?ID=K123456" in r510["url"]
+    den = monitor.fda_item("Acme", "510(k)", {"k_number": "DEN200012", "device_name": "Novel", "applicant": "Acme", "decision_date": "20260102"})
+    assert den["fda_kind"] == "De Novo" and den["title"].startswith("FDA De Novo DEN200012") and "denovo.cfm?id=DEN200012" in den["url"] and "product_code" not in den
+    pma = monitor.fda_item("Acme", "PMA", {"pma_number": "P200001", "supplement_number": "", "trade_name": "Valve", "applicant": "Acme", "decision_date": "20260102", "product_code": "NIQ"})
+    assert pma["fda_kind"] == "PMA" and pma["product_code"] == "NIQ"
+
+
+def test_hiring_function_is_read_from_the_title():
+    f = monitor.hiring_function
+    assert f("Senior Regulatory Affairs Manager") == "Regulatory" and f("Quality Assurance Specialist") == "Regulatory"
+    assert f("Assay Development Scientist") == "R&D" and f("Software Engineer") == "R&D"
+    assert f("Regional Sales Director") == "Commercial" and f("Marketing Manager") == "Commercial"
+    assert f("Office Coordinator") == "Other"
+
+
+def test_update_hiring_baseline_then_opened_and_closed():
+    job = lambda i, t: (i, t, "", None, f"https://x.example/{i}")
+    store = monitor.update_hiring({}, "Acme", [job("1", "Assay Scientist"), job("2", "Sales Manager")], "2026-12-01")
+    jobs = store["Acme"]["jobs"]
+    assert jobs["1"]["opened"] is None and jobs["2"]["opened"] is None and store["Acme"]["daily"] == {"2026-12-01": 2}     # baseline: not called opened
+    monitor.update_hiring(store, "Acme", [job("1", "Assay Scientist"), job("3", "Regulatory Affairs Lead")], "2026-12-05")
+    assert jobs["3"]["opened"] == "2026-12-05" and jobs["3"]["function"] == "Regulatory"
+    assert jobs["2"]["closed"] == "2026-12-05" and jobs["1"]["closed"] is None
+    monitor.update_hiring(store, "Acme", [job("1", "Assay Scientist"), job("2", "Sales Manager"), job("3", "Regulatory Affairs Lead")], "2026-12-06")
+    assert jobs["2"]["closed"] is None and store["Acme"]["daily"]["2026-12-06"] == 3          # a role that comes back is open again
+    monitor.update_hiring(store, "Acme", [job("1", "Assay Scientist")], "2026-12-10")
+    assert jobs["2"]["closed"] == "2026-12-10" and jobs["3"]["closed"] == "2026-12-10"
+    monitor.update_hiring(store, "Acme", [job("1", "Assay Scientist")], "2027-06-01")
+    assert "2026-12-01" not in store["Acme"]["daily"] and "2" not in store["Acme"]["jobs"] and "3" not in store["Acme"]["jobs"]   # old closed roles and old days are pruned
+
+
+def test_config_events_become_dated_items_and_bad_entries_are_reported():
+    import datetime as dt
+    cfg = {"competitors": [{"name": "Abbott"}], "topics": [], "events": [
+        {"name": "Neurotrauma Symposium", "date": "2027-06-14", "end": "2027-06-16", "location": "Denver, CO", "url": "https://example.org/sym", "company": "Abbott"},
+        {"name": "Industry Day", "date": "2027-03-01", "url": "https://example.org/day"},
+        {"name": "Already over", "date": "2020-01-01", "url": "https://example.org/old"},
+        {"name": "Multi-day still on", "date": "2026-12-09", "end": "2026-12-12", "url": "https://example.org/on"},
+        {"name": "No link", "date": "2027-05-01"},
+        {"name": "Bad date", "date": "June 2027", "url": "https://example.org/x"},
+        {"name": "Ends first", "date": "2027-05-05", "end": "2027-05-01", "url": "https://example.org/y"},
+        "not a mapping"]}
+    items, bad = monitor.config_events(cfg, today=dt.date(2026, 12, 11))
+    assert [(i["title"], i["competitor"], i["date"]) for i in items] == [("Neurotrauma Symposium (Denver, CO)", "Abbott", "2027-06-14"), ("Industry Day", "Industry events", "2027-03-01"),
+                                                                           ("Multi-day still on", "Industry events", "2026-12-09")]
+    assert all(i["event"] and i["source"] == "Event" and i["url"].startswith("https://") for i in items) and items[0]["end_date"] == "2027-06-16"
+    assert len(bad) == 4 and any("No link" in b for b in bad) and any("Bad date" in b for b in bad) and any("Ends first" in b for b in bad)
+    assert monitor.config_events({"competitors": [], "topics": []}, today=dt.date(2026, 12, 11)) == ([], [])

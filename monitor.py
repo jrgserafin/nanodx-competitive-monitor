@@ -29,6 +29,7 @@ Emails only go out when SEND_EMAIL=true.
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import email.utils
 import hashlib
@@ -44,6 +45,7 @@ import time
 import urllib.parse
 import urllib.robotparser
 import xml.etree.ElementTree as ET
+import zipfile
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
@@ -392,11 +394,15 @@ def fda_item(name, kind, rec):
     else:
         num, supp, title_key = rec.get("pma_number", ""), rec.get("supplement_number", ""), "trade_name"
         link = f"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id={num}{supp}"
+    if kind == "510(k)" and num.upper().startswith("DEN"):
+        kind = "De Novo"        # B4: openFDA lists De Novo decisions in the 510(k) file with a DEN number
+        link = f"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id={num}"   # pmn.cfm answers 400 for DEN numbers
     title = f"FDA {kind} {num}{(' ' + supp) if supp else ''}: {rec.get(title_key) or rec.get('generic_name', '')}"
     snippet = (f"Applicant: {rec.get('applicant', '')}. Decision: "
                f"{rec.get('decision_description') or rec.get('decision_code', '')}.")
     return item(name, "FDA", title, link, parse_date(rec.get("decision_date")), snippet,
-                {"fda_kind": kind, "fda_number": f"{num}{supp}"}, uid=make_id("FDA", num, supp))
+                {"fda_kind": kind, "fda_number": f"{num}{supp}", **({"product_code": rec["product_code"]} if rec.get("product_code") else {})},
+                uid=make_id("FDA", num, supp))
 
 
 def collect_fda(name, applicant, cfg, ent):
@@ -442,6 +448,42 @@ def trial_milestones(name, study, today=None):
     return out
 
 
+PHASE_LABEL = {"NA": "Not applicable", "EARLY_PHASE1": "Early Phase 1", "PHASE1": "Phase 1", "PHASE2": "Phase 2", "PHASE3": "Phase 3", "PHASE4": "Phase 4"}
+
+
+def trial_record(study):
+    """B3: the facts a trial tracker shows, exactly as the registry states them. A field the registry leaves out is None,
+    never filled in. Dates are kept as the registry writes them (YYYY-MM or YYYY-MM-DD)."""
+    p = study.get("protocolSection", {})
+    ident, status, design = p.get("identificationModule", {}), p.get("statusModule", {}), p.get("designModule", {})
+    nct = ident.get("nctId", "")
+    if not nct:
+        return None
+    enr = design.get("enrollmentInfo") or {}
+    d = lambda key: (status.get(key) or {}).get("date")
+    return {"nct": nct, "title": ident.get("briefTitle", ""), "url": f"https://clinicaltrials.gov/study/{nct}",
+            "status": (status.get("overallStatus") or "").replace("_", " ").title() or None,
+            "phases": [PHASE_LABEL.get(x, x.replace("_", " ").title()) for x in design.get("phases", [])] or None,
+            "enrollment": enr.get("count"), "enrollment_type": (enr.get("type") or "").title() or None,
+            "start": d("startDateStruct"), "primary_completion": d("primaryCompletionDateStruct"), "completion": d("completionDateStruct"),
+            "sponsor": p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name") or None,
+            "updated": d("lastUpdatePostDateStruct")}
+
+
+def store_trials(name, studies):
+    """B3: keep one record per trial per company in data/trials.json (newer data replaces older; trials no longer in the
+    latest page stay, so a tracked trial never silently disappears)."""
+    recs = [r for r in (trial_record(s) for s in studies) if r]
+    if not recs:
+        return
+    store = load_json(DATA / "trials.json", {})
+    cur = {r["nct"]: r for r in store.get(name, {}).get("trials", [])}
+    for r in recs:
+        cur[r["nct"]] = r
+    store[name] = {"checked": stamp(), "trials": sorted(cur.values(), key=lambda r: r["nct"])}
+    save_json(DATA / "trials.json", store)
+
+
 def collect_trials(name, sponsor, cfg, ent):
     url = ("https://clinicaltrials.gov/api/v2/studies?query.spons=" + urllib.parse.quote(sponsor)
            + "&sort=LastUpdatePostDate:desc&pageSize=10")
@@ -449,7 +491,9 @@ def collect_trials(name, sponsor, cfg, ent):
     if terms:  # big sponsors: only trials about our space
         url += "&query.term=" + urllib.parse.quote(" OR ".join(f'"{t}"' if " " in t else t for t in terms))
     out = []
-    for s in get(url).json().get("studies", []):
+    studies = get(url).json().get("studies", [])
+    store_trials(name, studies)
+    for s in studies:
         p = s.get("protocolSection", {})
         ident, status = p.get("identificationModule", {}), p.get("statusModule", {})
         nct = ident.get("nctId", "")
@@ -573,6 +617,47 @@ def collect_patents(name, assignee, cfg, ent):
 
 
 # --- Job boards (hiring signals) ---------------------------------------------
+HIRING_FUNCTIONS = (   # B5: first match wins; read from the job title only, so it is a keyword guess and the page says so
+    ("Regulatory", ("regulatory", "quality assurance", "quality engineer", "quality manager", "clinical affairs", "compliance", "qa/ra", " qa ", "ra/qa", "clinical operations", "clinical research", "clinical trial", "medical affairs")),
+    ("R&D", ("research", "scientist", "engineer", "r&d", "development", "assay", "biomarker", "software", "data science", "bioinformatics", "chemist", "biologist", "laboratory", "lab ", "technician", "manufacturing", "operations")),
+    ("Commercial", ("sales", "account", "marketing", "commercial", "business development", "customer", "field", "territory", "market access", "product manager", "partnership")),
+)
+
+
+def hiring_function(title):
+    t = f" {title.lower()} "
+    for fn, words in HIRING_FUNCTIONS:
+        if any(w in t for w in words):
+            return fn
+    return "Other"
+
+
+HIRING_KEEP_DAYS = 120
+
+
+def update_hiring(store, name, jobs, today):
+    """B5: record which roles opened and closed. The first run for a company is a baseline: its roles count as open but are
+    not called 'opened', because the true opening date is unknown. After that a new id is opened today and a missing id is closed today."""
+    c = store.setdefault(name, {"since": today, "jobs": {}, "daily": {}})
+    seen = {str(jid): (title, url) for jid, title, _loc, _d, url in jobs}
+    first = not c["jobs"]
+    for jid, (title, url) in seen.items():
+        j = c["jobs"].get(jid)
+        if j is None:
+            c["jobs"][jid] = {"title": title, "function": hiring_function(title), "url": url, "opened": None if first else today, "closed": None}
+        else:
+            j["closed"] = None
+            j["title"], j["url"] = title, url or j.get("url")
+    for jid, j in c["jobs"].items():
+        if jid not in seen and not j.get("closed"):
+            j["closed"] = today
+    c["daily"][today] = len(seen)
+    cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=HIRING_KEEP_DAYS)).isoformat()
+    c["daily"] = {d: n for d, n in c["daily"].items() if d >= cutoff}
+    c["jobs"] = {k: j for k, j in c["jobs"].items() if not (j.get("closed") and j["closed"] < cutoff)}
+    return store
+
+
 def collect_jobs(name, board, cfg, ent):
     kind, slug = next(iter(board.items()))
     jobs = []
@@ -593,6 +678,7 @@ def collect_jobs(name, board, cfg, ent):
     counts = load_json(DATA / "jobs.json", {})
     counts[name] = {"open_roles": len(jobs), "checked": stamp(), "board": f"{kind}:{slug}"}
     save_json(DATA / "jobs.json", counts)
+    save_json(DATA / "hiring.json", update_hiring(load_json(DATA / "hiring.json", {}), name, jobs, now_utc().date().isoformat()))
     return [item(name, "Hiring", f"Hiring: {t}" + (f" ({loc})" if loc else ""), url, parse_date(d), "",
                  uid=make_id("JOB", name, str(jid))) for jid, t, loc, d, url in jobs]
 
@@ -879,7 +965,68 @@ def keyword_hits(it, keywords):
     return out
 
 
+SEVERITIES = ("high", "medium", "low")
+
+
+def high_threat_definition(path=None):
+    """B8: the numbered high-threat areas, read from DESIGN.md ("What counts as high threat") so the written definition
+    and what the monitor reports cannot drift apart. Returns [(title, detail)]."""
+    text = (path or ROOT / "DESIGN.md").read_text(encoding="utf-8")
+    m = re.search(r'## What counts as "high threat".*?\n(.*?)(?=\n## )', text, re.S)
+    out = []
+    for line in (m.group(1) if m else "").splitlines():
+        mm = re.match(r"\d+\.\s+\*\*(.+?)\*\*:?\s*(.*)$", line.strip())
+        if mm:
+            out.append((mm.group(1).rstrip(":"), mm.group(2).strip()))
+    return out
+
+
+def load_alert_rules(cfg):
+    """B8: `alert_rules:` from competitors.yaml. Each rule: keyword (text or list) and/or company and/or source, plus
+    severity high | medium | low. A rule needs severity and at least one of keyword, company, source; others are skipped and reported."""
+    rules, bad = [], []
+    for n, r in enumerate(cfg.get("alert_rules") or [], 1):
+        r = r if isinstance(r, dict) else {}
+        kws = r.get("keyword") if isinstance(r.get("keyword"), list) else ([r["keyword"]] if r.get("keyword") else [])
+        kws = [str(k).strip() for k in kws if str(k).strip()]
+        sev = str(r.get("severity") or "").strip().lower()
+        co, src = str(r.get("company") or "").strip(), str(r.get("source") or "").strip()
+        label = str(r.get("name") or f"rule {n}")
+        if sev not in SEVERITIES or not (kws or co or src):
+            bad.append(f"alert_rules entry {n} ({label}): needs severity high, medium or low, and a keyword, company or source")
+            continue
+        rules.append({"name": label, "keywords": kws, "company": co, "source": src, "severity": sev})
+    return rules, bad
+
+
+def rule_matches(it, rule):
+    if rule["company"] and it.get("competitor") != rule["company"]:
+        return False
+    if rule["source"] and it.get("source") != rule["source"]:
+        return False
+    return not rule["keywords"] or bool(keyword_hits(it, rule["keywords"]))
+
+
+def alert_verdict(it, s, rules=()):
+    """(alert?, reason). A matching high rule alerts; otherwise a matching medium or low rule keeps the item in the digest;
+    otherwise the default high-threat definition decides."""
+    hits = [r for r in rules if rule_matches(it, r)]
+    if it.get("stale"):
+        return False, "old item"
+    high = [r for r in hits if r["severity"] == "high"]
+    if high:
+        return True, "rule: " + high[0]["name"]
+    if hits:
+        return False, "rule: " + hits[0]["name"] + f" ({hits[0]['severity']})"
+    ok = _default_alert(it, s)
+    return ok, "high-threat definition" if ok else ""
+
+
 def is_alert(it, s):
+    return alert_verdict(it, s, s.get("_alert_rules") or ())[0]
+
+
+def _default_alert(it, s):
     if it.get("stale"):
         return False
     if it["source"] == "FDA":
@@ -889,6 +1036,33 @@ def is_alert(it, s):
     if it["source"] == "SEC filing" and set(it.get("sec_items") or []) & {"1.01", "2.01", "5.01", "1.05"}:
         return True
     return bool(keyword_hits(it, s["alert_keywords"]))
+
+
+def config_events(cfg, today=None):
+    """B7: conferences and other dated events the team lists under `events:` in competitors.yaml, each with the page that states
+    the date. An entry needs a name, an ISO date and an http(s) link; anything else is skipped and reported, never repaired by guessing.
+    Returns (items, problems). Only entries that have not ended yet become items."""
+    today = (today or now_utc().date()).isoformat()
+    names = {e["name"] for e in entities(cfg)}
+    out, bad = [], []
+    for n, ev in enumerate(cfg.get("events") or [], 1):
+        ev = ev if isinstance(ev, dict) else {}
+        name, start = str(ev.get("name") or "").strip(), str(ev.get("date") or "").strip()
+        end, url = str(ev.get("end") or "").strip(), str(ev.get("url") or "").strip()
+        ok_date = lambda v: bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", v)) and bool(parse_date(v))
+        if not name or not ok_date(start) or not url.startswith(("http://", "https://")) or (end and (not ok_date(end) or end < start)):
+            bad.append(f"events entry {n} ({name or 'no name'}): needs name, date (YYYY-MM-DD), https link, and an end date on or after the start")
+            continue
+        if (end or start) < today:
+            continue
+        co = ev.get("company") if ev.get("company") in names else "Industry events"
+        where = str(ev.get("location") or "").strip()
+        label = start if not end or end == start else f"{start} to {end}"
+        out.append(item(co, "Event", name + (f" ({where})" if where else ""), url, start,
+                        f"Date {label}" + (f" · {where}" if where else "") + " as listed in competitors.yaml; check the link for the current date",
+                        {"event": True, "event_key": f"evt:{make_id(name)}", **({"end_date": end} if end and end != start else {})},
+                        uid=make_id("EVT", name, start)))
+    return out, bad
 
 
 def collect(only: str | None = None):
@@ -936,6 +1110,18 @@ def collect(only: str | None = None):
                 print(f"  ! {e['name']} / {label}: {ex}", file=sys.stderr)
             time.sleep(0.5)
 
+    if not only:
+        _r, bad_rules = load_alert_rules(cfg)
+        save_json(DATA / "alert_rules.json", {"definition": [{"title": a, "detail": b} for a, b in high_threat_definition()],
+                                              "rules": _r, "problems": bad_rules})
+        if bad_rules:
+            health.append({"entity": "Alerts", "source": "competitors.yaml alert_rules", "ok": False, "count": len(_r), "secs": 0, "error": "; ".join(bad_rules)[:300]})
+        evs, bad = config_events(cfg)
+        collected.extend(evs)
+        if evs or bad:
+            health.append({"entity": "Events", "source": "competitors.yaml events", "ok": not bad, "count": len(evs), "secs": 0, **({"error": "; ".join(bad)[:300]} if bad else {})})
+            for b in bad:
+                print(f"  ! {b}", file=sys.stderr)
     known |= {f["id"] for f in load_json(DATA / "filtered.json", [])}   # A5: items the AI triage already set aside
     new, added = 0, set()
     for it in collected:
@@ -968,7 +1154,9 @@ def collect(only: str | None = None):
     state = load_json(DATA / "state.json", {})   # A2: remember how long each source has been failing
     update_failure_streaks(state, [h for h in health if "entity" in h and "source" in h], today_et().isoformat())
     dq_note_collect(state, rule_dropped, [h for h in health if "entity" in h and "source" in h], today_et().isoformat())
+    update_reliability(state, [h for h in health if "entity" in h and "source" in h], ts)
     save_state(state)
+    save_json(DATA / "reliability.json", reliability_report(state, today_et().isoformat()))
     save_json(DATA / "competitors.json", [
         {k: e.get(k) for k in ("name", "category", "website", "kind", "watch_pages", "news_queries", "fda_applicant",
                                "trials_sponsor", "pubmed_query", "rss", "sec_ticker", "patent_assignee", "jobs",
@@ -1679,13 +1867,14 @@ def send_email(subject, html_body, text_body, recipients_env="DIGEST_RECIPIENTS"
 
 
 def text_list(items):
-    return "\n".join(f"[{i['competitor']} · {i['source']}] {i['title']}\n  {i.get('url', '')}" for i in items)
+    return "\n".join(f"[{i['competitor']} · {i['source']}] {i['title']}\n  {i.get('url', '')}" + (f"\n  Why: {i['alert_reason']}" if i.get("alert_reason") else "") for i in items)
 
 
 # ------------------------------------------------------------------ alerts
 def alerts():
     cfg = load_config()
     s = cfg["settings"]
+    s["_alert_rules"], _bad_rules = load_alert_rules(cfg)
     state = load_json(DATA / "state.json", {})
     history = load_json(DATA / "items.json", [])
     alerted = set(state.get("alerted", []))
@@ -1696,7 +1885,13 @@ def alerts():
         save_state(state)
         print("Alerts initialized (baseline recorded, nothing sent).")
         return
-    fresh = [i for i in history if i["id"] not in alerted and is_alert(i, s)]
+    fresh = []
+    for i in history:
+        if i["id"] in alerted:
+            continue
+        ok, why_rule = alert_verdict(i, s, s["_alert_rules"])
+        if ok:
+            fresh.append(dict(i, alert_reason=why_rule))
     if not fresh:
         print("No new alerts.")
         return
@@ -1730,10 +1925,11 @@ def alerts():
     page = shell(today_et().isoformat(), "Competitive alert",
                  f"{len(fresh)} high-signal item{'s' if len(fresh) != 1 else ''} just detected.", body, "#b42318")
     sent = send_email(subject, page, text_list(fresh), "ALERT_RECIPIENTS")
+    hooked = send_slack(fresh)
     log = load_json(DATA / "alerts.json", [])
     log.insert(0, {"at": stamp(), "sent": sent, "items": fresh_ids, "titles": [i["title"] for i in fresh]})
     save_json(DATA / "alerts.json", log[:200])
-    if sent or os.environ.get("SEND_EMAIL", "").lower() != "true":
+    if sent or hooked or os.environ.get("SEND_EMAIL", "").lower() != "true":
         # mark as alerted when delivered, or when email is intentionally off (keeps the log accurate)
         state["alerted"] = (list(alerted) + fresh_ids)[-4000:]
         save_state(state)
@@ -1752,26 +1948,59 @@ def order_index(cfg):
     return [x["name"] for x in entities(cfg)]
 
 
-def digest_body(items, cfg, brief_html, health, strategy=False):
+QUIET_NIGHT = "Quiet night. Nothing that changes the picture."
+MOM_COLORS = {"rising": "#8fe3b0", "falling": "#ff8a80", "steady": "#a3b6c6", "none": "#a3b6c6"}
+
+
+def company_momentum(history, today=None):
+    """C3: per-company week-over-week counts from collected items (last 7 days against the 7 before), as {name: (key, arrow, label, this, last)}.
+    Items that are future-dated events or marked stale are not activity."""
+    today = (today or today_et()).isoformat()
+    d7 = ((dt.date.fromisoformat(today)) - dt.timedelta(days=7)).isoformat()
+    d14 = ((dt.date.fromisoformat(today)) - dt.timedelta(days=14)).isoformat()
+    cur, prior = {}, {}
+    for i in history:
+        if i.get("stale") or i.get("event"):
+            continue
+        d = item_date(i)
+        if d7 < d <= today:
+            cur[i["competitor"]] = cur.get(i["competitor"], 0) + 1
+        elif d14 < d <= d7:
+            prior[i["competitor"]] = prior.get(i["competitor"], 0) + 1
+    return {n: (*week_momentum(cur.get(n, 0), prior.get(n, 0)), cur.get(n, 0), prior.get(n, 0)) for n in set(cur) | set(prior)}
+
+
+def digest_body(items, cfg, brief_html, health, strategy=False, momentum=None):
     set_emblem_cats(cfg)
+    momentum = momentum or {}
     signal = [i for i in items if i.get("signal")]
     order = order_index(cfg)
     by_comp: dict[str, list] = {}
     for i in items:
         by_comp.setdefault(i["competitor"], []).append(i)
     parts = [brief_box(brief_html)]
-    if not items:
-        parts.append("<p style='color:#c3d1de'>No new competitor activity found since the last digest.</p>")
+    top = signal[:3]
+    if top:
+        parts.append(h2("Top moves") + table(row(i, strategy) for i in top))
+    else:
+        parts.append(f"<p id='quiet' style='margin:10px 0;padding:12px 14px;border:1px solid #2b4756;border-radius:10px;background:#10202a;color:#f4f8fc;font-size:15px'><b>{QUIET_NIGHT}</b></p>")
+        if not items:
+            parts.append("<p style='color:#c3d1de'>No new competitor activity found since the last digest.</p>")
+        else:
+            parts.append(f"<p style='color:#c3d1de'>{len(items)} lower-priority item{'s' if len(items) != 1 else ''} below, for the record.</p>")
     shown = {i["id"] for i in signal[:12]}
-    if signal:
-        parts.append(h2("High signal") + table(row(i, strategy) for i in signal[:12]))
+    if signal[3:12]:
+        parts.append(h2("More high signal") + table(row(i, strategy) for i in signal[3:12]))
     for c in sorted(by_comp, key=lambda c: order.index(c) if c in order else 999):
         rest = [i for i in by_comp[c] if i["id"] not in shown]
         if not rest:
             continue
         its = sorted(rest, key=lambda i: (SOURCE_ORDER.index(i["source"]) if i["source"] in SOURCE_ORDER else 99, item_date(i)))
         more = " — more" if len(rest) < len(by_comp[c]) else ""
-        parts.append(h2(c + more, f" <span style='color:#a3b6c6;font-weight:400;font-size:13px'>({len(its)})</span>"))
+        mm = momentum.get(c)
+        chip = (f" <span style='color:{MOM_COLORS[mm[0]]};font-weight:700;font-size:13px;white-space:nowrap'>{mm[1]} {e(mm[2])}</span>"
+                f"<span style='color:#a3b6c6;font-weight:400;font-size:12px'> {mm[3]} this week, {mm[4]} before</span>") if mm else ""
+        parts.append(h2(c + more, f" <span style='color:#a3b6c6;font-weight:400;font-size:13px'>({len(its)})</span>" + chip))
         parts.append(table([row(i, strategy) for i in its[:25]] + (
             [f"<tr><td colspan='2' style='padding:6px 0;color:#a3b6c6;font-size:12px'>+{len(its) - 25} more on the dashboard</td></tr>"]
             if len(its) > 25 else [])))
@@ -1823,7 +2052,8 @@ def digest(with_weekly=False):
     comps = len({i["competitor"] for i in items})
     intro = (f"{n} new item{'s' if n != 1 else ''} across {comps} competitor{'s' if comps != 1 else ''}/topic"
              f"{'s' if comps != 1 else ''}; {sig} high-signal.")
-    page = shell(day, s["digest_title"], intro, digest_body(items, cfg, brief_html, health, strategy=True) + weekly_html)
+    mom = company_momentum(history)
+    page = shell(day, s["digest_title"], intro, digest_body(items, cfg, brief_html, health, strategy=True, momentum=mom) + weekly_html)
     new_items = items
     prev = load_json(ddir / f"{day}.json", None)
     archive_page = page
@@ -1833,10 +2063,10 @@ def digest(with_weekly=False):
         brief = brief or prev.get("brief")
         brief_html = brief_html or prev.get("brief_html", "")
         archive_page = shell(day, s["digest_title"], f"{len(items)} new items today (all runs).",
-                             digest_body(items, cfg, brief_html, health, strategy=s["publish_strategy"]))
+                             digest_body(items, cfg, brief_html, health, strategy=s["publish_strategy"], momentum=mom))
     pub = s["publish_strategy"]
     if not pub:  # public repo: AI analysis goes out by email only
-        archive_page = shell(day, s["digest_title"], f"{len(items)} new items.", digest_body(items, cfg, "", health))
+        archive_page = shell(day, s["digest_title"], f"{len(items)} new items.", digest_body(items, cfg, "", health, momentum=mom))
     save_json(ddir / f"{day}.json", {"date": day, "generated": stamp(), "title": s["digest_title"], "items": items,
                                      "brief": brief if pub else None, "brief_html": brief_html if pub else "",
                                      "brief_emailed": bool(brief) and not pub})
@@ -1952,25 +2182,86 @@ def threat_section_email(changes):
                  f"<td style='padding:6px 0;border-bottom:1px solid #232b36;color:#a3b6c6;text-align:right'>{e(note)}</td></tr>" for n, l, _b, note in changes)
 
 
-def onepager_html(key, start, end, moves, changes, strategy_note, catalysts):
+def week_momentum(cur, prior):
+    """C2/C3: week against week. Rising or falling needs a change of at least 2 items and 50 percent; anything smaller is steady.
+    Returns (key, arrow, label)."""
+    if not cur and not prior:
+        return "none", "\u2013", "No activity"
+    d = cur - prior
+    if d >= 2 and cur >= prior * 1.5:
+        return "rising", "\u25b2", "Rising"
+    if -d >= 2 and cur <= prior * 0.5:
+        return "falling", "\u25bc", "Falling"
+    return "steady", "\u25a0", "Steady"
+
+
+def momentum_rows(counts, prior_weeks, limit=10):
+    """C2/C3: per-company rows for this week's one-pager and email. counts = this week's [{name, this_week, last_week, signal}];
+    prior_weeks = [{name: this_week_count}] oldest first (from earlier weekly files). Companies with no activity in the weeks
+    shown are left out; the busiest come first."""
+    rows = []
+    for c in counts:
+        series = [w.get(c["name"], 0) for w in prior_weeks] + [c["this_week"]]
+        key, arrow, label = week_momentum(c["this_week"], c["last_week"])
+        if not any(series) and not c["last_week"]:
+            continue
+        rows.append({"name": c["name"], "this_week": c["this_week"], "last_week": c["last_week"], "signal": c["signal"],
+                     "key": key, "arrow": arrow, "label": label, "series": series})
+    rows.sort(key=lambda r: (-r["this_week"], -r["last_week"], r["name"]))
+    return rows[:limit]
+
+
+def sparkline_svg(series, w=96, h=24, color="#5b4bd6"):
+    """Inline SVG sparkline. One value draws a single dot; all zeros a flat line. No script, no external file."""
+    n = len(series)
+    top = max(series + [1])
+    pts = [((i / (n - 1) * (w - 4) if n > 1 else (w - 4) / 2) + 2, h - 3 - (v / top) * (h - 6)) for i, v in enumerate(series)]
+    label = f"{n} week{'s' if n != 1 else ''}, latest {series[-1]}, highest {max(series)}"
+    body = (f"<polyline fill='none' stroke='{color}' stroke-width='1.6' points='{' '.join(f'{x:.1f},{y:.1f}' for x, y in pts)}'/>" if n > 1 else "")
+    last = pts[-1]
+    return (f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' viewBox='0 0 {w} {h}' role='img' aria-label='{e(label)}'>{body}"
+            f"<circle cx='{last[0]:.1f}' cy='{last[1]:.1f}' r='2.4' fill='{color}'/></svg>")
+
+
+def emblem_svg(name, size=22):
+    """Inline SVG version of the email emblem tile (same shape glyph and colour family), for pages that are printed from a browser."""
+    glyph = EMBLEM_GLYPHS[_h32(EMBLEM_CATS.get(name, "")) % 6]
+    c = emblem_color(name)
+    return (f"<svg xmlns='http://www.w3.org/2000/svg' width='{size}' height='{size}' viewBox='0 0 {size} {size}' role='img' aria-label='{e(name)} emblem'>"
+            f"<rect x='1' y='1' width='{size - 2}' height='{size - 2}' rx='6' fill='#0a1417' stroke='{c}' stroke-width='1.4'/>"
+            f"<text x='{size / 2}' y='{size / 2 + 4.5}' text-anchor='middle' font-size='{size * .6:.0f}' fill='{c}'>{e(glyph)}</text></svg>")
+
+
+def onepager_html(key, start, end, moves, changes, strategy_note, catalysts, momentum=None):
     """Print-friendly executive page: light, one Letter page, no scripts. Moves/catalysts are public data; threat levels follow publish_strategy."""
     mv = "".join(f"<li><a href='{e(i.get('url') or '#')}'>{e(i['title'])}</a><span class='muted'>{e(i['competitor'])} \u00b7 {e(i['source'])} \u00b7 {e(item_date(i))}"
                  f" \u00b7 flagged for {e(', '.join(i['signal'][:4]))}</span></li>" for i in moves) or "<li class='muted'>No flagged moves this week.</li>"
     cat = "".join(f"<li><b>{e(item_date(i))}</b> \u00b7 {e(i['competitor'])}: <a href='{e(i.get('url') or '#')}'>{e(i['title'])}</a></li>" for i in catalysts[:6]) \
         or "<li class='muted'>No dated catalysts in the next 30 days. Only items that carry a future date are listed.</li>"
+    mom = ""
+    if momentum:
+        arrow_c = {"rising": "#067647", "falling": "#b42318", "steady": "#475467", "none": "#475467"}
+        mom = ("<h2>Momentum by company</h2><table class='tbl mom'><tr><th></th><th>Company</th><th>This week</th><th>Last week</th><th>Trend</th><th>Weeks shown</th></tr>"
+               + "".join(f"<tr data-co='{e(r['name'])}'><td>{emblem_svg(r['name'], 20)}</td><td>{e(r['name'])}</td><td>{r['this_week']}</td><td>{r['last_week']}</td>"
+                         f"<td style='color:{arrow_c[r['key']]};white-space:nowrap'><b>{r['arrow']}</b> {e(r['label'])}</td><td>{sparkline_svg(r['series'], 84, 20)}</td></tr>" for r in momentum)
+               + "</table>")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Weekly one-pager {e(key)}</title><style>
-@page{{size:Letter;margin:.6in}}
+@page{{size:Letter;margin:.5in}}
+.mom td{{padding:2px 8px 2px 0;font-size:12px;vertical-align:middle}}.mom svg{{display:block}}
+h1,h2,.tbl tr,li{{break-inside:avoid}}
 body{{font:14px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#101828;background:#fff;max-width:7.2in;margin:24px auto;padding:0 16px}}
 h1{{font-size:24px;margin:0 0 2px}}h2{{font-size:15px;margin:20px 0 6px;border-bottom:2px solid #5b4bd6;padding-bottom:3px;text-transform:uppercase;letter-spacing:.06em}}
 .muted{{color:#475467;font-size:12.5px}}ul{{margin:0;padding-left:18px}}li{{margin:0 0 7px}}li span{{display:block}}
 a{{color:#175cd3}}.tbl{{border-collapse:collapse;width:100%}}.tbl td,.tbl th{{border-bottom:1px solid #d0d5dd;padding:4px 8px 4px 0;text-align:left;font-size:13px}}
-@media print{{body{{margin:0;padding:0;max-width:none}}a{{color:#101828;text-decoration:none}}}}
+@media print{{body{{margin:0;padding:0;max-width:none;font-size:11.5px;line-height:1.35}}a{{color:#101828;text-decoration:none}}h1{{font-size:20px}}
+h2{{margin:11px 0 4px;font-size:13px}}li{{margin:0 0 3px}}.muted{{font-size:11px}}.tbl td,.tbl th{{padding:2px 8px 2px 0;font-size:11.5px}}.mom td{{padding:1px 8px 1px 0}}}}
 </style></head><body>
 <h1>Weekly one-pager</h1><div class="muted">{e(key)} \u00b7 {start + dt.timedelta(days=1):%b %d} \u2013 {end:%b %d, %Y} \u00b7 NanoDx competitive monitor</div>
 <h2>Top moves</h2><ol>{mv}</ol>
 <h2>Threat change, direct competitors</h2>{threat_section_html(changes, strategy_note)}
 <h2>Upcoming catalysts (next 30 days)</h2><ul>{cat}</ul>
+{mom}
 <p class="muted" style="margin-top:22px">Public sources only. Headlines are links to the original reporting; verify before acting.</p>
 </body></html>"""
 
@@ -2080,7 +2371,12 @@ def weekly(embed=False):
     moves5 = top_moves([i for i in this_wk if item_date(i) <= end.isoformat()])   # a future-dated item is a catalyst, not a move
     catalysts = upcoming_catalysts(history, end)
     note_public = "" if pub_now else "Threat levels are sent by email only (publish_strategy is off for this public repository)."
-    one_public = onepager_html(key, start, end, moves5, changes if pub_now else [], note_public, catalysts)
+    prior_weeks = []
+    for pj in sorted((DATA / "weekly").glob("20*.json")):
+        if pj.stem < key:
+            prior_weeks.append({c["name"]: c.get("this_week", 0) for c in load_json(pj, {}).get("counts") or []})
+    mom_rows = momentum_rows(counts, prior_weeks[-7:])
+    one_public = onepager_html(key, start, end, moves5, changes if pub_now else [], note_public, catalysts, mom_rows)
     rows_html = "".join(
         f"<tr><td style='padding:6px 0;border-bottom:1px solid #eaecf0'>{e(c['name'])}</td>"
         f"<td style='padding:6px 0;border-bottom:1px solid #eaecf0;text-align:right'>{c['this_week']}</td>"
@@ -2143,6 +2439,54 @@ def write_status(mode: str, dest: Path | None = None) -> dict:
     return status
 
 
+# ------------------------------------------------------------------ S5: per-source reliability over 30 days
+RELIABILITY_DAYS = 30
+
+
+def update_reliability(state, health, now_iso):
+    """Add one collect run to each source's day-by-day record (checks and successes per day) in data/state.json.
+    Skipped sources (no key or setup yet) are not counted. Days older than RELIABILITY_DAYS are dropped."""
+    rel = state.setdefault("reliability", {})
+    day = now_iso[:10]
+    cutoff = (dt.date.fromisoformat(day) - dt.timedelta(days=RELIABILITY_DAYS - 1)).isoformat()
+    for h in health:
+        if h.get("skipped") or "source" not in h or "entity" not in h:
+            continue
+        r = rel.setdefault(f"{h['entity']} | {h['source']}", {"days": {}, "last_good": None})
+        d = r["days"].setdefault(day, [0, 0])
+        d[1] += 1
+        if h.get("ok"):
+            d[0] += 1
+            r["last_good"] = now_iso
+    for key in list(rel):
+        rel[key]["days"] = {k: v for k, v in rel[key]["days"].items() if k >= cutoff}
+        if not rel[key]["days"]:
+            del rel[key]
+    return rel
+
+
+def reliability_report(state, today_iso, flag_days=3):
+    """Rows for Help, worst first: success rate over the days on record, last good fetch, and a flag for a source that has
+    failed `flag_days` or more days in a row (from state.fail_since, the same record the monitor-health issue uses)."""
+    today = dt.date.fromisoformat(today_iso)
+    cutoff = (today - dt.timedelta(days=RELIABILITY_DAYS - 1)).isoformat()
+    since_fail = state.get("fail_since") or {}
+    rows, first = [], None
+    for key, r in (state.get("reliability") or {}).items():
+        days = {k: v for k, v in r["days"].items() if k >= cutoff}
+        checks, ok = sum(v[1] for v in days.values()), sum(v[0] for v in days.values())
+        if not checks:
+            continue
+        first = min(first, min(days)) if first else min(days)
+        entity, _, source = key.partition(" | ")
+        failing = ((today - dt.date.fromisoformat(since_fail[key])).days + 1) if key in since_fail else 0
+        rows.append({"entity": entity, "source": source, "kind": source_kind(source), "checks": checks, "ok": ok,
+                     "rate": round(100 * ok / checks), "last_good": r.get("last_good"), "failing_days": failing,
+                     "flagged": failing >= flag_days})
+    rows.sort(key=lambda x: (not x["flagged"], x["rate"], x["entity"], x["source"]))
+    return {"generated": stamp(), "window_days": RELIABILITY_DAYS, "counting_since": first, "sources": rows}
+
+
 # ------------------------------------------------------------------ Q3: weekly data-quality report
 def source_kind(label) -> str:
     """'News: "Abbott" "TBI" test' -> 'News': errors are counted per kind of source, not per query."""
@@ -2195,7 +2539,8 @@ def quality_report(state, items, set_aside, today_iso):
 def record_quality(today=None, force=False, dest=None):
     """Monday only: write the report into data/status.json and start a fresh week. Returns the report, or None on other days."""
     today = today or today_et()
-    if today.weekday() != 0 and not force:
+    first = not (load_json((dest or DATA) / "status.json", {}).get("data_quality"))   # S6: the first report does not wait for a Monday
+    if today.weekday() != 0 and not force and not first:
         return None
     state = load_json(DATA / "state.json", {})
     items = load_json(DATA / "items.json", [])
@@ -2409,6 +2754,249 @@ def split_recent(items, today=None, days=ITEMS_WINDOW_DAYS):
     return recent, older
 
 
+SNAP_MANIFEST = "SNAPSHOT.json"
+
+
+def _data_files(root):
+    return sorted(f for f in Path(root).rglob("*") if f.is_file() and "__pycache__" not in f.parts)
+
+
+def make_snapshot(out_dir, data_dir=None, today=None):
+    """D9: one zip of everything the monitor has collected (the data/ folder), with a manifest of sizes and SHA-256 hashes so a restore can
+    prove the copy is whole. Only the data folder: no secrets, no browser notes or watchlists (those live in each browser)."""
+    data_dir = Path(data_dir or DATA)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    day = (today or today_et()).isoformat()
+    files = _data_files(data_dir)
+    if not files:
+        raise SystemExit(f"Nothing to snapshot: {data_dir} has no files.")
+    manifest = {"format": 1, "created": stamp(), "day": day, "files": {}}
+    dest = out_dir / f"nanodx-data-{day}.zip"
+    with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in files:
+            rel = f.relative_to(data_dir).as_posix()
+            raw = f.read_bytes()
+            manifest["files"][rel] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+            z.writestr(zipfile.ZipInfo(f"data/{rel}", date_time=(1980, 1, 1, 0, 0, 0)), raw, zipfile.ZIP_DEFLATED)
+        z.writestr(SNAP_MANIFEST, json.dumps(manifest, indent=1, sort_keys=True))
+    print(f"Snapshot written: {dest.name} ({len(files)} files, {dest.stat().st_size // 1024} KB)")
+    return dest
+
+
+def verify_snapshot(zip_path):
+    """Return the manifest if every listed file is present with the right size and hash and nothing extra is inside; otherwise raise ValueError."""
+    with zipfile.ZipFile(zip_path) as z:
+        if SNAP_MANIFEST not in z.namelist():
+            raise ValueError("not a NanoDx snapshot: SNAPSHOT.json is missing")
+        manifest = json.loads(z.read(SNAP_MANIFEST))
+        listed = manifest.get("files") or {}
+        names = {n for n in z.namelist() if n != SNAP_MANIFEST}
+        for n in names:                                              # no path can leave the data folder
+            if not n.startswith("data/") or n.startswith("/") or ".." in Path(n).parts or "\\" in n or ":" in n:
+                raise ValueError(f"unsafe path inside the snapshot: {n}")
+        if names != {f"data/{r}" for r in listed}:
+            raise ValueError("the snapshot's files do not match its manifest")
+        for rel, meta in listed.items():
+            raw = z.read(f"data/{rel}")
+            if len(raw) != meta["bytes"] or hashlib.sha256(raw).hexdigest() != meta["sha256"]:
+                raise ValueError(f"damaged file: {rel}")
+    return manifest
+
+
+def restore_snapshot(zip_path, data_dir=None, force=False):
+    """D9: put a snapshot back. Verifies it first. A folder that already has files is only replaced with force=True, and its old contents are
+    moved aside (data.before-restore-<time>) rather than deleted."""
+    data_dir = Path(data_dir or DATA)
+    manifest = verify_snapshot(zip_path)
+    if data_dir.exists() and any(data_dir.iterdir()):
+        if not force:
+            raise SystemExit(f"{data_dir} already has files. Restore into an empty folder (--into) or add --force to move the current data aside first.")
+        aside = data_dir.with_name(f"{data_dir.name}.before-restore-{now_utc():%Y%m%dT%H%M%SZ}")
+        shutil.move(str(data_dir), str(aside))
+        print(f"Current data moved aside to {aside.name}")
+    data_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(zip_path) as z:
+        for rel in manifest["files"]:
+            target = data_dir / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(z.read(f"data/{rel}"))
+    print(f"Restored {len(manifest['files'])} files from the snapshot of {manifest['day']} into {data_dir}")
+    return manifest
+
+
+SITE_URL = "https://nanodx.app/"
+FEED_DAYS, FEED_MAX = 60, 50
+
+
+def feed_items(items, today=None):
+    """C5: the flagged (high-signal) items, newest first: the same public data the dashboard shows. No threat levels or AI text."""
+    today = today or today_et()
+    cutoff = (today - dt.timedelta(days=FEED_DAYS)).isoformat()
+    rows = [i for i in items if i.get("signal") and not i.get("stale") and not i.get("event")
+            and (i.get("url") or "").startswith(("http://", "https://")) and cutoff <= item_date(i) <= today.isoformat()]
+    rows.sort(key=lambda i: (item_date(i), i.get("first_seen") or ""), reverse=True)
+    return rows[:FEED_MAX]
+
+
+def _feed_summary(i):
+    tags = ", ".join(i["signal"][:4])
+    return f"{i['competitor']} · {i['source']} · {item_date(i)}. Flagged for {tags}." + (f" {i['snippet']}" if i.get("snippet") else "")
+
+
+def build_rss(rows, now=None):
+    now = now or now_utc()
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>', "<title>NanoDx competitive monitor: high-signal items</title>",
+           f"<link>{e(SITE_URL)}</link>", "<description>Items flagged by keyword from public sources. Each links to the original reporting.</description>",
+           "<language>en-us</language>", f"<lastBuildDate>{email.utils.format_datetime(now)}</lastBuildDate>"]
+    for i in rows:
+        d = dt.datetime.fromisoformat(item_date(i)).replace(hour=12, tzinfo=dt.timezone.utc)
+        out.append(f"<item><title>{e(i['competitor'] + ': ' + i['title'])}</title><link>{e(i['url'])}</link><guid isPermaLink=\"false\">{e(i['id'])}</guid>"
+                   f"<pubDate>{email.utils.format_datetime(d)}</pubDate><category>{e(i['source'])}</category><description>{e(_feed_summary(i))}</description></item>")
+    out.append("</channel></rss>")
+    return "\n".join(out) + "\n"
+
+
+def build_json_feed(rows):
+    return json.dumps({"version": "https://jsonfeed.org/version/1.1", "title": "NanoDx competitive monitor: high-signal items", "home_page_url": SITE_URL,
+                       "feed_url": SITE_URL + "feed.json", "language": "en-US",
+                       "items": [{"id": i["id"], "url": i["url"], "title": f"{i['competitor']}: {i['title']}", "content_text": _feed_summary(i),
+                                  "date_published": item_date(i) + "T12:00:00Z", "tags": [i["competitor"], i["source"]] + list(i["signal"][:4])} for i in rows]},
+                      ensure_ascii=False, indent=1)
+
+
+def write_feeds(out, items, today=None, now=None):
+    rows = feed_items(items, today)
+    (out / "feed.xml").write_text(build_rss(rows, now), encoding="utf-8")
+    (out / "feed.json").write_text(build_json_feed(rows), encoding="utf-8")
+    return len(rows)
+
+
+def send_slack(items, env=None, post=None):
+    """C5: optional. Posts one message for a batch of new alerts to the Slack incoming webhook in SLACK_WEBHOOK_URL. Does nothing when the
+    secret is missing; refuses an address that is not a Slack webhook; never prints the address; only public item data goes out."""
+    env = os.environ if env is None else env
+    url = (env.get("SLACK_WEBHOOK_URL") or "").strip()
+    if not url or not items:
+        return False
+    if not url.startswith("https://hooks.slack.com/"):
+        print("  ! SLACK_WEBHOOK_URL is set but is not a Slack incoming webhook address; nothing sent.", file=sys.stderr)
+        return False
+    lines = [f"*{len(items)} competitive alert{'s' if len(items) != 1 else ''}*"] + [
+        f"• <{i['url']}|{i['title'][:140]}> ({i['competitor']} · {i['source']}" + (f" · {', '.join(i['signal'][:3])}" if i.get("signal") else "") + ")" for i in items[:10]]
+    if len(items) > 10:
+        lines.append(f"and {len(items) - 10} more on the dashboard")
+    try:
+        r = (post or session.post)(url, json={"text": "\n".join(lines)}, timeout=TIMEOUT)
+        ok = 200 <= r.status_code < 300
+    except Exception as ex:  # noqa: BLE001 — a chat hiccup must not break alerts
+        print(f"  ! Slack webhook failed: {type(ex).__name__}", file=sys.stderr)
+        return False
+    print("Slack webhook: sent" if ok else f"  ! Slack webhook answered {r.status_code}")
+    return ok
+
+
+ICS_TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{24,128}")
+
+
+def ics_text(value):
+    """RFC 5545 TEXT escaping: backslash, semicolon, comma and line breaks."""
+    return str(value).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\r\n", "\\n").replace("\n", "\\n").replace("\r", "\\n")
+
+
+def ics_fold(line):
+    """Fold a content line at 75 octets (continuation lines start with one space), never inside a multi-byte character."""
+    raw, out, cur = line, [], ""
+    for ch in raw:
+        if len((cur + ch).encode("utf-8")) > (75 if not out else 74):
+            out.append(cur)
+            cur = ch
+        else:
+            cur += ch
+    out.append(cur)
+    return "\r\n ".join(out)
+
+
+def build_ics(items, now=None, today=None):
+    """C4: an iCalendar feed of the dated events already collected (trial and Federal Register dates, listed conferences). Whole-day events;
+    UID is stable so a changed date updates the same entry in the calendar app. Only events that have a link and have not ended."""
+    now = now or now_utc()
+    today = (today or now.date()).isoformat()
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NanoDx//Competitive monitor//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+             "X-WR-CALNAME:NanoDx competitive events", "X-WR-CALDESC:Dated events from public sources. Each entry links to the page that states the date."]
+    n = 0
+    for i in sorted(items, key=lambda x: (item_date(x), x.get("id", ""))):
+        if not (i.get("event") or i.get("source") == "Event") or not (i.get("url") or "").startswith(("http://", "https://")):
+            continue
+        start = item_date(i)
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start or ""):
+            continue
+        end = i.get("end_date") or start
+        if end < today:
+            continue
+        last = dt.date.fromisoformat(end) + dt.timedelta(days=1)     # DTEND is exclusive for whole-day events
+        label = i.get("date_label") or start
+        lines += ["BEGIN:VEVENT", f"UID:{i['id']}@nanodx-competitive-monitor", f"DTSTAMP:{now:%Y%m%dT%H%M%SZ}",
+                  f"DTSTART;VALUE=DATE:{start.replace('-', '')}", f"DTEND;VALUE=DATE:{last:%Y%m%d}",
+                  f"SUMMARY:{ics_text(i['competitor'] + ': ' + i['title'])}", f"URL:{i['url']}",
+                  f"DESCRIPTION:{ics_text(i['source'] + ' · date as stated by the source: ' + label + '. ' + i['url'])}", "TRANSP:TRANSPARENT", "END:VEVENT"]
+        n += 1
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(ics_fold(x) for x in lines) + "\r\n", n
+
+
+def write_calendar(out, items, env=None):
+    """C4: write _site/cal/<ICS_TOKEN>.ics when the ICS_TOKEN secret is set. The token is the only protection (anyone with the
+    address can read it), so it is never printed, never committed, and a weak one is refused."""
+    env = os.environ if env is None else env
+    token = (env.get("ICS_TOKEN") or "").strip()
+    if not token:
+        return None
+    if not ICS_TOKEN_RE.fullmatch(token):
+        print("  ! ICS_TOKEN is set but not usable (24 to 128 letters, digits, - or _). No calendar feed written.", file=sys.stderr)
+        return None
+    text, n = build_ics(items)
+    (out / "cal").mkdir(parents=True, exist_ok=True)
+    (out / "cal" / f"{token}.ics").write_text(text, encoding="utf-8", newline="")
+    (out / "robots.txt").write_text("User-agent: *\nDisallow: /cal/\n", encoding="utf-8")
+    print(f"Calendar feed written with {n} event(s) (address withheld).")
+    return n
+
+
+CSP_BASE = ("default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+            "img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'")
+
+
+def inline_script_hashes(page):
+    """SHA-256 source hashes (CSP syntax) of every inline <script> in the page, in order, without duplicates."""
+    out = []
+    for m in re.finditer(r"<script(?![^>]*\ssrc=)[^>]*>(.*?)</script>", page, re.S | re.I):
+        h = "'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode() + "'"
+        if h not in out:
+            out.append(h)
+    return out
+
+
+def csp_for(page):
+    """D11: a Content-Security-Policy that lets exactly this page's own inline scripts run (by hash): no 'unsafe-inline' and no 'unsafe-eval' for scripts.
+    Styles keep 'unsafe-inline' because the page uses inline style attributes."""
+    return f"script-src 'self' {' '.join(inline_script_hashes(page))}; {CSP_BASE}"
+
+
+SECURITY_HEADERS = {"X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin",
+                    "Permissions-Policy": "camera=(), microphone=(), geolocation=()", "X-Frame-Options": "DENY"}
+
+
+def apply_security(page, out):
+    """Add the CSP as a meta tag (GitHub Pages cannot set headers) and write a _headers file with the same policy plus the header-only protections
+    (frame-ancestors, nosniff) for hosts that read it, such as the Cloudflare Pages copy."""
+    csp = csp_for(page)
+    page = page.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{html.escape(csp, quote=True)}">', 1)
+    lines = ["/*", f"  Content-Security-Policy: {csp}; frame-ancestors 'none'"] + [f"  {k}: {v}" for k, v in SECURITY_HEADERS.items()]
+    (out / "_headers").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return page
+
+
 def build_site():
     out = ROOT / "_site"
     shutil.rmtree(out, ignore_errors=True)
@@ -2416,7 +3004,7 @@ def build_site():
     page = (ROOT / "dashboard.html").read_text(encoding="utf-8")
     if not page.lstrip().lower().startswith("<!doctype html>") or 'name="viewport"' not in page:
         sys.exit("dashboard.html must start with <!doctype html> and include a viewport meta tag")
-    (out / "index.html").write_text(page, encoding="utf-8")
+    (out / "index.html").write_text(apply_security(page, out), encoding="utf-8")
     if DATA.exists():
         shutil.copytree(DATA, out / "data", ignore=shutil.ignore_patterns("pages", "email-preview.html", "state.json"))
     items_file = out / "data" / "items.json"
@@ -2429,13 +3017,29 @@ def build_site():
         (out / "data" / "items-archive.json").write_text(json.dumps(older, ensure_ascii=False), encoding="utf-8")   # loaded on demand
         # every file the dashboard asks for exists, even before the first weekly run (no 404s in the browser)
     defaults = {"items.json": [], "competitors.json": [], "health.json": {"sources": []}, "battlecards.json": {},
-                "regulatory.json": {}, "jobs.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
-                "digests/index.json": [], "weekly/index.json": [], "status.json": {}, "items-archive.json": []}
+                "regulatory.json": {}, "jobs.json": {}, "trials.json": {}, "hiring.json": {}, "alert_rules.json": {}, "alerts.json": [], "emerging.json": {"companies": [], "news": []},
+                "digests/index.json": [], "weekly/index.json": [], "status.json": {}, "items-archive.json": [], "reliability.json": {}}
+    try:   # B8: Help shows the live definition and rules, so a change to competitors.yaml shows without waiting for a run
+        _cfg = load_config()
+        _rules, _bad = load_alert_rules(_cfg)
+        (out / "data").mkdir(parents=True, exist_ok=True)
+        (out / "data" / "alert_rules.json").write_text(json.dumps({"definition": [{"title": a, "detail": b} for a, b in high_threat_definition()], "rules": _rules, "problems": _bad}), encoding="utf-8")
+    except Exception as ex:  # noqa: BLE001 — a config problem must not stop the site build
+        print(f"  ! alert rules not written: {ex}", file=sys.stderr)
     for rel, val in defaults.items():
         f = out / "data" / rel
         if not f.exists():
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(json.dumps(val), encoding="utf-8")
+    try:
+        n_feed = write_feeds(out, json.loads((DATA / "items.json").read_text(encoding="utf-8")) if (DATA / "items.json").exists() else [])
+        print(f"Feeds written: {n_feed} high-signal item(s) in feed.xml and feed.json")
+    except Exception as ex:  # noqa: BLE001
+        print(f"  ! feeds not written: {type(ex).__name__}", file=sys.stderr)
+    try:
+        write_calendar(out, json.loads((DATA / "items.json").read_text(encoding="utf-8")) if (DATA / "items.json").exists() else [])
+    except Exception as ex:  # noqa: BLE001 — never stop the site build, and never echo the token
+        print(f"  ! calendar feed not written: {type(ex).__name__}", file=sys.stderr)
     if (ROOT / "assets").exists():
         shutil.copytree(ROOT / "assets", out / "assets")
     if (ROOT / "preview").exists():  # static design preview, served at /preview/
@@ -2497,6 +3101,12 @@ def main():
     sm.add_argument("--show", action="store_true", help="print the threat levels, reasons and brief text (local runs only while publish_strategy is off)")
     sk = sub.add_parser("smoke", help="after a deploy: open the live site, click every tab, fail on console errors, an empty Today or stale data")
     sk.add_argument("--url", default="https://nanodx.app")
+    sn = sub.add_parser("snapshot", help="zip the data folder with a hash manifest (weekly backup)")
+    sn.add_argument("--out", default="snapshots")
+    rs = sub.add_parser("restore", help="restore a snapshot zip into the data folder (verifies it first)")
+    rs.add_argument("zip")
+    rs.add_argument("--into", default=None, help="restore here instead of data/")
+    rs.add_argument("--force", action="store_true", help="replace a data folder that already has files (the old one is moved aside)")
     for name in ("alerts", "digest", "weekly", "build-site", "preview-email", "health-issue"):
         sp = sub.add_parser(name)
         if name == "digest":
@@ -2510,13 +3120,19 @@ def main():
         alerts()
     elif a.cmd == "digest":
         digest(with_weekly=a.weekly)
-        if a.weekly:
-            record_quality()      # Q3: Mondays only
+        record_quality()          # Q3: Mondays only, plus once at the start if there is no report yet (S6)
     elif a.cmd == "weekly":
         weekly()
         record_quality()
     elif a.cmd == "build-site":
         build_site()
+    elif a.cmd == "snapshot":
+        make_snapshot(a.out)
+    elif a.cmd == "restore":
+        try:
+            restore_snapshot(a.zip, a.into, a.force)
+        except (ValueError, zipfile.BadZipFile) as ex:
+            sys.exit(f"Restore stopped, nothing was changed: {ex}")
     elif a.cmd == "ai-smoke":
         code = ai_smoke(show=a.show)
         if BUDGET.calls or BUDGET.capped:
