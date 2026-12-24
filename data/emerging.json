@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-23T20:13:48+00:00",
+ "checked": "2026-12-24T02:57:55+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -19,24 +19,6 @@
    "tbi": true,
    "score": 11,
    "latest": "2026-10-14"
-  },
-  {
-   "key": "b b",
-   "name": "B&B",
-   "first_seen": "2026-10-08",
-   "signals": [
-    {
-     "type": "Clinical trial",
-     "title": "TES HT100 Clinical Validation for Brain Injury Screening in Patients With Mild Head Trauma or Neurological Symptoms",
-     "url": "https://clinicaltrials.gov/study/NCT07490418",
-     "date": "2026-09-24",
-     "detail": "NCT07490418 · Recruiting"
-    }
-   ],
-   "last_seen": "2026-10-08",
-   "tbi": true,
-   "score": 11,
-   "latest": "2026-09-24"
   },
   {
    "key": "rebiscan",
@@ -62,6 +44,24 @@
    "tbi": true,
    "score": 11,
    "latest": "2026-08-12"
+  },
+  {
+   "key": "b b",
+   "name": "B&B",
+   "first_seen": "2026-10-08",
+   "signals": [
+    {
+     "type": "Clinical trial",
+     "title": "TES HT100 Clinical Validation for Brain Injury Screening in Patients With Mild Head Trauma or Neurological Symptoms",
+     "url": "https://clinicaltrials.gov/study/NCT07490418",
+     "date": "2026-09-24",
+     "detail": "NCT07490418 · Recruiting"
+    }
+   ],
+   "last_seen": "2026-10-08",
+   "tbi": true,
+   "score": 10,
+   "latest": "2026-09-24"
   },
   {
    "key": "ceribell",
