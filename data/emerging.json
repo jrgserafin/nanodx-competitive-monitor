@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-24T20:16:36+00:00",
+ "checked": "2026-12-25T02:48:31+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -766,6 +766,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-21T20:16:55+00:00"
+  },
+  {
+   "id": "cdb58cd273f1e550",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Scanbo® and York University Receive $940,000 in Mitacs Accelerate Funding to Advance AI-Powered Brain Injury and Infection Triage for Defence",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQXzZ6V2xaa29vQWdEa1ktd0FaTjl5MTltQ0R0NnJsUlNwTTRZVnJMOGtadV9WWDZEdm92VXN3STI1ZVlYTTBwaUhSSG1TMXVieDZMRkgtNjBYSzVNQmhBalI1ZFZ3S19VTTFHVTUzMHRreGFEeEp5MV9wTE9qeXoxTU1OVEFNQ0k1NnZ5UDVWaFQ3ZVJndGU4TFptcw?oc=5",
+   "date": "2026-12-16",
+   "snippet": "",
+   "publisher": "Yahoo Finance",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": true,
+   "first_seen": "2026-12-25T02:48:31+00:00"
   },
   {
    "id": "23db7bd4cd8cf965",
@@ -2924,19 +2937,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-11-13T03:10:10+00:00"
-  },
-  {
-   "id": "5a28b7837fdeb769",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Henry Schein (HSIC) Q2 2026 Earnings Call Transcript",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9mMkpwcmk2VzVoZlgyaHdXa0lxME9weFdIWTVKSnZzSHV3NlBLSUdQX2RNOVV2UGpfeUhyR0lCZmZpa1dWeHBlZFRrNERXa3UtSWdiQ2FkWDBZUlJwUnRGSWlsU2k1d1FlN3c?oc=5",
-   "date": "2026-10-31",
-   "snippet": "",
-   "publisher": "Fortune",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-11-02T11:42:58+00:00"
   }
  ],
  "scope": {
