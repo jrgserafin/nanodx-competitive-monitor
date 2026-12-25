@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-25T02:48:31+00:00",
+ "checked": "2026-12-25T17:45:19+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -339,6 +339,32 @@
  ],
  "news": [
   {
+   "id": "cbcb76cbee57da86",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Achyut Agrawal — Biography, Age, Career & Family",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBXMzZNQ1U4a1V0SkltZVFJZ09kNC1DazZ4Z0xweVBLckYxMkR0ekkxcFZkdjBUczA3NVVZWkNKTFFESEF6d3k4TkJCbGJ1Qk1PTUFJeTdPaGFMNkUzTkdUVDZ3?oc=5",
+   "date": "2026-12-25",
+   "snippet": "",
+   "publisher": "theopenpress.in",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-25T17:45:19+00:00"
+  },
+  {
+   "id": "d45ec1c1a3ca67f9",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Bacterial Identification Systems Market Forecast Points Higher Toward 2035 as Antimicrobial Stewardship Expands Demand",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTXpJMUd2eHRmMHhLZ2ZQTHc1YnZkSUVvanExdFEtSVVZQVhDYkU5Yk9vRWdOVjJNSjRUazNHeFQ4d29RbUpjT0p0QldTMXVTZ0Yzb1V1MDdCdHBVVURrR1VWclBfa21TLVBkejBYdHFFT18temRMX21WMmRiUzlMd05FTlE4d29FT1hhNkNIRE56cWZZbjcwb2dsbGlpbVpabUhlOWhUZVZ1M0taS0h4N0YwN0tabmk4MXlybnNYT1BuVEs3S3djSGtQY3o5bUJ2V09FMTdYTW4tVDZrNVZXNERn?oc=5",
+   "date": "2026-12-25",
+   "snippet": "",
+   "publisher": "IndexBox",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-25T17:45:19+00:00"
+  },
+  {
    "id": "f7a222892f3a264e",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -597,6 +623,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-21T20:16:55+00:00"
+  },
+  {
+   "id": "9652ef157443a30b",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Biosensors Market Size, Share, Latest Trends & Growth Analysis, 2025-2030",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOc1RhQWY4X3VmSjY0eExHcXlGcDJvZTZlOFVMOElqZnM2RDRzS1FzckdHMzlXU0Q1VnRuMGYzRG5BRWNKTlhQTEROQ0ZHWUhZMVBzd3hKN0hmcFBHTi1HanRsRWZZc3JhN1l3QkludFd0VGh4REU3ek5WZEhvcm9sTA?oc=5",
+   "date": "2026-12-18",
+   "snippet": "",
+   "publisher": "MarketsandMarkets",
+   "query": "\"point-of-care\" biosensor raises",
+   "tbi": false,
+   "first_seen": "2026-12-25T17:45:19+00:00"
   },
   {
    "id": "191e1c48b77dac38",
@@ -2898,45 +2937,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-11-02T19:47:24+00:00"
-  },
-  {
-   "id": "12b9f822473d3a01",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Primary Care POC Diagnostics Market Companies, Size & Trends 2026-2035",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1zYWFXRThsT290aGpncEcwMzNkcFowYXNwTUZPSEczV3huNG9JcXRNbW1wMGhxYVV3X1F2Q2xEbHdJVDZlQ0dITi1ERV9NNDJxcGNKbERVSE1KYjlaRkR1a1ROaGctSXA4MXJyNGhGRk9zcnQzbUlaTFRn?oc=5",
-   "date": "2026-11-02",
-   "snippet": "",
-   "publisher": "Precedence Research",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-03T11:42:20+00:00"
-  },
-  {
-   "id": "b93dc40647e8e493",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Rapid Pathogen Detection Diagnostics Market Companies, Size & Trends 2026-2035",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOR2lBamtIcGZxSkNJZ0FTbWllanhEVmFGM0pNM1Zjazg5cnNaZWNidGViR3BTOXFEcHlTeFNIOC1VNFJVVkdQVkFPLWNLaDRBOFJQQUh2c21HVlZ3UElXd09fbXBYWndPejU3VENuRWp5OHh2aUVjVDlEb3V6cFFmSTlaU20?oc=5",
-   "date": "2026-11-02",
-   "snippet": "",
-   "publisher": "Precedence Research",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-05T11:46:50+00:00"
-  },
-  {
-   "id": "0021d3b4f409a552",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Roche receives FDA 510(k) clearance for new cobas® eplex respiratory pathogen panel 3, enabling labs to customize respiratory testing for local patient needs",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVGNVd09jSHBueUhtb0hheDlZaEMwcEtJazNWcW1lVEFXVGtCUnp2MWZ4SkFYOGlwMmV2b1dKWWIzdjN4YWZwcjNGVENRSjJKd21pbFBHOEY4eC1EQUpWOWIzQ3htemdxRXJDZHpmU0ZuaFFISE1XQVpxaG1pQnlyWUNHelVYU3F2ZktudkR3?oc=5",
-   "date": "2026-11-02",
-   "snippet": "",
-   "publisher": "Yahoo Finance",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-13T03:10:10+00:00"
   }
  ],
  "scope": {
