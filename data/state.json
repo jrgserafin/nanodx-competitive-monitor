@@ -1159,8 +1159,8 @@
    "0df74632e36809d1",
    "1f9ef8bd2ccea42c"
   ],
-  "checks": 1396,
-  "collect_runs": 12,
+  "checks": 1513,
+  "collect_runs": 13,
   "errors": {
    "News": 8,
    "Google News point-of-care radar": 1

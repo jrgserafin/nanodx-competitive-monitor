@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-25T17:45:19+00:00",
+ "checked": "2026-12-25T20:08:38+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -363,6 +363,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-25T17:45:19+00:00"
+  },
+  {
+   "id": "9506f328a5d93274",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Achyut Agrawal: Transforming Healthcare Accessibility Through Deep-Tech Innovation and Entrepreneurial Vision",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRy04Y3ZtZGU3bFV3RVhTU1NTeVZTeklQU2k5V25tOVZ2UVluMFZoVjFPZFZKVDJFcmVyeDJuMjdNaTk1bjlDZkNneF80ajYyb1VxWUVCYlV1bG9VSGN5bm5nVEtZNGtPbFJpOW5neDZCOEpfdHdNNjFIRjNET2M0c0JTZVk5QQ?oc=5",
+   "date": "2026-12-25",
+   "snippet": "",
+   "publisher": "theopenpress.in",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-25T20:08:38+00:00"
   },
   {
    "id": "f7a222892f3a264e",
@@ -2924,19 +2937,6 @@
    "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-11-02T15:52:29+00:00"
-  },
-  {
-   "id": "b7d8ea0cabf6cba4",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Roche Secures FDA Clearance for New cobas eplex Respiratory Panel Detecting Up to 19 Pathogens",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQkh0QVdvY2FISWpXQnV1eFFlcDBSZmVybGUtV1NKUEtNRUtYN2dDenF0b01ONUV2U0taU2RjczhhaTQ2NzhLb0dkYl9zVExuNzBPYVM2V2xLZkNkZ2o0VlNMSDJ6ZkJta0RjTGk4ekhaQ3duSHBoMEJ6OGd5S2lwME5zM2RXSGJOb3ZQZEdBUXc2ZWlHTFBQZUJB?oc=5",
-   "date": "2026-11-02",
-   "snippet": "",
-   "publisher": "Yahoo Finance",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-02T19:47:24+00:00"
   }
  ],
  "scope": {
