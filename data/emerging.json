@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-25T20:08:38+00:00",
+ "checked": "2026-12-26T02:39:20+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -558,6 +558,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-21T22:20:07+00:00"
+  },
+  {
+   "id": "d832d6332885b150",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Biosensors Market Size, Share & Global Trends Report 2035",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE01R1psNkl2RmZvaUtRZFc1b0YybS1INjh2UVdBaGEzQTN5VldlenA0R21FOExza0pLdTBjejhjaGo2VVJmVXZsRWxvQ2NQNjVWQl9pZlk4YUItTWZNaTRKbzgwMFZQazRSSVIwSlpyTXBNd2dV?oc=5",
+   "date": "2026-12-21",
+   "snippet": "",
+   "publisher": "Market Research Future",
+   "query": "\"point-of-care\" biosensor raises",
+   "tbi": false,
+   "first_seen": "2026-12-26T02:39:20+00:00"
   },
   {
    "id": "2bb38fca63b2b819",
@@ -2922,19 +2935,6 @@
    "snippet": "",
    "publisher": "Yahoo Finance",
    "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-02T15:52:29+00:00"
-  },
-  {
-   "id": "944db4575af42bd1",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Approval of a cheap version of HIV-prevention shot lenacapavir raises hopes in low-income countries",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOaUxHZFJWc2RSaDRjWEZLUlN1elZiWkFKWFY2dF95U25VY3BMN3pzRjdPZVdWT25jdUxsSU5CVExVM2ZmV3hLWjRqb2VPMENTZ1FiQUZMeFpFTGt0NGZzRXVBNFI0dC1IX2M2UDh1UTkyNExESEJONTRYcmNhWVBSYU1GbWppbTE2ZkoyZTVmNUNtV3IzSkNYUWlfTnozN0FOMk50clEzQk9yVGdTOXJJQ0M1aGxscUJoY01nUlFub1JCbGlVQU1qMmpQZ0ZfalA4bjZjTTJfa3dXX3M?oc=5",
-   "date": "2026-11-02",
-   "snippet": "",
-   "publisher": "Barchart.com",
-   "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-11-02T15:52:29+00:00"
   }
