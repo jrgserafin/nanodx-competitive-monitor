@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-26T02:39:20+00:00",
+ "checked": "2026-12-28T21:31:23+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -339,6 +339,19 @@
  ],
  "news": [
   {
+   "id": "ce667b11cd94c77b",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Rifampin Resistance Indicator Reagent Market Demand to Advance by 2035 as Rapid TB Resistance Testing Expands",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNUGNVQTAzcUpxZFpxZGk2S3RvWWFRRTFhaXFRVWo5MzJMT3U2WE8zTmc3U0J4c1AzbEJ1c25BLVpwdnlJUHRaNHB1SE41cGRiYkdIRU1kWG5GQy1VdnoxUEtvRGlaUnpqSkFJcC15SXFwOEgyUjQ4OFUxT19yaWlwWURyZk5sOWdEMjl1ckRpVkJjVUdacTJOYlJyaEZSWkg3TlJEXzVwTVZ1NVVwMTRCamM4ZlFsQl9ZMHZTQlBFMDJpVFFWWklEQVFUVGpWeTEwYW9KRWVn?oc=5",
+   "date": "2026-12-28",
+   "snippet": "",
+   "publisher": "IndexBox",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-28T21:31:23+00:00"
+  },
+  {
    "id": "cbcb76cbee57da86",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -417,6 +430,19 @@
    "first_seen": "2026-12-23T17:56:03+00:00"
   },
   {
+   "id": "6c0641733cbfd222",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Medical Devices Market Size, Share, Trends, Report 2035",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1fVFZUZXZmcDFQUC1WTjFrTVlVVXZGSk9VYy01ZWhFUXpPZWtqbnNtQWZHRU5pM25mb2t3X3RDVGpFZGdPWDhRT0lpbFJHNXJmM3VVZmxyeWVoem1JVjE2bU1fNEhQWmNBS0NCcV9kZEp5M2UwTndUVWFmM2o?oc=5",
+   "date": "2026-12-23",
+   "snippet": "",
+   "publisher": "Market Research Future",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-28T21:31:23+00:00"
+  },
+  {
    "id": "da197542bccf3e76",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -493,6 +519,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-23T17:56:03+00:00"
+  },
+  {
+   "id": "2bc87b476a6891a2",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Trends, Technologies, and Remaining Challenges in the Laboratory Diagnosis of Fungal Infections",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQY29ORE9QOUJQa0laQmcxYTJ2NzhVWkZoOW1IWlB5cTFzVFc4bjNsWmIxSTJQVzY0RWNIQ1pnc0ZFUFdjNVdyWS1wV1dGQ25hbklBVnFCU05BMzZqakltX19BdkdJS3BXYTdFWEI1TmFfYUNZeTJLZHdJYjZFSXgyVks0Ulpwd1hiWXFlZnp2RXpkLXZfb2REeTF3S2VCYXBVV3dKSVdFWWJFc1ZXYk82dzlITUJVYWI2SEZubVRPY1otYi1uZjloM0sxcTkwTmZrY2kyRXdqRDItRnVoV0RKdm4tYno?oc=5",
+   "date": "2026-12-22",
+   "snippet": "",
+   "publisher": "Infectious Disease Special Edition",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-28T21:31:23+00:00"
   },
   {
    "id": "4b307d614d6cd429",
@@ -584,6 +623,19 @@
    "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-12-22T03:33:19+00:00"
+  },
+  {
+   "id": "e544ae486c84a1b1",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Guanidine Thiocyanate Market Size, Share & Forecast 2036",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vVDl2MHI5ck00TFh4NG10M1JkaWlkUVJ2RkhHSmNaN2pNdnpuNExBRTZuOEd5TFVxQkN6WlR2UXV6YlI3VHE2TFp6M213ajd0d1Jwd0lSek91bGk4U2owd1hGMGpXd2FUQlE?oc=5",
+   "date": "2026-12-20",
+   "snippet": "",
+   "publisher": "FactMR",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-28T21:31:23+00:00"
   },
   {
    "id": "64e7affda8165da9",
@@ -844,6 +896,32 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": true,
    "first_seen": "2026-12-25T02:48:31+00:00"
+  },
+  {
+   "id": "284425ea57507bd8",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Equanimity Investments - 2026 Investor Profile, Portfolio, Team & Investment Trends",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeXpzd0ItZUtYSFFhVWVYRXFhSk9OZXpoWEdZTTRXOFpFOHpNQTNZdV9DUEd1WndBMkVPU1VZLXFSc3RzRTBBSFhYdTBHNU4tcXdIV1JGUFRTMnFwZEJVNFE1dmZ0YWZ1V0J1eV9tVXVORDRNRG5ObmdhazdKcHpSbVFzUE40M0VVdFZiTVhzZmdwZEFac08xU0pENVdJd0NKd2Y2YkduXy0?oc=5",
+   "date": "2026-12-16",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-28T21:31:23+00:00"
+  },
+  {
+   "id": "11d267644c87c68a",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Instant Orthopedic Care Selects Athelas to Power Its Walk-In Orthopedic Urgent Care Practice",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcVgtbmY5UjFpcUZSLUFDUDc4WHlabVdIQXJlQ3FNbGFrbDM2bkxTbWtuWTVOVmxvV184UGt1SkVMa2x4RFpOYjFRYUZPQWNiMGlrQ1RoRXdncVdIYXBHSHd5S1BpbFA3YmV1ZXQwdWJTX0lVRFhFR01kZC1TM21vcGZuSV9IaEZocXZRdnNZWVJ5WTZoR2QzajNIaC10M1U0WXc?oc=5",
+   "date": "2026-12-16",
+   "snippet": "",
+   "publisher": "Yahoo Finance",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-28T21:31:23+00:00"
   },
   {
    "id": "23db7bd4cd8cf965",
@@ -2859,84 +2937,6 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-11-06T11:43:55+00:00"
-  },
-  {
-   "id": "381504ec372ba691",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "AI guidance helped non-experts acquire diagnostic-quality lung exams with 95.2% success.",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQaXhhb016bzBJNzEycjlWOVFBUlRMOTJHaWtVTkhRZ3hrUXI0Yzdjd0tvU0xHUjlDc19WS1BwTDVFc0ZzZ3FtRXZMZk54UzNhWW5qY3BYLVNqbF8zbldZNG1SYlVIMDJEQV9JeEpvYVhJSnBfb1NiTkRFOERDSk00YzliN29IeE04VkNrVHFZWng5SDlsMXBwM21VVm12eFdDbGd6aDRUZmRSMUE3UllsRnU2Nnh0SlFSNVluTg?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "Stock Titan",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-09T11:53:10+00:00"
-  },
-  {
-   "id": "58cb0d5599c6693e",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Real-Time Infection Detection Devices Market will Reach",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWXZZeXZhcm02ZVNKaEwyS05yU2FEcHVXZlZ3OC1yeEREdDRGMGRmeWh2dVM4TFNPTk83Vy1Ud0dKbkRhMHA1YTE1M1ZUS0dIMnJPeWw4cFpUZy1KTXh4WFlYdzAzVmdzTVZVRC1wYTN5T3JsQ2JGb3pOVWRMdGxmRF8yUjBpWllwdTI3UFc3SURUV3VENnc?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "openPR.com",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-09T11:53:10+00:00"
-  },
-  {
-   "id": "46d54e92aab8e1c8",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "CFPs: Advancing Portable Point-of-Care Diagnostic Technologies for Faster and Accurate Disease Detection",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQVk9xbkNPWmgxaDBFTHBnaHB4bzA3NGhsZzl2bm9ROUk4N3JyRmJiamV4RXQ3T3h0b1JVS3BYWkNZN2UxbE9NNF9jUWxqWWl3QUFJem5uMnBTa3VtbDhsNnFaaVoxNG5ja2VmZVlUYnJ0M1hScE9qcWpSaE5yRkFfb21TdlZtN0lZWmw3VG54MTdKU2c1WDBBQkozTzJJcWtPSU94NzJrdTU5SWN5YU9sVEkzaWpWNGxHalBNV0ZGOWJ5Y2J3MmluUHhCV3k0clpYNWRQNkNOYzhqemZjOHfSAeMBQVVfeXFMT2pDZlhiTHRhTlplVWUxd3ZfRmRVR3VxLWpsZUdUeWhhdktoUENMOWN1cGtDcW51MFlVWklIUnY3Um5kNjQzdGFsVDJTOEpYVWVTeEpRNDNZM3ZEX2RlZ19PN0h6c0tvV2haOHo5QXZlUzFfS0Jld3ZPcHdKdWFxR3k1RmpGVGllR0cwc2owY0xwR0FvV1dJbW45TlZQWEFFTng4VFM1bVVZNUU0bUY0TUpuSUdSbGxlT2hhS2x3WlZzb0xweTlNZWwwZVpnNWk5SnQtbTUxRW9sMkp4VFNHcGU2Rjg?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "fundsforNGOs - Grants and Resources for Sustainability",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-11-10T18:26:27+00:00"
-  },
-  {
-   "id": "126f65f15f5fed20",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Henry Schein (HSIC) Q3 2026 Earnings Call Transcript",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1xSHpHc0ZGQk1mbU4zWkpNQ1JOaHhCb1Z3YXVPQVg0NTlBd2xlRkh4STgzblAxXzZxeTh0djZlMTlZVFZLVXNSLWxEVUJOWXZNUG9KN0ZkWW9wQUlCYklCVjJhSDNfcXkxYUE?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "Fortune",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-11-12T21:44:48+00:00"
-  },
-  {
-   "id": "5a798ce749f5679f",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Texas Weekly Deal Highlights",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5XU0sxUVQ2WjhramNQTHlaX0l6NnZZT0oxbDFBQ05QYXVIZ3lzZlJxY2JZRVdsZmJaNk9hNjRETU5uWEJ1MkRmY1JEZ1pSNElERUNqT2FuaUZ1TnRhU1EyTWlsMG1LSWtRei04a01leGZmTGVrUlE?oc=5",
-   "date": "2026-11-02",
-   "snippet": "",
-   "publisher": "Texas CEO Magazine",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-11-02T11:42:58+00:00"
-  },
-  {
-   "id": "9a02c578b453722f",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "New PolySense™ Accessories for WatchPAT® 400 Receive FDA Clearance",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcG0zNFNRMS1BbUpmX0Y2ZWR3VWRNZ1ZvWDIwUG1Gb29wRWszTm43YVNNaFk5OGdPajlOcEtBRmJMT3A0UzdRLXh2dW1ySnVxWEF5V1YybFZqSk5JSnlFYVBKZjBjUm90MkRaV2w3ZkVwVExnR0trZW5BTlBPRk0yZG4zTFBpNDdUVE5fUnlzT0FkTW5BUjZDUnR1V2g3cTRBbkFBODRn?oc=5",
-   "date": "2026-11-02",
-   "snippet": "",
-   "publisher": "Yahoo Finance",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-02T15:52:29+00:00"
   }
  ],
  "scope": {

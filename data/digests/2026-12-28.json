@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-28",
+ "generated": "2026-12-28T21:31:38+00:00",
+ "title": "NanoDx Competitive Digest",
+ "items": [
+  {
+   "id": "8f275aacb3207638",
+   "competitor": "ACON",
+   "source": "News",
+   "title": "Top 10 FDA News Stories of 2026 on Contagion",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBueE55aGtnZTRCV3NIWDBmME9oV3I0cVU4Z3NlRGl6bmdtWDZJeFZmbThRdWtLdlR2S3pHLW9USkIyMkhzdGNmalFtOFQtSjN6SEk1WGJsMGRjb2loQ3RSVGV2bklvX25CWEJrNFE3anpSeDQyV1F6Y183SktFQQ?oc=5",
+   "date": "2026-12-26",
+   "snippet": "",
+   "publisher": "Contagion Live",
+   "query": "\"ACON Laboratories\" (FDA OR \"point-of-care\" OR TBI OR acquisition OR launch)",
+   "first_seen": "2026-12-28T21:28:35+00:00",
+   "signal": [
+    "FDA"
+   ]
+  },
+  {
+   "id": "b021f275dca4ae91",
+   "competitor": "QuidelOrtho",
+   "source": "News",
+   "title": "Expanding Access to Care in Rural Communities",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNX3FtXzhrZkZOYjVfb3dQUGktYVdJZU8xRE5aTlhsYUNXWENZcjJtenhCdmgzdnlsaHlfRjY1WGdPa21SbkZySUY2NHVsOVBQT3NaXzM1TWwyQm9JT2czNDhzZ09IX3BvRDJ5UjYtb1Zrekh5aWhLdmhkVWpYUmp5RnZPekpaVTV5VGlheXlncjQ?oc=5",
+   "date": "2026-12-22",
+   "snippet": "",
+   "publisher": "Nasdaq",
+   "query": "\"QuidelOrtho\"",
+   "first_seen": "2026-12-28T21:28:35+00:00",
+   "signal": []
+  },
+  {
+   "id": "82b6d180df816650",
+   "competitor": "QuidelOrtho",
+   "source": "News",
+   "title": "QuidelOrtho (QDEL) Receives a Hold from Jefferies",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObmM2cmRjaGprZzNzMTlrLWsxRGxYZGZzMVNwWTIxY1JmclY1eU81V0JqbGdjQjlqZG43c2R6TW9TV1BNeXdGZENCTVhPeFBDZmxzZWlxREVjMDNDS1U3SDJaNDhUaU11WklTOEFRODNQQkpybkphZ2RUaks4bFY5eXdob0lLNVpSbk1kOThXajl6WUdKWDlXeHh1OFYwc0hmN3k1MUkzakVvQjIyZmNkRURtSWN0bHZwUFVoOXQwSFRKTjFTdkRTX2dxZko?oc=5",
+   "date": "2026-12-25",
+   "snippet": "",
+   "publisher": "The Globe and Mail",
+   "query": "\"QuidelOrtho\"",
+   "first_seen": "2026-12-28T21:28:35+00:00",
+   "signal": []
+  },
+  {
+   "id": "6ca48c64a5b2bcf8",
+   "competitor": "TBI biomarker evidence",
+   "source": "News",
+   "title": "Arizona Blood Test May Detect CTE in Living Athletes",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMjM2ZU5TVGpxZ0FKRGFIeWR6VURuWGhJaVppN3cyOGtkbnVNMFpfV1UtUVE1WXpqaDE2M0F3WHNOS0RhaDM2SmhqaGZiV3k0d2w5ZkM0aVF0MXRRUEZrRGF1ajViT05BVXV4OGNoblJUOVFiN1hWVnFrbnNvcjJYTW53b2hhenk5bERSQmFkSE9ubXpGZWFyZ1NyeE5oZ1U?oc=5",
+   "date": "2026-12-28",
+   "snippet": "",
+   "publisher": "Hoodline",
+   "query": "(GFAP OR S100B OR \"UCH-L1\") \"brain injury\" blood test",
+   "first_seen": "2026-12-28T21:28:35+00:00",
+   "signal": []
+  },
+  {
+   "id": "d5cbd4c302305fed",
+   "competitor": "TBI diagnostics market",
+   "source": "News",
+   "title": "Three in Four Deceased NFL Players Had Signs of CTE in the Brain",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1ueGF0TFRFWTVsUEcxNHN1NzVZZE9qcDhNZThqX2VlN1JMdE1MMFNIVjN4dW1BYTVNRVRJVjZFNExZX0xfbE9PWDV5QVZiZEtIbHpWdEVTM2dvV3piZUVXNVVFSEtURGROellVZ0tpazdNY3lzYXNz?oc=5",
+   "date": "2026-12-22",
+   "snippet": "",
+   "publisher": "Being Patient",
+   "query": "\"traumatic brain injury\" blood test",
+   "first_seen": "2026-12-28T21:28:35+00:00",
+   "signal": []
+  }
+ ],
+ "brief": null,
+ "brief_html": "",
+ "brief_emailed": false
+}
