@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-29T00:01:58+00:00",
+ "checked": "2026-12-29T18:52:34+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -339,6 +339,45 @@
  ],
  "news": [
   {
+   "id": "b2a98035278d395a",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Study validates PrecivityAD2 for Alzheimer’s diagnosis accuracy",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUXhEMENJbHZzYTNWNFE5Tzh3TWp1a01TVENBeFBDckRXV0NqT1BhUmkyT2otOXpCY3ZjVWJMZS1QVUVrZjI3dERBQ09fVjRfQzJpSTJ6OEl4Qjd0T01uVWh6dmJSa3k3a2hpWllBOVd4ZVY3aW52SWZVd05SNFhILWVqRUpMWHBPYjg1dGNuY2tnZGlXOUMwalhPbW9XakxJanVzZ0xCQURPNHBKSHd3MzB4UnlUMXM?oc=5",
+   "date": "2026-12-29",
+   "snippet": "",
+   "publisher": "News-Medical",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-29T18:52:34+00:00"
+  },
+  {
+   "id": "45b85606026bdc45",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "International Grants for Epidemic Preparedness in Africa: Donor Priorities, Funding Opportunities and NGO Fundraising Strategies",
+   "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOUGVWQS1WaWx0RXI4MXBhQ09tNFdKYVRueUpvYjcxeWluSWoySHZNWDkzMkk5QWFQYmZxbUlZckdvaHBxSnNFS0V5TjhBM3JLRThiYXlJUGo5ZGFJLUFHT05IZ0Y3WDFyT1pjSExILWlyLVJXb0JTR3NjLU9nb1gwWUhPaThocU1LWUd0VkZHY0dVLUgwa2toUENsQkpSaWFXRGxzV0ZRV3F4U0FRVkZ4Z20wTzdJbWxnZU1TdlNQaWo3SlNPZW4weWpVTTMzZndvVl9VMUs2eWRFN3JoNVIxY1ZPdXdkTXV1c1hHY0RFeV9TNHZDOVpOWGcweXZ3QjR0Mm4xVVhjcWhLcTNtaTBJSnRNdVFmTlU0cGZWT1I3UdIBpAJBVV95cUxONE9LX1I1b2VaMERubTA2MmNvQW54aTlZOFhnX29IT2Q1RmJRTnI1YWdtWDRVeFJGbklRX0d5SzhIYVcycjdQVHhuQ256czlLMlNaWnhicHpzLVVmejUyMGxGdVF3ME53Y05PTEwxU192ekYtbWp2R3NJQlpJei1BMnZwSzlHUXAtVFB6M2QzYnFiSGEybmc3SklOcmRLYVpMb1NIQXJuVkVqRG12OEJGYlM0eks5UE1lSlBwX2MtQUJoY1RIWExwenVzS0RJMGtJRFlaS1pESmtGZnhFVUdhaHdxU3FOVUN2bDYzVzlRUTd3eldKZHJfN1NJSGtIVEZvMU1wcWVPOFJpOENJREVFV01jbXByU3BlX09oZzBNWkdOMThh?oc=5",
+   "date": "2026-12-29",
+   "snippet": "",
+   "publisher": "fundsforNGOs",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-29T18:52:34+00:00"
+  },
+  {
+   "id": "0569ffa1a5962147",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Antimicrobial Resistance Diagnostics Industry Worth USD 5.25 Billion by 2034 | CAGR of 4.7%",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOblVpZEVhTkFHZ085b0ozLWttWUFKQUVkZUQyQmZtWmtqQUJCczAtLVFpanpQa0FBUS11U3NpWlhOWGYxRGRObEJ1ZDJJV0gwRTFhaUFGbldaRTh3dnFyaXZhZ0FkZnc4QjVoY0NXbWx5UXh2TjZGRlRVSHhpZTdyOFFmY0s4eE55U1F5YkVlcHd0RU1vWWdyZEpMR0c?oc=5",
+   "date": "2026-12-29",
+   "snippet": "",
+   "publisher": "openPR.com",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-29T18:52:34+00:00"
+  },
+  {
    "id": "ce667b11cd94c77b",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -350,6 +389,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-28T21:31:23+00:00"
+  },
+  {
+   "id": "a1be13162ac14065",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Phenotypic Resistance Indicator Reagent Market Forecast Points Higher by 2035 on Rapid Diagnostic Workflow Adoption - News and Statistics",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPcXBOSGVqTklNNWZvNFp4aE45N21rY0p6NjllUHhxOGF1ODU0cGowRUhQbmdmS2tqWFpENnVLdTZFUUVlNkZXVkxzLXBOZzNkbFM5QlcyU1ZmVHpkMEZpS0R2TnkzaDdhbTB6eU1jVlVyY29TMXhJNHZCdTFDMVl3NlI1UnVmVjhWM2F4Z3BKTW5hMi1SelRSZHVmSWdPeGwyZEpfbG5CX3VTSG0wei0yRzQtYmsxU3JIWGFsamQyWU5palVxLVRMd0czV01EYTZOcEtGRU4zVjlZSFJOYllidThhb051aEE?oc=5",
+   "date": "2026-12-27",
+   "snippet": "",
+   "publisher": "IndexBox",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-29T18:52:34+00:00"
   },
   {
    "id": "cbcb76cbee57da86",
@@ -441,6 +493,19 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-12-28T21:31:23+00:00"
+  },
+  {
+   "id": "591a64f7de2aa908",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Mediinfra Wins Global Health Grant for Rapid Ebola Testing",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBxS2JwN0xOZENEUE1kZzRHSm5NbExtMEtraWNyRE56UjBzWkZPMmR5enJrSDVKZmhjdmUwSTBXOHd3RnRtMHZiaXVmdll4TklJX200YlhUd25SSlNheGhPZzdn?oc=5",
+   "date": "2026-12-23",
+   "snippet": "",
+   "publisher": "동아비즈니스리뷰",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-29T18:52:34+00:00"
   },
   {
    "id": "da197542bccf3e76",
@@ -2872,71 +2937,6 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-11-03T15:41:14+00:00"
-  },
-  {
-   "id": "b9ba0cfb266fba1a",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Edwards Wins FDA Tricuspid Repair Nod, Medtronic Posts Strong Ablation Results, and Stryker Expands Shoulder Portfolio",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9TdjM0aW5mQm5MUHdwTGZyazNkT0ZiNUctTlBIZElpUVlMbHJhbDBSc3dnaC15VkJoS01yQVMwWXlhSGVNdjVjV1lhQ2FhTFhNVTFJTEd5cG1CTzBWV2F5N3Z6dUhIR1ZlOVYzQzMxSWFibkhZX2VNbmpNeFYtUQ?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "MedReps",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-03T15:41:14+00:00"
-  },
-  {
-   "id": "a5469a69d0c1b2dd",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Tech Roundup - Nov. 3, 2026",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1XVkoyaVpSN1daa2VRSmY3Q2J5RVlRaFdEb1E1clhtNUd3N29KY181cXZkVkpNSnAtVjc1TFg3TWxVX0xPVjdOWHN4aFJYRVhndzRQdXBoVWk2YVBmbjQxX2FPTXI?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "Taproot Edmonton",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-11-03T19:44:58+00:00"
-  },
-  {
-   "id": "2b46f2887bb9d4a2",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Cepheid Receives FDA Clearance for Xpert® Hemorrhagic Fever Panel Test",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVWx4bldSWGt4TXBNSHJoaVlCZU1HdnJUeGhINFFsc3dKeWlJX2hmRTUwSGdZU2duMDhfNUFwR20yNWI0V1ZfcFJFM1g2RWtuc1dyVWJjXzZBclctRE4xTUtRbXg3X2VrenM1aTdueDBJWVB6MWVpRElGRmxpMXl2enl0WFNjWEc0NVd3Z2tUN0tiYnBrNVZPUVQxdmg5QQ?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "Yahoo Finance",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-04T19:52:46+00:00"
-  },
-  {
-   "id": "3e6a191087630cd4",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "This Data Center and Storage Stock Just Raised Its Dividend by Nearly 17%",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdUloNTFwM1lyUGI1X2VmZlcwNmJ3ams2XzgwMEozOHVldWNNaUJYNTdldEJjU2NRS3BncUstWnVTVkNxbFlLY2ZWM254eFNsS05CTVNwWlNWeHZ2OXhab0sweng2dzR2Y2pSUE1yUXNJNWpQa1p3VlNlVzVXWHREeDBNdkNVUDc4UHF5aUVuZ1J0ZjlSa25Yd0FkZGFWRVk2SkgtaS1vQnAwYjdZbjdZdVkwb1hWdEU?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "Barchart.com",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-11-05T19:47:14+00:00"
-  },
-  {
-   "id": "87c6b42267045358",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Clinics On Cloud Raises ₹120 Cr at ₹600 Cr [2026]",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNnctQmxoZ2ZULWc4LXNqYWl4bkFCNlJxU1lwS3h5RmJ5djV1NFR3QXkzZEY0WG5GcEpabTVpeEpsam5yTUpaaDl2OWt3eF80UWFHaHZhbnhKTTNkVDVzOWpCbVRQYUpOelpYa1Q0WWR6ek5tdDlFRlFvb1VqQmZvcm1acEVCWHlYLW5WOEdXLTJ3TlhI?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "shattered.io",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-11-06T11:43:55+00:00"
   }
  ],
  "scope": {

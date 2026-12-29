@@ -10,7 +10,13 @@
   "event": true,
   "event_key": "NCT05792020:Study completion",
   "first_seen": "2026-12-08T20:23:51+00:00",
-  "signal": []
+  "signal": [],
+  "tags": [
+   "BrainBox Solutions"
+  ],
+  "ids": [
+   "19d08c4613254f6c"
+  ]
  },
  {
   "id": "ea9b14f4fde211b3",
@@ -49,7 +55,13 @@
   "event": true,
   "event_key": "NCT05792020:Primary completion",
   "first_seen": "2026-12-08T20:23:51+00:00",
-  "signal": []
+  "signal": [],
+  "tags": [
+   "BrainBox Solutions"
+  ],
+  "ids": [
+   "e8c3c4d2ed06a2d4"
+  ]
  },
  {
   "id": "83f30cefae510848",
@@ -92,6 +104,21 @@
   "event_key": "NCT07680335:Primary completion",
   "first_seen": "2026-12-08T20:23:51+00:00",
   "signal": []
+ },
+ {
+  "id": "721de3b664b31629",
+  "competitor": "ACON",
+  "source": "News",
+  "title": "Can You Still Use Home COVID Tests After FDA Emergency Authorizations End?",
+  "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTVJjdnhfM3FrR1NKZ2dvZS03RUw1MUpFV0RTQzlDNFZwOWFJYVZaamhxWFU3U2I5ZGRuVFRqTl93dThLWFB2b3lqWjJMcGFnelZEdWg0S2tQRU5xd0FVV3VkNkpFb1A0LWU4U0ZwbThDUFNIYnR0NllSN1FSeUNMcG5QaGhGNlN4RnEzQ1FMQXhmTjRNV25FU3R5S096OEY0SFE?oc=5",
+  "date": "2026-12-29",
+  "snippet": "",
+  "publisher": "Law Commentary",
+  "query": "\"ACON Laboratories\" (FDA OR \"point-of-care\" OR TBI OR acquisition OR launch)",
+  "first_seen": "2026-12-29T18:48:43+00:00",
+  "signal": [
+   "FDA"
+  ]
  },
  {
   "id": "6ca48c64a5b2bcf8",
@@ -7459,7 +7486,13 @@
   "snippet": "NCT05792020 · lead sponsor Medical University of South Carolina · updated 2026-05-22",
   "stale": true,
   "first_seen": "2026-10-08T16:08:31+00:00",
-  "signal": []
+  "signal": [],
+  "tags": [
+   "BrainBox Solutions"
+  ],
+  "ids": [
+   "92704be7b6d1f619"
+  ]
  },
  {
   "id": "d98b187a1fdac825",

@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-29",
+ "generated": "2026-12-29T18:52:35+00:00",
+ "title": "NanoDx Competitive Digest",
+ "items": [
+  {
+   "id": "721de3b664b31629",
+   "competitor": "ACON",
+   "source": "News",
+   "title": "Can You Still Use Home COVID Tests After FDA Emergency Authorizations End?",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTVJjdnhfM3FrR1NKZ2dvZS03RUw1MUpFV0RTQzlDNFZwOWFJYVZaamhxWFU3U2I5ZGRuVFRqTl93dThLWFB2b3lqWjJMcGFnelZEdWg0S2tQRU5xd0FVV3VkNkpFb1A0LWU4U0ZwbThDUFNIYnR0NllSN1FSeUNMcG5QaGhGNlN4RnEzQ1FMQXhmTjRNV25FU3R5S096OEY0SFE?oc=5",
+   "date": "2026-12-29",
+   "snippet": "",
+   "publisher": "Law Commentary",
+   "query": "\"ACON Laboratories\" (FDA OR \"point-of-care\" OR TBI OR acquisition OR launch)",
+   "first_seen": "2026-12-29T18:48:43+00:00",
+   "signal": [
+    "FDA"
+   ]
+  },
+  {
+   "id": "a346fe389c699d45",
+   "competitor": "QuidelOrtho",
+   "source": "News",
+   "title": "QuidelOrtho Corporation Market Cap – BX:QL1A",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1zdUV6eWxtTzZXNmpFMGFYS2x1R05TcDcxcUhubnJTLWpzYmYyTUR5Szc0X29tazdkN3lNM1ZzdzhGc3pIVEh1eEZGeFYwM2FjTjV1VUVrdDBRcGhscnBBZ0NqVldaQjZNam5yMEEyVVcxdlc1?oc=5",
+   "date": "2026-12-23",
+   "snippet": "",
+   "publisher": "TradingView",
+   "query": "\"QuidelOrtho\"",
+   "first_seen": "2026-12-28T23:57:04+00:00",
+   "signal": []
+  }
+ ],
+ "brief": null,
+ "brief_html": "",
+ "brief_emailed": false
+}
