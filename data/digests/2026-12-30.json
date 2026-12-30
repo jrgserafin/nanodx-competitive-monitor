@@ -1,0 +1,187 @@
+{
+ "date": "2026-12-30",
+ "generated": "2026-12-30T18:29:27+00:00",
+ "title": "NanoDx Competitive Digest",
+ "items": [
+  {
+   "id": "ad43b948a7fcbd4a",
+   "competitor": "ACON",
+   "source": "News",
+   "title": "Top 10 pediatric FDA news stories of 2026: Approvals, clearances, and warnings",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNT3pQQzNkd3hwbG95QzlraUtmdklkQzBXLUVJOGI5ekVpaXpjS242V3NEUFlNT1hISURzVExQVENtNHhZTWIxNmtyU3M3YU1sWUh2aWtpc0NESU1NZ0V3Q3RUUnJEVXZ6alZHUFo1V3RXT2tjR0dmYjZfLU1GRjVKa2VqeWFOOU5NckE?oc=5",
+   "date": "2026-12-30",
+   "snippet": "",
+   "publisher": "Contemporary Pediatrics",
+   "query": "\"ACON Laboratories\" (FDA OR \"point-of-care\" OR TBI OR acquisition OR launch)",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": [
+    "FDA",
+    "clearance",
+    "approval"
+   ],
+   "alert": true
+  },
+  {
+   "id": "a0616c630ae1eeea",
+   "competitor": "Lab reimbursement (CMS)",
+   "source": "News",
+   "title": "Abbott shares rise 4% after CMS hikes Cologuard Plus reimbursement by 26%",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUElQMXZlWkpxVWczTEhiMXNqbWpRbGNGUk5YU1BUckNtYUhVMDZRZzIySHBhYTJxM19RQmllU0tVcHFmUnI2dUYyODlJNlhMVGJ1dEpPbndYYnBFdS1pZ1hackt1WWx1bGo3ZEJZTV9HY3prUUtINjBQcDV1TC1Zb1ppdkd2eXdOWFp4YXlkM1lYN3Fzak0yMzAzNzF2N0FvdFdsRTZGTUZhanhxR0g0ODQzSWFoWGVHYUpHb0U0XzJobFl6bFRB?oc=5",
+   "date": "2026-12-30",
+   "snippet": "",
+   "publisher": "Investing.com",
+   "query": "CMS \"clinical laboratory fee schedule\"",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": [
+    "reimbursement"
+   ],
+   "alert": true
+  },
+  {
+   "id": "9fb03d15a4214e1a",
+   "competitor": "Point-of-care & capillary sampling",
+   "source": "Publication",
+   "title": "Clinician perspectives on point-of-care biomarkers and artificial intelligence for mild traumatic brain injury in UK emergency departments: a reflexive thematic analysis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43254580/",
+   "date": "2026-12-29",
+   "snippet": "Emergency medicine journal : EMJ. Smith BG, Hobbs L, Kohler K et al.",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": [
+    "point-of-care"
+   ]
+  },
+  {
+   "id": "c25d382dfdb9c60c",
+   "competitor": "BrainScope",
+   "source": "News",
+   "title": "iMediSync",
+   "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFA3aUpDQ3lhQTZrbXNPOERPTThTT2FMWjNzR2ItV1NJdXRpaTdNZFBnZXpVSUlWdHBjX3liNndPdUlqeWM?oc=5",
+   "date": "2026-12-30",
+   "snippet": "",
+   "publisher": "yespress.io",
+   "query": "\"BrainScope\"",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": []
+  },
+  {
+   "id": "15f45c9858d20bc5",
+   "competitor": "Hotgen",
+   "source": "News",
+   "title": "Hotgen Biotech's Affiliate Yaojing Gene Licenses Heart-Targeted siRNA Drug Overseas, with $28.5 Million Upfront and Near-Term Milestones",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9hM0RFd2JuN2F5cTNnaHRGVDJCcklLWk9BRFA5NVhDbV85eU96MXpvV1RmbS14bEZGeDBEWWdYQUJPeDlrR1NsaTZsUHdmbHlQOUMxaFAtQmk1RVhpQ090MzNwck5uTzVoX0ZMSDhiNTFEVnBWT0E?oc=5",
+   "date": "2026-12-30",
+   "snippet": "",
+   "publisher": "BigGo Finance",
+   "query": "\"Hotgen\" (FDA OR \"point-of-care\" OR TBI OR acquisition OR launch)",
+   "first_seen": "2026-12-30T02:58:58+00:00",
+   "signal": []
+  },
+  {
+   "id": "ab4512d9f6f936a2",
+   "competitor": "Lab reimbursement (CMS)",
+   "source": "News",
+   "title": "Medicare Boosts Cologuard Plus Rate 26% to $745, Lifting Abbott Shares",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBiQ2s4TjdFSllPWmxaQ3AyOC1UbElPUk1teFpUeGtSTWVlbVZIUG0tdmczSFRLQW5wLUJqZFZES0N2UUV4czU0VDBlSVo5NXliN081Tmd6RnZEb0c3blAxeGRqZXdIcjhkSm1iMkhKVktPTGRzQUE?oc=5",
+   "date": "2026-12-30",
+   "snippet": "",
+   "publisher": "BigGo Finance",
+   "query": "CMS \"clinical laboratory fee schedule\"",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": []
+  },
+  {
+   "id": "733d8de65e162985",
+   "competitor": "Lab reimbursement (CMS)",
+   "source": "News",
+   "title": "ABT Stock Rises on CMS Cologuard Plus 2.0 Pay Hike",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVWZpbS1yZ0ROM3JQc29pMXhnV25XcEo3dW1kNGxCeF9zVmh4cmo0X0JXQUN4RFBtSGJJS3M2bHFlendxdHgxRlE1cW1uZjJaSkRDQTZIMGZUZUFDd05OZmdzRWtPd2J3Wi1MMWtZMFNnendzVEFfV2NaVG5DQXg2cGNUVk5kY0Vlbnl6YXRmVVA5UQ?oc=5",
+   "date": "2026-12-30",
+   "snippet": "",
+   "publisher": "GuruFocus",
+   "query": "CMS \"clinical laboratory fee schedule\"",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": []
+  },
+  {
+   "id": "be22f124f175442c",
+   "competitor": "Lab reimbursement (CMS)",
+   "source": "News",
+   "title": "Castle Biosciences stock rating reiterated by Roth/MKM on CMS pricing clarity",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQWUhMVUdyMFZieHViNGc1aFk1MlFOd19XcjBfd1hONzNsVFNoMmh5VzRYRGxQXzZPOWtMWlhRV3VFY0dUdmNOTmVHZ0hiYWZaLWdUV0hBc0lSTUxQb1h2Mng5bjN3ZXVMcmRZdWNoRjdBWFRtWVVIbjlJVUstc3d0ZFdiX3VXd2Y3MU9XT0l4WXN6dDNHMHFvUTFUTmZEdnNaMklYazRQOHpWM0RfSXRDNjg0Q2h0NHh2eUk1S1dXN0VmZjBVZzJGdXFtbWxTQklPdjFj?oc=5",
+   "date": "2026-12-30",
+   "snippet": "",
+   "publisher": "Investing.com India",
+   "query": "CMS \"clinical laboratory fee schedule\"",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": []
+  },
+  {
+   "id": "4fdb8f9a0b1ea16e",
+   "competitor": "QuidelOrtho",
+   "source": "News",
+   "title": "QuidelOrtho Lobbying Profile, 2025",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRmtNXzFNWmI1Y25zZ2g3eHJpRzQyVS1uTWt1eExwT1o0U2gyWHVnUmowSTg2dHNZZWlGY18yeW5MVlhsNHk1TThlVUpqXzZweHhIQXFscVByMXpsMFdNRC1SQ04yNkYtb3l6U2t6dV9GNHpRTWp5cEdRQlUxZUMtUHZrLVhaTU1q?oc=5",
+   "date": "2026-12-20",
+   "snippet": "",
+   "publisher": "OpenSecrets",
+   "query": "\"QuidelOrtho\"",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": []
+  },
+  {
+   "id": "bc14e8df75498616",
+   "competitor": "QuidelOrtho",
+   "source": "News",
+   "title": "QDEL: Quidelortho Corp Latest Stock Price, Analysis, News and Trading Ideas",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5veFJhSW9Eam5xdUdWMzFCejVZOWdQZDh5Wkd1ZG9RVkxpS0xGcjFaNDlhSTdzdk4yOWRyZG4zLXVRZlloVWtBYXhB?oc=5",
+   "date": "2026-12-27",
+   "snippet": "",
+   "publisher": "Stocktwits",
+   "query": "\"QuidelOrtho\"",
+   "first_seen": "2026-12-30T02:58:58+00:00",
+   "signal": []
+  },
+  {
+   "id": "f767d3ce6c5aacf1",
+   "competitor": "TBI diagnostics market",
+   "source": "News",
+   "title": "Gisborne researchers get $2m to study lasting brain injury symptoms",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNZ21HM1ZXNDlUZG9CcGpMNkF2Qk4wR2s0RXhseENhWm9MYWNaX29mX2lxYjVlUTRuODlUU0pmRXMtZGVDZmV2UUlDLUJtTWNLRkI0b0M4VGVVb3hNa1NEQWYyR0NXMm8yb2RkNDFYbEhYWVJYU0JTeEpnNjN0ekFOSTVmWk5ZRmJ1VFlFZWwxZHVBMFlCZlJwZnNVSTVMUVZVRE4xekh2ZXkyTHdfYmcyTU81cWlZWnNQMUV0SXE4RXByVWhTWlV0WEl4RzF0emVrd0VMQU13?oc=5",
+   "date": "2026-12-23",
+   "snippet": "",
+   "publisher": "NZ Herald",
+   "query": "\"traumatic brain injury\" blood test",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": []
+  },
+  {
+   "id": "46e4a29dce45a4c8",
+   "competitor": "TBI diagnostics market",
+   "source": "News",
+   "title": "Study Links PBMC Immune Markers With Edema After Severe Brain Injury",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxONjNlWE9PblE5WWZEUXFSNTBmYVhhQzRGdzJ3TnBRcVBDcHZoajZKUlRxODBvVVpLSnNObDFtQzZPNk5NckVJM3FzbDk3c0E0UXhrdEh1Vno2bm9ab1h6cGxpMFZReFdsaFVWalNjcHhld1JCLWdPQ1JRaHRnVXVmNWhQZGtnT0VUZThFT3d5amNCT2p5YS00aQ?oc=5",
+   "date": "2026-12-26",
+   "snippet": "",
+   "publisher": "Bioengineer.org",
+   "query": "\"traumatic brain injury\" blood test",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": []
+  },
+  {
+   "id": "729242b2858be037",
+   "competitor": "TBI diagnostics market",
+   "source": "News",
+   "title": "BBB Repair Remains an Untested Route to Neurological Benefit",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQldLX1dBWEo4WEdlYTJHZFRIQ1VBVG1VQjJNTUhUQ0ZEbTlrWTAxYmR4MV91d2QwN1RiWFUzTXFpWXhPMGRLNVFHWnJ2N1U1bXNGU2pBeWFZOXN2cUZwdGY3N2RVU2d3RExqQ3JBY0t6dWx2OU1FR3o5d0F4THJYLXFsS2RaU0piQlBEVE1n?oc=5",
+   "date": "2026-12-30",
+   "snippet": "",
+   "publisher": "Bioengineer.org",
+   "query": "\"traumatic brain injury\" blood test",
+   "first_seen": "2026-12-30T18:25:54+00:00",
+   "signal": []
+  }
+ ],
+ "brief": null,
+ "brief_html": "",
+ "brief_emailed": false
+}
