@@ -793,9 +793,7 @@
   "f767d3ce6c5aacf1",
   "4fdb8f9a0b1ea16e"
  ],
- "fail_since": {
-  "TBI clinical guidelines | PubMed: (\"mild traumatic brain injury\" OR concussion OR \"head injury\") AND (guideline OR \"clinical policy\" OR consensus) AND (biomarker OR GFAP OR S100B)": "2026-12-30"
- },
+ "fail_since": {},
  "dq": {
   "since": "2026-12-28",
   "filtered_ids": [
@@ -1148,10 +1146,13 @@
    "e78cbec33c7cf7c4",
    "9edb8eba3e8522b0",
    "055b51141a00afaa",
-   "37d2ddab1b1286ef"
+   "37d2ddab1b1286ef",
+   "51c8eb66c8dbdfd3",
+   "25c6034c21f0c1f2",
+   "3b70e4a71d244d4f"
   ],
-  "checks": 580,
-  "collect_runs": 5,
+  "checks": 696,
+  "collect_runs": 6,
   "errors": {
    "PubMed": 1
   }

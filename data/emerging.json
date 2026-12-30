@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-30T18:29:26+00:00",
+ "checked": "2026-12-30T20:55:22+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -350,6 +350,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-30T18:29:26+00:00"
+  },
+  {
+   "id": "30c1c54cb8ba2a9c",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Review Maps Environmental Costs Across Point-of-Care Diagnostic Designs",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOU3Q2eVcyb0lwX0REdHE1VVU4Y1RZR1kyMldjQ29JY0NKbkVrUXBlbE1wTTJqVVo0VnVubDN0Q2xxc2VMSGtpR0hWaUhnX0lsYjMxQVpfM01tX0hMOVoyRkhsWHhsODJnXzB4YXl1R0NZZUFWTGVGelFKQVQzQnIzTmpHMkkzRXo3aFljSWNJczZiWDlTLWFFR1BVNFo?oc=5",
+   "date": "2026-12-30",
+   "snippet": "",
+   "publisher": "Bioengineer.org",
+   "query": "\"point-of-care\" biosensor raises",
+   "tbi": false,
+   "first_seen": "2026-12-30T20:55:22+00:00"
   },
   {
    "id": "b2a98035278d395a",
@@ -2924,19 +2937,6 @@
    "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-11-04T12:08:07+00:00"
-  },
-  {
-   "id": "1e9a5c6cfabce45d",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Browns QB Watson enters concussion protocol after symptoms surfaced, Sanders could go against Saints",
-   "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxQZUtqVjZodTF4RVBsYzlTZVdZa2RWN25DZ3RvaGRmci1NaFdMTGFuRHZFTDFjSHZKa3ZsMWNibzJxSWotanZLQ0lxM3pWTTRBajdlMV9Ga1F1TXhkbS1iS21ZU0w1ZVM2S2NWQk50ZjNkbW5zVS1DZ1ZBaTRReHpkUGJjTWNEX19lV29IbWJSR2o3NG8xazFzeUNMRm1FQm5FZDJmODZQVkswT2NSNDczbkEyRjBiZFRLR3Zkem0ySDktSGZWNkJKZzdMZmhJYkJRUEoxVDBVa2lpQXl0d1hQR0owQzFpODlvWFp5Tk12ZGQwa3Z2TjZZUVFxMTVaSlN5bnBtOHFZQkpHV3hoZHFQSy01aF9JSFdCODJNTDA0SnV5elFuQV9uN0tWQQ?oc=5",
-   "date": "2026-11-04",
-   "snippet": "",
-   "publisher": "Times Argus",
-   "query": "concussion blood test startup",
-   "tbi": true,
-   "first_seen": "2026-11-04T19:52:46+00:00"
   }
  ],
  "scope": {

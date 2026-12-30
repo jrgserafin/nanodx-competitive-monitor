@@ -106,6 +106,51 @@
   "signal": []
  },
  {
+  "id": "61c1249036047226",
+  "competitor": "Medicortex",
+  "source": "News",
+  "title": "Medicortex International AB (MEDFIN.B) Takes SEK 2.5M Short-Term Loan",
+  "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNX21QQmdRNkxoLS1FdnFHNWdtWEwtR01VbGp0YnJXazBkT212THppdlY3NjVMU1VNMWhjeHdJdl8tdHRPZTNIbk1nOWE5ZVBhejN5RW1RdlRNR0s5Ull6UkRMX3MyWnM2aFNJUklCVmRJajdUdWFTMFFQbGRINVRmd3d1eEpIWVRkcmlIUExrZEotNktVcTVIV25URXh6RTdTU3diR3RoSHlHLUZoTUprNVBaeUhtZERsenVSTzEyQ0RqYzFUZV85Mg?oc=5",
+  "date": "2026-12-30",
+  "snippet": "",
+  "publisher": "TradingView",
+  "query": "\"Medicortex\"",
+  "first_seen": "2026-12-30T20:52:46+00:00",
+  "signal": []
+ },
+ {
+  "id": "5452bfba297e4742",
+  "competitor": "Lab reimbursement (CMS)",
+  "source": "News",
+  "title": "Abbott’s Medicare Reimbursement Hike Surpasses Evercore’s Bull Case – ABT Stock Tracks Best Day In Nearly 2 Months",
+  "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQdTVMbkh6UHpvcXdpMWdfcWpMSThTd05xeFpOQ0RnNXY5djAwNGNLRUg2QllXR3BOYlJZQ3htZ251SjZTbXpod2xmYldncnhsY3BEVVVmVElHZ1ROTnB6eE9GTHNKMmhwNmN2TFVOdHRlTzRrVHZwQXhhLVFrY1ZKMTNLaWVVeU1Pa0FKbW1YZGtPOEZDaTBOcFhLQjI2dC1qc3FHUFY1MHB4Q296WjFMS1dVdnF6bGxOYlh0NkR6QVRzbVEzWWh1RWdGYkd3QUdhTzJsVjZfY3ZxUDVMaXNrN0Z2eE5Db3RLLVJNTFV0bUVadjJYaUw1OWwxVXJBSDdnb3JtQg?oc=5",
+  "date": "2026-12-30",
+  "snippet": "",
+  "publisher": "Stocktwits",
+  "query": "CMS \"clinical laboratory fee schedule\"",
+  "first_seen": "2026-12-30T20:52:46+00:00",
+  "signal": [
+   "reimbursement"
+  ],
+  "alert": true
+ },
+ {
+  "id": "bddcf324416d241d",
+  "competitor": "Lab reimbursement (CMS)",
+  "source": "News",
+  "title": "Evercore says Cologuard Plus reimbursement increase ‘big positive’ for Abbott",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQlBrdHFIMkFXdzJXTlhPT3JZdzVEa2ZabUhnd21lR3R6dEltSXp2ZFdXSmZGUV9NdEg3cTZjYVJZNzNoY3l3cDJlQTM3T19OWEg5Y19UZUhOcE5hNjI1LVphZThaMUxnckNHeDVqMUx4UlRibU5BR3VTMThmT1kzbWRsSWZ1ZlNxTm9Edml0N3NZTFlMVElGWmR4bmhkVDlZcVhHUVZNRVRLUFlyR2FPN0tfTWlraVljUU9MdHVUcWtMRjQ?oc=5",
+  "date": "2026-12-30",
+  "snippet": "",
+  "publisher": "TipRanks",
+  "query": "CMS \"clinical laboratory fee schedule\"",
+  "first_seen": "2026-12-30T20:52:46+00:00",
+  "signal": [
+   "reimbursement"
+  ],
+  "alert": true
+ },
+ {
   "id": "c25d382dfdb9c60c",
   "competitor": "BrainScope",
   "source": "News",
