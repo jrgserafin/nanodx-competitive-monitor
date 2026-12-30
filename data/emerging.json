@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-29T21:36:00+00:00",
+ "checked": "2026-12-30T03:03:43+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -378,6 +378,19 @@
    "first_seen": "2026-12-29T18:52:34+00:00"
   },
   {
+   "id": "768e09a4bad6a491",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Building a Successful Funding Proposal for a 4×4 Mobile Health Vehicle in Rural Kenya (Case Study)",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOZWtHNXNja3g3eUJ6Z1RiSVZsVjFQS1Zrci1OZXprR0hLOTFtY3g5ekhKTmlfYnNpNm1hdHlReE9EYktPMHdyT0xzUmEyNGMxdlZIdUhYWGRobFYzN0pUSmdCZFRkU2dTN1dpQS1lbzJtRHNBMVI5Q2pMZHJPOTlIT0xwbUhtTm9xX3lsMUFpbUxRZkZKTWJ3bEhYc2FKaDJZaDRGcDdYaGJ2bnRBUlprRTFNblRZZEI2b1RmRXh1eEVNai1sZk1RM2hPQjVjTDU4VWRzMGpDZHlnNXlFaC1xa2pmdXNEU2kyaHlYSGJBdlFCWVRFb2hR0gH8AUFVX3lxTE5lQW5nM3RIR0NRa1Z1TWRDUW1RenFVbVNYN1FXNFIwTGNVS2dmUHNFVjhQWXFfT2tiUkxiTEg5cU4wTktoNW9fbElaTlk1UENaQW9MRHNSTnlRM1pIZ1NPZVh6SHhseGZ2cmNtV1kyX3RRQmRFMGVONC1DR0R4RWFtRHZfVEs4cGhBUHd1cWU2YnZqZXRrSzFwcVJjZlJWMEl2a1FBdzRvalo2cFRzQzlESXJXaUNoRi1oSmt1RXd6cVJkTlF2alRBWWZBbmo4bW5DSUpINFdJOUZlUDhNdFA2d09BcDBnai14MndIQms4NU5tbGQ1N2xCYkxJeQ?oc=5",
+   "date": "2026-12-29",
+   "snippet": "",
+   "publisher": "fundsforNGOs",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-30T03:03:43+00:00"
+  },
+  {
    "id": "ce667b11cd94c77b",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -506,6 +519,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-29T18:52:34+00:00"
+  },
+  {
+   "id": "6b7c90f694e0f183",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Will technology developed by an American company be able to test for corona in just 5 minutes?",
+   "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQX1hneEJOV2dRbDJzOXk2Y0daSEIxMVVXS05rQ0NtY0hqckprajNDRnF5WndUd2NBU0RPT0hCOGpvLWkyTjdBTzRtWG83SmVUUUdackdoUjJrcW1YMmVZT2lyM0lqUEFET1ZwcXNfM1ZtQ0lUOFdYQXJzRHA5ZDZqZVZRMG1ERGxSOTczRWxTTHdhZ2ZyMU5ScEtjRkRWUkZ2LWIybFdJSzREcmJreUNNeVNYd1FNejEzZl9uUVl5alpXVUYwY2cxdE1oamxfQmo1QVkwUWpTbVRyekFGN3BUVEpodk90TTVTVjJjbGo2cTBCVEx0N3dnRjNqYzVCcGxUQW8wTjFnV1pFUl9HZHJzYjNXZjFKdEdJYXJyVTV6N0doTmJLLTVEdzZxWWtlZTJVV1B4amxldXlJWFZI?oc=5",
+   "date": "2026-12-23",
+   "snippet": "",
+   "publisher": "TechPana",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2026-12-30T03:03:43+00:00"
   },
   {
    "id": "da197542bccf3e76",
@@ -2911,32 +2937,6 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-11-05T11:46:50+00:00"
-  },
-  {
-   "id": "04a8c172376e941f",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Clinics On Cloud Raises ₹120 Cr at ₹600 Cr Value [2026]",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPNnctQmxoZ2ZULWc4LXNqYWl4bkFCNlJxU1lwS3h5RmJ5djV1NFR3QXkzZEY0WG5GcEpabTVpeEpsam5yTUpaaDl2OWt3eF80UWFHaHZhbnhKTTNkVDVzOWpCbVRQYUpOelpYa1Q0WWR6ek5tdDlFRlFvb1VqQmZvcm1acEVCWHlYLW5WOEdXLTJ3TlhI?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "shattered.io",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-11-03T11:42:20+00:00"
-  },
-  {
-   "id": "37a85699a14c5c93",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Tech Roundup",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1XVkoyaVpSN1daa2VRSmY3Q2J5RVlRaFdEb1E1clhtNUd3N29KY181cXZkVkpNSnAtVjc1TFg3TWxVX0xPVjdOWHN4aFJYRVhndzRQdXBoVWk2YVBmbjQxX2FPTXI?oc=5",
-   "date": "2026-11-03",
-   "snippet": "",
-   "publisher": "Taproot Edmonton",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-11-03T15:41:14+00:00"
   }
  ],
  "scope": {

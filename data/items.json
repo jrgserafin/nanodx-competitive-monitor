@@ -106,6 +106,19 @@
   "signal": []
  },
  {
+  "id": "15f45c9858d20bc5",
+  "competitor": "Hotgen",
+  "source": "News",
+  "title": "Hotgen Biotech's Affiliate Yaojing Gene Licenses Heart-Targeted siRNA Drug Overseas, with $28.5 Million Upfront and Near-Term Milestones",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9hM0RFd2JuN2F5cTNnaHRGVDJCcklLWk9BRFA5NVhDbV85eU96MXpvV1RmbS14bEZGeDBEWWdYQUJPeDlrR1NsaTZsUHdmbHlQOUMxaFAtQmk1RVhpQ090MzNwck5uTzVoX0ZMSDhiNTFEVnBWT0E?oc=5",
+  "date": "2026-12-30",
+  "snippet": "",
+  "publisher": "BigGo Finance",
+  "query": "\"Hotgen\" (FDA OR \"point-of-care\" OR TBI OR acquisition OR launch)",
+  "first_seen": "2026-12-30T02:58:58+00:00",
+  "signal": []
+ },
+ {
   "id": "721de3b664b31629",
   "competitor": "ACON",
   "source": "News",
@@ -131,6 +144,19 @@
   "publisher": "Hoodline",
   "query": "(GFAP OR S100B OR \"UCH-L1\") \"brain injury\" blood test",
   "first_seen": "2026-12-28T21:28:35+00:00",
+  "signal": []
+ },
+ {
+  "id": "bc14e8df75498616",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "QDEL: Quidelortho Corp Latest Stock Price, Analysis, News and Trading Ideas",
+  "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5veFJhSW9Eam5xdUdWMzFCejVZOWdQZDh5Wkd1ZG9RVkxpS0xGcjFaNDlhSTdzdk4yOWRyZG4zLXVRZlloVWtBYXhB?oc=5",
+  "date": "2026-12-27",
+  "snippet": "",
+  "publisher": "Stocktwits",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-30T02:58:58+00:00",
   "signal": []
  },
  {
