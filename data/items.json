@@ -93,6 +93,58 @@
   ]
  },
  {
+  "id": "a416f97dfd9707a1",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "News | Qualcomm buys flex facility near its San Diego campus",
+  "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSVZXZDh6WlNuOFg0OUhOclV5VE9RcjV4bldINWdaVUJ2dGRDR282c01KRXpJaFIzQjJCMUFkUUhEajBjdThPS19pNDhIQUI0dGhZanZ6eVZ4Sm5HcVp2NEFIeVZFa2pFSnFpY1E0SEJIQ0dKbDloODFCV0NvaVpZVmlQSFJMRVlHeDRQUDNtS01WZjVlcDJ5dUV3?oc=5",
+  "date": "2026-12-31",
+  "snippet": "",
+  "publisher": "CoStar",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-31T18:41:42+00:00",
+  "signal": []
+ },
+ {
+  "id": "c25c388b705b2016",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "QuidelOrtho stock leaves S&P SmallCap 600 on December 21, 2026",
+  "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQT3pwVmY2ektXQkYyVm1PenJNdWhqcWFueDBVa3Ewb2RGOFBXXzZLYkR0eTRhOVJ0Qm9yZ3YtOFBxRmlWV1VJRDhqYVlncV9HZ3gxRVA4VW1jOGt3bDg2amwybVZSdlUza3dpWDJpaFFoWE91dG5PVVhlT0VFLXRtN3RzSzB3Q2ZWNjAzaXFBWW9kTVljd1V4TGZMVDVvQkFzUS1yck02SkY3eTdBUlRMb3VaczdmajdRLVFOVmJMM25qUQ?oc=5",
+  "date": "2026-12-31",
+  "snippet": "",
+  "publisher": "AD HOC NEWS",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2026-12-31T18:41:42+00:00",
+  "signal": []
+ },
+ {
+  "id": "03e81a80501a9504",
+  "competitor": "Lab reimbursement (CMS)",
+  "source": "News",
+  "title": "CMS Increases Medicare Payment Rate for Lucid Diagnostics' EsoGuard® to $2,089 per Test",
+  "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNM1NZb21Rb1ZOV3pMRWhZbXpDSkJPQ2ZJQXBpaHFZWDFTbmpmLTVFTXBVVzlwbFNjeVl4YlFSUVNfMTJxSVoyOXMxX2tZUmx5ZFJoN2t4NTNrS0hIUWhBVkFaX0dpQU92N1VDNlRJV1czVnpBMHkwWjVEeWI1dGdzYjJTRFAyaWRGX0Qta3lSeWlycGV0aTRJNzFaYm9adW91alc0RW9GOFp6ejVpdWtiUmFvWkdCaGZsNGRVbl9QVVpQMkpvbnEzU2hxdURwbHJiUlFaTmNOVQ?oc=5",
+  "date": "2026-12-31",
+  "snippet": "",
+  "publisher": "PR Newswire",
+  "query": "CMS \"clinical laboratory fee schedule\"",
+  "first_seen": "2026-12-31T18:41:42+00:00",
+  "signal": []
+ },
+ {
+  "id": "afecc02f7517c788",
+  "competitor": "TBI biomarker evidence",
+  "source": "News",
+  "title": "Alzheimer’s Blood Tests: What Biomarkers Can and Cannot Show",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSzhMQXZaYTFpV1ZoWnlING5LQjlWR1Q2a0FCSjYzOGhTbklaSUtHOTRLalBFNndzdkljRmdaUnFyUDg2OW9OQlpnRVlwN0JPak9MUk4tTG56Mm1KcERCelo0UGxESWM0dmtxSU9IUDhqZFB1MWJJWDhBQmVoeUx4eVVndWl1N3FycVV2b0RFMHU?oc=5",
+  "date": "2026-12-31",
+  "snippet": "",
+  "publisher": "MedicalResearch.com",
+  "query": "(GFAP OR S100B OR \"UCH-L1\") \"brain injury\" blood test",
+  "first_seen": "2026-12-31T18:41:42+00:00",
+  "signal": []
+ },
+ {
   "id": "72057cd103d9431a",
   "competitor": "Quanterix",
   "source": "Clinical trial",
@@ -103,6 +155,32 @@
   "event": true,
   "event_key": "NCT07680335:Primary completion",
   "first_seen": "2026-12-08T20:23:51+00:00",
+  "signal": []
+ },
+ {
+  "id": "baf7163fc2f8a7a2",
+  "competitor": "Medicortex",
+  "source": "News",
+  "title": "Medicortex takes short-term loan of SEK 2.5 million",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOF9zb24zbV8zRVVRamlxaW5HbWFib0c1eDdUSjBHNzVnemwtM0FPbGg1Qm9xdWd3bWpOM2dhUXNXMnJ3VlAteDBTY0VObVBKYThmT2tZOTJxTnA5NjFRX1c3blNsZDBNV0NoTEZJX2pFU0dGNENXMzFuRWlCTnZyRVBMLVVUWmN5NGNEaGJ4WGYtQzNUd2xvSnRmTDBKYjk3MVFpLUdzUEQ0NmJjeGtMTUlGRWFUTHM4?oc=5",
+  "date": "2026-12-30",
+  "snippet": "",
+  "publisher": "TradingView",
+  "query": "\"Nosium\"",
+  "first_seen": "2026-12-31T18:41:42+00:00",
+  "signal": []
+ },
+ {
+  "id": "ab5b4752963562f1",
+  "competitor": "TBI diagnostics market",
+  "source": "News",
+  "title": "Belgian Study Maps Eight Pediatric Brain Injury Care Pathways",
+  "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQR29CVEVoMWw3X3RVXy1wZjlPb1RDWWtTTWdzUVBmeW1HdTN6UFF5ZDhLTUxLNEZSWWplV294WTUyR2pIWTR4MVBaUTd2cDZ4c04taEZfMUFQRWVzUzU3NEdBbEZaeS1HMm1vbWVKZnBJcDBJai1GVU50amtNRFJaakRqbzQ0aU5mUVl5R0FiTQ?oc=5",
+  "date": "2026-12-30",
+  "snippet": "",
+  "publisher": "Bioengineer.org",
+  "query": "\"traumatic brain injury\" blood test",
+  "first_seen": "2026-12-31T18:41:42+00:00",
   "signal": []
  },
  {

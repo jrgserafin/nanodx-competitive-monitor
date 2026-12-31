@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-31T03:05:59+00:00",
+ "checked": "2026-12-31T18:44:22+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -338,6 +338,19 @@
   }
  ],
  "news": [
+  {
+   "id": "71df716d7b7dbf7a",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Alere",
+   "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTFByQUxrX0dlZ2wxUG1PQXkxVkFlcHdLUFJqS18xdmZ0Y1FTUGJ4eXFRV1BKNldYcWhEWC0yVkx3?oc=5",
+   "date": "2026-12-31",
+   "snippet": "",
+   "publisher": "yespress.io",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2026-12-31T18:44:22+00:00"
+  },
   {
    "id": "cc1dc274bd72831d",
    "competitor": "Emerging (POC)",
@@ -2924,19 +2937,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-11-05T19:47:14+00:00"
-  },
-  {
-   "id": "24897dcb7de5bd02",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "From Molecular Glues to High-Iron Peas: Discovery Spark Welcomes 10 New Science Start-Ups",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNW1WZVRWcTdHajIzb0JIX3VqejdWdFZNQjRXNWpkdFFsbDR6NldxckdPMnBvQWJBdkJFakxLdktZRV9SOHZYSTBLWWMyajlGdlZfUnJjc3dCNHA4NVZ2VWxJR2ZOTWJ2RDdfZEhYeW05RDhpd3JoQ05sTTJ0eERURndYSzdaeE1QdW5xNkF0SzRJUGJ6X1hhODNVZ0Z1UllZMmQ3eFdiTmlwdUtVTE5NdjBOOE8?oc=5",
-   "date": "2026-11-04",
-   "snippet": "",
-   "publisher": "UKSPA",
-   "query": "\"point-of-care\" diagnostics startup funding",
-   "tbi": false,
-   "first_seen": "2026-11-04T12:08:07+00:00"
   }
  ],
  "scope": {
