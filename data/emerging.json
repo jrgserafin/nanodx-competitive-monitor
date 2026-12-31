@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-31T18:44:22+00:00",
+ "checked": "2026-12-31T21:04:15+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -870,6 +870,19 @@
    "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-12-25T17:45:19+00:00"
+  },
+  {
+   "id": "bef3512f34af08e8",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Hyperfine - Portable Brain MRI",
+   "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9xWVQyT05ac3RZZE1Ta1VoMmJ5ZllDRUZCXzluU19UdFlQbU1uLTF6a0FoREhXeUJoSmFCS19UalBBQ0U?oc=5",
+   "date": "2026-12-18",
+   "snippet": "",
+   "publisher": "yespress.io",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": true,
+   "first_seen": "2026-12-31T21:04:15+00:00"
   },
   {
    "id": "191e1c48b77dac38",
@@ -2924,19 +2937,6 @@
    "query": "\"point-of-care\" biosensor raises",
    "tbi": false,
    "first_seen": "2026-11-05T15:51:56+00:00"
-  },
-  {
-   "id": "49d03081d5c57ad3",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Molbio broadens diagnostics with radiology and digital pathology",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTndmQk1BQmtqdDB5NTZ2NFMyTXJQZm1zYlRBazRfb2FiS3pZcDM2eUVlSC1nQzFjVFcybXhiQ2ZEZHNYVm1wcGpUZlY1Qm5pcndYcURIbEFULUVhLTg3Um5rMk13Y2drMVVPVXRScXFQSW1ZNVl0elNNYWZVTm41TWtRc2hualJPZDFoN0JySEhpUThSMUdZd3NIdTdvSFFKV1VnajctMnlpcU5ZbHFBYWl1b2Y4dFYxYloza0VzZ1o?oc=5",
-   "date": "2026-11-05",
-   "snippet": "",
-   "publisher": "Multibagg AI",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-05T19:47:14+00:00"
   }
  ],
  "scope": {
