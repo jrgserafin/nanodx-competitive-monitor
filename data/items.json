@@ -93,6 +93,19 @@
   ]
  },
  {
+  "id": "2a9cd1f9421c8755",
+  "competitor": "QuidelOrtho",
+  "source": "News",
+  "title": "Caught Out By QuidelOrtho (QDEL)'s 72% Fall? Here's What Bears Saw",
+  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNaU1ncHlmekNscmdhRU05NTFsbGhjSTBGT0xwamZpemJUN1l1cHdYcWd1MC1abUQ1eVNVanlPb0R5c016RWJLYTFwMF9QaEFWNmhQaVhTZmRKbFpNX3BSUmpMZGZBRXVfQm9iM0lvNXpDb3JERTNDMjY2QndqOEs2Xzl4Y2RqWGF4Qzc0MHpjTW1BWFBoRTVlNGFuUm4?oc=5",
+  "date": "2026-12-31",
+  "snippet": "",
+  "publisher": "Yahoo Finance",
+  "query": "\"QuidelOrtho\"",
+  "first_seen": "2027-01-01T03:12:33+00:00",
+  "signal": []
+ },
+ {
   "id": "a416f97dfd9707a1",
   "competitor": "QuidelOrtho",
   "source": "News",
@@ -155,6 +168,32 @@
   "event": true,
   "event_key": "NCT07680335:Primary completion",
   "first_seen": "2026-12-08T20:23:51+00:00",
+  "signal": []
+ },
+ {
+  "id": "382bd268b78ddc83",
+  "competitor": "Sense Neuro Diagnostics",
+  "source": "News",
+  "title": "Skanska Signs $70 Million Contract To Build University Of Cincinnati STEM Facility",
+  "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVERPaHk5NmtYNWE0Q1EwajJQNmVnRk5xS09YNi0zUUUzb1lWNmZWQTFOaVFYeWZ3V0ZkT0pfWHV1NG9yVVRMdW94NGF5UThzbUZFVURVcjVRck1zbVQ5OTRHelpIZ3hsTkIxM3pvaXhvQ2pPX080QWhodF8xRUZyS01YeFY5SVVKLXJjLUpnUkdIdEVIdjVzUFVzREoxYWZGbGN3?oc=5",
+  "date": "2026-12-30",
+  "snippet": "",
+  "publisher": "Pulse 2.0",
+  "query": "\"Sense Neuro Diagnostics\"",
+  "first_seen": "2027-01-01T03:12:33+00:00",
+  "signal": []
+ },
+ {
+  "id": "ba2ea3c29f6fca32",
+  "competitor": "TBI diagnostics market",
+  "source": "News",
+  "title": "Aviv Clinics - Hyperbaric brain health clinics",
+  "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9CS0xsdC14X1hzU2FaOHlSY1J1MmJ4dVFGRkZSWE1rU2l1bjVCUTN6d1RfR0dhZDA2LXJ2dnllQzd1a24zQ0hj?oc=5",
+  "date": "2026-12-30",
+  "snippet": "",
+  "publisher": "yespress.io",
+  "query": "\"traumatic brain injury\" blood test",
+  "first_seen": "2027-01-01T03:12:33+00:00",
   "signal": []
  },
  {
@@ -434,6 +473,19 @@
   "signal": [
    "FDA"
   ]
+ },
+ {
+  "id": "11fbad7a5499f012",
+  "competitor": "TBI diagnostics market",
+  "source": "News",
+  "title": "2026 in Review: Johns Hopkins Medicine Neurology and Neurosurgery",
+  "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5ESXdQMkJDTktLMEJWbWRGeE5ZdmctRnhuLV9vZXhVbndPV1FTb2RhYlAwV0hwR2ZNNjBSTS1BeGVsdjVaeHMwSFlhREVjeEtTdUZmemlydnJDRmdHMG80ZGQteWVRU29zeHJuX28xOG1zMEJ6eGZZV21ObFBJV00?oc=5",
+  "date": "2026-12-25",
+  "snippet": "",
+  "publisher": "Johns Hopkins Medicine",
+  "query": "\"traumatic brain injury\" blood test",
+  "first_seen": "2027-01-01T03:12:33+00:00",
+  "signal": []
  },
  {
   "id": "82b6d180df816650",

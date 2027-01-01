@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2026-12-31T21:04:15+00:00",
+ "checked": "2027-01-01T03:15:05+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -352,6 +352,32 @@
    "first_seen": "2026-12-31T18:44:22+00:00"
   },
   {
+   "id": "07b7e288f2429860",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Microfluidic Products Often Falter When Lab Designs Meet Manufacturing",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNeUp2VGhvY3F2WmtqU0ltRkJBTEFfN3N2WUNkcTlFU3U2eWlJUTBiVkhvYUpTZWVGN1JmOV9yM0NsRG1janlWN1VLal9FcHVoT05faHc0bGRKVjFNSU1Fa2gyVk1JZVh4RzlOcUg2WmM5S29VUlR3d2ZZaG40clNKdFZMdkRKQWJPUlpPWGEtMnUzbXpERnVocE9ZOA?oc=5",
+   "date": "2026-12-31",
+   "snippet": "",
+   "publisher": "Bioengineer.org",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2027-01-01T03:15:05+00:00"
+  },
+  {
+   "id": "256cee41d91c5df1",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "CNXU - Conexeu Sciences Inc. | News",
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNTG4zRTlxY3ZSU0tQMGJHVXF5d1EwZF9RTmhxdkJqVlY0R1NYcTc3YTJ3SndpSlJsZTVHMGh0VzhaX3MwN0VFME1wZ3c4M19HNEpVcWZtS21ETXpsOXhDdXd3RVc5d01SaThZUVZ3Nk5STlVURGVRZ0FTNGFRVlZtX1p6aUNKWkltZ3Rpa2U4ZnJoRTgta0lKeVpXdDZpaV82ZzQwSUpGbEJoeG9HVTZyMFVjWW5GS0phWEdmWGRWMWlOMWxiYXJpdDl5SjNia192N3hhN05nZ2NscjZYVy1SZUcwN3ZoVGxoNEtkNEZURk1ZUUFEblBFLWthMUtWNkZaSjFtUGx1MA?oc=5",
+   "date": "2026-12-31",
+   "snippet": "",
+   "publisher": "OTC Markets",
+   "query": "\"point-of-care\" test \"FDA clearance\"",
+   "tbi": false,
+   "first_seen": "2027-01-01T03:15:05+00:00"
+  },
+  {
    "id": "cc1dc274bd72831d",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -441,6 +467,19 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-12-30T03:03:43+00:00"
+  },
+  {
+   "id": "c74cb223a10d7812",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "List of 82 Women Health Startups in India & Market Trends (Dec 2026)",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWWtsYzJYcDlaQlFPQm9lbXlPTEF4LXJrMnB1QldrTFVVNjBKc0ZzUnBqc3lKRUZQd0ZtMVpsaEhpUTRrRC1UNzJfUFNjSVJDUXBjb3hHYUVzam1QWEFabWZfYlpTNF93aW1LbFJZN3FxQ3ZvREwteFBFQ1RXSU5CWGcwOEJNVGpsbXhxTnE1UWU5cjJmWHZRWjhEWnIwZ1BXNzJXZTRpZ3o?oc=5",
+   "date": "2026-12-29",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2027-01-01T03:15:05+00:00"
   },
   {
    "id": "ce667b11cd94c77b",
@@ -2898,45 +2937,6 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2026-11-16T23:41:02+00:00"
-  },
-  {
-   "id": "8e634b233251996b",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Device Makers Should Start Preparing For FDA GenAI Oversight Now, MethodSense CEO Says",
-   "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOU0JvZW5yVEFFd18zZFlzSGp4UldJU01jd0N4ZXp3ZHA0azBqdFV3ajEwTS1BNFY5UERBbXBxQWM0dzk4TzdJY1FrWURyZ0xHekd2UVRYdy01QTh6OURuTDlqRGJhei1xRjdkb092R2JRWVdLVTlBcEp6ODVUSmotLWpPU0o5Szh0eW4wOThZWFNVUDdEZDhqdzZzeThRLUkycHRQcTZEbnlrdUlTdy1XVVVEZnFER3dVUVlqTzZGMWNpUEpZNDEwejg2TENJRXJVdmRaLUZjSEcwSHNLaU9UaC02eTI5Y0hab0dySnpIQ1NBMW1Rdy1KaUFPenlRRDlFOHlZUng1UHhPSmtYWmpZWV9OVFZVcTA?oc=5",
-   "date": "2026-11-06",
-   "snippet": "",
-   "publisher": "Medtech Insight",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-18T14:20:15+00:00"
-  },
-  {
-   "id": "be29847ce311e02f",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Nucleic Acid Testing Market to Reach US$ 27.01 Billion by 2035 as",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQV3ZoQ2FIcTdDaXktUkEwbHZKb0hTZ3dQWFdNc3VwanRLYVctRUp1b1lYV080M29LOTl5ZDlkelVrWGw5cTNOVERpMENSYTh0cjcyS3FEUkNTNHpzTEJpMkNHa1RtZ0pydFMyVkwtQWtpOVJIbkZlMUIwcjFldFRvQmZwT2pTUnRDa1lRMU5BVmludGN6NTRwc1N1eXNZWVc4VHc?oc=5",
-   "date": "2026-11-05",
-   "snippet": "",
-   "publisher": "openPR.com",
-   "query": "\"point-of-care\" test \"FDA clearance\"",
-   "tbi": false,
-   "first_seen": "2026-11-05T15:51:56+00:00"
-  },
-  {
-   "id": "3b0668afbd1dd1d3",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Bank of England raises main interest rate a quarter point to 4% as Iran war stokes inflation",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQNnRoSG5hWWJKa19aQi1pTHFrc3haUVpRSURnNHNGLS11Y0xJU1lYMnN4VlRBRzJONXYtTGR4cXBaWVNVRWRzdl9RRTZRZHJEY01zZVZGNFRndmQwdllvR1VFNGNib0E3RTVMY1RpWHdzNlQtVUsxV0JKVm5sUVczSEs3Y2paLXlrR09UVkw3MzdnRmFvdTlnY1NZTmpUckxVM0VQQWFZMVlIcVFxb0ZsRTh0d2ppUFVfbmRZTjhUQ29HU1BtQm5iVXV2VUhmal95dXlJVDVOTQ?oc=5",
-   "date": "2026-11-05",
-   "snippet": "",
-   "publisher": "Barchart.com",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-11-05T15:51:56+00:00"
   }
  ],
  "scope": {
