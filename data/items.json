@@ -618,6 +618,17 @@
   "signal": []
  },
  {
+  "id": "a383e0c24f5b686d",
+  "competitor": "TBI biomarker evidence",
+  "source": "Publication",
+  "title": "Diagnostic performance of salivary and plasma S100B for identifying intracranial lesions in mild traumatic brain injury.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43262710/",
+  "date": "2026-12-22",
+  "snippet": "Injury. Sloboda DA, Fernandes LC, Sousa RMC et al.",
+  "first_seen": "2027-01-01T18:50:56+00:00",
+  "signal": []
+ },
+ {
   "id": "b021f275dca4ae91",
   "competitor": "QuidelOrtho",
   "source": "News",
@@ -1368,6 +1379,18 @@
   "publisher": "Bioengineer.org",
   "query": "\"traumatic brain injury\" blood test",
   "first_seen": "2026-12-15T11:40:28+00:00",
+  "signal": []
+ },
+ {
+  "id": "47ef3594a4b4ad9f",
+  "competitor": "Quanterix",
+  "source": "Publication",
+  "title": "Inflammasome proteins as biomarkers of spinal cord injury.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43264431/",
+  "date": "2026-12-14",
+  "snippet": "Frontiers in pharmacology. Gilson KM, Kerr NA, Errante E et al.",
+  "stale": true,
+  "first_seen": "2027-01-01T18:50:56+00:00",
   "signal": []
  },
  {
