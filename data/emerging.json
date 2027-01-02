@@ -1,6 +1,6 @@
 {
  "version": 2,
- "checked": "2027-01-01T21:29:50+00:00",
+ "checked": "2027-01-02T02:57:35+00:00",
  "companies": [
   {
    "key": "karl storz se co kg",
@@ -352,6 +352,19 @@
    "first_seen": "2027-01-01T21:29:50+00:00"
   },
   {
+   "id": "a747eb4be957eaae",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "Process Monitoring Consumables Market Demand Rises on Single-Use Bioprocessing Adoption by 2035",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ0RMeVUya0hYR1BwNVQ4T2Q1QVFFbU1kenpiX3dqbWotTzVJc1ZyMk9tZkh5VGtXcFJ5S05FTU1OakZzdVVpaTN3Z3ZOdlNGaXdWVFBOMmlrNzd5NEdtMk9wOHpuR1ptSGc0Rld6MHBsU1lISzBOTmVzb2sxWGRlWXhwbXFFbXdxV3p4Nnd6UHEzTFZscTdObnF3OGFtUzZCa2NuM01KcWpwdU5seW1ZQW1sdkZqcUlCTzNhbXV1X1M2cms?oc=5",
+   "date": "2027-01-01",
+   "snippet": "",
+   "publisher": "IndexBox",
+   "query": "\"point-of-care\" biosensor raises",
+   "tbi": false,
+   "first_seen": "2027-01-02T02:57:35+00:00"
+  },
+  {
    "id": "71df716d7b7dbf7a",
    "competitor": "Emerging (POC)",
    "source": "News",
@@ -506,6 +519,32 @@
    "query": "\"point-of-care\" test \"FDA clearance\"",
    "tbi": false,
    "first_seen": "2027-01-01T21:29:50+00:00"
+  },
+  {
+   "id": "d4c3e737d530e893",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "List of 2,813 Life Sciences Startups in Canada & Market Trends (Dec 2026)",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdGhrNFlHd2xGSHN4NWd6bmNBQWtaYXNmWVRDaTJYR1U3SF9odmxSS3NDbzN6WlhoUG1BOGFLWFNXZXBKdXVsYWlRSzVESnlJbHRiYlo5VExiQWxhVmZJbVpHaXJBcERiZVA4aEU2Z2dWUUNXQm9OeUQ1aU5wN1pBT0hld3Q4MkYxNnQ5Q2E1ZWFNTlBkWHd5a1JGeTY2WTM3WFBVOUxpaDQ4Nkk?oc=5",
+   "date": "2026-12-29",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2027-01-02T02:57:35+00:00"
+  },
+  {
+   "id": "f9d306f564f2cbff",
+   "competitor": "Emerging (POC)",
+   "source": "News",
+   "title": "List of 15.4k Sustainability Tech Startups in India & Market Trends (Dec 2026)",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdVNtNnlnV2dsUUFCRC1ZVVB3czVuSDVwUHNZMzhVRU9RMTNVNkVFOGtIcWpTa3JUbmNENUppeUU3UTREaGxxOWx6ejV3b2hYeWRpWXZGNlpzbkIxUkVlNjU4R1RTVXNycXZseHo3OEVXbGRlQzNaeEpTeEpOaDE4YmRWa3lFaTRvdVpNUkpKYm9zRE9XNUMzakowQXRWak5LeU1tRTlVSnRtS0h5NGxHMGJn?oc=5",
+   "date": "2026-12-29",
+   "snippet": "",
+   "publisher": "Tracxn",
+   "query": "\"point-of-care\" diagnostics startup funding",
+   "tbi": false,
+   "first_seen": "2027-01-02T02:57:35+00:00"
   },
   {
    "id": "ce667b11cd94c77b",
@@ -2898,45 +2937,6 @@
    "query": "\"point-of-care\" diagnostics startup funding",
    "tbi": false,
    "first_seen": "2026-11-13T18:22:17+00:00"
-  },
-  {
-   "id": "c1e2a18fcfb9dff4",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Paper Biosensors Advance Point of Care MicroRNA Detection for Disease Diagnosis",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOUpkQ3AtS2dEeHpTRGxFQjByM2o5X2xndHg2QWQ0bF9OVHo0cE9aemtwcnM1eHBEc1RzQ3JCMWh2NlBmaDVvOUhyei1YQjVmc1UyZ253MlJndW1jMnZJQ29lS1Fqb3JYVDlxQ09WMlZaSGVjUjJwdnYzVkhvbmlGR0g4bExBa1MzS2NLZXh3OVB6VU9Tem1veVpVNzZKMWlSRng4NnJHNA?oc=5",
-   "date": "2026-11-08",
-   "snippet": "",
-   "publisher": "Bioengineer.org",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-11-09T11:53:10+00:00"
-  },
-  {
-   "id": "10c13866118a642a",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "Cancer Biosensors Advance From Detection To Targeted Drug Delivery",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUmU3b3UwRmRpc0JJWkpQQVZRUjJBdU1NUGZ0cHgxcm1oZ3FXTEFwVTNvN01ZY0FpaFlLdEVBUTZibmRpRGRKLVZlOVhzMUVCbUtvNF9aSHJWZ3JsUHZSbUItUURSRVNjUEEyamZmdEtNZWpxYlVrcUtsZzVHQWNZNkhqdmxMUzA3R2FJR1FkMDJJRlBwMWc?oc=5",
-   "date": "2026-11-07",
-   "snippet": "",
-   "publisher": "Bioengineer.org",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-11-09T11:53:10+00:00"
-  },
-  {
-   "id": "e06b69f53895f6a1",
-   "competitor": "Emerging (POC)",
-   "source": "News",
-   "title": "This Insurance Stock Just Raised Its Dividend by Over 11%",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbkhtSFJuN3lxaFNRc1BBNkFDVXViSksxUEtpUXRvaGRNcl9DSHpoN3ZsYzVKc21MVmRlbUJYY1JIdGN0VmpOZTlnZkt2c0hiX0VieVBzSDNMYUVfOGpLeXVBU2xFa1dQOWcxSkNzcmRRZ3FjZlZ4OVJTenhZWWN3LUNSRGZvLWRVYU5oM1gyUmpQcjA0d3N5WTkzLTlTZVdER1E?oc=5",
-   "date": "2026-11-06",
-   "snippet": "",
-   "publisher": "Barchart.com",
-   "query": "\"point-of-care\" biosensor raises",
-   "tbi": false,
-   "first_seen": "2026-11-06T11:43:55+00:00"
   }
  ],
  "scope": {
